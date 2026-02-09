@@ -15,7 +15,7 @@ import {
   CheckCircle2, ChevronDown, Eye, MessageSquare, Clock, ArrowRight,
   Layers, Radio, Truck, GraduationCap, Activity, FileCheck,
   HandshakeIcon, EyeOff, Download, Send, User, StickyNote,
-  ChevronUp, ExternalLink,
+  ChevronUp, ExternalLink, Landmark, Medal, AlertTriangle as AlertTriangleIcon,
 } from "lucide-react";
 
 const STRATEGY_PASSWORD = "SLCPD2026";
@@ -190,6 +190,7 @@ function StrategyContent() {
     { id: "future", label: "Year 1: Our Future" },
     { id: "pou", label: "Public Order Unit" },
     { id: "comparison", label: "How We Compare" },
+    { id: "gaps", label: "Strategic Gaps & Major Events" },
     { id: "roadmap", label: "Multi-Phase Roadmap" },
   ];
 
@@ -325,7 +326,28 @@ function StrategyContent() {
     addBullet("Coordinating with intelligence, event planning, and partners");
     addBullet("Conducting after-action reviews and continuous improvement");
 
-    addHeading("10. Multi-Phase Roadmap", 14);
+    addHeading("10. How SLCPD Compares", 14);
+    addBody("Comparison with Denver PD, Boise PD, Austin PD, Phoenix PD, and Utah DOC strategic plans shows SLCPD's unique strengths in adaptive strategy, Capital City focus, and major event preparedness.");
+    addBullet("Denver PD: Strong on violence reduction (PNI model) and community trust patrols; gaps in wellness and measurable targets");
+    addBullet("Boise PD: Strong on facilities planning, behavioral health, and de-escalation (ICAT); gaps in transparency");
+    addBullet("SLCPD stands alone in adaptive strategy model, major event preparedness, and multi-phase implementation");
+
+    addHeading("11. Strategic Gaps & Major Events", 14);
+    addBody("Salt Lake Temple Open House:");
+    addBullet("Millions of visitors expected; traffic management, crowd control, extended overtime");
+    addBullet("Coordination with Church security, UTA, UHP; protest management");
+    addBody("2034 Winter Olympics:");
+    addBullet("Largest security operation in SLCPD history — global attention and threat profile");
+    addBullet("Multi-year planning starting now; interagency coordination with FBI, Secret Service, DHS");
+    addBullet("Venue security, transportation corridors, dignitary protection, counter-terrorism");
+    addBody("Additional Identified Gaps:");
+    addBullet("Facilities & infrastructure planning (no dedicated plan)");
+    addBullet("Response time benchmarks (no specific targets set)");
+    addBullet("Behavioral health co-responder model expansion");
+    addBullet("Place-based violence reduction (Denver PNI model)");
+    addBullet("Budget & resource forecasting for major events");
+
+    addHeading("12. Multi-Phase Roadmap", 14);
     addBullet("Phase 1: Strategy framework and initial priorities (Current)");
     addBullet("Phase 2: Metrics, dashboards, and governance refinement");
     addBullet("Phase 3: Capability maturity and operational integration");
@@ -672,46 +694,80 @@ function StrategyContent() {
             </p>
 
             <div className="overflow-x-auto mb-8">
-              <table className="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+              <table className="w-full text-sm border border-slate-200 rounded-xl overflow-hidden min-w-[700px]">
                 <thead>
                   <tr className="bg-slc-navy text-white">
-                    <th className="text-left p-4 font-semibold">Strategic Theme</th>
-                    <th className="text-center p-4 font-semibold">SLCPD</th>
-                    <th className="text-center p-4 font-semibold">Austin PD</th>
-                    <th className="text-center p-4 font-semibold">Phoenix PD</th>
-                    <th className="text-center p-4 font-semibold">Utah DOC</th>
+                    <th className="text-left p-3 font-semibold">Strategic Theme</th>
+                    <th className="text-center p-3 font-semibold">SLCPD</th>
+                    <th className="text-center p-3 font-semibold">Denver PD</th>
+                    <th className="text-center p-3 font-semibold">Boise PD</th>
+                    <th className="text-center p-3 font-semibold">Austin PD</th>
+                    <th className="text-center p-3 font-semibold">Phoenix PD</th>
+                    <th className="text-center p-3 font-semibold">Utah DOC</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[
-                    { theme: "Workforce & Retention", slcpd: true, austin: true, phoenix: false, doc: true },
-                    { theme: "Community Trust & Engagement", slcpd: true, austin: true, phoenix: true, doc: true },
-                    { theme: "Crime Reduction Strategies", slcpd: true, austin: true, phoenix: true, doc: false },
-                    { theme: "Technology & Data-Driven Ops", slcpd: true, austin: false, phoenix: true, doc: true },
-                    { theme: "Officer Wellness & Development", slcpd: true, austin: true, phoenix: false, doc: true },
-                    { theme: "Transparency & Accountability", slcpd: true, austin: true, phoenix: false, doc: true },
-                    { theme: "Adaptive / Living Strategy Model", slcpd: true, austin: false, phoenix: false, doc: false },
-                    { theme: "Capital City / Public Order Focus", slcpd: true, austin: false, phoenix: false, doc: false },
-                    { theme: "Multi-Phase Implementation", slcpd: true, austin: false, phoenix: false, doc: false },
+                    { theme: "Workforce & Retention", slcpd: true, denver: true, boise: true, austin: true, phoenix: false, doc: true },
+                    { theme: "Community Trust & Engagement", slcpd: true, denver: true, boise: true, austin: true, phoenix: true, doc: true },
+                    { theme: "Crime Reduction Strategies", slcpd: true, denver: true, boise: false, austin: true, phoenix: true, doc: false },
+                    { theme: "Technology & Data-Driven Ops", slcpd: true, denver: true, boise: true, austin: false, phoenix: true, doc: true },
+                    { theme: "Officer Wellness & Development", slcpd: true, denver: false, boise: true, austin: true, phoenix: false, doc: true },
+                    { theme: "Transparency & Accountability", slcpd: true, denver: true, boise: false, austin: true, phoenix: false, doc: true },
+                    { theme: "Facilities & Infrastructure", slcpd: false, denver: false, boise: true, austin: false, phoenix: false, doc: false },
+                    { theme: "De-escalation & Behavioral Health", slcpd: true, denver: false, boise: true, austin: false, phoenix: false, doc: false },
+                    { theme: "Adaptive / Living Strategy Model", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
+                    { theme: "Capital City / Public Order Focus", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
+                    { theme: "Major Event Preparedness", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
+                    { theme: "Multi-Phase Implementation", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
-                      <td className="p-4 font-medium text-slc-navy">{row.theme}</td>
-                      <td className="p-4 text-center">{row.slcpd ? <CheckCircle2 className="w-5 h-5 text-slc-blue mx-auto" /> : <span className="text-slate-300">—</span>}</td>
-                      <td className="p-4 text-center">{row.austin ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
-                      <td className="p-4 text-center">{row.phoenix ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
-                      <td className="p-4 text-center">{row.doc ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-3 font-medium text-slc-navy">{row.theme}</td>
+                      <td className="p-3 text-center">{row.slcpd ? <CheckCircle2 className="w-5 h-5 text-slc-blue mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-3 text-center">{row.denver ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-3 text-center">{row.boise ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-3 text-center">{row.austin ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-3 text-center">{row.phoenix ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-3 text-center">{row.doc ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
+            <div className="grid md:grid-cols-2 gap-4 mb-6">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                <h4 className="font-bold text-slc-navy mb-2 text-sm">Denver PD Highlights</h4>
+                <ul className="text-xs text-slate-600 space-y-1.5">
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /> Place Network Investigations (PNI) for violence reduction</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /> Trust Patrols for community engagement in low-trust areas</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /> Goal to reach 1,639 officers by 2028</li>
+                  <li className="flex items-start gap-2"><span className="text-amber-500 shrink-0 mt-0.5">!</span> Audit found gaps in measurable targets and staffing models</li>
+                </ul>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                <h4 className="font-bold text-slc-navy mb-2 text-sm">Boise PD Highlights</h4>
+                <ul className="text-xs text-slate-600 space-y-1.5">
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /> ICAT de-escalation training for mental health crises</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /> Behavioral Health Response Team expansion</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /> Facilities master plan with new stations</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" /> Goal: respond to all emergency calls under 4 minutes</li>
+                </ul>
+              </div>
+            </div>
+
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-6">
               <h3 className="font-bold text-slc-navy mb-3">What sets SLCPD apart</h3>
               <p className="text-sm text-slate-700 leading-relaxed mb-4">
-                While most departments produce traditional static plans, SLCPD's strategy is designed to be <strong>adaptive by design</strong> — built for quarterly review, committee validation, and course correction. The Capital City focus and POU readiness elements are unique to SLCPD's operating context.
+                While most departments produce traditional static plans, SLCPD's strategy is designed to be <strong>adaptive by design</strong> — built for quarterly review, committee validation, and course correction. The Capital City focus, POU readiness, and major event preparedness elements are unique to SLCPD's operating context. Denver's PNI model and Boise's behavioral health approach offer valuable lessons worth monitoring.
               </p>
               <div className="flex flex-wrap gap-3 text-xs">
+                <a href="https://denver.prelive.opencities.com/files/assets/public/v/2/police-department/images/strategic-plan-2023-2027.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-slc-blue hover:underline">
+                  Denver PD Plan <ExternalLink className="w-3 h-3" />
+                </a>
+                <a href="https://www.cityofboise.org/residents/public-safety/public-safety-five-year-plan-summary-proposal/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-slc-blue hover:underline">
+                  Boise PD Plan <ExternalLink className="w-3 h-3" />
+                </a>
                 <a href="https://www.austintexas.gov/page/austin-police-department-strategic-plan" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-slc-blue hover:underline">
                   Austin PD Plan <ExternalLink className="w-3 h-3" />
                 </a>
@@ -726,9 +782,98 @@ function StrategyContent() {
             <SectionNotes sectionId="comparison" sectionLabel="How We Compare" />
           </section>
 
+          <section id="gaps" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              11. Strategic Gaps & Major Events
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              A candid assessment of areas where the current strategy may need strengthening — including high-profile events on the horizon that will require dedicated planning, resourcing, and interagency coordination.
+            </p>
+
+            <div className="bg-red-50 border border-red-200 rounded-xl p-6 mb-8">
+              <h3 className="font-bold text-red-900 mb-1 flex items-center gap-2">
+                <AlertTriangleIcon className="w-5 h-5 text-red-600" />
+                Major Events Requiring Strategic Planning
+              </h3>
+              <p className="text-sm text-red-800/70 mb-5">These events will place significant demands on SLCPD resources and require advance planning well beyond normal operations.</p>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-white border border-red-100 rounded-xl p-5">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-slc-navy flex items-center justify-center">
+                      <Landmark className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slc-navy text-sm">Salt Lake Temple Open House</h4>
+                      <span className="text-xs text-slate-500">Anticipated near-term</span>
+                    </div>
+                  </div>
+                  <ul className="text-xs text-slate-700 space-y-2">
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Millions of visitors expected over several months in the downtown core</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Traffic management, pedestrian safety, and crowd control around Temple Square</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Extended overtime and staffing implications over a multi-month period</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Coordination with The Church of Jesus Christ of Latter-day Saints security, UTA, and UHP</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Potential protest management and First Amendment activity</li>
+                  </ul>
+                </div>
+
+                <div className="bg-white border border-red-100 rounded-xl p-5">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-slc-navy flex items-center justify-center">
+                      <Medal className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slc-navy text-sm">2034 Winter Olympics</h4>
+                      <span className="text-xs text-slate-500">Salt Lake City — 2034</span>
+                    </div>
+                  </div>
+                  <ul className="text-xs text-slate-700 space-y-2">
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Largest security operation in SLCPD history — global attention and threat profile</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Multi-year planning horizon starting now for staffing, training, and infrastructure</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Interagency coordination with FBI, Secret Service, DHS, USSS, UHP, and National Guard</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Venue security, transportation corridors, dignitary protection, and counter-terrorism</li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-slc-blue shrink-0 mt-0.5" /> Opportunity to build lasting infrastructure, partnerships, and operational capacity</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Identified Strategic Gaps</h3>
+            <div className="space-y-3 mb-6">
+              {[
+                { gap: "Facilities & Infrastructure Planning", detail: "Boise PD has a dedicated facilities master plan. SLCPD's strategy does not currently address facility readiness, station placement, or long-term infrastructure needs.", severity: "high" },
+                { gap: "Major Event Planning Timeline", detail: "No dedicated planning workstream exists for the Temple Open House or 2034 Olympics. These events require multi-year lead time for staffing models, mutual aid agreements, and operational planning.", severity: "high" },
+                { gap: "Response Time Benchmarks", detail: "Boise PD targets under 4 minutes for emergency calls. SLCPD's strategy references response-time reliability but lacks specific measurable benchmarks.", severity: "medium" },
+                { gap: "Behavioral Health Integration", detail: "Boise PD is expanding its Behavioral Health Response Team with dedicated clinicians. SLCPD should consider a similar co-responder model if not already in place.", severity: "medium" },
+                { gap: "Place-Based Violence Reduction", detail: "Denver PD's Place Network Investigations (PNI) model targets locations rather than individuals. This evidence-based approach could complement SLCPD's hot-spot strategies.", severity: "medium" },
+                { gap: "Interagency Olympics Planning Committee", detail: "Planning for 2034 should begin now with a dedicated liaison role and interagency coordination framework — including federal, state, and international partners.", severity: "high" },
+                { gap: "Budget & Resource Forecasting", detail: "The Temple Open House and Olympics will require significant budget forecasting for overtime, equipment, technology, and mutual aid. This is not addressed in the current strategy.", severity: "high" },
+              ].map((item, i) => (
+                <div key={i} className={`rounded-xl border p-4 flex items-start gap-4 ${item.severity === "high" ? "border-red-200 bg-red-50/50" : "border-amber-200 bg-amber-50/50"}`}>
+                  <div className={`w-2 h-2 rounded-full shrink-0 mt-2 ${item.severity === "high" ? "bg-red-500" : "bg-amber-500"}`}></div>
+                  <div>
+                    <h4 className="font-bold text-slc-navy text-sm mb-1">{item.gap}</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>
+                  </div>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 ${item.severity === "high" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"}`}>
+                    {item.severity}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <blockquote className="border-l-4 border-slc-gold pl-6 py-2 bg-amber-50/50 rounded-r-lg">
+              <p className="text-slate-700 italic leading-relaxed text-sm">
+                "These gaps are not failures — they are <strong>opportunities for the strategy committee to prioritize</strong>. The adaptive model is designed to incorporate new priorities as they emerge. The Temple Open House and 2034 Olympics should be treated as strategic accelerators that drive capability development across all three pillars."
+              </p>
+            </blockquote>
+
+            <SectionNotes sectionId="gaps" sectionLabel="Strategic Gaps & Major Events" />
+          </section>
+
           <section id="roadmap" className="scroll-mt-24">
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
-              11. Multi-Phase Roadmap
+              12. Multi-Phase Roadmap
             </h2>
             <div className="space-y-3">
               {[
