@@ -21,10 +21,9 @@ const languages = [
 
 const navItems = [
   { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
   { label: "Community", href: "/community" },
   { label: "Transparency", href: "/transparency" },
-  { label: "Services", href: "/services" },
-  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -34,6 +33,16 @@ export function Navigation() {
 
   return (
     <div className="w-full">
+      {/* Secondary Top Nav */}
+      <div className="bg-slc-navy text-white py-1.5 px-4 text-xs font-medium">
+        <div className="container mx-auto flex justify-end items-center gap-6">
+            <Link href="/about" className="hover:text-slc-blue transition-colors">About Us</Link>
+            <Link href="/careers" className="hover:text-slc-blue transition-colors">Careers</Link>
+            <Link href="/news" className="hover:text-slc-blue transition-colors">Newsroom</Link>
+            <Link href="/internal-affairs" className="hover:text-slc-blue transition-colors">Internal Affairs</Link>
+        </div>
+      </div>
+
       <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
           {/* Logo Area */}

@@ -80,9 +80,9 @@ export default function Home() {
              {/* Right Column: Featured Image */}
              <div className="relative hidden lg:block h-[500px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10">
                 <img 
-                    src="/assets/featured-story.png" 
+                    src="/assets/hero-vehicles.png" 
                     className="w-full h-full object-cover" 
-                    alt="Officer engaged with community" 
+                    alt="SLCPD Patrol Vehicles" 
                 />
                 <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-8">
                     <div className="flex items-center gap-2 mb-2">
