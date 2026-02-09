@@ -1,34 +1,21 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import type { StrategyNote } from "@shared/schema";
+import { format } from "date-fns";
 import {
-  Lock,
-  Shield,
-  Users,
-  Heart,
-  Zap,
-  Target,
-  TrendingUp,
-  BarChart3,
-  CheckCircle2,
-  ChevronRight,
-  Building,
-  Eye,
-  MessageSquare,
-  Clock,
-  ArrowRight,
-  Layers,
-  Radio,
-  Truck,
-  GraduationCap,
-  Activity,
-  FileCheck,
-  HandshakeIcon,
-  EyeOff,
+  Lock, Shield, Users, Heart, Zap, Target, TrendingUp, BarChart3,
+  CheckCircle2, ChevronDown, Eye, MessageSquare, Clock, ArrowRight,
+  Layers, Radio, Truck, GraduationCap, Activity, FileCheck,
+  HandshakeIcon, EyeOff, Download, Send, User, StickyNote,
+  ChevronUp, ExternalLink,
 } from "lucide-react";
 
 const STRATEGY_PASSWORD = "SLCPD2026";
@@ -95,80 +82,274 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
   );
 }
 
-function PillarSection({
-  pillarName,
-  pillarTag,
-  color,
-  icon: Icon,
-  operationalGoal,
-  focusAreas,
-  metrics,
-}: {
-  pillarName: string;
-  pillarTag: string;
-  color: string;
-  icon: React.ElementType;
-  operationalGoal: string;
-  focusAreas: { title: string; icon: React.ElementType }[];
-  metrics: string[];
-}) {
-  const colorMap: Record<string, { bg: string; text: string; badge: string; border: string; iconBg: string }> = {
-    blue: { bg: "bg-blue-50", text: "text-blue-900", badge: "bg-slc-blue", border: "border-blue-200", iconBg: "bg-blue-100" },
-    green: { bg: "bg-emerald-50", text: "text-emerald-900", badge: "bg-emerald-600", border: "border-emerald-200", iconBg: "bg-emerald-100" },
-    purple: { bg: "bg-violet-50", text: "text-violet-900", badge: "bg-violet-600", border: "border-violet-200", iconBg: "bg-violet-100" },
+function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionLabel: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [authorName, setAuthorName] = useState("");
+  const [content, setContent] = useState("");
+  const queryClient = useQueryClient();
+
+  const { data: notes = [] } = useQuery<StrategyNote[]>({
+    queryKey: ["/api/strategy-notes", `sectionId=${sectionId}`],
+    queryFn: async () => {
+      const res = await fetch(`/api/strategy-notes?sectionId=${sectionId}`);
+      return res.json();
+    },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: { sectionId: string; authorName: string; content: string }) => {
+      await apiRequest("POST", "/api/strategy-notes", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/strategy-notes", `sectionId=${sectionId}`] });
+      setContent("");
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!authorName.trim() || !content.trim()) return;
+    mutation.mutate({ sectionId, authorName: authorName.trim(), content: content.trim() });
   };
-  const c = colorMap[color];
 
   return (
-    <div className={`rounded-2xl ${c.bg} border ${c.border} p-8 md:p-12`}>
-      <div className="flex items-center gap-4 mb-6">
-        <div className={`w-14 h-14 ${c.iconBg} rounded-xl flex items-center justify-center`}>
-          <Icon className={`w-7 h-7 ${c.badge === "bg-slc-blue" ? "text-slc-blue" : c.text}`} />
-        </div>
-        <div>
-          <Badge className={`${c.badge} text-white border-none mb-1`}>{pillarTag}</Badge>
-          <h3 className={`text-2xl font-serif font-bold ${c.text}`}>{pillarName}</h3>
-        </div>
-      </div>
+    <div className="mt-6 border-t border-slate-200 pt-4">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slc-blue transition-colors"
+        data-testid={`button-notes-toggle-${sectionId}`}
+      >
+        <StickyNote className="w-4 h-4" />
+        <span>Notes & Feedback ({notes.length})</span>
+        {isOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+      </button>
 
-      <p className="text-lg text-slate-700 mb-8 leading-relaxed border-l-4 border-current pl-4 italic" style={{ borderColor: c.badge === "bg-slc-blue" ? "#2282C9" : "" }}>
-        {operationalGoal}
-      </p>
+      {isOpen && (
+        <div className="mt-4 space-y-4">
+          {notes.length > 0 && (
+            <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
+              {notes.map((note) => (
+                <div key={note.id} className="bg-amber-50 border border-amber-100 rounded-lg p-4" data-testid={`note-${note.id}`}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <User className="w-3.5 h-3.5 text-amber-600" />
+                    <span className="text-sm font-semibold text-amber-900">{note.authorName}</span>
+                    <span className="text-xs text-amber-600">{format(new Date(note.createdAt), "MMM d, yyyy 'at' h:mm a")}</span>
+                  </div>
+                  <p className="text-sm text-amber-800 leading-relaxed">{note.content}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
-      <div className="grid md:grid-cols-2 gap-4 mb-8">
-        {focusAreas.map((area, i) => (
-          <div key={i} className="bg-white rounded-lg p-4 flex items-start gap-3 shadow-sm">
-            <area.icon className="w-5 h-5 text-slate-500 mt-0.5 shrink-0" />
-            <span className="text-sm font-medium text-slate-700">{area.title}</span>
-          </div>
-        ))}
-      </div>
-
-      <div>
-        <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">Example Metrics</h4>
-        <div className="flex flex-wrap gap-2">
-          {metrics.map((m, i) => (
-            <span key={i} className="text-xs bg-white border border-slate-200 rounded-full px-3 py-1 text-slate-600">{m}</span>
-          ))}
+          <form onSubmit={handleSubmit} className="bg-slate-50 rounded-lg p-4 border border-slate-200">
+            <div className="flex gap-3 mb-3">
+              <Input
+                placeholder="Your name"
+                value={authorName}
+                onChange={(e) => setAuthorName(e.target.value)}
+                className="h-9 text-sm max-w-[200px]"
+                data-testid={`input-note-author-${sectionId}`}
+              />
+            </div>
+            <div className="flex gap-2">
+              <Textarea
+                placeholder={`Add a note about ${sectionLabel}...`}
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                className="text-sm min-h-[60px] resize-none"
+                data-testid={`input-note-content-${sectionId}`}
+              />
+              <Button
+                type="submit"
+                size="sm"
+                className="bg-slc-blue hover:bg-slc-blue/90 text-white self-end shrink-0"
+                disabled={mutation.isPending || !authorName.trim() || !content.trim()}
+                data-testid={`button-note-submit-${sectionId}`}
+              >
+                <Send className="w-4 h-4" />
+              </Button>
+            </div>
+          </form>
         </div>
-      </div>
+      )}
     </div>
   );
 }
 
 function StrategyContent() {
-  const [activePhase, setActivePhase] = useState(0);
+  const contentRef = useRef<HTMLDivElement>(null);
 
-  const phases = [
-    { label: "Phase 1", desc: "Strategy framework & initial priorities", status: "active" },
-    { label: "Phase 2", desc: "Metrics, dashboards & governance", status: "upcoming" },
-    { label: "Phase 3", desc: "Capability maturity & integration", status: "upcoming" },
-    { label: "Phase 4", desc: "Public-facing transparency & reporting", status: "upcoming" },
-    { label: "Phase 5", desc: "Ongoing adaptive review & renewal", status: "upcoming" },
+  const tocItems = [
+    { id: "purpose", label: "Purpose & Intent" },
+    { id: "foundation", label: "Enduring Foundation" },
+    { id: "context", label: "Capital City Context" },
+    { id: "model", label: "Adaptive Strategy Model" },
+    { id: "vision", label: "Five-Year Vision" },
+    { id: "people", label: "Year 1: Our People" },
+    { id: "community", label: "Year 1: Our Community" },
+    { id: "future", label: "Year 1: Our Future" },
+    { id: "pou", label: "Public Order Unit" },
+    { id: "comparison", label: "How We Compare" },
+    { id: "roadmap", label: "Multi-Phase Roadmap" },
   ];
 
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const handleDownloadPdf = async () => {
+    const { jsPDF } = await import("jspdf");
+    const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "letter" });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const margin = 60;
+    const contentWidth = pageWidth - margin * 2;
+    let y = 60;
+
+    const addPageIfNeeded = (needed: number) => {
+      if (y + needed > doc.internal.pageSize.getHeight() - 60) {
+        doc.addPage();
+        y = 60;
+      }
+    };
+
+    const addHeading = (text: string, size: number) => {
+      addPageIfNeeded(size + 20);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(size);
+      doc.setTextColor(19, 27, 77);
+      doc.text(text, margin, y);
+      y += size + 8;
+    };
+
+    const addBody = (text: string) => {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10.5);
+      doc.setTextColor(60, 60, 60);
+      const lines = doc.splitTextToSize(text, contentWidth);
+      addPageIfNeeded(lines.length * 14);
+      doc.text(lines, margin, y);
+      y += lines.length * 14 + 8;
+    };
+
+    const addBullet = (text: string) => {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10.5);
+      doc.setTextColor(60, 60, 60);
+      const lines = doc.splitTextToSize(text, contentWidth - 15);
+      addPageIfNeeded(lines.length * 14);
+      doc.text("•", margin, y);
+      doc.text(lines, margin + 15, y);
+      y += lines.length * 14 + 4;
+    };
+
+    doc.setFontSize(24);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(19, 27, 77);
+    doc.text("Salt Lake City Police Department", margin, y);
+    y += 32;
+    doc.setFontSize(18);
+    doc.setTextColor(34, 130, 201);
+    doc.text("Adaptive Public Safety Strategy", margin, y);
+    y += 24;
+    doc.setFontSize(10);
+    doc.setTextColor(120, 120, 120);
+    doc.text("Internal Working Draft — Phase 1", margin, y);
+    y += 40;
+
+    doc.setDrawColor(34, 130, 201);
+    doc.setLineWidth(2);
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 30;
+
+    addHeading("1. Purpose and Intent", 14);
+    addBody("The Salt Lake City Police Department operates in a complex, rapidly changing environment. As Utah's Capital City police department, SLCPD must deliver day-to-day neighborhood safety while also managing large-scale events, demonstrations, major incidents, and heightened public scrutiny.");
+    addBody("This document establishes an Adaptive Public Safety Strategy designed to provide clear strategic direction, align people and resources around outcomes that matter, support frequent review and course correction, and maintain legitimacy through professionalism and accountability.");
+
+    addHeading("2. Enduring Foundation", 14);
+    addBody("Mission: Protecting Utah's Capital City by serving with strength and purpose.");
+    addBody("Vision: Working together to build a community where everyone is safe, supported, and accountable.");
+    addBody("Strategic Pillars:");
+    addBullet("Our People — Supporting and empowering the workforce that delivers public safety");
+    addBullet("Our Community — Strengthening safety, trust, and collaboration");
+    addBullet("Our Future — Ensuring readiness, resilience, and modernization");
+
+    addHeading("3. Capital City Context", 14);
+    addBody("SLCPD's role as a Capital City police department creates unique responsibilities: increased visibility and scrutiny, frequent demonstrations and public order events, large-scale civic and sporting events, and coordination with local, state, federal, and private partners.");
+    addBody("Legitimacy, restraint, communication, and accountability are operational requirements — not secondary considerations.");
+
+    addHeading("4. Adaptive Strategy Model", 14);
+    addBullet("1-Year Action Plan: Operational priorities with defined ownership, reviewed quarterly");
+    addBullet("3-Year Strategic Outlook: Medium-term capability development, reviewed annually");
+    addBullet("5-Year Vision: Outcome-based description of success, reviewed every 2-3 years");
+
+    addHeading("5. Five-Year Vision of Success", 14);
+    addBullet("A stable, resilient organization with sustainable staffing");
+    addBullet("Strong leadership pipelines prepared for the future");
+    addBullet("Reduced violent crime, traffic fatalities, and repeat victimization");
+    addBullet("Community members report increased trust and confidence");
+    addBullet("Major events and critical incidents managed safely and professionally");
+    addBullet("Technology and data improve service delivery without increasing burden");
+
+    addHeading("6. Year-One Action Plan — Our People", 14);
+    addBody("Operational Goal: Stabilize and strengthen the workforce through clear expectations, development, and support.");
+    addBullet("Performance management framework");
+    addBullet("Professional standards modernization");
+    addBullet("Recruiting and retention strategy");
+    addBullet("Leadership and supervisor development");
+    addBullet("Wellness and health initiatives");
+    addBullet("Career pathways and People Development Team");
+
+    addHeading("7. Year-One Action Plan — Our Community", 14);
+    addBody("Operational Goal: Improve safety outcomes while strengthening trust, accountability, and partnership.");
+    addBullet("Crime reduction and hot-spot strategies");
+    addBullet("Traffic safety and fatality reduction");
+    addBullet("Community-oriented policing");
+    addBullet("Transparency, communication, and data sharing");
+    addBullet("Community education and outreach");
+    addBullet("Support for victims and vulnerable populations");
+
+    addHeading("8. Year-One Action Plan — Our Future", 14);
+    addBody("Operational Goal: Increase readiness, resilience, and efficiency through modernization and preparedness.");
+    addBullet("Technology and modernization roadmap");
+    addBullet("Real-Time Crime Center (RTCC) capability");
+    addBullet("Public Order Unit (POU) readiness");
+    addBullet("Planned and unplanned event preparedness");
+    addBullet("Fleet, equipment, and facilities modernization");
+    addBullet("Data, analytics, and performance dashboards");
+
+    addHeading("9. Public Order Unit (POU)", 14);
+    addBody("The Public Order Unit is a core operational capability for a Capital City police department.");
+    addBullet("Maintaining trained, equipped, and deployable POU resources");
+    addBullet("Emphasizing constitutional policing and proportional response");
+    addBullet("Integrating de-escalation into all POU operations");
+    addBullet("Coordinating with intelligence, event planning, and partners");
+    addBullet("Conducting after-action reviews and continuous improvement");
+
+    addHeading("10. Multi-Phase Roadmap", 14);
+    addBullet("Phase 1: Strategy framework and initial priorities (Current)");
+    addBullet("Phase 2: Metrics, dashboards, and governance refinement");
+    addBullet("Phase 3: Capability maturity and operational integration");
+    addBullet("Phase 4: Public-facing transparency and reporting");
+    addBullet("Phase 5: Ongoing adaptive review and renewal");
+
+    y += 20;
+    addPageIfNeeded(60);
+    doc.setDrawColor(34, 130, 201);
+    doc.setLineWidth(1);
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 20;
+    doc.setFontSize(9);
+    doc.setTextColor(120, 120, 120);
+    doc.setFont("helvetica", "italic");
+    doc.text("This document is a working draft (Version 0.9). It is expected that leadership and the strategy", margin, y);
+    y += 12;
+    doc.text("committee will validate, invalidate, identify gaps, and adjust priorities.", margin, y);
+
+    doc.save("SLCPD_Adaptive_Public_Safety_Strategy.pdf");
+  };
+
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-slate-50">
+    <div className="min-h-screen flex flex-col font-sans bg-white" ref={contentRef}>
       <Navigation />
 
       <section className="bg-slc-navy relative overflow-hidden">
@@ -176,249 +357,278 @@ function StrategyContent() {
           <div className="absolute -right-20 -top-20 w-96 h-96 bg-slc-blue rounded-full blur-3xl"></div>
           <div className="absolute left-1/4 bottom-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
         </div>
-        <div className="container mx-auto px-4 py-20 md:py-28 relative z-10 text-center">
+        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10 text-center">
           <Badge className="bg-white/15 text-white border border-white/30 mb-6 text-xs tracking-widest uppercase backdrop-blur-md">
-            Internal Working Document
+            Internal Working Document — Phase 1
           </Badge>
-          <h1 className="text-4xl md:text-6xl font-serif font-black text-white mb-6 max-w-4xl mx-auto leading-tight" data-testid="text-strategy-title">
+          <h1 className="text-4xl md:text-5xl font-serif font-black text-white mb-4 max-w-3xl mx-auto leading-tight" data-testid="text-strategy-title">
             Adaptive Public Safety Strategy
           </h1>
-          <p className="text-white/70 text-xl max-w-2xl mx-auto leading-relaxed mb-8">
-            A living strategy for the Salt Lake City Police Department. Designed to evolve through leadership review, committee input, and ongoing assessment.
+          <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+            Salt Lake City Police Department
           </p>
-          <div className="flex items-center justify-center gap-6 text-white/50 text-sm">
-            <span className="flex items-center gap-2"><Clock className="w-4 h-4" /> Phase 1 Draft</span>
+          <div className="flex items-center justify-center gap-4 flex-wrap">
+            <Button
+              onClick={handleDownloadPdf}
+              className="bg-slc-blue hover:bg-slc-blue/90 text-white font-semibold gap-2"
+              data-testid="button-download-pdf"
+            >
+              <Download className="w-4 h-4" /> Download PDF
+            </Button>
+          </div>
+          <div className="flex items-center justify-center gap-6 text-white/40 text-sm mt-6">
+            <span className="flex items-center gap-2"><Clock className="w-4 h-4" /> Version 0.9</span>
             <span className="w-1 h-1 rounded-full bg-white/30"></span>
             <span className="flex items-center gap-2"><Eye className="w-4 h-4" /> Internal Use Only</span>
           </div>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-16 max-w-5xl space-y-20">
+      <div className="container mx-auto px-4 py-12 max-w-4xl">
 
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Purpose & Intent</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
+        <nav className="mb-16 bg-slate-50 rounded-xl p-6 border border-slate-200">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Table of Contents</h2>
+          <div className="grid sm:grid-cols-2 gap-1">
+            {tocItems.map((item, i) => (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(item.id)}
+                className="text-left px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-slc-blue hover:bg-blue-50 transition-colors flex items-center gap-2"
+              >
+                <span className="text-xs text-slate-400 font-mono w-5">{i + 1}.</span>
+                {item.label}
+              </button>
+            ))}
           </div>
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12">
-            <p className="text-lg text-slate-600 leading-relaxed mb-6">
-              SLCPD operates in a complex, rapidly changing environment. As Utah's Capital City police department, we must deliver day-to-day neighborhood safety while also managing large-scale events, demonstrations, major incidents, and heightened public scrutiny.
+        </nav>
+
+        <article className="prose-layout space-y-16">
+
+          <section id="purpose" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              1. Purpose & Intent
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-4">
+              The Salt Lake City Police Department operates in a complex, rapidly changing environment. As Utah's Capital City police department, SLCPD must deliver day-to-day neighborhood safety while also managing large-scale events, demonstrations, major incidents, and heightened public scrutiny.
             </p>
-            <p className="text-lg text-slate-600 leading-relaxed mb-8">
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
               Traditional static multi-year plans are increasingly ineffective in this environment. This document establishes an <strong className="text-slc-navy">Adaptive Public Safety Strategy</strong> designed to:
             </p>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-3">
               {[
                 { icon: Target, text: "Provide clear strategic direction without locking into outdated assumptions" },
                 { icon: Users, text: "Align people, resources, and priorities around outcomes that matter" },
                 { icon: TrendingUp, text: "Support frequent review, learning, and course correction" },
                 { icon: Shield, text: "Maintain legitimacy and consent through professionalism and accountability" },
               ].map((item, i) => (
-                <div key={i} className="flex items-start gap-4 p-4 bg-slate-50 rounded-xl">
-                  <item.icon className="w-6 h-6 text-slc-blue shrink-0 mt-0.5" />
+                <div key={i} className="flex items-start gap-3 p-4 bg-slate-50 rounded-lg border border-slate-100">
+                  <item.icon className="w-5 h-5 text-slc-blue shrink-0 mt-0.5" />
                   <p className="text-sm text-slate-700 leading-relaxed">{item.text}</p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+            <SectionNotes sectionId="purpose" sectionLabel="Purpose & Intent" />
+          </section>
 
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Enduring Foundation</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            <Card className="border-slate-200 shadow-sm">
-              <CardContent className="p-8">
-                <div className="text-xs font-bold uppercase tracking-widest text-slc-blue mb-3">Mission</div>
-                <p className="text-xl font-serif font-bold text-slc-navy leading-snug">
+          <section id="foundation" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              2. Enduring Foundation
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <div className="bg-slc-navy rounded-xl p-6 text-white">
+                <div className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-3">Mission</div>
+                <p className="text-lg font-serif font-bold leading-snug">
                   Protecting Utah's Capital City by serving with strength and purpose.
                 </p>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200 shadow-sm">
-              <CardContent className="p-8">
-                <div className="text-xs font-bold uppercase tracking-widest text-slc-blue mb-3">Vision</div>
-                <p className="text-xl font-serif font-bold text-slc-navy leading-snug">
+              </div>
+              <div className="bg-slc-navy rounded-xl p-6 text-white">
+                <div className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-3">Vision</div>
+                <p className="text-lg font-serif font-bold leading-snug">
                   Working together to build a community where everyone is safe, supported, and accountable.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { icon: Users, title: "Our People", desc: "Supporting and empowering the workforce that delivers public safety.", color: "bg-blue-50 text-slc-blue" },
-              { icon: Heart, title: "Our Community", desc: "Strengthening safety, trust, and collaboration.", color: "bg-emerald-50 text-emerald-600" },
-              { icon: Zap, title: "Our Future", desc: "Ensuring readiness, resilience, and modernization.", color: "bg-violet-50 text-violet-600" },
-            ].map((pillar, i) => (
-              <div key={i} className="bg-white rounded-xl border border-slate-200 p-6 text-center shadow-sm">
-                <div className={`w-14 h-14 ${pillar.color.split(" ")[0]} rounded-xl flex items-center justify-center mx-auto mb-4`}>
-                  <pillar.icon className={`w-7 h-7 ${pillar.color.split(" ")[1]}`} />
-                </div>
-                <h3 className="text-lg font-bold text-slc-navy mb-2">{pillar.title}</h3>
-                <p className="text-sm text-slate-500">{pillar.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Capital City Context</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
-          </div>
-          <div className="bg-slc-navy rounded-2xl p-8 md:p-12 text-white relative overflow-hidden">
-            <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-            <div className="relative z-10">
-              <p className="text-white/80 text-lg leading-relaxed mb-8">
-                SLCPD's role as a Capital City police department creates unique responsibilities that extend beyond traditional municipal policing:
-              </p>
-              <div className="grid sm:grid-cols-2 gap-4 mb-8">
-                {[
-                  "Increased visibility and scrutiny",
-                  "Frequent demonstrations and public order events",
-                  "Large-scale civic, cultural, and sporting events",
-                  "Coordination with local, state, federal, and private partners",
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 bg-white/10 rounded-lg p-4">
-                    <CheckCircle2 className="w-5 h-5 text-blue-300 shrink-0" />
-                    <span className="text-sm text-white/90">{item}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="bg-white/10 border border-white/20 rounded-xl p-6">
-                <p className="text-white/90 leading-relaxed text-center italic">
-                  "Legitimacy, restraint, communication, and accountability are <strong className="text-white">operational requirements</strong> — not secondary considerations."
                 </p>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Adaptive Strategy Model</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
-            <p className="text-slate-500 mt-4 max-w-xl mx-auto">Three interconnected planning horizons working simultaneously.</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { horizon: "1-Year", title: "Action Plan", desc: "Operational priorities with defined ownership. Reviewed quarterly.", icon: Target, accent: "border-t-slc-blue" },
-              { horizon: "3-Year", title: "Strategic Outlook", desc: "Medium-term capability development. Assumes current trends but allows adjustment. Reviewed annually.", icon: TrendingUp, accent: "border-t-emerald-500" },
-              { horizon: "5-Year", title: "Vision", desc: "Outcome-based description of success. Not a task list. Reviewed every 2-3 years.", icon: Eye, accent: "border-t-violet-500" },
-            ].map((h, i) => (
-              <Card key={i} className={`shadow-sm border-t-4 ${h.accent}`}>
-                <CardContent className="p-8">
-                  <div className="flex items-center gap-3 mb-4">
-                    <h.icon className="w-6 h-6 text-slate-400" />
-                    <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{h.horizon}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-slc-navy mb-3">{h.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{h.desc}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Five-Year Vision of Success</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
-            <p className="text-slate-500 mt-4 max-w-xl mx-auto">If this strategy is successful, the following conditions will exist.</p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { icon: Users, text: "A stable, resilient organization with sustainable staffing" },
-              { icon: GraduationCap, text: "Strong leadership pipelines prepared for the future" },
-              { icon: TrendingUp, text: "Reduced violent crime, traffic fatalities, and repeat victimization" },
-              { icon: HandshakeIcon, text: "Community members report increased trust and confidence" },
-              { icon: Shield, text: "Major events and critical incidents managed safely and professionally" },
-              { icon: BarChart3, text: "Technology and data improve service delivery without increasing burden" },
-            ].map((item, i) => (
-              <div key={i} className="bg-white rounded-xl border border-slate-200 p-6 flex items-start gap-4 shadow-sm">
-                <div className="w-10 h-10 bg-slc-blue/10 rounded-lg flex items-center justify-center shrink-0">
-                  <item.icon className="w-5 h-5 text-slc-blue" />
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Strategic Pillars</h3>
+            <div className="grid md:grid-cols-3 gap-4">
+              {[
+                { icon: Users, title: "Our People", desc: "Supporting and empowering the workforce that delivers public safety.", color: "text-slc-blue bg-blue-50 border-blue-100" },
+                { icon: Heart, title: "Our Community", desc: "Strengthening safety, trust, and collaboration.", color: "text-emerald-600 bg-emerald-50 border-emerald-100" },
+                { icon: Zap, title: "Our Future", desc: "Ensuring readiness, resilience, and modernization.", color: "text-violet-600 bg-violet-50 border-violet-100" },
+              ].map((pillar, i) => (
+                <div key={i} className={`rounded-xl border p-5 ${pillar.color.split(" ").slice(1).join(" ")}`}>
+                  <pillar.icon className={`w-6 h-6 ${pillar.color.split(" ")[0]} mb-3`} />
+                  <h4 className="font-bold text-slc-navy mb-1">{pillar.title}</h4>
+                  <p className="text-sm text-slate-600">{pillar.desc}</p>
                 </div>
-                <p className="text-sm text-slate-700 leading-relaxed">{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+            <SectionNotes sectionId="foundation" sectionLabel="Enduring Foundation" />
+          </section>
 
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Year-One Action Plan</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
-            <p className="text-slate-500 mt-4 max-w-xl mx-auto">Phase 1 priorities organized by strategic pillar.</p>
-          </div>
+          <section id="context" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              3. Capital City Context & Consent of the People
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              SLCPD's role as a Capital City police department creates unique responsibilities that extend beyond traditional municipal policing. Effective policing in this environment requires more than enforcement outcomes — it requires maintaining the consent of the people through fair, constitutional, and professional policing.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3 mb-6">
+              {[
+                "Increased visibility and scrutiny",
+                "Frequent demonstrations and public order events",
+                "Large-scale civic, cultural, and sporting events",
+                "Coordination with local, state, federal, and private partners",
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-3 bg-slate-50 rounded-lg p-3 border border-slate-100">
+                  <CheckCircle2 className="w-4 h-4 text-slc-blue shrink-0" />
+                  <span className="text-sm text-slate-700">{item}</span>
+                </div>
+              ))}
+            </div>
+            <blockquote className="border-l-4 border-slc-blue pl-6 py-2 bg-blue-50/50 rounded-r-lg">
+              <p className="text-slate-700 italic leading-relaxed">
+                "Legitimacy, restraint, communication, and accountability are <strong>operational requirements</strong> — not secondary considerations."
+              </p>
+            </blockquote>
+            <SectionNotes sectionId="context" sectionLabel="Capital City Context" />
+          </section>
 
-          <div className="space-y-8">
-            <PillarSection
-              pillarName="Our People"
-              pillarTag="Pillar 1"
-              color="blue"
-              icon={Users}
-              operationalGoal="Stabilize and strengthen the workforce through clear expectations, development, and support."
-              focusAreas={[
+          <section id="model" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              4. Adaptive Strategy Model
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              This strategy operates across three interconnected planning horizons simultaneously, allowing SLCPD to remain flexible while maintaining strategic coherence.
+            </p>
+            <div className="grid md:grid-cols-3 gap-4">
+              {[
+                { horizon: "1-Year", title: "Action Plan", desc: "Operational priorities with defined ownership. Reviewed quarterly.", accent: "border-t-4 border-t-slc-blue" },
+                { horizon: "3-Year", title: "Strategic Outlook", desc: "Medium-term capability development. Reviewed annually.", accent: "border-t-4 border-t-emerald-500" },
+                { horizon: "5-Year", title: "Vision", desc: "Outcome-based description of success. Reviewed every 2-3 years.", accent: "border-t-4 border-t-violet-500" },
+              ].map((h, i) => (
+                <div key={i} className={`bg-white rounded-xl border border-slate-200 p-6 shadow-sm ${h.accent}`}>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">{h.horizon}</span>
+                  <h3 className="text-lg font-bold text-slc-navy mt-2 mb-2">{h.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{h.desc}</p>
+                </div>
+              ))}
+            </div>
+            <SectionNotes sectionId="model" sectionLabel="Adaptive Strategy Model" />
+          </section>
+
+          <section id="vision" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              5. Five-Year Vision of Success
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              If this strategy is successful, the following conditions will exist:
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[
+                { icon: Users, text: "A stable, resilient organization with sustainable staffing" },
+                { icon: GraduationCap, text: "Strong leadership pipelines prepared for the future" },
+                { icon: TrendingUp, text: "Reduced violent crime, traffic fatalities, and repeat victimization" },
+                { icon: HandshakeIcon, text: "Community members report increased trust and confidence" },
+                { icon: Shield, text: "Major events and critical incidents managed safely and professionally" },
+                { icon: BarChart3, text: "Technology and data improve service delivery without increasing burden" },
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-3 p-4 bg-slate-50 rounded-lg border border-slate-100">
+                  <item.icon className="w-5 h-5 text-slc-blue shrink-0 mt-0.5" />
+                  <p className="text-sm text-slate-700 leading-relaxed">{item.text}</p>
+                </div>
+              ))}
+            </div>
+            <SectionNotes sectionId="vision" sectionLabel="Five-Year Vision" />
+          </section>
+
+          {/* Year 1 Pillars */}
+          {([
+            {
+              id: "people", num: "6", pillarName: "Our People", color: "blue",
+              icon: Users,
+              goal: "Stabilize and strengthen the workforce through clear expectations, development, and support.",
+              focusAreas: [
                 { title: "Performance management framework", icon: FileCheck },
                 { title: "Professional standards modernization", icon: Shield },
                 { title: "Recruiting and retention strategy", icon: Users },
                 { title: "Leadership & supervisor development", icon: GraduationCap },
                 { title: "Wellness and health initiatives", icon: Activity },
                 { title: "Career pathways & People Development Team", icon: TrendingUp },
-              ]}
-              metrics={["Vacancy rate", "Attrition by years of service", "Training completion", "Performance review completion", "Employee engagement", "Injury & sick-leave trends"]}
-            />
-
-            <PillarSection
-              pillarName="Our Community"
-              pillarTag="Pillar 2"
-              color="green"
-              icon={Heart}
-              operationalGoal="Improve safety outcomes while strengthening trust, accountability, and partnership."
-              focusAreas={[
+              ],
+              metrics: ["Vacancy rate", "Attrition by years of service", "Training completion", "Performance review completion", "Employee engagement", "Injury & sick-leave trends"],
+            },
+            {
+              id: "community", num: "7", pillarName: "Our Community", color: "emerald",
+              icon: Heart,
+              goal: "Improve safety outcomes while strengthening trust, accountability, and partnership.",
+              focusAreas: [
                 { title: "Crime reduction & hot-spot strategies", icon: Target },
                 { title: "Traffic safety & fatality reduction", icon: Truck },
                 { title: "Community-oriented policing", icon: HandshakeIcon },
                 { title: "Transparency, communication & data sharing", icon: BarChart3 },
                 { title: "Community education and outreach", icon: MessageSquare },
                 { title: "Support for victims & vulnerable populations", icon: Heart },
-              ]}
-              metrics={["Violent crime rates", "Repeat calls for service", "Traffic fatalities", "Clearance rates", "Community trust indicators", "Response-time reliability"]}
-            />
-
-            <PillarSection
-              pillarName="Our Future"
-              pillarTag="Pillar 3"
-              color="purple"
-              icon={Zap}
-              operationalGoal="Increase readiness, resilience, and efficiency through modernization and preparedness."
-              focusAreas={[
+              ],
+              metrics: ["Violent crime rates", "Repeat calls for service", "Traffic fatalities", "Clearance rates", "Community trust indicators", "Response-time reliability"],
+            },
+            {
+              id: "future", num: "8", pillarName: "Our Future", color: "violet",
+              icon: Zap,
+              goal: "Increase readiness, resilience, and efficiency through modernization and preparedness.",
+              focusAreas: [
                 { title: "Technology & modernization roadmap", icon: Layers },
                 { title: "Real-Time Crime Center (RTCC) capability", icon: Radio },
                 { title: "Public Order Unit (POU) readiness", icon: Shield },
                 { title: "Planned & unplanned event preparedness", icon: Clock },
                 { title: "Fleet, equipment & facilities modernization", icon: Truck },
                 { title: "Data, analytics & performance dashboards", icon: BarChart3 },
-              ]}
-              metrics={["Event readiness benchmarks", "POU training currency", "After-action review completion", "Fleet availability", "Technology uptime & adoption"]}
-            />
-          </div>
-        </section>
+              ],
+              metrics: ["Event readiness benchmarks", "POU training currency", "After-action review completion", "Fleet availability", "Technology uptime & adoption"],
+            },
+          ] as const).map((pillar) => {
+            const colorStyles: Record<string, { border: string; bg: string; iconColor: string }> = {
+              blue: { border: "border-b-slc-blue", bg: "bg-blue-50", iconColor: "text-slc-blue" },
+              emerald: { border: "border-b-emerald-500", bg: "bg-emerald-50", iconColor: "text-emerald-600" },
+              violet: { border: "border-b-violet-500", bg: "bg-violet-50", iconColor: "text-violet-600" },
+            };
+            const cs = colorStyles[pillar.color];
 
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Public Order Unit (POU)</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
-            <p className="text-slate-500 mt-4 max-w-xl mx-auto">A core operational capability for a Capital City police department.</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            return (
+              <section key={pillar.id} id={pillar.id} className="scroll-mt-24">
+                <h2 className={`text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 ${cs.border}`}>
+                  {pillar.num}. Year-One Action Plan — {pillar.pillarName}
+                </h2>
+                <blockquote className={`${cs.bg} border-l-4 ${cs.border.replace("border-b-", "border-l-")} pl-5 py-3 rounded-r-lg mb-6`}>
+                  <p className="text-slate-700 font-medium italic">{pillar.goal}</p>
+                </blockquote>
+                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-3">Focus Areas</h3>
+                <div className="grid sm:grid-cols-2 gap-3 mb-6">
+                  {pillar.focusAreas.map((area, i) => (
+                    <div key={i} className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                      <area.icon className={`w-4 h-4 ${cs.iconColor} shrink-0 mt-0.5`} />
+                      <span className="text-sm text-slate-700">{area.title}</span>
+                    </div>
+                  ))}
+                </div>
+                <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-3">Example Metrics</h3>
+                <div className="flex flex-wrap gap-2">
+                  {pillar.metrics.map((m, i) => (
+                    <span key={i} className="text-xs bg-slate-100 border border-slate-200 rounded-full px-3 py-1 text-slate-600">{m}</span>
+                  ))}
+                </div>
+                <SectionNotes sectionId={pillar.id} sectionLabel={pillar.pillarName} />
+              </section>
+            );
+          })}
+
+          <section id="pou" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              9. Public Order Unit (POU)
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              The Public Order Unit is a core operational capability for a Capital City police department. POU readiness is assessed operationally, not symbolically.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3">
               {[
                 "Maintaining trained, equipped, and deployable POU resources",
                 "Emphasizing constitutional policing & proportional response",
@@ -427,104 +637,125 @@ function StrategyContent() {
                 "Conducting after-action reviews & continuous improvement",
                 "Reinforcing legitimacy and the consent of the people",
               ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 bg-slate-50 rounded-lg">
-                  <CheckCircle2 className="w-5 h-5 text-slc-blue shrink-0 mt-0.5" />
+                <div key={i} className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                  <CheckCircle2 className="w-4 h-4 text-slc-blue shrink-0 mt-0.5" />
                   <span className="text-sm text-slate-700">{item}</span>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+            <SectionNotes sectionId="pou" sectionLabel="Public Order Unit" />
+          </section>
 
-        <section>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-slc-navy mb-4">Multi-Phase Roadmap</h2>
-            <div className="h-1 w-16 bg-slc-blue rounded-full mx-auto"></div>
-          </div>
-          <div className="space-y-4">
-            {phases.map((phase, i) => (
-              <button
-                key={i}
-                onClick={() => setActivePhase(i)}
-                className={`w-full text-left rounded-xl border p-6 transition-all ${
-                  activePhase === i
-                    ? "bg-slc-navy text-white border-slc-navy shadow-lg"
-                    : "bg-white border-slate-200 hover:border-slc-blue/30"
-                }`}
-                data-testid={`button-phase-${i}`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
-                      activePhase === i ? "bg-slc-blue text-white" : i === 0 ? "bg-slc-blue/10 text-slc-blue" : "bg-slate-100 text-slate-400"
-                    }`}>
-                      {i + 1}
-                    </div>
-                    <div>
-                      <div className={`text-sm font-bold uppercase tracking-wider ${activePhase === i ? "text-blue-300" : "text-slate-400"}`}>{phase.label}</div>
-                      <div className={`text-lg font-semibold ${activePhase === i ? "text-white" : "text-slc-navy"}`}>{phase.desc}</div>
-                    </div>
+          <section id="comparison" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              10. How SLCPD Compares
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              Major city police departments and Utah state agencies share common strategic themes. This comparison shows how SLCPD's adaptive approach aligns with — and builds on — strategies used by peer organizations.
+            </p>
+
+            <div className="overflow-x-auto mb-8">
+              <table className="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+                <thead>
+                  <tr className="bg-slc-navy text-white">
+                    <th className="text-left p-4 font-semibold">Strategic Theme</th>
+                    <th className="text-center p-4 font-semibold">SLCPD</th>
+                    <th className="text-center p-4 font-semibold">Austin PD</th>
+                    <th className="text-center p-4 font-semibold">Phoenix PD</th>
+                    <th className="text-center p-4 font-semibold">Utah DOC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { theme: "Workforce & Retention", slcpd: true, austin: true, phoenix: false, doc: true },
+                    { theme: "Community Trust & Engagement", slcpd: true, austin: true, phoenix: true, doc: true },
+                    { theme: "Crime Reduction Strategies", slcpd: true, austin: true, phoenix: true, doc: false },
+                    { theme: "Technology & Data-Driven Ops", slcpd: true, austin: false, phoenix: true, doc: true },
+                    { theme: "Officer Wellness & Development", slcpd: true, austin: true, phoenix: false, doc: true },
+                    { theme: "Transparency & Accountability", slcpd: true, austin: true, phoenix: false, doc: true },
+                    { theme: "Adaptive / Living Strategy Model", slcpd: true, austin: false, phoenix: false, doc: false },
+                    { theme: "Capital City / Public Order Focus", slcpd: true, austin: false, phoenix: false, doc: false },
+                    { theme: "Multi-Phase Implementation", slcpd: true, austin: false, phoenix: false, doc: false },
+                  ].map((row, i) => (
+                    <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
+                      <td className="p-4 font-medium text-slc-navy">{row.theme}</td>
+                      <td className="p-4 text-center">{row.slcpd ? <CheckCircle2 className="w-5 h-5 text-slc-blue mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-4 text-center">{row.austin ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-4 text-center">{row.phoenix ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                      <td className="p-4 text-center">{row.doc ? <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" /> : <span className="text-slate-300">—</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="bg-blue-50 border border-blue-100 rounded-xl p-6">
+              <h3 className="font-bold text-slc-navy mb-3">What sets SLCPD apart</h3>
+              <p className="text-sm text-slate-700 leading-relaxed mb-4">
+                While most departments produce traditional static plans, SLCPD's strategy is designed to be <strong>adaptive by design</strong> — built for quarterly review, committee validation, and course correction. The Capital City focus and POU readiness elements are unique to SLCPD's operating context.
+              </p>
+              <div className="flex flex-wrap gap-3 text-xs">
+                <a href="https://www.austintexas.gov/page/austin-police-department-strategic-plan" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-slc-blue hover:underline">
+                  Austin PD Plan <ExternalLink className="w-3 h-3" />
+                </a>
+                <a href="https://www.phoenix.gov/content/dam/phoenix/policesite/documents/2024CrimeReductionPlan.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-slc-blue hover:underline">
+                  Phoenix PD Plan <ExternalLink className="w-3 h-3" />
+                </a>
+                <a href="https://corrections.utah.gov/wp-content/uploads/Strategic-Plan-24_v20.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-slc-blue hover:underline">
+                  Utah DOC Plan <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+            <SectionNotes sectionId="comparison" sectionLabel="How We Compare" />
+          </section>
+
+          <section id="roadmap" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              11. Multi-Phase Roadmap
+            </h2>
+            <div className="space-y-3">
+              {[
+                { phase: "Phase 1", desc: "Strategy framework & initial priorities", status: "Current" },
+                { phase: "Phase 2", desc: "Metrics, dashboards & governance refinement", status: "" },
+                { phase: "Phase 3", desc: "Capability maturity & operational integration", status: "" },
+                { phase: "Phase 4", desc: "Public-facing transparency & reporting", status: "" },
+                { phase: "Phase 5", desc: "Ongoing adaptive review & renewal", status: "" },
+              ].map((p, i) => (
+                <div key={i} className={`rounded-xl border p-5 flex items-center gap-4 ${i === 0 ? "bg-slc-navy text-white border-slc-navy" : "bg-white border-slate-200"}`}>
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${i === 0 ? "bg-slc-blue text-white" : "bg-slate-100 text-slate-400"}`}>
+                    {i + 1}
                   </div>
-                  {i === 0 && (
-                    <Badge className={`${activePhase === i ? "bg-blue-400/30 text-white border-blue-400/50" : "bg-slc-blue/10 text-slc-blue border-slc-blue/20"}`}>
-                      Current
-                    </Badge>
-                  )}
-                  <ChevronRight className={`w-5 h-5 transition-transform ${activePhase === i ? "rotate-90 text-white" : "text-slate-300"}`} />
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <div className="bg-slate-100 rounded-2xl p-8 md:p-12 text-center">
-            <MessageSquare className="w-10 h-10 text-slc-blue mx-auto mb-4" />
-            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-4">Living Strategy Commitment</h2>
-            <p className="text-slate-600 leading-relaxed max-w-2xl mx-auto mb-6">
-              This Adaptive Public Safety Strategy is designed to evolve. Its effectiveness depends on disciplined review, honest assessment, leadership engagement, and alignment with community expectations.
-            </p>
-            <div className="grid sm:grid-cols-2 gap-3 max-w-lg mx-auto">
-              {[
-                "Regular review and refinement",
-                "Transparent communication",
-                "Adjusting tactics as conditions change",
-                "Evidence and data-driven decisions",
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-2 text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-slc-blue shrink-0" />
-                  <span>{item}</span>
+                  <div className="grow">
+                    <span className={`text-xs font-bold uppercase tracking-wider ${i === 0 ? "text-blue-300" : "text-slate-400"}`}>{p.phase}</span>
+                    <div className={`font-semibold ${i === 0 ? "text-white" : "text-slc-navy"}`}>{p.desc}</div>
+                  </div>
+                  {p.status && <Badge className="bg-blue-400/30 text-white border-blue-400/50 shrink-0">{p.status}</Badge>}
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+            <SectionNotes sectionId="roadmap" sectionLabel="Multi-Phase Roadmap" />
+          </section>
 
-        <section>
-          <div className="bg-white rounded-2xl border border-amber-200 shadow-sm p-8 md:p-12 text-center">
-            <div className="text-xs font-bold uppercase tracking-widest text-amber-600 mb-4">Intended Use</div>
-            <p className="text-lg text-slate-700 leading-relaxed max-w-2xl mx-auto mb-6">
-              This document is a <strong>working draft (Version 0.9)</strong>. It is expected that leadership and the strategy committee will:
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              {[
-                "Validate what is accurate",
-                "Invalidate what is not",
-                "Identify gaps",
-                "Adjust priorities",
-              ].map((item, i) => (
-                <span key={i} className="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-full px-4 py-2 text-sm font-medium text-amber-800">
-                  <ArrowRight className="w-3 h-3" />
-                  {item}
-                </span>
-              ))}
+          <section className="scroll-mt-24">
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-8 text-center">
+              <div className="text-xs font-bold uppercase tracking-widest text-amber-600 mb-3">Intended Use</div>
+              <p className="text-slate-700 leading-relaxed max-w-2xl mx-auto mb-5">
+                This document is a <strong>working draft (Version 0.9)</strong>. It is expected that leadership and the strategy committee will:
+              </p>
+              <div className="flex flex-wrap justify-center gap-2 mb-4">
+                {["Validate what is accurate", "Invalidate what is not", "Identify gaps", "Adjust priorities"].map((item, i) => (
+                  <span key={i} className="flex items-center gap-1.5 bg-white border border-amber-200 rounded-full px-3 py-1.5 text-sm font-medium text-amber-800">
+                    <ArrowRight className="w-3 h-3" /> {item}
+                  </span>
+                ))}
+              </div>
+              <p className="text-sm text-slate-500 italic">
+                That process is a feature of the strategy — not a failure.
+              </p>
             </div>
-            <p className="text-sm text-slate-500 mt-6 italic">
-              That process is a feature of the strategy — not a failure.
-            </p>
-          </div>
-        </section>
+          </section>
 
+        </article>
       </div>
 
       <Footer />

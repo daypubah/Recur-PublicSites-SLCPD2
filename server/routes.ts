@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema } from "@shared/schema";
+import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insertStrategyNoteSchema } from "@shared/schema";
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -62,6 +62,26 @@ export async function registerRoutes(
       const data = insertContactSchema.parse(req.body);
       const submission = await storage.createContactSubmission(data);
       res.status(201).json(submission);
+    } catch (e) {
+      if (e instanceof ZodError) {
+        return res.status(400).json({ message: fromZodError(e).message });
+      }
+      throw e;
+    }
+  });
+
+  // Strategy Notes
+  app.get("/api/strategy-notes", async (req, res) => {
+    const sectionId = req.query.sectionId as string | undefined;
+    const notes = await storage.getStrategyNotes(sectionId);
+    res.json(notes);
+  });
+
+  app.post("/api/strategy-notes", async (req, res) => {
+    try {
+      const data = insertStrategyNoteSchema.parse(req.body);
+      const note = await storage.createStrategyNote(data);
+      res.status(201).json(note);
     } catch (e) {
       if (e instanceof ZodError) {
         return res.status(400).json({ message: fromZodError(e).message });

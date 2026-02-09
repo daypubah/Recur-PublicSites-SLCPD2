@@ -54,3 +54,18 @@ export const insertContactSchema = createInsertSchema(contactSubmissions).omit({
 });
 export type InsertContact = z.infer<typeof insertContactSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
+
+export const strategyNotes = pgTable("strategy_notes", {
+  id: serial("id").primaryKey(),
+  sectionId: text("section_id").notNull(),
+  authorName: text("author_name").notNull(),
+  content: text("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertStrategyNoteSchema = createInsertSchema(strategyNotes).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertStrategyNote = z.infer<typeof insertStrategyNoteSchema>;
+export type StrategyNote = typeof strategyNotes.$inferSelect;
