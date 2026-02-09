@@ -3,7 +3,7 @@ import { Facebook, Twitter, Instagram, Youtube, Phone, Mail, MapPin } from "luci
 
 export function Footer() {
   return (
-    <footer className="bg-slc-navy text-white pt-20 pb-10">
+    <footer className="bg-slc-navy text-white pt-20 pb-10 border-t-4 border-slc-gold">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Column */}
@@ -53,7 +53,7 @@ export function Footer() {
             <h4 className="text-lg font-bold mb-6 font-serif">Contact Us</h4>
             <ul className="space-y-6 text-sm text-white/80">
               <li className="flex items-start gap-4">
-                <MapPin className="w-5 h-5 text-slc-blue shrink-0 mt-1" />
+                <MapPin className="w-5 h-5 text-slc-gold shrink-0 mt-1" />
                 <span>
                   Public Safety Building<br />
                   475 South 300 East<br />
@@ -61,7 +61,7 @@ export function Footer() {
                 </span>
               </li>
               <li className="flex items-center gap-4">
-                <Phone className="w-5 h-5 text-slc-blue shrink-0" />
+                <Phone className="w-5 h-5 text-slc-gold shrink-0" />
                 <div className="flex flex-col">
                   <span className="font-bold">Emergency: 911</span>
                   <span>Non-Emergency: 801-799-3000</span>
@@ -69,7 +69,7 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-center gap-4">
-                <Mail className="w-5 h-5 text-slc-blue shrink-0" />
+                <Mail className="w-5 h-5 text-slc-gold shrink-0" />
                 <a href="mailto:slcpdpr@slcgov.com" className="hover:text-white">slcpdpr@slcgov.com</a>
               </li>
             </ul>

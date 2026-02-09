@@ -50,13 +50,13 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 py-24 md:py-36 relative z-10 text-center">
-            <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-white/15 border border-white/30 text-blue-100 text-xs font-bold tracking-widest uppercase backdrop-blur-md">
+            <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-slc-gold/20 border border-slc-gold/50 text-slc-gold text-xs font-bold tracking-widest uppercase backdrop-blur-md">
                 Our People &bull; Our Community &bull; Our Future
             </div>
             <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight text-white max-w-4xl mx-auto leading-[1.15]" data-testid="text-hero-title">
                 <span className="block">Protecting Utah's Capital City</span>
                 <span className="block text-2xl md:text-4xl">by Serving with</span>
-                <span className="block text-blue-300">Strength and Purpose.</span>
+                <span className="block text-slc-gold">Strength and Purpose.</span>
             </h1>
             <p className="text-white/85 text-xl max-w-2xl mx-auto leading-relaxed">
                 <span className="font-bold text-white">Working together</span> to build a community where everyone is <span className="font-bold text-white">safe</span>, <span className="font-bold text-white">supported</span>, and <span className="font-bold text-white">accountable</span>.
@@ -90,7 +90,7 @@ export default function Home() {
                         { label: "Special Needs Reg", icon: Heart },
                      ].map((action, i) => (
                          <a key={i} href="#" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/10 rounded-md px-3 py-2 transition-colors group text-white" data-testid={`link-service-${i}`}>
-                            <action.icon className="w-4 h-4 text-blue-300 group-hover:text-white transition-colors" />
+                            <action.icon className="w-4 h-4 text-slc-gold group-hover:text-white transition-colors" />
                             <span className="text-sm font-semibold">{action.label}</span>
                          </a>
                      ))}

@@ -45,7 +45,7 @@ export function Pillars() {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="outline" className="mb-4 border-slc-blue text-slc-blue px-4 py-1 text-sm uppercase tracking-widest font-bold">
+          <Badge variant="outline" className="mb-4 border-slc-gold text-slc-gold px-4 py-1 text-sm uppercase tracking-widest font-bold">
             Built on What Matters
           </Badge>
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-slc-navy mb-6">
@@ -81,14 +81,14 @@ export function Pillars() {
             
             <div className="relative z-10">
                 <div className="inline-flex items-center justify-center p-3 bg-white/10 rounded-full mb-8 backdrop-blur-sm">
-                    <Shield className="w-8 h-8 text-yellow-400" />
+                    <Shield className="w-8 h-8 text-slc-gold" />
                 </div>
                 <h3 className="text-3xl md:text-4xl font-serif font-bold mb-12 tracking-wide">Our Core Values</h3>
                 
                 <div className="flex flex-wrap justify-center gap-6 md:gap-12">
                     {values.map((val) => (
                         <div key={val} className="flex flex-col items-center gap-3 group cursor-default">
-                            <div className="w-3 h-3 rounded-full bg-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity mb-1 transform scale-0 group-hover:scale-100 duration-300"></div>
+                            <div className="w-3 h-3 rounded-full bg-slc-gold opacity-0 group-hover:opacity-100 transition-opacity mb-1 transform scale-0 group-hover:scale-100 duration-300"></div>
                             <span className="text-xl md:text-2xl font-bold tracking-widest uppercase text-white/80 group-hover:text-white transition-colors">
                                 {val}
                             </span>

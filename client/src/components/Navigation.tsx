@@ -34,12 +34,12 @@ export function Navigation() {
   return (
     <div className="w-full">
       {/* Secondary Top Nav */}
-      <div className="bg-slc-navy text-white py-1.5 px-4 text-xs font-medium">
+      <div className="bg-slc-navy text-white py-1.5 px-4 text-xs font-medium border-b-2 border-slc-gold">
         <div className="container mx-auto flex justify-end items-center gap-6">
-            <Link href="/about" className="hover:text-slc-blue transition-colors">About Us</Link>
-            <Link href="/careers" className="hover:text-slc-blue transition-colors">Careers</Link>
-            <Link href="/news" className="hover:text-slc-blue transition-colors">Newsroom</Link>
-            <Link href="/internal-affairs" className="hover:text-slc-blue transition-colors">Internal Affairs</Link>
+            <Link href="/about" className="hover:text-slc-gold transition-colors">About Us</Link>
+            <Link href="/careers" className="hover:text-slc-gold transition-colors">Careers</Link>
+            <Link href="/news" className="hover:text-slc-gold transition-colors">Newsroom</Link>
+            <Link href="/internal-affairs" className="hover:text-slc-gold transition-colors">Internal Affairs</Link>
         </div>
       </div>
 
@@ -47,9 +47,9 @@ export function Navigation() {
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
           {/* Logo Area */}
           <Link href="/" className="flex items-center gap-4 group">
-            <img src="/logo.png" alt="SLCPD Badge" className="h-16 w-auto drop-shadow-sm group-hover:scale-105 transition-transform duration-200" />
+            <img src="/logo.png" alt="SLCPD Badge" className="h-20 w-auto drop-shadow-md group-hover:scale-105 transition-transform duration-200" />
             <div className="flex flex-col justify-center">
-              <span className="text-xs font-bold tracking-[0.2em] text-slc-navy/60 uppercase mb-0.5">Salt Lake City</span>
+              <span className="text-xs font-bold tracking-[0.2em] text-slc-gold uppercase mb-0.5">Salt Lake City</span>
               <h1 className="text-2xl font-serif font-black text-slc-navy leading-none tracking-tight">
                 POLICE DEPARTMENT
               </h1>
