@@ -28,6 +28,7 @@ import {
   Activity,
   FileCheck,
   HandshakeIcon,
+  EyeOff,
 } from "lucide-react";
 
 const STRATEGY_PASSWORD = "SLCPD2026";
@@ -35,6 +36,7 @@ const STRATEGY_PASSWORD = "SLCPD2026";
 function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,14 +63,24 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
             This page contains the SLCPD Adaptive Public Safety Strategy. Enter the access code to continue.
           </p>
           <form onSubmit={handleSubmit} className="flex gap-3">
-            <Input
-              type="password"
-              placeholder="Enter access code"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={`h-12 text-lg ${error ? "border-red-400 ring-2 ring-red-100" : ""}`}
-              data-testid="input-strategy-password"
-            />
+            <div className="relative grow">
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter access code"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className={`h-12 text-lg pr-12 ${error ? "border-red-400 ring-2 ring-red-100" : ""}`}
+                data-testid="input-strategy-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                data-testid="button-toggle-password"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
             <Button type="submit" className="h-12 px-8 bg-slc-navy hover:bg-slc-navy/90 text-white font-bold" data-testid="button-strategy-unlock">
               Access
             </Button>
