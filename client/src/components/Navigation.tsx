@@ -23,7 +23,6 @@ const navItems = [
   { label: "Services", href: "/services" },
   { label: "Community", href: "/community" },
   { label: "Transparency", href: "/transparency" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export function Navigation() {
@@ -39,6 +38,7 @@ export function Navigation() {
             <Link href="/careers" className="hover:text-slc-gold transition-colors">Careers</Link>
             <Link href="/news" className="hover:text-slc-gold transition-colors">Newsroom</Link>
             <Link href="/internal-affairs" className="hover:text-slc-gold transition-colors">Internal Affairs</Link>
+            <Link href="/contact" className="hover:text-slc-gold transition-colors">Contact</Link>
         </div>
       </div>
 
@@ -66,6 +66,14 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
+
+            <Link
+              href="/careers"
+              className="px-5 py-2 text-sm font-bold uppercase tracking-wide rounded-md bg-slc-gold text-slc-navy hover:bg-amber-400 transition-colors"
+              data-testid="link-join"
+            >
+              Join SLCPD
+            </Link>
 
             <div className="h-6 w-px bg-slate-200 mx-2" />
 
@@ -111,6 +119,13 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/careers"
+              className="py-3 px-4 rounded-lg text-lg font-bold text-slc-navy bg-slc-gold hover:bg-amber-400 text-center"
+              onClick={() => setIsOpen(false)}
+            >
+              Join SLCPD
+            </Link>
             <div className="h-px bg-border my-2" />
             <div className="px-4 py-2 flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">Language</span>
