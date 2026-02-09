@@ -4,8 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Search, Bell, AlertTriangle, MessageSquare, Heart, ShieldAlert } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
 import type { NewsArticle, Alert } from "@shared/schema";
 import { format } from "date-fns";
@@ -99,104 +98,41 @@ export default function Home() {
 
       <section className="py-20 bg-white border-b border-slate-200">
         <div className="container mx-auto px-4">
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-14">
                 <h2 className="text-3xl md:text-4xl font-serif font-bold text-slc-navy mb-4">Community Services</h2>
                 <p className="text-lg text-slate-600">Access essential resources, report incidents, and stay informed with our online tools.</p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group" data-testid="card-service-report">
-                    <CardHeader>
-                        <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-slc-blue transition-colors">
-                            <FileText className="w-6 h-6 text-slc-blue group-hover:text-white transition-colors" />
-                        </div>
-                        <CardTitle className="text-xl font-bold text-slc-navy">Online Police Report</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-slate-600 leading-relaxed mb-4">
-                            Using this online reporting system allows you to immediately submit a report for free, access the online Special Needs Registry, and register your bike for free.
-                        </p>
-                        <div className="p-3 bg-slate-50 rounded-md border border-slate-100 text-sm">
-                            <p className="font-semibold text-slc-navy mb-1">Also available:</p>
-                            <p className="text-slate-600">Request a COPY of police records via our GRAMA page.</p>
-                        </div>
-                    </CardContent>
-                    <CardFooter>
-                        <Button className="w-full bg-white border border-slc-blue text-slc-blue hover:bg-slc-blue hover:text-white" data-testid="button-file-report">File Report Now</Button>
-                    </CardFooter>
-                </Card>
-
-                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group" data-testid="card-service-bike">
-                    <CardHeader>
-                        <div className="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-colors">
-                            <Bike className="w-6 h-6 text-amber-600 group-hover:text-white transition-colors" />
-                        </div>
-                        <CardTitle className="text-xl font-bold text-slc-navy">Free Bike Registration</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-slate-600 leading-relaxed">
-                            Use this free online registration system to enter details about your bike, bike trailer, or stroller so we can identify your items and then find you.
-                        </p>
-                    </CardContent>
-                    <CardFooter className="mt-auto">
-                         <Button className="w-full bg-white border border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white" data-testid="button-register-bike">Register Bike</Button>
-                    </CardFooter>
-                </Card>
-
-                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group" data-testid="card-service-data">
-                    <CardHeader>
-                        <div className="w-12 h-12 bg-indigo-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-indigo-600 transition-colors">
-                            <BarChart3 className="w-6 h-6 text-indigo-600 group-hover:text-white transition-colors" />
-                        </div>
-                        <CardTitle className="text-xl font-bold text-slc-navy">Open Data</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-slate-600 leading-relaxed">
-                            Visit the Open Data page to find resources available to search crime statistics, use-of-force trends, and calls for service data.
-                        </p>
-                    </CardContent>
-                    <CardFooter className="mt-auto">
-                        <Button className="w-full bg-white border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white" data-testid="button-explore-data">Explore Data</Button>
-                    </CardFooter>
-                </Card>
-
-                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group" data-testid="card-service-special-needs">
-                    <CardHeader>
-                        <div className="w-12 h-12 bg-rose-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-rose-500 transition-colors">
-                            <Heart className="w-6 h-6 text-rose-500 group-hover:text-white transition-colors" />
-                        </div>
-                        <CardTitle className="text-xl font-bold text-slc-navy">Special Needs Registry</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-slate-600 leading-relaxed">
-                            If you are a caregiver for someone who may wander due to autism or another disability, please consider adding them to the Special Needs Registry.
-                        </p>
-                    </CardContent>
-                    <CardFooter className="mt-auto">
-                        <Button className="w-full bg-white border border-rose-500 text-rose-500 hover:bg-rose-500 hover:text-white" data-testid="button-register-special-needs">Register Now</Button>
-                    </CardFooter>
-                </Card>
-
-                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group md:col-span-2 bg-slc-navy text-white overflow-hidden relative" data-testid="card-service-careers">
-                    <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-                    <CardHeader>
-                        <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
-                                <Users className="w-6 h-6 text-white" />
-                            </div>
-                            <div>
-                                <CardTitle className="text-xl font-bold">Join Our Team</CardTitle>
-                                <CardDescription className="text-white/60">Careers at SLCPD</CardDescription>
-                            </div>
-                        </div>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-white/80 leading-relaxed mb-6 max-w-xl">
-                            The Salt Lake City Police Department offers exciting and rewarding careers for both sworn and civilian personnel including: police officer, crime lab technician, data analysts, evidence technicians and office technicians.
-                        </p>
-                        <Button className="bg-slc-blue hover:bg-slc-blue/90 text-white border-none" data-testid="button-careers">Find Out More</Button>
-                    </CardContent>
-                </Card>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+                {[
+                  { id: "report", icon: FileText, title: "Online Police Report", desc: "Submit a report online for free. Access the Special Needs Registry and register your bike at no cost.", cta: "File a Report" },
+                  { id: "records", icon: FileText, title: "Request Records", desc: "Request a copy of police records through our GRAMA records request page.", cta: "Request Records" },
+                  { id: "bike", icon: Bike, title: "Bike Registration", desc: "Register your bike, trailer, or stroller for free so we can identify and return your property.", cta: "Register Now" },
+                  { id: "data", icon: BarChart3, title: "Open Data", desc: "Search crime statistics, use-of-force trends, and calls-for-service data in our public portal.", cta: "Explore Data" },
+                  { id: "special-needs", icon: Heart, title: "Special Needs Registry", desc: "Register individuals who may wander due to autism or disability so officers can help safely.", cta: "Learn More" },
+                  { id: "careers", icon: Users, title: "Join Our Team", desc: "Explore careers for sworn and civilian roles including officers, analysts, and technicians.", cta: "View Careers" },
+                ].map((service) => (
+                  <div
+                    key={service.id}
+                    className="group border border-slate-200 rounded-xl p-6 hover:border-slc-blue/30 hover:shadow-md transition-all flex flex-col bg-white"
+                    data-testid={`card-service-${service.id}`}
+                  >
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-lg bg-slc-navy/5 flex items-center justify-center shrink-0">
+                        <service.icon className="w-5 h-5 text-slc-navy" />
+                      </div>
+                      <h3 className="font-bold text-slc-navy text-lg leading-snug">{service.title}</h3>
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed mb-5 grow">{service.desc}</p>
+                    <a
+                      href="#"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-slc-blue hover:text-slc-navy transition-colors group-hover:translate-x-0.5 duration-200"
+                      data-testid={`link-service-${service.id}`}
+                    >
+                      {service.cta} <ChevronRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                ))}
             </div>
         </div>
       </section>
