@@ -448,19 +448,36 @@ function StrategyContent() {
                 </p>
               </div>
             </div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Strategic Pillars</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              {[
-                { icon: Users, title: "Our People", desc: "Supporting and empowering the workforce that delivers public safety.", color: "text-slc-blue bg-blue-50 border-blue-100" },
-                { icon: Heart, title: "Our Community", desc: "Strengthening safety, trust, and collaboration.", color: "text-emerald-600 bg-emerald-50 border-emerald-100" },
-                { icon: Zap, title: "Our Future", desc: "Ensuring readiness, resilience, and modernization.", color: "text-violet-600 bg-violet-50 border-violet-100" },
-              ].map((pillar, i) => (
-                <div key={i} className={`rounded-xl border p-5 ${pillar.color.split(" ").slice(1).join(" ")}`}>
-                  <pillar.icon className={`w-6 h-6 ${pillar.color.split(" ")[0]} mb-3`} />
-                  <h4 className="font-bold text-slc-navy mb-1">{pillar.title}</h4>
-                  <p className="text-sm text-slate-600">{pillar.desc}</p>
-                </div>
-              ))}
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">Strategic Pillars</h3>
+
+            <div className="relative">
+              <div className="bg-slc-navy text-white text-center py-3 rounded-t-xl font-serif font-bold text-sm tracking-widest uppercase">
+                Mission: Protecting Utah's Capital City
+              </div>
+
+              <div className="grid md:grid-cols-3 border-x-2 border-slc-navy">
+                {[
+                  { icon: Users, title: "Our People", desc: "Supporting and empowering the workforce that delivers public safety.", accent: "bg-slc-blue", lightBg: "bg-blue-50" },
+                  { icon: Heart, title: "Our Community", desc: "Strengthening safety, trust, and collaboration.", accent: "bg-emerald-500", lightBg: "bg-emerald-50" },
+                  { icon: Zap, title: "Our Future", desc: "Ensuring readiness, resilience, and modernization.", accent: "bg-violet-500", lightBg: "bg-violet-50" },
+                ].map((pillar, i) => (
+                  <div key={i} className="flex flex-col items-center text-center relative">
+                    <div className={`w-full ${pillar.accent} py-2`}>
+                      <pillar.icon className="w-5 h-5 text-white mx-auto" />
+                    </div>
+                    <div className={`w-full flex-1 ${pillar.lightBg} px-5 py-6 flex flex-col items-center ${i < 2 ? "md:border-r-2 md:border-slc-navy/10" : ""}`}>
+                      <div className={`w-1 h-8 ${pillar.accent} rounded-full mb-4 opacity-40`}></div>
+                      <h4 className="font-bold text-slc-navy text-lg mb-2 font-serif">{pillar.title}</h4>
+                      <p className="text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
+                      <div className={`w-1 h-8 ${pillar.accent} rounded-full mt-4 opacity-40`}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-slc-navy text-white text-center py-3 rounded-b-xl">
+                <span className="text-xs font-bold tracking-widest uppercase text-slc-gold">Service &bull; Empathy &bull; Respect &bull; Valor &bull; Excellence</span>
+              </div>
             </div>
             <SectionNotes sectionId="foundation" sectionLabel="Enduring Foundation" />
           </section>
