@@ -9,7 +9,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="SLCPD Badge" className="h-16 w-auto brightness-0 invert" />
+              <img src="/logo.png" alt="SLCPD Badge" className="h-16 w-auto" />
               <div>
                 <h3 className="text-xl font-bold tracking-wider">SLCPD</h3>
                 <p className="text-xs text-white/60 uppercase tracking-widest">Salt Lake City Police</p>
