@@ -22,6 +22,22 @@ Preferred communication style: Simple, everyday language.
 
 The frontend source lives in `client/src/`. The entry point is `client/src/main.tsx`, which renders `App.tsx`. Pages are in `client/src/pages/`, and reusable layout components (Navigation, Footer, Pillars) are in `client/src/components/`.
 
+**Pages & Routes:**
+| Route | Page Component | Description |
+|-------|---------------|-------------|
+| `/` | Home | Landing page with hero, news, alerts, pillars |
+| `/about` | About | Mission/vision/values, SERVE core values, pillars, CSR, exec team, history |
+| `/services` | Services | Online reporting, GRAMA, bike registration, special needs registry, FAQ |
+| `/community` | Community | Engagement programs, Community Connection Center, compliment/complaint forms |
+| `/transparency` | Transparency | Open data links, internal affairs summary, news highlights |
+| `/contact` | Contact | All phone/email contacts, locations, request types, contact form |
+| `/careers` | Careers | Sworn/civilian careers, job descriptions, career center |
+| `/news` | Newsroom | News articles from API, media contact info |
+| `/internal-affairs` | InternalAffairs | IA info, complaint/compliment forms, Civilian Review Board |
+| `/strategy` | Strategy | Password-protected internal strategic planning page (password: SLCPD2026) |
+
+**Brand Colors:** Navy (#131B4D), Blue (#2282C9), Gold (#F2A900 — `slc-gold` in CSS)
+
 Path aliases:
 - `@/*` → `client/src/*`
 - `@shared/*` → `shared/*`
