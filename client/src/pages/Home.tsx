@@ -39,80 +39,74 @@ export default function Home() {
         </div>
       ))}
 
-      <section className="bg-slc-navy relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-            <div className="absolute -right-20 -top-20 w-96 h-96 bg-slc-blue rounded-full blur-3xl"></div>
-            <div className="absolute left-1/3 bottom-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+      <section className="relative min-h-[600px] md:min-h-[700px] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+            <img 
+                src="/assets/hero-vehicles.png" 
+                className="w-full h-full object-cover" 
+                alt="SLCPD serving the community" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-slc-navy/95 via-slc-navy/80 to-slc-navy/40"></div>
         </div>
 
-        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-             
-             <div className="text-white space-y-8">
-                <div>
-                    <div className="inline-block px-3 py-1 mb-4 rounded-full bg-white/20 border border-white/40 text-blue-100 text-xs font-bold tracking-widest uppercase backdrop-blur-md">
-                        Our Community &bull; Our People &bull; Our Future
-                    </div>
-                    <h1 className="text-4xl md:text-5xl font-serif font-black mb-4 tracking-tight leading-tight text-white" data-testid="text-hero-title">
-                        Protecting Utah's Capital City by Serving with <span className="text-blue-300">Strength and Purpose.</span>
-                    </h1>
-                    <p className="text-white/80 text-lg max-w-xl leading-relaxed">
-                        Working together to build a community where everyone is safe, supported, and accountable.
-                    </p>
-                </div>
-
-                <div className="bg-white p-2 rounded-lg shadow-xl max-w-xl flex gap-2">
-                    <div className="relative grow">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-                        <Input 
-                            className="border-0 bg-transparent pl-10 h-12 text-lg placeholder:text-slate-400 text-slate-900 focus-visible:ring-0 focus-visible:ring-offset-0" 
-                            placeholder="Search for reports, records, or services..." 
-                            data-testid="input-search"
-                        />
-                    </div>
-                    <Button className="h-12 px-8 bg-slc-blue hover:bg-slc-blue/90 text-white font-bold rounded-md" data-testid="button-search">
-                        Search
-                    </Button>
-                </div>
-
-                <div>
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Most Requested Services</h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                         {[
-                            { label: "File a Report", icon: FileText },
-                            { label: "Request Records", icon: FileText },
-                            { label: "Join Our Team", icon: Users },
-                            { label: "Bike Registry", icon: Bike },
-                            { label: "Open Data", icon: BarChart3 },
-                            { label: "Special Needs Reg", icon: Heart },
-                         ].map((action, i) => (
-                             <a key={i} href="#" className="flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-md p-3 transition-colors group" data-testid={`link-service-${i}`}>
-                                <action.icon className="w-5 h-5 text-slc-blue group-hover:text-white transition-colors" />
-                                <span className="text-sm font-semibold">{action.label}</span>
-                             </a>
-                         ))}
-                    </div>
-                </div>
-             </div>
-
-             <div className="relative hidden lg:block h-[500px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10">
-                <img 
-                    src="/assets/hero-vehicles.png" 
-                    className="w-full h-full object-cover" 
-                    alt="SLCPD Patrol Vehicles" 
-                />
-                {featuredArticle && (
-                  <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-8">
-                      <div className="flex items-center gap-2 mb-2">
-                          <Badge className="bg-slc-blue border-none">Featured Story</Badge>
-                      </div>
-                      <h2 className="text-2xl font-bold text-white mb-2" data-testid="text-featured-title">{featuredArticle.title}</h2>
-                      <a href="#" className="text-white/90 hover:text-white underline decoration-slc-blue underline-offset-4 font-medium">Read full story &rarr;</a>
+        <div className="container mx-auto px-4 py-20 md:py-32 relative z-10">
+          <div className="max-w-3xl text-white space-y-8">
+              <div>
+                  <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-white/15 border border-white/30 text-blue-100 text-xs font-bold tracking-widest uppercase backdrop-blur-md">
+                      Our People &bull; Our Community &bull; Our Future
                   </div>
-                )}
-             </div>
+                  <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight leading-tight text-white" data-testid="text-hero-title">
+                      Protecting Utah's Capital City by Serving with <span className="text-blue-300">Strength and Purpose.</span>
+                  </h1>
+                  <p className="text-white/85 text-xl max-w-2xl leading-relaxed">
+                      We're here for you. Working side by side with our neighbors to keep Salt Lake City safe, supported, and strong.
+                  </p>
+              </div>
+
+              <div className="bg-white p-2 rounded-lg shadow-xl max-w-xl flex gap-2">
+                  <div className="relative grow">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                      <Input 
+                          className="border-0 bg-transparent pl-10 h-12 text-lg placeholder:text-slate-400 text-slate-900 focus-visible:ring-0 focus-visible:ring-offset-0" 
+                          placeholder="Search for reports, records, or services..." 
+                          data-testid="input-search"
+                      />
+                  </div>
+                  <Button className="h-12 px-8 bg-slc-blue hover:bg-slc-blue/90 text-white font-bold rounded-md" data-testid="button-search">
+                      Search
+                  </Button>
+              </div>
+
+              <div>
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">Most Requested Services</h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl">
+                       {[
+                          { label: "File a Report", icon: FileText },
+                          { label: "Request Records", icon: FileText },
+                          { label: "Join Our Team", icon: Users },
+                          { label: "Bike Registry", icon: Bike },
+                          { label: "Open Data", icon: BarChart3 },
+                          { label: "Special Needs Reg", icon: Heart },
+                       ].map((action, i) => (
+                           <a key={i} href="#" className="flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-md p-3 transition-colors group" data-testid={`link-service-${i}`}>
+                              <action.icon className="w-5 h-5 text-blue-300 group-hover:text-white transition-colors" />
+                              <span className="text-sm font-semibold">{action.label}</span>
+                           </a>
+                       ))}
+                  </div>
+              </div>
           </div>
         </div>
+
+        {featuredArticle && (
+          <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/70 to-transparent">
+            <div className="container mx-auto px-4 py-6 flex items-center gap-4">
+                <Badge className="bg-slc-blue border-none shrink-0">Featured</Badge>
+                <p className="text-white font-semibold truncate" data-testid="text-featured-title">{featuredArticle.title}</p>
+                <a href="#" className="text-blue-300 hover:text-white text-sm font-bold whitespace-nowrap">Read more &rarr;</a>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="py-20 bg-white border-b border-slate-200">
