@@ -406,7 +406,7 @@ function StrategyContent() {
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
+      <div className="container mx-auto px-4 py-12 max-w-6xl">
 
         <nav className="mb-16 bg-slate-50 rounded-xl p-6 border border-slate-200">
           <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Table of Contents</h2>
