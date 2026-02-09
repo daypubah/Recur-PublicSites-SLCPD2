@@ -1,0 +1,162 @@
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+import { Shield, Heart, Star, Award, Zap, Building2, Leaf, Pill, Mail } from "lucide-react";
+
+const executiveTeam = [
+  { name: "Brian Redd", title: "Police Chief", email: "brian.redd@slc.gov" },
+  { name: "Alex Garcia", title: "Deputy Chief — Administration", email: "alex.garcia@slc.gov" },
+  { name: "Bill Manzanares", title: "Deputy Chief — Investigative", email: "bill.manzanares@slc.gov" },
+  { name: "Brandon Christiansen", title: "Deputy Chief — Field Operations", email: "brandon.christiansen@slc.gov" },
+];
+
+const coreValues = [
+  { letter: "S", word: "Service", icon: Shield, desc: "Dedicated to serving the community with integrity and professionalism." },
+  { letter: "E", word: "Empathy", icon: Heart, desc: "Understanding and sharing the feelings of those we serve." },
+  { letter: "R", word: "Respect", icon: Star, desc: "Treating every person with dignity and fairness." },
+  { letter: "V", word: "Valor", icon: Award, desc: "Demonstrating courage in the face of adversity." },
+  { letter: "E", word: "Excellence", icon: Zap, desc: "Striving for the highest standards in all we do." },
+];
+
+export default function About() {
+  return (
+    <div className="min-h-screen flex flex-col font-sans bg-white">
+      <Navigation />
+
+      <section className="bg-slc-navy text-white py-20 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 pointer-events-none" />
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <h1 className="text-4xl md:text-5xl font-serif font-black mb-4" data-testid="text-about-title">About SLCPD</h1>
+          <p className="text-white/70 text-lg max-w-2xl mx-auto">Working together to build a community where everyone is safe, supported, and accountable.</p>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 py-16 max-w-6xl space-y-20">
+
+        <section>
+          <div className="text-center mb-12">
+            <p className="text-xs font-bold uppercase tracking-widest text-slc-gold mb-2">Our Vision</p>
+            <blockquote className="text-2xl md:text-3xl font-serif text-slc-navy italic max-w-3xl mx-auto leading-relaxed" data-testid="text-vision">
+              "Working together to build a community where everyone is safe, supported, and accountable."
+            </blockquote>
+          </div>
+          <div className="text-center mb-12">
+            <p className="text-xs font-bold uppercase tracking-widest text-slc-gold mb-2">Our Mission</p>
+            <blockquote className="text-2xl md:text-3xl font-serif text-slc-navy italic max-w-3xl mx-auto leading-relaxed" data-testid="text-mission">
+              "Protecting Utah's Capital City by serving with strength and purpose."
+            </blockquote>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy text-center mb-2">Core Values</h2>
+          <p className="text-center text-slate-500 mb-10">The values that guide every member of our department</p>
+          <div className="grid sm:grid-cols-5 gap-4">
+            {coreValues.map((v, i) => (
+              <div key={i} className="bg-slate-50 rounded-xl p-6 text-center border border-slate-100 hover:border-slc-gold hover:shadow-md transition-all" data-testid={`card-value-${i}`}>
+                <div className="w-14 h-14 rounded-full bg-slc-navy flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl font-black text-slc-gold">{v.letter}</span>
+                </div>
+                <h3 className="font-bold text-slc-navy text-lg mb-1">{v.word}</h3>
+                <p className="text-sm text-slate-500">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy text-center mb-2">Built on What Matters</h2>
+          <p className="text-center text-slate-500 mb-10">Three pillars that define our strategic direction</p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { title: "Our People", desc: "Our people are our greatest strength. We prioritize their wellness, professional development, safety, and shared values to create a thriving and resilient organization.", color: "bg-blue-50 border-blue-200" },
+              { title: "Our Community", desc: "We strengthen our community by working together to foster ownership, enhance public safety, create a sense of belonging, and support those who need us most.", color: "bg-green-50 border-green-200" },
+              { title: "Our Future", desc: "We shape our future by driving ongoing organizational improvement, embracing technology and innovation, and developing strong leaders for a safer Salt Lake City.", color: "bg-amber-50 border-amber-200" },
+            ].map((p, i) => (
+              <div key={i} className={`rounded-xl p-8 border ${p.color}`} data-testid={`card-pillar-${i}`}>
+                <h3 className="text-xl font-bold text-slc-navy mb-3">{p.title}</h3>
+                <p className="text-slate-600 leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy text-center mb-2">Community-Supported Policing</h2>
+          <div className="max-w-4xl mx-auto space-y-4 text-slate-600 leading-relaxed">
+            <p>Crime and public safety are community issues. Therefore, the community and the police must work together with solidarity of purpose to solve them with unilateral responsibility and participation.</p>
+            <p>Citizens, the Police Department, other agencies and City government are equally responsible to help reshape this mission and advance in demonstrable steps. Each entity must be willing to work together, to become involved, to take initiative and to cooperate with each other to help make the City more enjoyable and safer for all.</p>
+            <p>Community-Supported Policing is the heart of this direction and plan and is a durable platform for sustained action. Each member of the Salt Lake City Police Department is responsible for achieving its mission, owning the outcome and providing consideration for unique circumstances.</p>
+            <blockquote className="border-l-4 border-slc-gold pl-6 py-3 bg-amber-50/50 rounded-r-lg italic text-slc-navy font-medium">
+              "How members of the department define their role will set the tone for the community."
+            </blockquote>
+          </div>
+        </section>
+
+        <section className="bg-slate-50 rounded-2xl p-8 md:p-12 border border-slate-200">
+          <h2 className="text-2xl font-serif font-bold text-slc-navy text-center mb-2">Corporate Social Responsibility</h2>
+          <p className="text-center text-slate-500 mb-8">Committed to giving back to the community in unique and innovative ways</p>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl p-6 border border-slate-100" data-testid="card-csr-leed">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center"><Leaf className="w-5 h-5 text-green-700" /></div>
+                <h3 className="font-bold text-slc-navy">LEED Platinum Public Safety Building</h3>
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">The Public Safety Building is a Net Zero Energy Emissions building, producing as much emissions-free renewable energy as it consumes. Completed in 2013 with voter-approved funding, the facility was awarded LEED Platinum status by the U.S. Green Building Council. It features photovoltaic and solar thermal arrays, high-efficiency systems, and frames views of the Wasatch Mountains.</p>
+            </div>
+            <div className="bg-white rounded-xl p-6 border border-slate-100" data-testid="card-csr-drug">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center"><Pill className="w-5 h-5 text-blue-700" /></div>
+                <h3 className="font-bold text-slc-navy">Drug Take-Back Receptacle</h3>
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">Community members may safely dispose of unused, unneeded, and expired over-the-counter and prescription medications Monday through Friday (closed Holidays), 8 a.m. to 5 p.m. in the receptacle in the lobby of the Public Safety Building, 475 South 300 East.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy text-center mb-2">Meet Our Executive Team</h2>
+          <p className="text-center text-slate-500 mb-10">The leadership guiding the Salt Lake City Police Department</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {executiveTeam.map((m, i) => (
+              <div key={i} className="bg-slate-50 rounded-xl p-6 text-center border border-slate-100 hover:shadow-md transition-shadow" data-testid={`card-exec-${i}`}>
+                <div className="w-20 h-20 rounded-full bg-slc-navy flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-white">{m.name.split(" ").map(n => n[0]).join("")}</span>
+                </div>
+                <h3 className="font-bold text-slc-navy">{m.name}</h3>
+                <p className="text-sm text-slate-500 mb-3">{m.title}</p>
+                <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1 text-xs text-slc-blue hover:underline">
+                  <Mail className="w-3 h-3" /> {m.email}
+                </a>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-6">
+            <p className="text-sm text-slate-500">The Police Department is organized into three bureaus. For more information about department structure, contact us.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy text-center mb-2">Our History</h2>
+          <div className="max-w-4xl mx-auto">
+            <p className="text-center text-lg text-slc-navy font-medium mb-4">The Salt Lake City Police Department was established in 1851.</p>
+            <div className="text-slate-600 leading-relaxed space-y-4">
+              <p>The Salt Lake City Police Department is one of the oldest law enforcement agencies in the western United States. In 1851, under the newly created City Charter, the Mayor authorized a police department to be created. Forty men were appointed and earned 25 cents an hour.</p>
+              <p>Over a century later, many things have changed in the Salt Lake City Police Department, but the commitment to public safety and community service remains the cornerstone of our mission.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="text-center">
+          <div className="bg-slc-navy rounded-2xl p-8 md:p-12">
+            <Building2 className="w-10 h-10 text-slc-gold mx-auto mb-4" />
+            <blockquote className="text-xl md:text-2xl font-serif italic text-white/90 max-w-2xl mx-auto leading-relaxed">
+              "I (name) do solemnly swear (or affirm) that I will support, obey, and defend the Constitution of the United States and the Constitution of the State of Utah, and that I will discharge the duties of my office with fidelity."
+            </blockquote>
+          </div>
+        </section>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
