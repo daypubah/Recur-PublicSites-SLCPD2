@@ -55,7 +55,7 @@ export default function Home() {
             </div>
             <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight text-white max-w-4xl mx-auto leading-[1.15]" data-testid="text-hero-title">
                 <span className="block">Protecting Utah's Capital City</span>
-                <span className="block">by Serving with</span>
+                <span className="block text-3xl md:text-5xl">by Serving with</span>
                 <span className="block text-blue-300">Strength and Purpose.</span>
             </h1>
             <p className="text-white/85 text-xl max-w-2xl mx-auto leading-relaxed">
