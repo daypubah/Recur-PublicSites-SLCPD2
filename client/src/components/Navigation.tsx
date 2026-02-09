@@ -25,26 +25,23 @@ const navItems = [
   { label: "Transparency", href: "/transparency" },
 ];
 
+const aboutItems = [
+  { label: "About Us", href: "/about" },
+  { label: "Careers", href: "/careers" },
+  { label: "Newsroom", href: "/news" },
+  { label: "Internal Affairs", href: "/internal-affairs" },
+  { label: "Contact", href: "/contact" },
+];
+
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [lang, setLang] = useState(languages[0]);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   return (
     <div className="w-full">
-      {/* Secondary Top Nav */}
-      <div className="bg-slc-navy text-white py-1.5 px-4 text-xs font-medium border-b-2 border-slc-gold">
-        <div className="container mx-auto flex justify-end items-center gap-6">
-            <Link href="/about" className="hover:text-slc-gold transition-colors">About Us</Link>
-            <Link href="/careers" className="hover:text-slc-gold transition-colors">Careers</Link>
-            <Link href="/news" className="hover:text-slc-gold transition-colors">Newsroom</Link>
-            <Link href="/internal-affairs" className="hover:text-slc-gold transition-colors">Internal Affairs</Link>
-            <Link href="/contact" className="hover:text-slc-gold transition-colors">Contact</Link>
-        </div>
-      </div>
-
-      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-t-4 border-t-slc-gold">
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
-          {/* Logo Area */}
           <Link href="/" className="flex items-center gap-4 group">
             <img src="/logo.png" alt="SLCPD Badge" className="h-20 w-auto drop-shadow-md group-hover:scale-105 transition-transform duration-200" />
             <div className="flex flex-col justify-center">
@@ -55,7 +52,6 @@ export function Navigation() {
             </div>
           </Link>
 
-          {/* Desktop Nav */}
           <div className="hidden xl:flex items-center gap-1">
             {navItems.map((item) => (
               <Link
@@ -67,9 +63,27 @@ export function Navigation() {
               </Link>
             ))}
 
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="px-4 py-2 text-sm font-bold text-slc-navy hover:text-slc-blue transition-colors uppercase tracking-wide rounded-md hover:bg-slate-50 flex items-center gap-1">
+                  About
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                {aboutItems.map((item) => (
+                  <DropdownMenuItem key={item.href} asChild>
+                    <Link href={item.href} className="w-full cursor-pointer font-medium">
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Link
               href="/careers"
-              className="px-5 py-2 text-sm font-bold uppercase tracking-wide rounded-md bg-slc-gold text-slc-navy hover:bg-amber-400 transition-colors"
+              className="ml-2 px-5 py-2 text-sm font-bold uppercase tracking-wide rounded-md bg-slc-gold text-slc-navy hover:bg-amber-400 transition-colors"
               data-testid="link-join"
             >
               Join SLCPD
@@ -77,27 +91,24 @@ export function Navigation() {
 
             <div className="h-6 w-px bg-slate-200 mx-2" />
 
-            <div className="flex items-center gap-2">
-                <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="gap-2 text-slc-navy hover:text-slc-blue font-semibold">
-                    <Globe className="h-4 w-4" />
-                    <span>{lang.code.toUpperCase()}</span>
-                    <ChevronDown className="h-3 w-3" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    {languages.map((l) => (
-                    <DropdownMenuItem key={l.code} onClick={() => setLang(l)}>
-                        {l.label}
-                    </DropdownMenuItem>
-                    ))}
-                </DropdownMenuContent>
-                </DropdownMenu>
-            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-2 text-slc-navy hover:text-slc-blue font-semibold">
+                  <Globe className="h-4 w-4" />
+                  <span>{lang.code.toUpperCase()}</span>
+                  <ChevronDown className="h-3 w-3" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {languages.map((l) => (
+                  <DropdownMenuItem key={l.code} onClick={() => setLang(l)}>
+                    {l.label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             className="xl:hidden p-2 text-slc-navy"
             onClick={() => setIsOpen(!isOpen)}
@@ -106,9 +117,8 @@ export function Navigation() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isOpen && (
-          <div className="xl:hidden absolute top-24 left-0 w-full bg-background border-b shadow-xl py-4 flex flex-col gap-2 px-4 animate-in slide-in-from-top-5">
+          <div className="xl:hidden absolute top-24 left-0 w-full bg-background border-b shadow-xl py-4 flex flex-col gap-2 px-4 animate-in slide-in-from-top-5 z-50">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -119,6 +129,29 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
+
+            <button
+              className="py-3 px-4 hover:bg-muted/50 rounded-lg text-lg font-medium text-foreground text-left flex items-center justify-between"
+              onClick={() => setAboutOpen(!aboutOpen)}
+            >
+              About
+              <ChevronDown className={`h-4 w-4 transition-transform ${aboutOpen ? "rotate-180" : ""}`} />
+            </button>
+            {aboutOpen && (
+              <div className="pl-4 flex flex-col gap-1">
+                {aboutItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="py-2 px-4 hover:bg-muted/50 rounded-lg text-base text-muted-foreground"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+
             <Link
               href="/careers"
               className="py-3 px-4 rounded-lg text-lg font-bold text-slc-navy bg-slc-gold hover:bg-amber-400 text-center"
@@ -126,15 +159,16 @@ export function Navigation() {
             >
               Join SLCPD
             </Link>
+
             <div className="h-px bg-border my-2" />
             <div className="px-4 py-2 flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">Language</span>
               <div className="flex gap-2">
-                  {languages.map(l => (
-                      <button key={l.code} onClick={() => setLang(l)} className={`text-xs px-2 py-1 rounded ${lang.code === l.code ? 'bg-slc-blue text-white' : 'bg-muted'}`}>
-                          {l.code.toUpperCase()}
-                      </button>
-                  ))}
+                {languages.map(l => (
+                  <button key={l.code} onClick={() => setLang(l)} className={`text-xs px-2 py-1 rounded ${lang.code === l.code ? 'bg-slc-blue text-white' : 'bg-muted'}`}>
+                    {l.code.toUpperCase()}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
