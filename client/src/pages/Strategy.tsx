@@ -192,6 +192,7 @@ function StrategyContent() {
     { id: "comparison", label: "How We Compare" },
     { id: "gaps", label: "Strategic Gaps & Major Events" },
     { id: "roadmap", label: "Multi-Phase Roadmap" },
+    { id: "next-steps", label: "Suggested Next Steps" },
   ];
 
   const scrollTo = (id: string) => {
@@ -896,6 +897,82 @@ function StrategyContent() {
               ))}
             </div>
             <SectionNotes sectionId="roadmap" sectionLabel="Multi-Phase Roadmap" />
+          </section>
+
+          <section id="next-steps" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-gold">
+              13. Suggested Next Steps
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              Based on the strategic gaps, peer comparisons, and current operational priorities, the following actions are recommended for the strategy committee's consideration.
+            </p>
+
+            <div className="space-y-4 mb-8">
+              {[
+                {
+                  priority: "Immediate",
+                  color: "bg-red-500",
+                  borderColor: "border-l-red-500",
+                  items: [
+                    { title: "Establish a Major Events Planning Workstream", desc: "Create a dedicated cross-functional team for the Temple Open House and 2034 Olympics. Assign a project lead and begin scoping interagency coordination requirements." },
+                    { title: "Convene Strategy Committee for Document Review", desc: "Schedule a formal review session with leadership to validate, challenge, and refine the priorities outlined in this working draft." },
+                    { title: "Define Response Time Benchmarks", desc: "Establish measurable response-time targets for priority calls (e.g., under 5 minutes for emergency calls) to close the gap identified in peer comparisons." },
+                  ],
+                },
+                {
+                  priority: "Short-Term (60–90 Days)",
+                  color: "bg-amber-500",
+                  borderColor: "border-l-amber-500",
+                  items: [
+                    { title: "Launch Phase 2 Metrics & Dashboards", desc: "Identify 10–15 key performance indicators across all three pillars and begin building operational dashboards for quarterly review." },
+                    { title: "Develop Budget Forecasting Model", desc: "Create a multi-year budget projection that accounts for Temple Open House overtime, Olympics preparation costs, and technology modernization investments." },
+                    { title: "Assess Behavioral Health Co-Responder Model", desc: "Evaluate feasibility of expanding or establishing a Behavioral Health Response Team similar to Boise PD's model, including clinician staffing requirements." },
+                    { title: "Formalize POU Training Calendar", desc: "Establish a recurring POU training schedule with readiness assessments to ensure deployable capacity for major events and civil unrest scenarios." },
+                  ],
+                },
+                {
+                  priority: "Medium-Term (6–12 Months)",
+                  color: "bg-slc-blue",
+                  borderColor: "border-l-slc-blue",
+                  items: [
+                    { title: "Publish Facilities & Infrastructure Assessment", desc: "Conduct a comprehensive review of station conditions, fleet status, and technology infrastructure. Develop a prioritized capital improvement plan." },
+                    { title: "Pilot Place-Based Violence Reduction Program", desc: "Adapt Denver PD's Place Network Investigations (PNI) model for Salt Lake City's hot-spot areas. Measure impact on repeat calls for service." },
+                    { title: "Establish Olympics Interagency Liaison Role", desc: "Designate a senior officer as the primary liaison for 2034 Olympics planning with FBI, Secret Service, DHS, UHP, and international security partners." },
+                    { title: "Launch Public-Facing Transparency Dashboard", desc: "Begin development of a community-accessible dashboard showing key crime, response, and accountability metrics — aligning with Phase 4 of the roadmap." },
+                    { title: "Conduct Workforce Engagement Survey", desc: "Measure employee satisfaction, wellness indicators, and career development needs. Use results to refine Year-One 'Our People' priorities." },
+                  ],
+                },
+              ].map((group, gi) => (
+                <div key={gi}>
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className={`w-3 h-3 rounded-full ${group.color}`}></div>
+                    <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">{group.priority}</h3>
+                  </div>
+                  <div className="space-y-3 ml-1">
+                    {group.items.map((item, i) => (
+                      <div key={i} className={`border-l-4 ${group.borderColor} bg-white border border-slate-200 rounded-r-xl p-4`}>
+                        <h4 className="font-bold text-slc-navy text-sm mb-1">{item.title}</h4>
+                        <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-slc-navy rounded-xl p-6 text-white">
+              <div className="flex items-start gap-4">
+                <Target className="w-6 h-6 text-slc-gold shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-lg mb-2">Quarterly Review Cadence</h4>
+                  <p className="text-white/70 text-sm leading-relaxed">
+                    These next steps should be reviewed and updated quarterly by the strategy committee. The adaptive model is designed for continuous refinement — priorities should shift as conditions change, resources become available, and new information emerges.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <SectionNotes sectionId="next-steps" sectionLabel="Suggested Next Steps" />
           </section>
 
           <section className="scroll-mt-24">
