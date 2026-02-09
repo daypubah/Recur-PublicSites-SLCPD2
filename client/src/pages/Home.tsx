@@ -26,10 +26,10 @@ export default function Home() {
         {/* Content */}
         <div className="container mx-auto px-4 relative z-10 text-white pt-20">
           <div className="max-w-3xl animate-in slide-in-from-left-10 duration-700 fade-in">
-            <span className="inline-block py-1 px-3 rounded-full bg-slc-blue/20 border border-slc-blue/50 text-slc-blue font-bold text-sm tracking-widest uppercase mb-6 backdrop-blur-sm">
+            <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-blue-100 font-bold text-sm tracking-widest uppercase mb-6 backdrop-blur-sm">
               Established 1851
             </span>
-            <h1 className="text-5xl md:text-7xl font-serif font-bold mb-8 leading-tight drop-shadow-lg">
+            <h1 className="text-5xl md:text-7xl font-serif font-bold mb-8 leading-tight drop-shadow-lg text-white">
               Safe Neighborhoods,<br />
               <span className="text-blue-300">Strong Community.</span>
             </h1>
