@@ -95,6 +95,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Pillars />
+
       <section className="relative py-20 overflow-hidden">
          <div className="absolute inset-0">
             <img src="/assets/feedback-bg.png" className="w-full h-full object-cover" alt="" />
@@ -138,8 +140,6 @@ export default function Home() {
             </div>
          </div>
       </section>
-
-      <Pillars />
 
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
