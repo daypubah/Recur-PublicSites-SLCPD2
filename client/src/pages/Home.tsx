@@ -95,33 +95,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 bg-slate-50 border-b border-slate-200">
-         <div className="container mx-auto px-4">
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12 max-w-5xl mx-auto">
+      <section className="relative py-20 overflow-hidden">
+         <div className="absolute inset-0">
+            <img src="/assets/feedback-bg.png" className="w-full h-full object-cover" alt="" />
+            <div className="absolute inset-0 bg-slc-navy/80"></div>
+         </div>
+         <div className="container mx-auto px-4 relative z-10">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 p-8 md:p-12 max-w-5xl mx-auto">
                 <div className="flex flex-col md:flex-row gap-12">
                     <div className="md:w-1/2">
                         <div className="flex items-center gap-3 mb-6">
-                            <MessageSquare className="w-8 h-8 text-slc-blue" />
-                            <h2 className="text-3xl font-serif font-bold text-slc-navy">Send Us Your Feedback</h2>
+                            <MessageSquare className="w-8 h-8 text-slc-gold" />
+                            <h2 className="text-3xl font-serif font-bold text-white">Send Us Your Feedback</h2>
                         </div>
-                        <p className="text-slate-600 leading-relaxed mb-6">
+                        <p className="text-white/80 leading-relaxed mb-6">
                             Please let us know if you believe a department member provided exceptional service, made a mistake, or violated policy.
                         </p>
-                        <p className="text-slate-600 leading-relaxed text-sm">
+                        <p className="text-white/60 leading-relaxed text-sm">
                             Should you request to be contacted, we will be in touch between 3-5 days. Community feedback is important to the Police Department and is appreciated.
                         </p>
                     </div>
                     <div className="md:w-1/2 flex flex-col gap-4">
-                        <div className="p-6 bg-green-50 rounded-xl border border-green-100 hover:border-green-300 transition-colors cursor-pointer group" data-testid="link-compliment">
+                        <div className="p-6 bg-white rounded-xl border border-white/20 hover:shadow-lg transition-all cursor-pointer group" data-testid="link-compliment">
                             <div className="flex items-center justify-between mb-2">
-                                <h3 className="font-bold text-green-900 text-lg">Compliment</h3>
+                                <h3 className="font-bold text-green-800 text-lg">Compliment</h3>
                                 <Heart className="w-5 h-5 text-green-600 group-hover:scale-110 transition-transform" />
                             </div>
-                            <p className="text-green-800/80 text-sm mb-4">Share a positive experience you had with a department employee.</p>
+                            <p className="text-slate-600 text-sm mb-4">Share a positive experience you had with a department employee.</p>
                             <span className="text-sm font-bold text-green-700 underline decoration-green-300 underline-offset-4">File Compliment &rarr;</span>
                         </div>
 
-                        <div className="p-6 bg-slate-50 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer group" data-testid="link-complaint">
+                        <div className="p-6 bg-white rounded-xl border border-white/20 hover:shadow-lg transition-all cursor-pointer group" data-testid="link-complaint">
                             <div className="flex items-center justify-between mb-2">
                                 <h3 className="font-bold text-slate-900 text-lg">Complaint</h3>
                                 <ShieldAlert className="w-5 h-5 text-slate-600 group-hover:scale-110 transition-transform" />
