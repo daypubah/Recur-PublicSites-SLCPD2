@@ -1,8 +1,7 @@
 import { Link } from "wouter";
 import { useState } from "react";
-import { Menu, X, Globe, ChevronDown, Search } from "lucide-react";
+import { Menu, X, Globe, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -71,10 +70,6 @@ export function Navigation() {
             <div className="h-6 w-px bg-slate-200 mx-2" />
 
             <div className="flex items-center gap-2">
-                <Button variant="ghost" size="icon" className="text-slc-navy hover:text-slc-blue">
-                    <Search className="w-5 h-5" />
-                </Button>
-                
                 <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="sm" className="gap-2 text-slc-navy hover:text-slc-blue font-semibold">

@@ -2,8 +2,7 @@ import { Navigation } from "@/components/Navigation";
 import { Pillars } from "@/components/Pillars";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Search, Bell, AlertTriangle, MessageSquare, Heart, ShieldAlert } from "lucide-react";
+import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Bell, AlertTriangle, MessageSquare, Heart, ShieldAlert } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
@@ -64,37 +63,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-slc-navy py-10 border-b border-white/10">
+      <section className="bg-slc-navy py-8 border-b border-white/10">
         <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-                <div className="bg-white p-2 rounded-lg shadow-xl flex gap-2 grow max-w-xl w-full">
-                    <div className="relative grow">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-                        <Input 
-                            className="border-0 bg-transparent pl-10 h-12 text-lg placeholder:text-slate-400 text-slate-900 focus-visible:ring-0 focus-visible:ring-offset-0" 
-                            placeholder="Search for reports, records, or services..." 
-                            data-testid="input-search"
-                        />
-                    </div>
-                    <Button className="h-12 px-8 bg-slc-blue hover:bg-slc-blue/90 text-white font-bold rounded-md" data-testid="button-search">
-                        Search
-                    </Button>
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                     {[
-                        { label: "File a Report", icon: FileText },
-                        { label: "Request Records", icon: FileText },
-                        { label: "Join Our Team", icon: Users },
-                        { label: "Bike Registry", icon: Bike },
-                        { label: "Open Data", icon: BarChart3 },
-                        { label: "Special Needs Reg", icon: Heart },
-                     ].map((action, i) => (
-                         <a key={i} href="#" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/10 rounded-md px-3 py-2 transition-colors group text-white" data-testid={`link-service-${i}`}>
-                            <action.icon className="w-4 h-4 text-slc-gold group-hover:text-white transition-colors" />
-                            <span className="text-sm font-semibold">{action.label}</span>
-                         </a>
-                     ))}
-                </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                 {[
+                    { label: "File a Report", icon: FileText },
+                    { label: "Request Records", icon: FileText },
+                    { label: "Join Our Team", icon: Users },
+                    { label: "Bike Registry", icon: Bike },
+                    { label: "Open Data", icon: BarChart3 },
+                    { label: "Special Needs", icon: Heart },
+                 ].map((action, i) => (
+                     <a key={i} href="#" className="flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-lg px-4 py-3.5 transition-colors group text-white" data-testid={`link-service-${i}`}>
+                        <action.icon className="w-4 h-4 text-slc-gold group-hover:text-white transition-colors shrink-0" />
+                        <span className="text-sm font-semibold whitespace-nowrap">{action.label}</span>
+                     </a>
+                 ))}
             </div>
         </div>
       </section>
