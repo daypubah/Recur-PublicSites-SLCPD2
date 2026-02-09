@@ -3,8 +3,8 @@ import { Pillars } from "@/components/Pillars";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Search, Bell, AlertTriangle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Search, Bell, AlertTriangle, MessageSquare, Heart, ShieldAlert } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
@@ -65,11 +65,11 @@ export default function Home() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                          {[
                             { label: "File a Report", icon: FileText },
-                            { label: "Request Records", icon: Users },
-                            { label: "Crime Stats", icon: BarChart3 },
+                            { label: "Request Records", icon: FileText },
+                            { label: "Join Our Team", icon: Users },
                             { label: "Bike Registry", icon: Bike },
-                            { label: "Sex Offenders", icon: AlertTriangle },
-                            { label: "Contact Us", icon: Phone },
+                            { label: "Open Data", icon: BarChart3 },
+                            { label: "Special Needs Reg", icon: Heart },
                          ].map((action, i) => (
                              <a key={i} href="#" className="flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-md p-3 transition-colors group">
                                 <action.icon className="w-5 h-5 text-slc-blue group-hover:text-white transition-colors" />
@@ -99,57 +99,157 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section (More utilitarian list) */}
-      <section className="py-16 bg-white border-b border-slate-200">
+      {/* Services Detail Section */}
+      <section className="py-20 bg-white border-b border-slate-200">
         <div className="container mx-auto px-4">
-            <div className="grid md:grid-cols-3 gap-12">
-                {/* Column 1 */}
-                <div className="space-y-6">
-                    <div className="flex items-center gap-3 text-slc-navy border-b border-slate-100 pb-2">
-                        <FileText className="w-6 h-6 text-slc-blue" />
-                        <h3 className="text-xl font-bold font-serif">Reports & Records</h3>
-                    </div>
-                    <ul className="space-y-3">
-                        {["File Online Police Report", "Request Accident Report", "GRAMA Request", "Background Checks", "Expungements"].map(item => (
-                            <li key={item}><a href="#" className="text-slate-600 hover:text-slc-blue hover:underline flex items-center gap-2"><ChevronRight className="w-3 h-3 text-slate-300" /> {item}</a></li>
-                        ))}
-                    </ul>
-                </div>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slc-navy mb-4">Community Services</h2>
+                <p className="text-lg text-slate-600">Access essential resources, report incidents, and stay informed with our online tools.</p>
+            </div>
 
-                {/* Column 2 */}
-                <div className="space-y-6">
-                    <div className="flex items-center gap-3 text-slc-navy border-b border-slate-100 pb-2">
-                        <Users className="w-6 h-6 text-slc-blue" />
-                        <h3 className="text-xl font-bold font-serif">Community Programs</h3>
-                    </div>
-                    <ul className="space-y-3">
-                        {["Neighborhood Watch", "Coffee with a Cop", "Police Explorers", "Citizens Academy", "Safe Cam Registry"].map(item => (
-                            <li key={item}><a href="#" className="text-slate-600 hover:text-slc-blue hover:underline flex items-center gap-2"><ChevronRight className="w-3 h-3 text-slate-300" /> {item}</a></li>
-                        ))}
-                    </ul>
-                </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                    <CardHeader>
+                        <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-slc-blue transition-colors">
+                            <FileText className="w-6 h-6 text-slc-blue group-hover:text-white transition-colors" />
+                        </div>
+                        <CardTitle className="text-xl font-bold text-slc-navy">Online Police Report</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-slate-600 leading-relaxed mb-4">
+                            Using this online reporting system allows you to immediately submit a report for free, access the online Special Needs Registry, and register your bike for free.
+                        </p>
+                        <div className="p-3 bg-slate-50 rounded-md border border-slate-100 text-sm">
+                            <p className="font-semibold text-slc-navy mb-1">Also available:</p>
+                            <p className="text-slate-600">Request a COPY of police records via our GRAMA page.</p>
+                        </div>
+                    </CardContent>
+                    <CardFooter>
+                        <Button className="w-full bg-white border border-slc-blue text-slc-blue hover:bg-slc-blue hover:text-white">File Report Now</Button>
+                    </CardFooter>
+                </Card>
 
-                {/* Column 3 */}
-                <div className="space-y-6">
-                    <div className="flex items-center gap-3 text-slc-navy border-b border-slate-100 pb-2">
-                        <AlertTriangle className="w-6 h-6 text-slc-blue" />
-                        <h3 className="text-xl font-bold font-serif">Safety & Resources</h3>
-                    </div>
-                    <ul className="space-y-3">
-                        {["Crime Statistics Dashboard", "Sex Offender Registry", "Victim Advocate", "Domestic Violence Resources", "Homeless Outreach"].map(item => (
-                            <li key={item}><a href="#" className="text-slate-600 hover:text-slc-blue hover:underline flex items-center gap-2"><ChevronRight className="w-3 h-3 text-slate-300" /> {item}</a></li>
-                        ))}
-                    </ul>
-                </div>
+                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                    <CardHeader>
+                        <div className="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-colors">
+                            <Bike className="w-6 h-6 text-amber-600 group-hover:text-white transition-colors" />
+                        </div>
+                        <CardTitle className="text-xl font-bold text-slc-navy">Free Bike Registration</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-slate-600 leading-relaxed">
+                            Use this free online registration system to enter details about your bike, bike trailer, or stroller so we can identify your items and then find you.
+                        </p>
+                    </CardContent>
+                    <CardFooter className="mt-auto">
+                         <Button className="w-full bg-white border border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white">Register Bike</Button>
+                    </CardFooter>
+                </Card>
+
+                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                    <CardHeader>
+                        <div className="w-12 h-12 bg-indigo-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-indigo-600 transition-colors">
+                            <BarChart3 className="w-6 h-6 text-indigo-600 group-hover:text-white transition-colors" />
+                        </div>
+                        <CardTitle className="text-xl font-bold text-slc-navy">Open Data</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-slate-600 leading-relaxed">
+                            Visit the Open Data page to find resources available to search crime statistics, use-of-force trends, and calls for service data.
+                        </p>
+                    </CardContent>
+                    <CardFooter className="mt-auto">
+                        <Button className="w-full bg-white border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white">Explore Data</Button>
+                    </CardFooter>
+                </Card>
+
+                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                    <CardHeader>
+                        <div className="w-12 h-12 bg-rose-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-rose-500 transition-colors">
+                            <Heart className="w-6 h-6 text-rose-500 group-hover:text-white transition-colors" />
+                        </div>
+                        <CardTitle className="text-xl font-bold text-slc-navy">Special Needs Registry</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-slate-600 leading-relaxed">
+                            If you are a caregiver for someone who may wander due to autism or another disability, please consider adding them to the Special Needs Registry.
+                        </p>
+                    </CardContent>
+                    <CardFooter className="mt-auto">
+                        <Button className="w-full bg-white border border-rose-500 text-rose-500 hover:bg-rose-500 hover:text-white">Register Now</Button>
+                    </CardFooter>
+                </Card>
+
+                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow group md:col-span-2 bg-slc-navy text-white overflow-hidden relative">
+                    <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+                    <CardHeader>
+                        <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
+                                <Users className="w-6 h-6 text-white" />
+                            </div>
+                            <div>
+                                <CardTitle className="text-xl font-bold">Join Our Team</CardTitle>
+                                <CardDescription className="text-white/60">Careers at SLCPD</CardDescription>
+                            </div>
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-white/80 leading-relaxed mb-6 max-w-xl">
+                            The Salt Lake City Police Department offers exciting and rewarding careers for both sworn and civilian personnel including: police officer, crime lab technician, data analysts, evidence technicians and office technicians.
+                        </p>
+                        <Button className="bg-slc-blue hover:bg-slc-blue/90 text-white border-none">Find Out More</Button>
+                    </CardContent>
+                </Card>
             </div>
         </div>
       </section>
 
-      {/* Pillars Section (Kept but integrated) */}
+      {/* Community Feedback Section */}
+      <section className="py-20 bg-slate-50 border-b border-slate-200">
+         <div className="container mx-auto px-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12 max-w-5xl mx-auto">
+                <div className="flex flex-col md:flex-row gap-12">
+                    <div className="md:w-1/2">
+                        <div className="flex items-center gap-3 mb-6">
+                            <MessageSquare className="w-8 h-8 text-slc-blue" />
+                            <h2 className="text-3xl font-serif font-bold text-slc-navy">Send Us Your Feedback</h2>
+                        </div>
+                        <p className="text-slate-600 leading-relaxed mb-6">
+                            Please let us know if you believe a department member provided exceptional service, made a mistake, or violated policy.
+                        </p>
+                        <p className="text-slate-600 leading-relaxed text-sm">
+                            Should you request to be contacted, we will be in touch between 3-5 days. Community feedback is important to the Police Department and is appreciated.
+                        </p>
+                    </div>
+                    <div className="md:w-1/2 flex flex-col gap-4">
+                        <div className="p-6 bg-green-50 rounded-xl border border-green-100 hover:border-green-300 transition-colors cursor-pointer group">
+                            <div className="flex items-center justify-between mb-2">
+                                <h3 className="font-bold text-green-900 text-lg">Compliment</h3>
+                                <Heart className="w-5 h-5 text-green-600 group-hover:scale-110 transition-transform" />
+                            </div>
+                            <p className="text-green-800/80 text-sm mb-4">Share a positive experience you had with a department employee.</p>
+                            <span className="text-sm font-bold text-green-700 underline decoration-green-300 underline-offset-4">File Compliment &rarr;</span>
+                        </div>
+
+                        <div className="p-6 bg-slate-50 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer group">
+                            <div className="flex items-center justify-between mb-2">
+                                <h3 className="font-bold text-slate-900 text-lg">Complaint</h3>
+                                <ShieldAlert className="w-5 h-5 text-slate-600 group-hover:scale-110 transition-transform" />
+                            </div>
+                            <p className="text-slate-600 text-sm mb-4">Register a complaint if actions did not match expectations.</p>
+                            <span className="text-sm font-bold text-slate-700 underline decoration-slate-300 underline-offset-4">File Complaint &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         </div>
+      </section>
+
+      {/* Pillars Section */}
       <Pillars />
 
       {/* News Grid */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-10">
                 <h2 className="text-3xl font-serif font-bold text-slc-navy">Department News</h2>

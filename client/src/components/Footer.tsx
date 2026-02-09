@@ -65,6 +65,7 @@ export function Footer() {
                 <div className="flex flex-col">
                   <span className="font-bold">Emergency: 911</span>
                   <span>Non-Emergency: 801-799-3000</span>
+                  <span>Public Info: 801-799-NEWS (6397)</span>
                 </div>
               </li>
               <li className="flex items-center gap-4">

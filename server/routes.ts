@@ -1,16 +1,74 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema } from "@shared/schema";
+import { ZodError } from "zod";
+import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // News Articles
+  app.get("/api/news", async (_req, res) => {
+    const articles = await storage.getNewsArticles();
+    res.json(articles);
+  });
+
+  app.get("/api/news/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid ID" });
+    const article = await storage.getNewsArticle(id);
+    if (!article) return res.status(404).json({ message: "Article not found" });
+    res.json(article);
+  });
+
+  app.post("/api/news", async (req, res) => {
+    try {
+      const data = insertNewsArticleSchema.parse(req.body);
+      const article = await storage.createNewsArticle(data);
+      res.status(201).json(article);
+    } catch (e) {
+      if (e instanceof ZodError) {
+        return res.status(400).json({ message: fromZodError(e).message });
+      }
+      throw e;
+    }
+  });
+
+  // Alerts
+  app.get("/api/alerts", async (_req, res) => {
+    const activeAlerts = await storage.getActiveAlerts();
+    res.json(activeAlerts);
+  });
+
+  app.post("/api/alerts", async (req, res) => {
+    try {
+      const data = insertAlertSchema.parse(req.body);
+      const alert = await storage.createAlert(data);
+      res.status(201).json(alert);
+    } catch (e) {
+      if (e instanceof ZodError) {
+        return res.status(400).json({ message: fromZodError(e).message });
+      }
+      throw e;
+    }
+  });
+
+  // Contact Submissions
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const data = insertContactSchema.parse(req.body);
+      const submission = await storage.createContactSubmission(data);
+      res.status(201).json(submission);
+    } catch (e) {
+      if (e instanceof ZodError) {
+        return res.status(400).json({ message: fromZodError(e).message });
+      }
+      throw e;
+    }
+  });
 
   return httpServer;
 }
