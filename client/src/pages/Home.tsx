@@ -49,13 +49,12 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 py-24 md:py-36 relative z-10 text-center">
+            <img src="/logo.png" alt="SLCPD Badge" className="h-32 md:h-44 w-auto mx-auto mb-8 drop-shadow-xl" data-testid="img-hero-logo" />
             <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-slc-gold/20 border border-slc-gold/50 text-slc-gold text-xs font-bold tracking-widest uppercase backdrop-blur-md">
                 Our People &bull; Our Community &bull; Our Future
             </div>
             <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight text-white max-w-4xl mx-auto leading-[1.15]" data-testid="text-hero-title">
-                <span className="block">Protecting Utah's Capital City</span>
-                <span className="block text-2xl md:text-4xl">by Serving with</span>
-                <span className="block text-slc-gold">Strength and Purpose.</span>
+                Protecting Utah's Capital City
             </h1>
             <p className="text-white/85 text-xl max-w-2xl mx-auto leading-relaxed">
                 <span className="font-bold text-white">Working together</span> to build a community where everyone is <span className="font-bold text-white">safe</span>, <span className="font-bold text-white">supported</span>, and <span className="font-bold text-white">accountable</span>.
