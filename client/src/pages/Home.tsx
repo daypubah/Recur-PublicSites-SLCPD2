@@ -2,7 +2,8 @@ import { Navigation } from "@/components/Navigation";
 import { Pillars } from "@/components/Pillars";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Bell, AlertTriangle, MessageSquare, Heart, ShieldAlert } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Search, Bell, AlertTriangle, MessageSquare, Heart, ShieldAlert } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
@@ -65,6 +66,19 @@ export default function Home() {
 
       <section className="bg-slc-navy py-8 border-b border-white/10">
         <div className="container mx-auto px-4">
+            <div className="bg-white p-2 rounded-lg shadow-xl flex gap-2 max-w-xl mx-auto mb-6">
+                <div className="relative grow">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <Input 
+                        className="border-0 bg-transparent pl-10 h-12 text-lg placeholder:text-slate-400 text-slate-900 focus-visible:ring-0 focus-visible:ring-offset-0" 
+                        placeholder="Search for reports, records, or services..." 
+                        data-testid="input-search"
+                    />
+                </div>
+                <Button className="h-12 px-8 bg-slc-blue hover:bg-slc-blue/90 text-white font-bold rounded-md" data-testid="button-search">
+                    Search
+                </Button>
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                  {[
                     { label: "File a Report", icon: FileText },
