@@ -78,7 +78,7 @@ export default function Home() {
                     Search
                 </Button>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
                  {[
                     { label: "File a Report", icon: FileText },
                     { label: "Request Records", icon: FileText },
@@ -87,9 +87,9 @@ export default function Home() {
                     { label: "Open Data", icon: BarChart3 },
                     { label: "Special Needs", icon: Heart },
                  ].map((action, i) => (
-                     <a key={i} href="#" className="flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-lg px-4 py-3.5 transition-colors group text-white" data-testid={`link-service-${i}`}>
+                     <a key={i} href="#" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 rounded-lg px-5 py-3 transition-colors group text-white" data-testid={`link-service-${i}`}>
                         <action.icon className="w-4 h-4 text-slc-gold group-hover:text-white transition-colors shrink-0" />
-                        <span className="text-sm font-semibold whitespace-nowrap">{action.label}</span>
+                        <span className="text-sm font-semibold">{action.label}</span>
                      </a>
                  ))}
             </div>
