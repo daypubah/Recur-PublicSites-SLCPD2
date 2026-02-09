@@ -29,10 +29,10 @@ export function Pillars() {
 
   const values = [
     "Service",
-    "Excellence",
-    "Valor",
-    "Respect",
     "Empathy",
+    "Respect",
+    "Valor",
+    "Excellence",
   ];
 
   return (
