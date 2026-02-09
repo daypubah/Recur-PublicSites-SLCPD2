@@ -80,7 +80,7 @@ export default function Home() {
              {/* Right Column: Featured Image */}
              <div className="relative hidden lg:block h-[500px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10">
                 <img 
-                    src="/assets/hero-community.png" 
+                    src="/assets/featured-story.png" 
                     className="w-full h-full object-cover" 
                     alt="Officer engaged with community" 
                 />
@@ -154,16 +154,44 @@ export default function Home() {
             </div>
             
             <div className="grid md:grid-cols-3 gap-6">
-                {[1, 2, 3].map((_, i) => (
-                    <Card key={i} className="border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                {[
+                    {
+                        title: "SLCPD Investigates Traffic Incident in Downtown District",
+                        date: "March 12, 2026",
+                        cat: "Traffic Alert",
+                        img: "/assets/news-traffic.png",
+                        desc: "Officers responded to reports of a multi-vehicle collision near 400 South. Traffic is being diverted while investigation continues."
+                    },
+                    {
+                        title: "Chief Brown Addresses Public Safety Concerns",
+                        date: "March 10, 2026",
+                        cat: "Press Release",
+                        img: "/assets/news-press.png",
+                        desc: "In a press briefing today, Chief Brown outlined new strategies for downtown patrol and community engagement efforts."
+                    },
+                    {
+                        title: "Officer Recognition: Service Beyond the Call",
+                        date: "March 08, 2026",
+                        cat: "Community",
+                        img: "/assets/news-award.png",
+                        desc: "Sgt. Martinez was honored today for his exceptional handling of a crisis situation last month, demonstrating the department's core values."
+                    }
+                ].map((news, i) => (
+                    <Card key={i} className="border border-slate-200 shadow-sm hover:shadow-md transition-shadow group cursor-pointer">
                         <div className="h-48 bg-slate-200 w-full overflow-hidden">
-                             <img src="/assets/hero-community.png" className="w-full h-full object-cover grayscale-[20%]" alt="News thumbnail" />
+                             <img 
+                                src={news.img} 
+                                className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" 
+                                alt="News thumbnail" 
+                             />
                         </div>
                         <CardContent className="p-6">
-                            <div className="text-xs font-bold text-slc-blue uppercase mb-2">Press Release • March 12, 2026</div>
-                            <h3 className="text-lg font-bold text-slc-navy mb-3 line-clamp-2">SLCPD Investigates Traffic Incident in Downtown District</h3>
-                            <p className="text-slate-600 text-sm line-clamp-3 mb-4">Officers responded to reports of a multi-vehicle collision near 400 South. Traffic is being diverted while investigation continues.</p>
-                            <a href="#" className="text-sm font-bold text-slc-blue hover:underline">Read More</a>
+                            <div className="text-xs font-bold text-slc-blue uppercase mb-2">{news.cat} • {news.date}</div>
+                            <h3 className="text-lg font-bold text-slc-navy mb-3 line-clamp-2 group-hover:text-slc-blue transition-colors">{news.title}</h3>
+                            <p className="text-slate-600 text-sm line-clamp-3 mb-4">{news.desc}</p>
+                            <span className="text-sm font-bold text-slc-blue flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Read More <ChevronRight className="w-3 h-3" />
+                            </span>
                         </CardContent>
                     </Card>
                 ))}
