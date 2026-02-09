@@ -10,11 +10,11 @@ const executiveTeam = [
 ];
 
 const coreValues = [
-  { letter: "S", word: "Service", icon: Shield, desc: "Dedicated to serving the community with integrity and professionalism." },
-  { letter: "E", word: "Empathy", icon: Heart, desc: "Understanding and sharing the feelings of those we serve." },
-  { letter: "R", word: "Respect", icon: Star, desc: "Treating every person with dignity and fairness." },
-  { letter: "V", word: "Valor", icon: Award, desc: "Demonstrating courage in the face of adversity." },
-  { letter: "E", word: "Excellence", icon: Zap, desc: "Striving for the highest standards in all we do." },
+  { letter: "S", word: "Service", icon: Shield, desc: "Dedicated to serving the community with integrity and professionalism.", detail: "We exist to serve the people of Salt Lake City. Every interaction is an opportunity to build trust, solve problems, and make our community stronger. Service is not just what we do — it is who we are.", color: "from-blue-600 to-blue-800" },
+  { letter: "E", word: "Empathy", icon: Heart, desc: "Understanding and sharing the feelings of those we serve.", detail: "We listen first and act with compassion. By seeking to understand every person's experience and perspective, we build bridges of trust and deliver policing that reflects the needs of our diverse community.", color: "from-rose-600 to-rose-800" },
+  { letter: "R", word: "Respect", icon: Star, desc: "Treating every person with dignity and fairness.", detail: "Every person we encounter deserves to be treated with dignity, regardless of circumstance. Respect is the foundation of every interaction — from a routine traffic stop to a crisis intervention.", color: "from-amber-600 to-amber-800" },
+  { letter: "V", word: "Valor", icon: Award, desc: "Demonstrating courage in the face of adversity.", detail: "We stand ready to protect our community, even in the most challenging situations. Valor means having the physical and moral courage to do what is right, even when it is difficult.", color: "from-emerald-600 to-emerald-800" },
+  { letter: "E", word: "Excellence", icon: Zap, desc: "Striving for the highest standards in all we do.", detail: "We hold ourselves to the highest standards of performance, training, and accountability. Excellence is a continuous pursuit — we are always learning, improving, and pushing ourselves to be better.", color: "from-violet-600 to-violet-800" },
 ];
 
 export default function About() {
@@ -52,12 +52,22 @@ export default function About() {
           <p className="text-center text-slate-500 mb-10">The values that guide every member of our department</p>
           <div className="grid sm:grid-cols-5 gap-4">
             {coreValues.map((v, i) => (
-              <div key={i} className="bg-slate-50 rounded-xl p-6 text-center border border-slate-100 hover:border-slc-gold hover:shadow-md transition-all" data-testid={`card-value-${i}`}>
-                <div className="w-14 h-14 rounded-full bg-slc-navy flex items-center justify-center mx-auto mb-3">
-                  <span className="text-2xl font-black text-slc-gold">{v.letter}</span>
+              <div key={i} className={`relative rounded-2xl overflow-hidden group cursor-pointer min-h-[220px] bg-gradient-to-br ${v.color} shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300`} data-testid={`card-value-${i}`}>
+                <span className="absolute -bottom-4 -right-2 text-[120px] font-black leading-none text-white/10 select-none pointer-events-none">{v.letter}</span>
+                <div className="relative z-10 p-6 h-full flex flex-col">
+                  <div className="w-10 h-10 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
+                    <v.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <h3 className="text-xl font-black text-white mb-1">{v.word}</h3>
+                  <p className="text-white/70 text-sm leading-relaxed">{v.desc}</p>
                 </div>
-                <h3 className="font-bold text-slc-navy text-lg mb-1">{v.word}</h3>
-                <p className="text-sm text-slate-500">{v.desc}</p>
+                <div className="absolute inset-0 bg-slc-navy/95 backdrop-blur-sm p-6 flex flex-col justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-3xl font-black text-slc-gold">{v.letter}</span>
+                    <span className="text-lg font-bold text-white">{v.word}</span>
+                  </div>
+                  <p className="text-white/80 text-sm leading-relaxed">{v.detail}</p>
+                </div>
               </div>
             ))}
           </div>
