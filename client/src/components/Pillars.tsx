@@ -55,7 +55,7 @@ export function Pillars() {
         </div>
 
         <div className="border-t border-slate-200 pt-12">
-          <h3 className="text-center text-2xl font-serif font-bold text-slc-navy mb-8">Our Core Values</h3>
+          <h3 className="text-center text-2xl font-serif font-bold text-slc-gold mb-8">Our Core Values</h3>
           <div className="grid grid-cols-5 gap-3 max-w-4xl mx-auto">
             {coreValues.map((v, i) => (
               <div key={i} className="relative rounded-xl overflow-hidden group cursor-pointer min-h-[160px] bg-slc-navy shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300" data-testid={`card-value-home-${i}`}>
