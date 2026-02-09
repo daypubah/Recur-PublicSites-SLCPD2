@@ -42,9 +42,9 @@ export default function Home() {
       <section className="relative min-h-[600px] md:min-h-[700px] flex items-center overflow-hidden">
         <div className="absolute inset-0">
             <img 
-                src="/assets/hero-vehicles.png" 
+                src="/assets/hero-community.png" 
                 className="w-full h-full object-cover" 
-                alt="SLCPD serving the community" 
+                alt="SLCPD officers engaging with community members" 
             />
             <div className="absolute inset-0 bg-gradient-to-r from-slc-navy/95 via-slc-navy/80 to-slc-navy/40"></div>
         </div>
