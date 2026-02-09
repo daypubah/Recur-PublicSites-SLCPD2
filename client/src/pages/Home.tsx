@@ -3,7 +3,7 @@ import { Pillars } from "@/components/Pillars";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Search, Bell, AlertTriangle, MessageSquare, Heart, ShieldAlert } from "lucide-react";
+import { ArrowRight, FileText, Bike, Users, BarChart3, ChevronRight, Search, Bell, AlertTriangle, MessageSquare, Heart } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
 import type { NewsArticle, Alert } from "@shared/schema";
@@ -102,42 +102,15 @@ export default function Home() {
             <img src="/assets/feedback-bg.png" className="w-full h-full object-cover" alt="" />
             <div className="absolute inset-0 bg-slc-navy/80"></div>
          </div>
-         <div className="container mx-auto px-4 relative z-10">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 p-8 md:p-12 max-w-5xl mx-auto">
-                <div className="flex flex-col md:flex-row gap-12">
-                    <div className="md:w-1/2">
-                        <div className="flex items-center gap-3 mb-6">
-                            <MessageSquare className="w-8 h-8 text-slc-gold" />
-                            <h2 className="text-3xl font-serif font-bold text-white">Send Us Your Feedback</h2>
-                        </div>
-                        <p className="text-white/80 leading-relaxed mb-6">
-                            Please let us know if you believe a department member provided exceptional service, made a mistake, or violated policy.
-                        </p>
-                        <p className="text-white/60 leading-relaxed text-sm">
-                            Should you request to be contacted, we will be in touch between 3-5 days. Community feedback is important to the Police Department and is appreciated.
-                        </p>
-                    </div>
-                    <div className="md:w-1/2 flex flex-col gap-4">
-                        <div className="p-6 bg-white rounded-xl border border-white/20 hover:shadow-lg transition-all cursor-pointer group" data-testid="link-compliment">
-                            <div className="flex items-center justify-between mb-2">
-                                <h3 className="font-bold text-green-800 text-lg">Compliment</h3>
-                                <Heart className="w-5 h-5 text-green-600 group-hover:scale-110 transition-transform" />
-                            </div>
-                            <p className="text-slate-600 text-sm mb-4">Share a positive experience you had with a department employee.</p>
-                            <span className="text-sm font-bold text-green-700 underline decoration-green-300 underline-offset-4">File Compliment &rarr;</span>
-                        </div>
-
-                        <div className="p-6 bg-white rounded-xl border border-white/20 hover:shadow-lg transition-all cursor-pointer group" data-testid="link-complaint">
-                            <div className="flex items-center justify-between mb-2">
-                                <h3 className="font-bold text-slate-900 text-lg">Complaint</h3>
-                                <ShieldAlert className="w-5 h-5 text-slate-600 group-hover:scale-110 transition-transform" />
-                            </div>
-                            <p className="text-slate-600 text-sm mb-4">Register a complaint if actions did not match expectations.</p>
-                            <span className="text-sm font-bold text-slate-700 underline decoration-slate-300 underline-offset-4">File Complaint &rarr;</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+         <div className="container mx-auto px-4 relative z-10 text-center max-w-3xl">
+            <MessageSquare className="w-10 h-10 text-slc-gold mx-auto mb-4" />
+            <h2 className="text-3xl font-serif font-bold text-white mb-4">Send Us Your Feedback</h2>
+            <p className="text-white/80 leading-relaxed mb-8">
+                Community feedback is important to the Police Department and is appreciated. Should you request to be contacted, we will be in touch within 3–5 days.
+            </p>
+            <a href="/community" className="inline-flex items-center gap-2 px-8 py-3 bg-slc-gold text-slc-navy rounded-lg font-bold hover:bg-amber-400 transition-colors" data-testid="link-feedback">
+                Share Your Feedback <ArrowRight className="w-4 h-4" />
+            </a>
          </div>
       </section>
 
