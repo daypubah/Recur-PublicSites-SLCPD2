@@ -34,11 +34,11 @@ export default function Home() {
              {/* Left Column: Search & Utility */}
              <div className="text-white space-y-8">
                 <div>
-                    <div className="inline-block px-3 py-1 mb-4 rounded-full bg-slc-blue/20 border border-slc-blue/40 text-blue-200 text-xs font-bold tracking-widest uppercase backdrop-blur-md">
+                    <div className="inline-block px-3 py-1 mb-4 rounded-full bg-white/20 border border-white/40 text-blue-100 text-xs font-bold tracking-widest uppercase backdrop-blur-md">
                         Our Community • Our People • Our Future
                     </div>
                     <h1 className="text-4xl md:text-5xl font-serif font-black mb-4 tracking-tight leading-tight">
-                        Protecting Utah's Capital City by Serving with <span className="text-slc-blue">Strength and Purpose.</span>
+                        Protecting Utah's Capital City by Serving with <span className="text-blue-300">Strength and Purpose.</span>
                     </h1>
                     <p className="text-white/80 text-lg max-w-xl leading-relaxed">
                         Working together to build a community where everyone is safe, supported, and accountable.
