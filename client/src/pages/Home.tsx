@@ -95,47 +95,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 bg-white border-b border-slate-200">
-        <div className="container mx-auto px-4">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slc-navy mb-4">Community Services</h2>
-                <p className="text-lg text-slate-600">Access essential resources, report incidents, and stay informed with our online tools.</p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-                {[
-                  { id: "report", icon: FileText, title: "Online Police Report", desc: "Submit a report online for free. Access the Special Needs Registry and register your bike at no cost.", cta: "File a Report" },
-                  { id: "records", icon: FileText, title: "Request Records", desc: "Request a copy of police records through our GRAMA records request page.", cta: "Request Records" },
-                  { id: "bike", icon: Bike, title: "Bike Registration", desc: "Register your bike, trailer, or stroller for free so we can identify and return your property.", cta: "Register Now" },
-                  { id: "data", icon: BarChart3, title: "Open Data", desc: "Search crime statistics, use-of-force trends, and calls-for-service data in our public portal.", cta: "Explore Data" },
-                  { id: "special-needs", icon: Heart, title: "Special Needs Registry", desc: "Register individuals who may wander due to autism or disability so officers can help safely.", cta: "Learn More" },
-                  { id: "careers", icon: Users, title: "Join Our Team", desc: "Explore careers for sworn and civilian roles including officers, analysts, and technicians.", cta: "View Careers" },
-                ].map((service) => (
-                  <div
-                    key={service.id}
-                    className="group border border-slate-200 rounded-xl p-6 hover:border-slc-blue/30 hover:shadow-md transition-all flex flex-col bg-white"
-                    data-testid={`card-service-${service.id}`}
-                  >
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-lg bg-slc-navy/5 flex items-center justify-center shrink-0">
-                        <service.icon className="w-5 h-5 text-slc-navy" />
-                      </div>
-                      <h3 className="font-bold text-slc-navy text-lg leading-snug">{service.title}</h3>
-                    </div>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-5 grow">{service.desc}</p>
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-slc-blue hover:text-slc-navy transition-colors group-hover:translate-x-0.5 duration-200"
-                      data-testid={`link-service-${service.id}`}
-                    >
-                      {service.cta} <ChevronRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                ))}
-            </div>
-        </div>
-      </section>
-
       <section className="py-20 bg-slate-50 border-b border-slate-200">
          <div className="container mx-auto px-4">
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12 max-w-5xl mx-auto">
