@@ -53,11 +53,13 @@ export default function Home() {
             <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-white/15 border border-white/30 text-blue-100 text-xs font-bold tracking-widest uppercase backdrop-blur-md">
                 Our People &bull; Our Community &bull; Our Future
             </div>
-            <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight leading-tight text-white max-w-4xl mx-auto" data-testid="text-hero-title">
-                Protecting Utah's Capital City by Serving with <span className="text-blue-300">Strength and Purpose.</span>
+            <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight text-white max-w-4xl mx-auto leading-[1.15]" data-testid="text-hero-title">
+                <span className="block">Protecting Utah's Capital City</span>
+                <span className="block">by Serving with</span>
+                <span className="block text-blue-300">Strength and Purpose.</span>
             </h1>
             <p className="text-white/85 text-xl max-w-2xl mx-auto leading-relaxed">
-                We're here for you. Working side by side with our neighbors to keep Salt Lake City safe, supported, and strong.
+                <span className="font-bold text-white">Working together</span> to build a community where everyone is <span className="font-bold text-white">safe</span>, <span className="font-bold text-white">supported</span>, and <span className="font-bold text-white">accountable</span>.
             </p>
         </div>
       </section>
