@@ -34,14 +34,6 @@ export function Navigation() {
 
   return (
     <div className="w-full">
-      {/* Official Gov Banner */}
-      <div className="bg-slate-100 border-b border-slate-200 text-xs py-2">
-        <div className="container mx-auto px-4 flex items-center gap-2 text-slate-600">
-          <img src="/favicon.png" className="w-4 h-4 opacity-50 grayscale" alt="" />
-          <span className="font-semibold">An official website of the Salt Lake City Government</span>
-        </div>
-      </div>
-
       <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
           {/* Logo Area */}
