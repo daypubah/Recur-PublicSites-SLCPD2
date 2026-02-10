@@ -69,3 +69,25 @@ export const insertStrategyNoteSchema = createInsertSchema(strategyNotes).omit({
 });
 export type InsertStrategyNote = z.infer<typeof insertStrategyNoteSchema>;
 export type StrategyNote = typeof strategyNotes.$inferSelect;
+
+export const surveyResponses = pgTable("survey_responses", {
+  id: serial("id").primaryKey(),
+  roleType: text("role_type").notNull(),
+  division: text("division").notNull(),
+  yearsOfService: text("years_of_service").notNull(),
+  moraleRating: text("morale_rating").notNull(),
+  retention: text("retention").notNull(),
+  improvement: text("improvement").notNull(),
+  trainingNeeds: text("training_needs").array().notNull(),
+  specialtySquadRating: text("specialty_squad_rating").notNull(),
+  investmentsInPeople: text("investments_in_people").array().notNull(),
+  topPriorities: text("top_priorities").array().notNull(),
+  submittedAt: timestamp("submitted_at").defaultNow().notNull(),
+});
+
+export const insertSurveyResponseSchema = createInsertSchema(surveyResponses).omit({
+  id: true,
+  submittedAt: true,
+});
+export type InsertSurveyResponse = z.infer<typeof insertSurveyResponseSchema>;
+export type SurveyResponse = typeof surveyResponses.$inferSelect;

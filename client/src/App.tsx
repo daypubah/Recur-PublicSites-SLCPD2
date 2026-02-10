@@ -14,6 +14,7 @@ import Contact from "@/pages/Contact";
 import Careers from "@/pages/Careers";
 import Newsroom from "@/pages/Newsroom";
 import InternalAffairs from "@/pages/InternalAffairs";
+import SurveyInternal from "@/pages/SurveyInternal";
 
 function Router() {
   return (
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/careers" component={Careers} />
       <Route path="/news" component={Newsroom} />
       <Route path="/internal-affairs" component={InternalAffairs} />
+      <Route path="/surveyInternal" component={SurveyInternal} />
       <Route component={NotFound} />
     </Switch>
   );

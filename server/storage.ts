@@ -3,6 +3,7 @@ import {
   type Alert, type InsertAlert, alerts,
   type ContactSubmission, type InsertContact, contactSubmissions,
   type StrategyNote, type InsertStrategyNote, strategyNotes,
+  type SurveyResponse, type InsertSurveyResponse, surveyResponses,
 } from "@shared/schema";
 import { db } from "./db";
 import { desc, eq } from "drizzle-orm";
@@ -20,6 +21,9 @@ export interface IStorage {
 
   getStrategyNotes(sectionId?: string): Promise<StrategyNote[]>;
   createStrategyNote(note: InsertStrategyNote): Promise<StrategyNote>;
+
+  createSurveyResponse(response: InsertSurveyResponse): Promise<SurveyResponse>;
+  getSurveyResponses(): Promise<SurveyResponse[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -65,6 +69,15 @@ export class DatabaseStorage implements IStorage {
   async createStrategyNote(note: InsertStrategyNote): Promise<StrategyNote> {
     const [created] = await db.insert(strategyNotes).values(note).returning();
     return created;
+  }
+
+  async createSurveyResponse(response: InsertSurveyResponse): Promise<SurveyResponse> {
+    const [created] = await db.insert(surveyResponses).values(response).returning();
+    return created;
+  }
+
+  async getSurveyResponses(): Promise<SurveyResponse[]> {
+    return db.select().from(surveyResponses).orderBy(desc(surveyResponses.submittedAt));
   }
 }
 
