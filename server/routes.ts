@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insertStrategyNoteSchema, insertSurveyResponseSchema } from "@shared/schema";
+import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insertStrategyNoteSchema, insertSurveyResponseSchema, insertExternalSurveySchema } from "@shared/schema";
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -106,6 +106,25 @@ export async function registerRoutes(
 
   app.get("/api/survey", async (_req, res) => {
     const responses = await storage.getSurveyResponses();
+    res.json(responses);
+  });
+
+  // External Survey Responses
+  app.post("/api/survey-external", async (req, res) => {
+    try {
+      const data = insertExternalSurveySchema.parse(req.body);
+      const response = await storage.createExternalSurveyResponse(data);
+      res.status(201).json(response);
+    } catch (e) {
+      if (e instanceof ZodError) {
+        return res.status(400).json({ message: fromZodError(e).message });
+      }
+      throw e;
+    }
+  });
+
+  app.get("/api/survey-external", async (_req, res) => {
+    const responses = await storage.getExternalSurveyResponses();
     res.json(responses);
   });
 

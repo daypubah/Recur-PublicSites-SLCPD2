@@ -19,6 +19,7 @@ import Careers from "@/pages/Careers";
 import Newsroom from "@/pages/Newsroom";
 import InternalAffairs from "@/pages/InternalAffairs";
 import SurveyInternal from "@/pages/SurveyInternal";
+import SurveyExternal from "@/pages/SurveyExternal";
 
 const SITE_PASSWORD = "SLCPD2026";
 
@@ -94,6 +95,7 @@ function Router() {
       <Route path="/news" component={Newsroom} />
       <Route path="/internal-affairs" component={InternalAffairs} />
       <Route path="/surveyInternal" component={SurveyInternal} />
+      <Route path="/surveyExternal" component={SurveyExternal} />
       <Route component={NotFound} />
     </Switch>
   );

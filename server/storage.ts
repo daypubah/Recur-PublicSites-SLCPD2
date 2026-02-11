@@ -4,6 +4,7 @@ import {
   type ContactSubmission, type InsertContact, contactSubmissions,
   type StrategyNote, type InsertStrategyNote, strategyNotes,
   type SurveyResponse, type InsertSurveyResponse, surveyResponses,
+  type ExternalSurveyResponse, type InsertExternalSurvey, externalSurveyResponses,
 } from "@shared/schema";
 import { db } from "./db";
 import { desc, eq } from "drizzle-orm";
@@ -24,6 +25,9 @@ export interface IStorage {
 
   createSurveyResponse(response: InsertSurveyResponse): Promise<SurveyResponse>;
   getSurveyResponses(): Promise<SurveyResponse[]>;
+
+  createExternalSurveyResponse(response: InsertExternalSurvey): Promise<ExternalSurveyResponse>;
+  getExternalSurveyResponses(): Promise<ExternalSurveyResponse[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -78,6 +82,15 @@ export class DatabaseStorage implements IStorage {
 
   async getSurveyResponses(): Promise<SurveyResponse[]> {
     return db.select().from(surveyResponses).orderBy(desc(surveyResponses.submittedAt));
+  }
+
+  async createExternalSurveyResponse(response: InsertExternalSurvey): Promise<ExternalSurveyResponse> {
+    const [created] = await db.insert(externalSurveyResponses).values(response).returning();
+    return created;
+  }
+
+  async getExternalSurveyResponses(): Promise<ExternalSurveyResponse[]> {
+    return db.select().from(externalSurveyResponses).orderBy(desc(externalSurveyResponses.submittedAt));
   }
 }
 

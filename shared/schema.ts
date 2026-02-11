@@ -91,3 +91,25 @@ export const insertSurveyResponseSchema = createInsertSchema(surveyResponses).om
 });
 export type InsertSurveyResponse = z.infer<typeof insertSurveyResponseSchema>;
 export type SurveyResponse = typeof surveyResponses.$inferSelect;
+
+export const externalSurveyResponses = pgTable("external_survey_responses", {
+  id: serial("id").primaryKey(),
+  neighborhood: text("neighborhood").notNull(),
+  safetyRating: text("safety_rating").notNull(),
+  safetyImproved: text("safety_improved").notNull(),
+  responsivenessRating: text("responsiveness_rating").notNull(),
+  staffingAdequacy: text("staffing_adequacy").notNull(),
+  effectivenessAreas: text("effectiveness_areas").array().notNull(),
+  topCrimeProblems: text("top_crime_problems").array().notNull(),
+  topPriorities: text("top_priorities").array().notNull(),
+  betterPrepared: text("better_prepared").notNull(),
+  additionalFeedback: text("additional_feedback"),
+  submittedAt: timestamp("submitted_at").defaultNow().notNull(),
+});
+
+export const insertExternalSurveySchema = createInsertSchema(externalSurveyResponses).omit({
+  id: true,
+  submittedAt: true,
+});
+export type InsertExternalSurvey = z.infer<typeof insertExternalSurveySchema>;
+export type ExternalSurveyResponse = typeof externalSurveyResponses.$inferSelect;
