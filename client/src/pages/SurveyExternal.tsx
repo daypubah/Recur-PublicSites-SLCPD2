@@ -359,7 +359,7 @@ function SurveyForm() {
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-10 max-w-3xl">
+      <div className="container mx-auto px-4 py-10 max-w-5xl">
         <div className="flex items-center gap-1 mb-8">
           {steps.map((s, i) => (
             <div key={i} className="flex-1 flex flex-col items-center">
