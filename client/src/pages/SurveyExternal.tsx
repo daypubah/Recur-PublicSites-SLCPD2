@@ -594,11 +594,5 @@ function SurveyForm() {
 }
 
 export default function SurveyExternal() {
-  const [unlocked, setUnlocked] = useState(false);
-
-  if (!unlocked) {
-    return <PasswordGate onUnlock={() => setUnlocked(true)} />;
-  }
-
   return <SurveyForm />;
 }

@@ -107,11 +107,13 @@ function App() {
     return sessionStorage.getItem("slcpd_access") === "granted";
   });
 
+  const isPublicRoute = window.location.pathname === "/surveyExternal";
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        {unlocked ? <Router /> : <SitePasswordGate onUnlock={() => setUnlocked(true)} />}
+        {unlocked || isPublicRoute ? <Router /> : <SitePasswordGate onUnlock={() => setUnlocked(true)} />}
       </TooltipProvider>
     </QueryClientProvider>
   );
