@@ -107,7 +107,7 @@ function App() {
     return sessionStorage.getItem("slcpd_access") === "granted";
   });
 
-  const isPublicRoute = window.location.pathname === "/surveyExternal";
+  const isPublicRoute = window.location.pathname === "/surveyExternal" || window.location.pathname === "/surveyInternal";
 
   return (
     <QueryClientProvider client={queryClient}>
