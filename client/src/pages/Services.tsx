@@ -1,14 +1,14 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { FileText, Bike, ClipboardList, HeartHandshake, HelpCircle, ExternalLink, AlertTriangle, Shield, Fingerprint, Car, Volume2, MapPin, Package, Siren, FileSearch } from "lucide-react";
+import { FileText, Bike, ClipboardList, HeartHandshake, HelpCircle, ExternalLink, AlertTriangle, Shield, Car, Siren, FileSearch, ArrowRight } from "lucide-react";
 
 const quickActions = [
-  { title: "File a Police Report", desc: "Submit a report online for free. Get an official case number upon approval.", href: "https://slcpd.mycasenumber.us/", icon: FileText, color: "bg-blue-50 border-blue-200 hover:border-slc-blue" },
-  { title: "Traffic Crash Report", desc: "File a hit-and-run or traffic crash report online (no injuries).", href: "https://secure.coplogic.com/dors/startreport/106911800/134020016/en", icon: Car, color: "bg-amber-50 border-amber-200 hover:border-slc-gold" },
-  { title: "GRAMA Records Request", desc: "Request a copy of police records. $15 per report up to 50 pages.", href: "https://saltlakecityut.justfoia.com/publicportal/home/newrequest", icon: FileSearch, color: "bg-green-50 border-green-200 hover:border-green-500" },
-  { title: "Bike Registration", desc: "Register your bike for free so we can identify and return it if stolen.", href: "https://secure.coplogic.com/dors/startreport/106911800/300000878/en", icon: Bike, color: "bg-purple-50 border-purple-200 hover:border-purple-500" },
-  { title: "Special Needs Registry", desc: "Register someone who may wander due to autism or another disability.", href: "https://www.myslc.gov/s/lwcos?c__target=c:cRM_LWCRequestFormEnglish&c__layout=lightning&c__ContextId=a0F5G00000JZ0x6UAD", icon: HeartHandshake, color: "bg-red-50 border-red-200 hover:border-red-500" },
-  { title: "SLC Alert Notifications", desc: "Sign up for emergency notifications from Salt Lake City.", href: "https://www.slc.gov/em/be-ready/slc-alert/", icon: Siren, color: "bg-orange-50 border-orange-200 hover:border-orange-500" },
+  { title: "File a Police Report", desc: "Submit a report online for free. Get an official case number upon approval.", href: "https://slcpd.mycasenumber.us/", icon: FileText },
+  { title: "Traffic Crash Report", desc: "File a hit-and-run or traffic crash report online (no injuries).", href: "https://secure.coplogic.com/dors/startreport/106911800/134020016/en", icon: Car },
+  { title: "GRAMA Records Request", desc: "Request a copy of police records. $15 per report up to 50 pages.", href: "https://saltlakecityut.justfoia.com/publicportal/home/newrequest", icon: FileSearch },
+  { title: "Bike Registration", desc: "Register your bike for free so we can identify and return it if stolen.", href: "https://secure.coplogic.com/dors/startreport/106911800/300000878/en", icon: Bike },
+  { title: "Special Needs Registry", desc: "Register someone who may wander due to autism or another disability.", href: "https://www.myslc.gov/s/lwcos?c__target=c:cRM_LWCRequestFormEnglish&c__layout=lightning&c__ContextId=a0F5G00000JZ0x6UAD", icon: HeartHandshake },
+  { title: "SLC Alert Notifications", desc: "Sign up for emergency notifications from Salt Lake City.", href: "https://www.slc.gov/em/be-ready/slc-alert/", icon: Siren },
 ];
 
 const onlineReportTypes = [
@@ -41,27 +41,40 @@ export default function Services() {
     <div className="min-h-screen flex flex-col font-sans bg-white">
       <Navigation />
 
-      <section className="bg-slc-navy text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-serif font-black mb-4" data-testid="text-services-title">Services & Resources</h1>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto">Access online reporting, records requests, bike registration, and other police department services.</p>
+      <section className="relative min-h-[400px] md:min-h-[450px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-slc-navy via-[#1a2557] to-[#0d1233]"></div>
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }}></div>
+
+        <div className="container mx-auto px-4 py-20 relative z-10 text-center">
+          <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-slc-gold/20 border border-slc-gold/50 text-slc-gold text-xs font-bold tracking-widest uppercase backdrop-blur-md">
+            Public Services & Resources
+          </div>
+          <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight text-white max-w-4xl mx-auto leading-[1.15]" data-testid="text-services-title">
+            Services & Resources
+          </h1>
+          <p className="text-white/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+            Access <span className="font-bold text-white">online reporting</span>, records requests, bike registration, and other police department services.
+          </p>
         </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
       </section>
 
       <div className="container mx-auto px-4 py-16 max-w-6xl space-y-20">
 
         <section>
-          <h2 className="text-2xl font-serif font-bold text-slc-navy mb-8 text-center">Quick Actions</h2>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2 text-center">Quick Actions</h2>
+          <p className="text-slate-500 text-center mb-8 text-sm">File reports, request records, and access key services</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {quickActions.map((a, i) => (
-              <a key={i} href={a.href} target="_blank" rel="noopener noreferrer" className={`rounded-xl p-6 border transition-all ${a.color} group`} data-testid={`link-action-${i}`}>
+              <a key={i} href={a.href} target="_blank" rel="noopener noreferrer" className="rounded-xl p-6 border border-slate-200 bg-white hover:border-slc-blue hover:shadow-lg transition-all group" data-testid={`link-action-${i}`}>
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-white/80 flex items-center justify-center shrink-0">
-                    <a.icon className="w-5 h-5 text-slc-navy" />
+                  <div className="w-11 h-11 rounded-lg bg-slc-navy/5 flex items-center justify-center shrink-0 group-hover:bg-slc-blue/10 transition-colors">
+                    <a.icon className="w-5 h-5 text-slc-navy group-hover:text-slc-blue transition-colors" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slc-navy flex items-center gap-1">{a.title} <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-slc-blue" /></h3>
-                    <p className="text-sm text-slate-600 mt-1">{a.desc}</p>
+                    <h3 className="font-bold text-slc-navy flex items-center gap-1.5 group-hover:text-slc-blue transition-colors">{a.title} <ExternalLink className="w-3 h-3 text-slate-300 group-hover:text-slc-blue" /></h3>
+                    <p className="text-sm text-slate-500 mt-1 leading-relaxed">{a.desc}</p>
                   </div>
                 </div>
               </a>
@@ -69,16 +82,21 @@ export default function Services() {
           </div>
         </section>
 
-        <section className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
-          <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">Online Police Reporting</h2>
-          <p className="text-slate-600 mb-6">Not all incidents may be reported online. Please call 911 if there is immediate danger, a crime is in progress, or the suspect is on scene.</p>
+        <section className="bg-slate-50 rounded-2xl p-8 md:p-10 border border-slate-200">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 rounded-lg bg-slc-navy flex items-center justify-center">
+              <Shield className="w-5 h-5 text-white" />
+            </div>
+            <h2 className="text-2xl font-serif font-bold text-slc-navy">Online Police Reporting</h2>
+          </div>
+          <p className="text-slate-500 mb-8 ml-[52px]">Not all incidents may be reported online. Call <strong className="text-slc-navy">911</strong> if there is immediate danger, a crime is in progress, or the suspect is on scene.</p>
 
           <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <h3 className="font-bold text-slc-navy mb-3 flex items-center gap-2"><ClipboardList className="w-4 h-4 text-slc-blue" /> You Can File Online</h3>
-              <ul className="space-y-1.5">
+              <h3 className="font-bold text-slc-navy mb-4 flex items-center gap-2 text-sm uppercase tracking-wide"><ClipboardList className="w-4 h-4 text-slc-blue" /> You Can File Online</h3>
+              <ul className="space-y-2">
                 {onlineReportTypes.map((t, i) => (
-                  <li key={i} className="text-sm text-slate-600 flex items-start gap-2">
+                  <li key={i} className="text-sm text-slate-600 flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-slc-blue mt-1.5 shrink-0" />
                     {t}
                   </li>
@@ -86,26 +104,28 @@ export default function Services() {
               </ul>
             </div>
             <div>
-              <h3 className="font-bold text-red-800 mb-3 flex items-center gap-2"><AlertTriangle className="w-4 h-4 text-red-600" /> Not Accepted Online</h3>
-              <ul className="space-y-1.5">
+              <h3 className="font-bold text-red-700 mb-4 flex items-center gap-2 text-sm uppercase tracking-wide"><AlertTriangle className="w-4 h-4 text-red-500" /> Not Accepted Online</h3>
+              <ul className="space-y-2">
                 {notAccepted.map((t, i) => (
-                  <li key={i} className="text-sm text-red-700 flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0" />
+                  <li key={i} className="text-sm text-red-600/80 flex items-start gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" />
                     {t}
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-slate-500 mt-4">If your report is not eligible for online filing, please call dispatch at <strong>(801) 799-3000</strong>.</p>
+              <div className="mt-6 p-4 bg-white rounded-xl border border-slate-200">
+                <p className="text-sm text-slate-600">If your report is not eligible for online filing, call dispatch at <strong className="text-slc-navy">(801) 799-3000</strong>.</p>
+              </div>
             </div>
           </div>
 
-          <div className="mt-6 bg-white rounded-xl p-5 border border-slate-100">
-            <h3 className="font-bold text-slc-navy mb-3">Process After Filing</h3>
+          <div className="mt-8 bg-white rounded-xl p-6 border border-slate-200">
+            <h3 className="font-bold text-slc-navy mb-4 text-sm uppercase tracking-wide">Process After Filing</h3>
             <div className="grid sm:grid-cols-4 gap-4">
               {["Reviewed by SLCPD", "Temporary case number issued", "Detective may contact you", "Official case number on approval"].map((s, i) => (
                 <div key={i} className="text-center">
-                  <div className="w-8 h-8 rounded-full bg-slc-navy text-white text-sm font-bold flex items-center justify-center mx-auto mb-2">{i + 1}</div>
-                  <p className="text-xs text-slate-600">{s}</p>
+                  <div className="w-9 h-9 rounded-full bg-slc-navy text-white text-sm font-bold flex items-center justify-center mx-auto mb-2">{i + 1}</div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{s}</p>
                 </div>
               ))}
             </div>
@@ -113,41 +133,47 @@ export default function Services() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">GRAMA Records Request</h2>
-          <p className="text-slate-600 mb-6">The Government Records Access and Management Act (GRAMA) gives the public the right to access government records.</p>
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 rounded-lg bg-slc-gold/20 flex items-center justify-center">
+              <FileSearch className="w-5 h-5 text-slc-gold" />
+            </div>
+            <h2 className="text-2xl font-serif font-bold text-slc-navy">GRAMA Records Request</h2>
+          </div>
+          <p className="text-slate-500 mb-6 ml-[52px]">The Government Records Access and Management Act (GRAMA) gives the public the right to access government records.</p>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
+            <div className="bg-white rounded-xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
               <h3 className="font-bold text-slc-navy mb-3">Submit Online</h3>
-              <p className="text-sm text-slate-600 mb-4">Use the online GRAMA portal to submit your request.</p>
-              <a href="https://saltlakecityut.justfoia.com/publicportal/home/newrequest" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 bg-slc-blue text-white rounded-lg text-sm font-medium hover:bg-slc-navy transition-colors" data-testid="link-grama-online">
-                Submit GRAMA Request <ExternalLink className="w-3 h-3" />
+              <p className="text-sm text-slate-500 mb-4 leading-relaxed">Use the online GRAMA portal to submit your request electronically.</p>
+              <a href="https://saltlakecityut.justfoia.com/publicportal/home/newrequest" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 bg-slc-navy text-white rounded-lg text-sm font-bold hover:bg-slc-blue transition-colors" data-testid="link-grama-online">
+                Submit GRAMA Request <ArrowRight className="w-4 h-4" />
               </a>
             </div>
-            <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
+            <div className="bg-white rounded-xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
               <h3 className="font-bold text-slc-navy mb-3">Submit In Person</h3>
-              <p className="text-sm text-slate-600 mb-2">Bring completed form, photo ID, and payment to:</p>
-              <p className="text-sm text-slate-700 font-medium">Public Safety Building — Service Desk</p>
+              <p className="text-sm text-slate-500 mb-2 leading-relaxed">Bring completed form, photo ID, and payment to:</p>
+              <p className="text-sm text-slc-navy font-bold">Public Safety Building — Service Desk</p>
               <p className="text-sm text-slate-600">475 South 300 East, SLC, UT 84111</p>
               <p className="text-sm text-slate-600">Monday–Friday, 12 p.m. – 4 p.m.</p>
             </div>
           </div>
-          <div className="mt-4 bg-amber-50 rounded-xl p-4 border border-amber-200">
-            <p className="text-sm text-amber-800"><strong>Fees:</strong> $15 per report (up to 50 pages), $.25/page after. Body cam video: $33. Redaction: $46/hr. Staff time: $20/hr (first 15 min free). Response time: 10 business days.</p>
+          <div className="mt-4 bg-slc-gold/10 rounded-xl p-5 border border-slc-gold/30">
+            <p className="text-sm text-slate-700"><strong className="text-slc-navy">Fees:</strong> $15 per report (up to 50 pages), $.25/page after. Body cam video: $33. Redaction: $46/hr. Staff time: $20/hr (first 15 min free). Response time: 10 business days.</p>
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-serif font-bold text-slc-navy mb-8 text-center flex items-center justify-center gap-2">
+          <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2 text-center flex items-center justify-center gap-2">
             <HelpCircle className="w-6 h-6 text-slc-blue" /> Frequently Asked Questions
           </h2>
+          <p className="text-slate-500 text-center mb-8 text-sm">Common questions about SLCPD services</p>
           <div className="space-y-3 max-w-4xl mx-auto">
             {faqSections.map((faq, i) => (
-              <details key={i} className="bg-slate-50 rounded-xl border border-slate-200 group" data-testid={`faq-${i}`}>
-                <summary className="px-6 py-4 cursor-pointer font-medium text-slc-navy hover:text-slc-blue transition-colors list-none flex items-center justify-between">
+              <details key={i} className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-colors group" data-testid={`faq-${i}`}>
+                <summary className="px-6 py-4 cursor-pointer font-semibold text-slc-navy hover:text-slc-blue transition-colors list-none flex items-center justify-between">
                   {faq.q}
-                  <span className="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+                  <span className="text-slate-400 group-open:rotate-180 transition-transform text-lg">&#9662;</span>
                 </summary>
-                <div className="px-6 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
                   {faq.a}
                 </div>
               </details>
