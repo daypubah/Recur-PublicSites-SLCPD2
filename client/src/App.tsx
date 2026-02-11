@@ -6,7 +6,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Lock, Eye, EyeOff, Shield } from "lucide-react";
+import { Lock, Eye, EyeOff } from "lucide-react";
+import slcpdLogo from "@assets/image_1770789953841.png";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Strategy from "@/pages/Strategy";
@@ -42,8 +43,8 @@ function SitePasswordGate({ onUnlock }: { onUnlock: () => void }) {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 font-sans" style={{ background: "linear-gradient(135deg, #131B4D 0%, #1a2463 40%, #2282C9 100%)" }}>
       <div className="max-w-md w-full text-center">
-        <div className="flex items-center justify-center gap-3 mb-6">
-          <Shield className="w-12 h-12 text-white" />
+        <div className="flex items-center justify-center mb-6">
+          <img src={slcpdLogo} alt="SLCPD Logo" className="w-32 h-32 object-contain" />
         </div>
         <h1 className="text-3xl font-serif font-bold text-white mb-2" data-testid="text-site-locked">
           Salt Lake City Police Department
