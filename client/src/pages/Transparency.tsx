@@ -1,15 +1,15 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { BarChart3, Phone as PhoneCall, Clock, Database, ExternalLink, Shield, FileText, Scale } from "lucide-react";
+import { BarChart3, Phone as PhoneCall, Clock, Database, ExternalLink, Shield, FileText, Scale, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import type { NewsArticle } from "@shared/schema";
 import { format } from "date-fns";
 
 const openDataLinks = [
-  { title: "Crime Statistics", desc: "Search crime statistics data for the Salt Lake City area.", href: "https://police.slc.gov/open-data/crimestatistics/", icon: BarChart3 },
-  { title: "Calls for Service", desc: "View calls for service data through the Power BI dashboard.", href: "https://app.powerbigov.us/view?r=eyJrIjoiZTkwZDQ3NTktMWNlOS00OWUwLWE0NDUtMmZmMWNlZTYyYjRmIiwidCI6IjlmYTJjOTUyLWRkNTAtNGIwNi1iYTZhLTRiOWJkN2FkZGEwMyJ9", icon: PhoneCall },
-  { title: "Response Times", desc: "Review response time data for police services.", href: "https://police.slc.gov/open-data/response-times/", icon: Clock },
+  { title: "Crime Statistics", desc: "Search crime statistics data for the Salt Lake City area.", href: "/crime-statistics", icon: BarChart3, internal: true },
+  { title: "Calls for Service", desc: "View calls for service data and police calls from the last 48 hours.", href: "/crime-statistics", icon: PhoneCall, internal: true },
+  { title: "Response Times", desc: "Review response time data for police services.", href: "/crime-statistics", icon: Clock, internal: true },
 ];
 
 export default function Transparency() {
@@ -51,13 +51,13 @@ export default function Transparency() {
 
           <div className="grid md:grid-cols-3 gap-4 mb-6">
             {openDataLinks.map((l, i) => (
-              <a key={i} href={l.href} target="_blank" rel="noopener noreferrer" className="bg-slate-50 rounded-xl p-6 border border-slate-200 hover:border-slc-blue hover:shadow-md transition-all group" data-testid={`link-opendata-${i}`}>
+              <Link key={i} href={l.href} className="bg-slate-50 rounded-xl p-6 border border-slate-200 hover:border-slc-blue hover:shadow-md transition-all group" data-testid={`link-opendata-${i}`}>
                 <div className="w-10 h-10 rounded-lg bg-slc-navy flex items-center justify-center mb-3">
                   <l.icon className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="font-bold text-slc-navy flex items-center gap-1">{l.title} <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-slc-blue" /></h3>
+                <h3 className="font-bold text-slc-navy flex items-center gap-1">{l.title} <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-slc-blue" /></h3>
                 <p className="text-sm text-slate-600 mt-1">{l.desc}</p>
-              </a>
+              </Link>
             ))}
           </div>
 

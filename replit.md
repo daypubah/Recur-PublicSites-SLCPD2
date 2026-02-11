@@ -30,6 +30,7 @@ The frontend source lives in `client/src/`. The entry point is `client/src/main.
 | `/services` | Services | Online reporting, GRAMA, bike registration, special needs registry, FAQ |
 | `/community` | Community | Engagement programs, Community Connection Center, compliment/complaint forms |
 | `/transparency` | Transparency | Open data links, internal affairs summary, news highlights |
+| `/crime-statistics` | CrimeStatistics | Embedded PowerBI crime dashboard + calls for service, disclaimers |
 | `/contact` | Contact | All phone/email contacts, locations, request types, contact form |
 | `/careers` | Careers | Sworn/civilian careers, job descriptions, career center |
 | `/news` | Newsroom | News articles from API, media contact info |

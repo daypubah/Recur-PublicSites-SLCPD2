@@ -22,6 +22,7 @@ import InternalAffairs from "@/pages/InternalAffairs";
 import SurveyInternal from "@/pages/SurveyInternal";
 import SurveyExternal from "@/pages/SurveyExternal";
 import SurveyFlyer from "@/pages/SurveyFlyer";
+import CrimeStatistics from "@/pages/CrimeStatistics";
 
 const SITE_PASSWORD = "SLCPD2026";
 const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal", "/strategy", "/survey-flyer"];
@@ -97,6 +98,7 @@ function ProtectedRouter() {
       <Route path="/careers" component={Careers} />
       <Route path="/news" component={Newsroom} />
       <Route path="/internal-affairs" component={InternalAffairs} />
+      <Route path="/crime-statistics" component={CrimeStatistics} />
       <Route path="/surveyInternal" component={SurveyInternal} />
       <Route path="/surveyExternal" component={SurveyExternal} />
       <Route path="/survey-flyer" component={SurveyFlyer} />
