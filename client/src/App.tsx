@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -23,6 +23,7 @@ import SurveyInternal from "@/pages/SurveyInternal";
 import SurveyExternal from "@/pages/SurveyExternal";
 
 const SITE_PASSWORD = "SLCPD2026";
+const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal"];
 
 function SitePasswordGate({ onUnlock }: { onUnlock: () => void }) {
   const [password, setPassword] = useState("");
@@ -82,7 +83,7 @@ function SitePasswordGate({ onUnlock }: { onUnlock: () => void }) {
   );
 }
 
-function Router() {
+function ProtectedRouter() {
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -102,18 +103,36 @@ function Router() {
   );
 }
 
-function App() {
+function AppContent() {
   const [unlocked, setUnlocked] = useState(() => {
     return sessionStorage.getItem("slcpd_access") === "granted";
   });
+  const [location] = useLocation();
 
-  const isPublicRoute = window.location.pathname === "/surveyExternal" || window.location.pathname === "/surveyInternal";
+  const isPublicRoute = PUBLIC_ROUTES.includes(location);
 
+  if (isPublicRoute) {
+    return (
+      <Switch>
+        <Route path="/surveyInternal" component={SurveyInternal} />
+        <Route path="/surveyExternal" component={SurveyExternal} />
+      </Switch>
+    );
+  }
+
+  if (!unlocked) {
+    return <SitePasswordGate onUnlock={() => setUnlocked(true)} />;
+  }
+
+  return <ProtectedRouter />;
+}
+
+function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        {unlocked || isPublicRoute ? <Router /> : <SitePasswordGate onUnlock={() => setUnlocked(true)} />}
+        <AppContent />
       </TooltipProvider>
     </QueryClientProvider>
   );
