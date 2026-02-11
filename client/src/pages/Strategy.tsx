@@ -1003,11 +1003,5 @@ function StrategyContent() {
 }
 
 export default function Strategy() {
-  const [unlocked, setUnlocked] = useState(false);
-
-  if (!unlocked) {
-    return <PasswordGate onUnlock={() => setUnlocked(true)} />;
-  }
-
   return <StrategyContent />;
 }
