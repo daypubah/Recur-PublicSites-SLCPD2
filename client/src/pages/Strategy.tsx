@@ -189,6 +189,7 @@ function StrategyContent() {
     { id: "community", label: "Year 1: Our Community" },
     { id: "future", label: "Year 1: Our Future" },
     { id: "pou", label: "Public Order Unit" },
+    { id: "juvenile-dv", label: "Juvenile Intervention & Domestic Violence" },
     { id: "comparison", label: "How We Compare" },
     { id: "gaps", label: "Strategic Gaps & Major Events" },
     { id: "roadmap", label: "Multi-Phase Roadmap" },
@@ -327,13 +328,38 @@ function StrategyContent() {
     addBullet("Coordinating with intelligence, event planning, and partners");
     addBullet("Conducting after-action reviews and continuous improvement");
 
-    addHeading("10. How SLCPD Compares", 14);
+    addHeading("10. Juvenile Intervention & Domestic Violence Prevention", 14);
+    addBody("Juvenile crime and domestic violence are deeply interconnected issues that demand a strategic, prevention-first approach. Youth exposed to domestic violence are significantly more likely to engage in delinquent behavior, join gangs, use drugs, and ultimately enter the criminal justice system.");
+    addBody("The Juvenile-to-Prison Pipeline:");
+    addBullet("Exposure to domestic violence and family instability leads to disengagement from school, gang association, substance use, and escalating criminal behavior");
+    addBullet("Without intervention, at-risk youth follow a predictable trajectory toward incarceration");
+    y += 4;
+    addBody("Strategic Focus Areas:");
+    addBullet("Gang Prevention & Intervention — Multi-pronged anti-gang strategy combining enforcement with prevention, gang intervention specialists, and exit pathways");
+    addBullet("Youth Employment & Economic Opportunity — Job training, internships, and employment programs for at-risk youth ages 14–21 with local businesses and nonprofits");
+    addBullet("Domestic Violence Response & Prevention — Strengthen DV response with focus on children in the home; expand partnerships with victim advocacy, shelters, and child protective services");
+    addBullet("Substance Abuse & Drug Prevention — Prevention education, diversion programs, and referral pathways to treatment; target drug networks that exploit minors");
+    addBullet("School Resource & Engagement Programs — Redefine SRO role to emphasize mentorship and early intervention; partner with SLCSD on truancy and restorative justice");
+    addBullet("Mental Health & Trauma-Informed Response — Train officers in trauma-informed policing for juvenile contacts; expand co-responder models for juvenile crisis intervention");
+    addBullet("Diversion & Restorative Justice Programs — Formal diversion for first-time juvenile offenders; restorative justice circles; measure success by recidivism, not arrests");
+    addBullet("Community & Faith-Based Partnerships — Leverage faith-based and nonprofit community for wraparound services; establish formal referral networks");
+    y += 4;
+    addBody("Recommended High-Priority Actions:");
+    addBullet("Create a Juvenile Intervention Unit — Dedicated team of officers, social workers, and community liaisons for juvenile crime prevention and at-risk youth outreach");
+    addBullet("Implement a DV-to-Juvenile Welfare Protocol — Every DV response includes standardized assessment of children with automatic referral to youth services");
+    addBullet("Launch a Youth Diversion Program — Pre-arrest and post-arrest diversion pathways prioritizing rehabilitation over incarceration");
+    addBullet("Expand Youth Employment Partnerships — MOUs with local businesses and city departments for paid employment and apprenticeship opportunities");
+    addBullet("Establish Anti-Gang Mentorship Program — Recruit and train mentors including former gang members and officers for structured mentorship");
+    y += 4;
+    addBody("Key Metrics: Juvenile recidivism rates, diversion program completion, DV repeat call reduction, youth employment placement, school re-engagement rates, gang exit program participation.");
+
+    addHeading("11. How SLCPD Compares", 14);
     addBody("Comparison with Denver PD, Boise PD, Austin PD, Phoenix PD, and Utah DOC strategic plans shows SLCPD's unique strengths in adaptive strategy, Capital City focus, and major event preparedness.");
     addBullet("Denver PD: Strong on violence reduction (PNI model) and community trust patrols; gaps in wellness and measurable targets");
     addBullet("Boise PD: Strong on facilities planning, behavioral health, and de-escalation (ICAT); gaps in transparency");
     addBullet("SLCPD stands alone in adaptive strategy model, major event preparedness, and multi-phase implementation");
 
-    addHeading("11. Strategic Gaps & Major Events", 14);
+    addHeading("12. Strategic Gaps & Major Events", 14);
     addBody("Salt Lake Temple Open House:");
     addBullet("Millions of visitors expected; traffic management, crowd control, extended overtime");
     addBullet("Coordination with Church security, UTA, UHP; protest management");
@@ -348,7 +374,7 @@ function StrategyContent() {
     addBullet("Place-based violence reduction (Denver PNI model)");
     addBullet("Budget & resource forecasting for major events");
 
-    addHeading("12. Multi-Phase Roadmap", 14);
+    addHeading("13. Multi-Phase Roadmap", 14);
     addBullet("Phase 1: Strategy framework and initial priorities (Current)");
     addBullet("Phase 2: Metrics, dashboards, and governance refinement");
     addBullet("Phase 3: Capability maturity and operational integration");
@@ -686,9 +712,183 @@ function StrategyContent() {
             <SectionNotes sectionId="pou" sectionLabel="Public Order Unit" />
           </section>
 
+          <section id="juvenile-dv" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-gold">
+              10. Juvenile Intervention & Domestic Violence Prevention
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-4">
+              Juvenile crime and domestic violence are deeply interconnected issues that demand a strategic, prevention-first approach. Research consistently shows that youth exposed to domestic violence are significantly more likely to engage in delinquent behavior, join gangs, use drugs, and ultimately enter the criminal justice system. Breaking this cycle is not just a policing objective — it is a community imperative.
+            </p>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              SLCPD must develop a comprehensive strategy that addresses the root causes driving juveniles toward crime while simultaneously strengthening the department's response to domestic violence — recognizing that these two issues often share the same households, the same neighborhoods, and the same vulnerable populations.
+            </p>
+
+            <blockquote className="border-l-4 border-slc-gold pl-6 py-2 bg-amber-50/50 rounded-r-lg mb-8">
+              <p className="text-slate-700 italic leading-relaxed">
+                "The most effective way to reduce future crime is to intervene early — before a juvenile's first arrest, before a cycle of violence becomes generational, and before prison becomes the only path a young person can see."
+              </p>
+            </blockquote>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">The Juvenile-to-Prison Pipeline</h3>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-4">
+              Without intervention, at-risk youth follow a predictable trajectory: exposure to violence or neglect at home, disengagement from school, association with gang-involved peers, substance use, escalating criminal behavior, and eventual incarceration. SLCPD's strategy must target multiple points along this pipeline to disrupt the pattern.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              <div className="bg-red-50 border border-red-200 rounded-xl p-5">
+                <h4 className="font-bold text-red-900 text-sm mb-3 flex items-center gap-2">
+                  <AlertTriangleIcon className="w-4 h-4 text-red-600" />
+                  Risk Factors Driving Juvenile Crime
+                </h4>
+                <ul className="text-xs text-slate-700 space-y-2">
+                  <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-red-400 shrink-0 mt-0.5" /> Exposure to domestic violence and family instability</li>
+                  <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-red-400 shrink-0 mt-0.5" /> Gang recruitment targeting vulnerable, unsupervised youth</li>
+                  <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-red-400 shrink-0 mt-0.5" /> Substance abuse — both personal use and family environment</li>
+                  <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-red-400 shrink-0 mt-0.5" /> Lack of employment opportunities and economic instability</li>
+                  <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-red-400 shrink-0 mt-0.5" /> School disengagement, truancy, and academic failure</li>
+                  <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-red-400 shrink-0 mt-0.5" /> Inadequate access to mental health and counseling resources</li>
+                  <li className="flex items-start gap-2"><ArrowRight className="w-3 h-3 text-red-400 shrink-0 mt-0.5" /> Repeat victimization with no intervention or follow-up</li>
+                </ul>
+              </div>
+
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-5">
+                <h4 className="font-bold text-emerald-900 text-sm mb-3 flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-emerald-600" />
+                  Protective Factors That Keep Youth Out of Prison
+                </h4>
+                <ul className="text-xs text-slate-700 space-y-2">
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" /> Stable, violence-free home environment</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" /> Positive mentorship from adults (coaches, officers, teachers)</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" /> Access to employment, job training, and skill-building programs</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" /> Early intervention at first contact with law enforcement</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" /> School-based programs and re-engagement pathways</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" /> Accessible substance abuse treatment and counseling</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" /> Community-based alternatives to detention and incarceration</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Strategic Focus Areas</h3>
+            <div className="space-y-4 mb-8">
+              {[
+                {
+                  title: "Gang Prevention & Intervention",
+                  desc: "Develop a multi-pronged anti-gang strategy that combines enforcement with prevention. Partner with schools, community organizations, and families to identify at-risk youth before gang affiliation takes hold. Expand the use of gang intervention specialists and create pathways out for youth already involved.",
+                  icon: Shield,
+                },
+                {
+                  title: "Youth Employment & Economic Opportunity",
+                  desc: "Work with Salt Lake City economic development partners, local businesses, and nonprofits to create job training, internship, and employment programs for at-risk youth ages 14–21. When young people have legitimate economic opportunity, the pull of criminal activity weakens significantly.",
+                  icon: TrendingUp,
+                },
+                {
+                  title: "Domestic Violence Response & Prevention",
+                  desc: "Strengthen SLCPD's domestic violence response protocols with a focus on children in the home. Every DV call should trigger an assessment of juvenile welfare. Expand partnerships with victim advocacy organizations, shelters, and child protective services. Develop a lethality assessment protocol to identify the highest-risk households.",
+                  icon: Heart,
+                },
+                {
+                  title: "Substance Abuse & Drug Prevention",
+                  desc: "Address the intersection of juvenile crime and substance abuse through prevention education, diversion programs, and referral pathways to treatment. Coordinate with schools on drug awareness and with health services on youth-specific treatment options. Target drug distribution networks that exploit minors.",
+                  icon: Activity,
+                },
+                {
+                  title: "School Resource & Engagement Programs",
+                  desc: "Redefine the School Resource Officer (SRO) role to emphasize mentorship, trust-building, and early intervention rather than enforcement. Partner with the Salt Lake City School District on truancy intervention, threat assessment teams, and restorative justice alternatives to suspension and expulsion.",
+                  icon: GraduationCap,
+                },
+                {
+                  title: "Mental Health & Trauma-Informed Response",
+                  desc: "Recognize that most juvenile offenders and DV victims carry significant trauma. Train officers in trauma-informed policing for juvenile contacts. Expand co-responder models to include juvenile-specific crisis intervention. Connect families to long-term counseling and support services.",
+                  icon: Users,
+                },
+                {
+                  title: "Diversion & Restorative Justice Programs",
+                  desc: "Develop formal diversion programs for first-time juvenile offenders that provide accountability without creating a criminal record. Implement restorative justice circles that involve victims, offenders, and community members. Measure success by recidivism rates, not just arrest numbers.",
+                  icon: HandshakeIcon,
+                },
+                {
+                  title: "Community & Faith-Based Partnerships",
+                  desc: "Leverage Salt Lake City's strong faith-based and nonprofit community to provide wraparound services for at-risk youth and DV-affected families. Establish formal referral networks and co-located services at community centers, schools, and places of worship.",
+                  icon: Landmark,
+                },
+              ].map((area, i) => (
+                <div key={i} className="flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-xl">
+                  <div className="w-10 h-10 rounded-lg bg-slc-gold/10 flex items-center justify-center shrink-0">
+                    <area.icon className="w-5 h-5 text-slc-gold" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slc-navy text-sm mb-1">{area.title}</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">{area.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">The Domestic Violence – Juvenile Crime Connection</h3>
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
+              <div className="grid sm:grid-cols-2 gap-4 mb-4">
+                {[
+                  { stat: "60%", label: "of juvenile offenders have witnessed or experienced domestic violence" },
+                  { stat: "3x", label: "more likely to become involved in crime when raised in a violent household" },
+                  { stat: "70%", label: "of youth in detention report exposure to family violence or substance abuse" },
+                  { stat: "2x", label: "more likely to use drugs or alcohol when domestic violence is present in the home" },
+                ].map((item, i) => (
+                  <div key={i} className="text-center p-4 bg-white rounded-lg border border-slate-200">
+                    <div className="text-3xl font-black text-slc-navy mb-1">{item.stat}</div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{item.label}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-slate-500 italic text-center">National research data — SLCPD should establish local baseline metrics through data collection and community assessment.</p>
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Recommended Actions</h3>
+            <div className="space-y-3 mb-6">
+              {[
+                { action: "Create a Juvenile Intervention Unit", detail: "Establish a dedicated team combining sworn officers, social workers, and community liaisons focused exclusively on juvenile crime prevention, gang intervention, and at-risk youth outreach.", priority: "high" },
+                { action: "Implement a DV-to-Juvenile Welfare Protocol", detail: "Every domestic violence response should include a standardized assessment of children in the household with automatic referral to youth services, school counselors, and mental health providers.", priority: "high" },
+                { action: "Launch a Youth Diversion Program", detail: "Partner with juvenile courts, the DA's office, and community organizations to create formal pre-arrest and post-arrest diversion pathways that prioritize rehabilitation over incarceration for eligible offenses.", priority: "high" },
+                { action: "Expand Youth Employment Partnerships", detail: "Develop MOUs with local businesses, trade programs, and city departments to create paid employment and apprenticeship opportunities specifically for at-risk and justice-involved youth.", priority: "medium" },
+                { action: "Establish Anti-Gang Mentorship Program", detail: "Recruit and train mentors — including former gang members, community leaders, and officers — to work directly with gang-involved or gang-at-risk youth through structured mentorship and case management.", priority: "medium" },
+                { action: "Deploy Trauma-Informed Training Department-Wide", detail: "Require all officers to complete training on trauma-informed policing for juvenile contacts and domestic violence situations, with annual refresher courses.", priority: "medium" },
+                { action: "Build a Community Resource Referral Network", detail: "Create a centralized database and referral system connecting SLCPD with shelters, treatment centers, job programs, counseling services, and faith-based organizations for rapid warm handoffs.", priority: "medium" },
+              ].map((item, i) => (
+                <div key={i} className={`rounded-xl border p-4 flex items-start gap-4 ${item.priority === "high" ? "border-red-200 bg-red-50/50" : "border-amber-200 bg-amber-50/50"}`}>
+                  <div className={`w-2 h-2 rounded-full shrink-0 mt-2 ${item.priority === "high" ? "bg-red-500" : "bg-amber-500"}`}></div>
+                  <div>
+                    <h4 className="font-bold text-slc-navy text-sm mb-1">{item.action}</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>
+                  </div>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 ${item.priority === "high" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"}`}>
+                    {item.priority}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-slc-navy rounded-xl p-6 text-white">
+              <div className="flex items-start gap-4">
+                <Target className="w-6 h-6 text-slc-gold shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-lg mb-2">Measuring Success</h4>
+                  <p className="text-white/70 text-sm leading-relaxed mb-3">
+                    Success in juvenile intervention and domestic violence prevention should be measured not by arrests, but by outcomes that demonstrate lives changed and cycles broken:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {["Juvenile recidivism rates", "Diversion program completion", "DV repeat call reduction", "Youth employment placement", "School re-engagement rates", "Gang exit program participation", "Referral-to-service completion", "Juvenile detention alternatives used"].map((m, i) => (
+                      <span key={i} className="text-xs bg-white/10 border border-white/20 rounded-full px-3 py-1 text-white/80">{m}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <SectionNotes sectionId="juvenile-dv" sectionLabel="Juvenile Intervention & Domestic Violence" />
+          </section>
+
           <section id="comparison" className="scroll-mt-24">
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
-              10. How SLCPD Compares
+              11. How SLCPD Compares
             </h2>
             <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
               Major city police departments and Utah state agencies share common strategic themes. This comparison shows how SLCPD's adaptive approach aligns with — and builds on — strategies used by peer organizations.
@@ -720,6 +920,8 @@ function StrategyContent() {
                     { theme: "Adaptive / Living Strategy Model", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
                     { theme: "Capital City / Public Order Focus", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
                     { theme: "Major Event Preparedness", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
+                    { theme: "Juvenile Intervention & Prevention", slcpd: true, denver: true, boise: false, austin: true, phoenix: true, doc: true },
+                    { theme: "Domestic Violence Strategy", slcpd: true, denver: true, boise: true, austin: true, phoenix: true, doc: false },
                     { theme: "Multi-Phase Implementation", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
@@ -785,7 +987,7 @@ function StrategyContent() {
 
           <section id="gaps" className="scroll-mt-24">
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
-              11. Strategic Gaps & Major Events
+              12. Strategic Gaps & Major Events
             </h2>
             <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
               A candid assessment of areas where the current strategy may need strengthening — including high-profile events on the horizon that will require dedicated planning, resourcing, and interagency coordination.
@@ -874,7 +1076,7 @@ function StrategyContent() {
 
           <section id="roadmap" className="scroll-mt-24">
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
-              12. Multi-Phase Roadmap
+              13. Multi-Phase Roadmap
             </h2>
             <div className="space-y-3">
               {[
@@ -901,7 +1103,7 @@ function StrategyContent() {
 
           <section id="next-steps" className="scroll-mt-24">
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-gold">
-              13. Suggested Next Steps
+              14. Suggested Next Steps
             </h2>
             <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
               Based on the strategic gaps, peer comparisons, and current operational priorities, the following actions are recommended for the strategy committee's consideration.
@@ -940,6 +1142,9 @@ function StrategyContent() {
                     { title: "Establish Olympics Interagency Liaison Role", desc: "Designate a senior officer as the primary liaison for 2034 Olympics planning with FBI, Secret Service, DHS, UHP, and international security partners." },
                     { title: "Launch Public-Facing Transparency Dashboard", desc: "Begin development of a community-accessible dashboard showing key crime, response, and accountability metrics — aligning with Phase 4 of the roadmap." },
                     { title: "Conduct Workforce Engagement Survey", desc: "Measure employee satisfaction, wellness indicators, and career development needs. Use results to refine Year-One 'Our People' priorities." },
+                    { title: "Establish Juvenile Intervention Unit", desc: "Create a dedicated team combining officers, social workers, and community liaisons focused on juvenile crime prevention, gang intervention, and at-risk youth outreach." },
+                    { title: "Launch Youth Diversion & Employment Programs", desc: "Partner with juvenile courts, the DA's office, and local businesses to create diversion pathways and paid employment opportunities for at-risk and justice-involved youth." },
+                    { title: "Implement DV-to-Juvenile Welfare Protocol", desc: "Standardize assessment of children at every domestic violence call with automatic referral to youth services, school counselors, and mental health providers." },
                   ],
                 },
               ].map((group, gi) => (
