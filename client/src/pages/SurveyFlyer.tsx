@@ -19,38 +19,38 @@ async function loadLogo(): Promise<HTMLImageElement> {
   return logoImg;
 }
 
-function drawBorder(doc: jsPDF, pageWidth: number, pageHeight: number) {
-  doc.setFillColor(19, 27, 77);
+function drawFrame(doc: jsPDF, pageWidth: number, pageHeight: number) {
+  doc.setFillColor(255, 255, 255);
   doc.rect(0, 0, pageWidth, pageHeight, "F");
 
-  doc.setFillColor(242, 169, 0);
-  doc.rect(10, 10, pageWidth - 20, 3, "F");
-  doc.rect(10, pageHeight - 13, pageWidth - 20, 3, "F");
-  doc.rect(10, 10, 3, pageHeight - 20, "F");
-  doc.rect(pageWidth - 13, 10, 3, pageHeight - 20, "F");
+  doc.setDrawColor(19, 27, 77);
+  doc.setLineWidth(1.5);
+  doc.rect(8, 8, pageWidth - 16, pageHeight - 16, "S");
 
-  doc.rect(10, 10, 8, 8, "F");
-  doc.rect(pageWidth - 18, 10, 8, 8, "F");
-  doc.rect(10, pageHeight - 18, 8, 8, "F");
-  doc.rect(pageWidth - 18, pageHeight - 18, 8, 8, "F");
+  doc.setDrawColor(242, 169, 0);
+  doc.setLineWidth(0.8);
+  doc.rect(11, 11, pageWidth - 22, pageHeight - 22, "S");
+
+  doc.setFillColor(19, 27, 77);
+  doc.rect(0, 0, pageWidth, 5, "F");
+  doc.rect(0, pageHeight - 5, pageWidth, 5, "F");
 }
 
 function drawLogo(doc: jsPDF, logoImg: HTMLImageElement, pageWidth: number) {
-  const logoSize = 32;
+  const logoSize = 30;
   const logoX = (pageWidth - logoSize) / 2;
   try {
-    doc.addImage(logoImg, "PNG", logoX, 20, logoSize, logoSize);
+    doc.addImage(logoImg, "PNG", logoX, 16, logoSize, logoSize);
   } catch {}
 }
 
 function drawMissionBar(doc: jsPDF, pageWidth: number, y: number) {
-  doc.setFillColor(34, 130, 201);
-  doc.roundedRect(25, y, pageWidth - 50, 20, 3, 3, "F");
+  doc.setFillColor(19, 27, 77);
+  doc.roundedRect(30, y, pageWidth - 60, 18, 2, 2, "F");
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
+  doc.setFontSize(9);
   doc.setTextColor(255, 255, 255);
-  doc.text('"Protecting Utah\'s Capital City by', pageWidth / 2, y + 8, { align: "center" });
-  doc.text('Serving with Strength and Purpose"', pageWidth / 2, y + 15, { align: "center" });
+  doc.text('"Protecting Utah\'s Capital City by Serving with Strength and Purpose"', pageWidth / 2, y + 11, { align: "center" });
 }
 
 async function generateInternalPDF() {
@@ -63,37 +63,40 @@ async function generateInternalPDF() {
     width: 600, margin: 0, color: { dark: "#131B4D", light: "#FFFFFF" }, errorCorrectionLevel: "H",
   });
 
-  drawBorder(doc, pageWidth, pageHeight);
+  drawFrame(doc, pageWidth, pageHeight);
   drawLogo(doc, logoImg, pageWidth);
 
-  let y = 56;
+  let y = 50;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(12);
-  doc.setTextColor(242, 169, 0);
+  doc.setFontSize(10);
+  doc.setTextColor(34, 130, 201);
   doc.text("SALT LAKE CITY POLICE DEPARTMENT", pageWidth / 2, y, { align: "center" });
   y += 8;
 
   doc.setFillColor(242, 169, 0);
-  doc.rect(pageWidth / 2 - 25, y, 50, 0.7, "F");
-  y += 8;
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(24);
-  doc.setTextColor(255, 255, 255);
-  doc.text("WE NEED TO", pageWidth / 2, y, { align: "center" });
-  y += 10;
-  doc.text("HEAR FROM YOU", pageWidth / 2, y, { align: "center" });
+  doc.rect(pageWidth / 2 - 20, y, 40, 1, "F");
   y += 12;
 
-  doc.setFontSize(13);
-  doc.setTextColor(242, 169, 0);
-  doc.text("EMPLOYEE STRATEGIC SURVEY 2026", pageWidth / 2, y, { align: "center" });
-  y += 10;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(28);
+  doc.setTextColor(19, 27, 77);
+  doc.text("WE NEED TO", pageWidth / 2, y, { align: "center" });
+  y += 12;
+  doc.text("HEAR FROM YOU", pageWidth / 2, y, { align: "center" });
+  y += 14;
+
+  doc.setFillColor(242, 169, 0);
+  doc.roundedRect(pageWidth / 2 - 55, y, 110, 10, 2, 2, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.setTextColor(19, 27, 77);
+  doc.text("EMPLOYEE STRATEGIC SURVEY 2026", pageWidth / 2, y + 7, { align: "center" });
+  y += 18;
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.setTextColor(200, 210, 230);
+  doc.setTextColor(60, 60, 80);
   const introLines = [
     "You are on the front lines every day. Your insights, experience,",
     "and honest feedback are essential to building SLCPD's strategic",
@@ -103,53 +106,57 @@ async function generateInternalPDF() {
     doc.text(line, pageWidth / 2, y, { align: "center" });
     y += 5.5;
   });
-  y += 4;
+  y += 6;
 
-  doc.setFillColor(255, 255, 255);
-  const qrBoxSize = 52;
-  const qrPadding = 5;
-  const qrBoxX = (pageWidth - qrBoxSize - qrPadding * 2) / 2;
-  doc.roundedRect(qrBoxX, y, qrBoxSize + qrPadding * 2, qrBoxSize + qrPadding * 2, 4, 4, "F");
-  doc.addImage(qrDataUrl, "PNG", qrBoxX + qrPadding, y + qrPadding, qrBoxSize, qrBoxSize);
-  y += qrBoxSize + qrPadding * 2 + 7;
+  const qrBoxSize = 50;
+  const qrBorderPad = 4;
+  const qrTotalSize = qrBoxSize + qrBorderPad * 2;
+  const qrBoxX = (pageWidth - qrTotalSize) / 2;
+  doc.setDrawColor(19, 27, 77);
+  doc.setLineWidth(1);
+  doc.roundedRect(qrBoxX, y, qrTotalSize, qrTotalSize, 3, 3, "S");
+  doc.addImage(qrDataUrl, "PNG", qrBoxX + qrBorderPad, y + qrBorderPad, qrBoxSize, qrBoxSize);
+  y += qrTotalSize + 8;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.setTextColor(242, 169, 0);
+  doc.setFontSize(12);
+  doc.setTextColor(19, 27, 77);
   doc.text("SCAN WITH YOUR PHONE", pageWidth / 2, y, { align: "center" });
   y += 6;
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.5);
-  doc.setTextColor(180, 190, 210);
+  doc.setFontSize(9);
+  doc.setTextColor(100, 100, 120);
   doc.text("or visit: slcpd2026.com/surveyInternal", pageWidth / 2, y, { align: "center" });
-  y += 10;
+  y += 14;
 
   doc.setFillColor(242, 169, 0);
-  doc.rect(pageWidth / 2 - 25, y, 50, 0.5, "F");
-  y += 7;
+  doc.rect(pageWidth / 2 - 20, y, 40, 0.6, "F");
+  y += 10;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(11);
+  doc.setTextColor(19, 27, 77);
   doc.text("WHY YOUR VOICE MATTERS", pageWidth / 2, y, { align: "center" });
-  y += 8;
+  y += 10;
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.setTextColor(200, 210, 230);
+  doc.setFontSize(10);
+  doc.setTextColor(50, 50, 70);
   const reasons = [
-    "\u2605  Leadership is listening \u2014 your answers drive real change",
-    "\u2605  Identify what's working and what needs to improve",
-    "\u2605  Shape training, resources, and department priorities",
-    "\u2605  Takes less than 5 minutes on your phone",
-    "\u2605  100% anonymous \u2014 speak freely, no names attached",
+    "Leadership is listening \u2014 your answers drive real change",
+    "Identify what\u2019s working and what needs to improve",
+    "Shape training, resources, and department priorities",
+    "Takes less than 5 minutes on your phone",
+    "100% anonymous \u2014 speak freely, no names attached",
   ];
   reasons.forEach((r) => {
-    doc.text(r, pageWidth / 2, y, { align: "center" });
-    y += 6;
+    doc.setFillColor(34, 130, 201);
+    doc.circle(pageWidth / 2 - 68, y - 1.2, 1.2, "F");
+    doc.text(r, pageWidth / 2 - 63, y, { align: "left" });
+    y += 7;
   });
-  y += 4;
+  y += 6;
 
   drawMissionBar(doc, pageWidth, y);
 
@@ -166,93 +173,100 @@ async function generateExternalPDF() {
     width: 600, margin: 0, color: { dark: "#131B4D", light: "#FFFFFF" }, errorCorrectionLevel: "H",
   });
 
-  drawBorder(doc, pageWidth, pageHeight);
+  drawFrame(doc, pageWidth, pageHeight);
   drawLogo(doc, logoImg, pageWidth);
 
-  let y = 56;
+  let y = 50;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(12);
-  doc.setTextColor(242, 169, 0);
+  doc.setFontSize(10);
+  doc.setTextColor(34, 130, 201);
   doc.text("SALT LAKE CITY POLICE DEPARTMENT", pageWidth / 2, y, { align: "center" });
   y += 8;
 
   doc.setFillColor(242, 169, 0);
-  doc.rect(pageWidth / 2 - 25, y, 50, 0.7, "F");
-  y += 8;
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(24);
-  doc.setTextColor(255, 255, 255);
-  doc.text("YOUR VOICE", pageWidth / 2, y, { align: "center" });
-  y += 10;
-  doc.text("MATTERS", pageWidth / 2, y, { align: "center" });
+  doc.rect(pageWidth / 2 - 20, y, 40, 1, "F");
   y += 12;
 
-  doc.setFontSize(13);
-  doc.setTextColor(242, 169, 0);
-  doc.text("COMMUNITY SURVEY 2026", pageWidth / 2, y, { align: "center" });
-  y += 10;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(28);
+  doc.setTextColor(19, 27, 77);
+  doc.text("YOUR VOICE", pageWidth / 2, y, { align: "center" });
+  y += 12;
+  doc.text("MATTERS", pageWidth / 2, y, { align: "center" });
+  y += 14;
+
+  doc.setFillColor(242, 169, 0);
+  doc.roundedRect(pageWidth / 2 - 45, y, 90, 10, 2, 2, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.setTextColor(19, 27, 77);
+  doc.text("COMMUNITY SURVEY 2026", pageWidth / 2, y + 7, { align: "center" });
+  y += 18;
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.setTextColor(200, 210, 230);
+  doc.setTextColor(60, 60, 80);
   const introLines = [
-    "Help us build a safer Salt Lake City! This brief survey lets",
-    "you share what matters most about public safety in your",
-    "neighborhood. Your feedback directly shapes our strategy.",
+    "Help us build a safer Salt Lake City! This brief survey lets you",
+    "share what matters most about public safety in your neighborhood.",
+    "Your feedback directly shapes our department's strategy.",
   ];
   introLines.forEach((line) => {
     doc.text(line, pageWidth / 2, y, { align: "center" });
     y += 5.5;
   });
-  y += 4;
+  y += 6;
 
-  doc.setFillColor(255, 255, 255);
-  const qrBoxSize = 52;
-  const qrPadding = 5;
-  const qrBoxX = (pageWidth - qrBoxSize - qrPadding * 2) / 2;
-  doc.roundedRect(qrBoxX, y, qrBoxSize + qrPadding * 2, qrBoxSize + qrPadding * 2, 4, 4, "F");
-  doc.addImage(qrDataUrl, "PNG", qrBoxX + qrPadding, y + qrPadding, qrBoxSize, qrBoxSize);
-  y += qrBoxSize + qrPadding * 2 + 7;
+  const qrBoxSize = 50;
+  const qrBorderPad = 4;
+  const qrTotalSize = qrBoxSize + qrBorderPad * 2;
+  const qrBoxX = (pageWidth - qrTotalSize) / 2;
+  doc.setDrawColor(19, 27, 77);
+  doc.setLineWidth(1);
+  doc.roundedRect(qrBoxX, y, qrTotalSize, qrTotalSize, 3, 3, "S");
+  doc.addImage(qrDataUrl, "PNG", qrBoxX + qrBorderPad, y + qrBorderPad, qrBoxSize, qrBoxSize);
+  y += qrTotalSize + 8;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.setTextColor(242, 169, 0);
+  doc.setFontSize(12);
+  doc.setTextColor(19, 27, 77);
   doc.text("SCAN TO TAKE THE SURVEY", pageWidth / 2, y, { align: "center" });
   y += 6;
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.5);
-  doc.setTextColor(180, 190, 210);
+  doc.setFontSize(9);
+  doc.setTextColor(100, 100, 120);
   doc.text("or visit: slcpd2026.com/surveyExternal", pageWidth / 2, y, { align: "center" });
-  y += 10;
+  y += 14;
 
   doc.setFillColor(242, 169, 0);
-  doc.rect(pageWidth / 2 - 25, y, 50, 0.5, "F");
-  y += 7;
+  doc.rect(pageWidth / 2 - 20, y, 40, 0.6, "F");
+  y += 10;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(11);
+  doc.setTextColor(19, 27, 77);
   doc.text("WHY YOUR FEEDBACK IS CRITICAL", pageWidth / 2, y, { align: "center" });
-  y += 8;
+  y += 10;
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.setTextColor(200, 210, 230);
+  doc.setFontSize(10);
+  doc.setTextColor(50, 50, 70);
   const reasons = [
-    "\u2605  Directly shapes SLCPD's 2026 Strategic Plan",
-    "\u2605  Identifies your neighborhood's safety priorities",
-    "\u2605  Strengthens police-community partnerships",
-    "\u2605  Takes less than 5 minutes to complete",
-    "\u2605  100% anonymous \u2014 your honesty matters",
+    "Directly shapes SLCPD\u2019s 2026 Strategic Plan",
+    "Identifies your neighborhood\u2019s safety priorities",
+    "Strengthens police-community partnerships",
+    "Takes less than 5 minutes to complete",
+    "100% anonymous \u2014 your honesty matters",
   ];
   reasons.forEach((r) => {
-    doc.text(r, pageWidth / 2, y, { align: "center" });
-    y += 6;
+    doc.setFillColor(34, 130, 201);
+    doc.circle(pageWidth / 2 - 58, y - 1.2, 1.2, "F");
+    doc.text(r, pageWidth / 2 - 53, y, { align: "left" });
+    y += 7;
   });
-  y += 4;
+  y += 6;
 
   drawMissionBar(doc, pageWidth, y);
 
@@ -297,7 +311,7 @@ export default function SurveyFlyer() {
                 <FileText className="w-5 h-5 text-slc-gold" />
                 <div>
                   <p className="text-white font-semibold text-xs">SLCPD Employee Survey Flyer</p>
-                  <p className="text-blue-300 text-[10px]">8.5" x 11" &bull; Full color</p>
+                  <p className="text-blue-300 text-[10px]">8.5" x 11" &bull; Ink-friendly white design</p>
                 </div>
               </div>
               <ul className="text-blue-200 text-[10px] space-y-1">
@@ -339,7 +353,7 @@ export default function SurveyFlyer() {
                 <FileText className="w-5 h-5 text-slc-gold" />
                 <div>
                   <p className="text-white font-semibold text-xs">SLCPD Community Survey Flyer</p>
-                  <p className="text-blue-300 text-[10px]">8.5" x 11" &bull; Full color</p>
+                  <p className="text-blue-300 text-[10px]">8.5" x 11" &bull; Ink-friendly white design</p>
                 </div>
               </div>
               <ul className="text-blue-200 text-[10px] space-y-1">
@@ -372,7 +386,7 @@ export default function SurveyFlyer() {
 
         <div className="mt-6 flex items-center gap-2 justify-center text-blue-300 text-xs">
           <Printer className="w-4 h-4" />
-          <span>Best printed in color on standard letter paper</span>
+          <span>Ink-friendly design — prints great in color or black & white</span>
         </div>
       </div>
     </div>
