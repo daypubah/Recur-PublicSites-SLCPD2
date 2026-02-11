@@ -132,15 +132,16 @@ export default function Services() {
           </div>
         </section>
 
-        <section>
+        <section className="bg-slate-50 rounded-2xl p-8 md:p-10 border border-slate-200">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-lg bg-slc-gold/20 flex items-center justify-center">
               <FileSearch className="w-5 h-5 text-slc-gold" />
             </div>
             <h2 className="text-2xl font-serif font-bold text-slc-navy">GRAMA Records Request</h2>
           </div>
-          <p className="text-slate-500 mb-6 ml-[52px]">The Government Records Access and Management Act (GRAMA) gives the public the right to access government records.</p>
-          <div className="grid md:grid-cols-2 gap-6">
+          <p className="text-slate-500 mb-6 ml-[52px]">GRAMA is a comprehensive law dealing with management of government records. In 1991, the Utah Legislature enacted the Government Records Access and Management Act (GRAMA) under Title 63G, Chapter 2 of the Utah Code, giving the public the right to access information.</p>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
             <div className="bg-white rounded-xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
               <h3 className="font-bold text-slc-navy mb-3">Submit Online</h3>
               <p className="text-sm text-slate-500 mb-4 leading-relaxed">Use the online GRAMA portal to submit your request electronically.</p>
@@ -153,11 +154,118 @@ export default function Services() {
               <p className="text-sm text-slate-500 mb-2 leading-relaxed">Bring completed form, photo ID, and payment to:</p>
               <p className="text-sm text-slc-navy font-bold">Public Safety Building — Service Desk</p>
               <p className="text-sm text-slate-600">475 South 300 East, SLC, UT 84111</p>
-              <p className="text-sm text-slate-600">Monday–Friday, 12 p.m. – 4 p.m.</p>
+              <p className="text-sm text-slate-600 mb-4">Monday–Friday, 12 p.m. – 4 p.m.</p>
+
+              <h4 className="font-bold text-slc-navy text-sm mb-2">Required Identification</h4>
+              <p className="text-sm text-slate-600 mb-2 leading-relaxed">Current US Driver's License, US ID Card, US Passport, US Visa, US Permanent Residence Card, US Employment Authorization Card, US Concealed Weapon Permit, or US Military ID.</p>
+              <div className="bg-red-50 rounded-lg p-3 border border-red-200 mb-3">
+                <p className="text-sm text-red-700 font-semibold">A Driver Privilege Card is NOT considered identification.</p>
+                <p className="text-sm text-red-600 mt-1 leading-relaxed">With a Driver Privilege Card, you need 2 additional forms of ID from different categories:</p>
+                <ul className="mt-2 space-y-1">
+                  <li className="text-sm text-red-600 flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><strong>Legal:</strong> birth, marriage, divorce, vehicle title</li>
+                  <li className="text-sm text-red-600 flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><strong>Utility:</strong> Rocky Mountain Power, Qwest, Questar (no cell phone bills)</li>
+                  <li className="text-sm text-red-600 flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><strong>Photo:</strong> Sam's Club, Costco, Work ID, School ID</li>
+                  <li className="text-sm text-red-600 flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><strong>Bank:</strong> checking statement, savings account, credit card info</li>
+                </ul>
+              </div>
+              <a href="https://police.slc.gov/wp-content/uploads/2025/07/SLCPDGRAMArecordsrequest07172025.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-slc-blue font-bold hover:underline" data-testid="link-grama-form-download">
+                Download GRAMA Request Form <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </div>
-          <div className="mt-4 bg-slc-gold/10 rounded-xl p-5 border border-slc-gold/30">
-            <p className="text-sm text-slate-700"><strong className="text-slc-navy">Fees:</strong> $15 per report (up to 50 pages), $.25/page after. Body cam video: $33. Redaction: $46/hr. Staff time: $20/hr (first 15 min free). Response time: 10 business days.</p>
+
+          <div className="bg-slc-gold/10 rounded-xl p-5 border border-slc-gold/30 mb-6">
+            <h3 className="font-bold text-slc-navy mb-3 text-sm uppercase tracking-wide">Fees</h3>
+            <ul className="space-y-2">
+              <li className="text-sm text-slate-700 flex items-start gap-2.5"><span className="w-1.5 h-1.5 rounded-full bg-slc-gold mt-1.5 shrink-0" />$15.00 per report up to 50 pages, $.25/page after</li>
+              <li className="text-sm text-slate-700 flex items-start gap-2.5"><span className="w-1.5 h-1.5 rounded-full bg-slc-gold mt-1.5 shrink-0" />$33.00 for body cam video request</li>
+              <li className="text-sm text-slate-700 flex items-start gap-2.5"><span className="w-1.5 h-1.5 rounded-full bg-slc-gold mt-1.5 shrink-0" />Photocopies: $.10/page</li>
+              <li className="text-sm text-slate-700 flex items-start gap-2.5"><span className="w-1.5 h-1.5 rounded-full bg-slc-gold mt-1.5 shrink-0" />Photographs: $12.25/case</li>
+              <li className="text-sm text-slate-700 flex items-start gap-2.5"><span className="w-1.5 h-1.5 rounded-full bg-slc-gold mt-1.5 shrink-0" />Redaction time for body cam: $46/hr (15-min increments)</li>
+              <li className="text-sm text-slate-700 flex items-start gap-2.5"><span className="w-1.5 h-1.5 rounded-full bg-slc-gold mt-1.5 shrink-0" />Staff time: $20/hr (first 15 min free)</li>
+              <li className="text-sm text-slate-700 flex items-start gap-2.5"><span className="w-1.5 h-1.5 rounded-full bg-slc-gold mt-1.5 shrink-0" />Prepayment may be required</li>
+            </ul>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
+            <div className="bg-white rounded-xl p-6 border border-slate-200">
+              <h3 className="font-bold text-slc-navy mb-3 text-sm uppercase tracking-wide">Available Records</h3>
+              <ul className="space-y-2">
+                {["Chronological logs (complaint logs or service calls)", "Initial contact reports", "Photographs", "Traffic accident reports"].map((r, i) => (
+                  <li key={i} className="text-sm text-slate-600 flex items-start gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slc-blue mt-1.5 shrink-0" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-slate-400 mt-3 italic">Depending on case status, records may not be available.</p>
+            </div>
+            <div className="bg-white rounded-xl p-6 border border-slate-200">
+              <h3 className="font-bold text-slc-navy mb-3 text-sm uppercase tracking-wide">Response Time</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">GRAMA law allows <strong className="text-slc-navy">10 business days</strong> for response. Extraordinary circumstances may require more time.</p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-6 border border-slate-200 mb-6">
+            <h3 className="font-bold text-slc-navy mb-3 text-sm uppercase tracking-wide">Media Requests</h3>
+            <p className="text-sm text-slate-600 mb-3 leading-relaxed">Media are entitled to public records per Utah Code § 63G-2-301. Media may request an expedited 5-day response. The same fee structure applies.</p>
+            <p className="text-sm text-slate-600 mb-3 leading-relaxed"><strong className="text-slc-navy">Contact:</strong> GRAMA-Media Coordinator Candee Allred at <strong className="text-slc-navy">(801) 799-3871</strong></p>
+            <a href="https://saltlakecityut.justfoia.com/publicportal/home/newrequest" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-slc-blue font-bold hover:underline" data-testid="link-grama-media-portal">
+              Submit via Online Portal <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="font-bold text-slc-navy mb-3 text-sm uppercase tracking-wide">GRAMA FAQs</h3>
+            <div className="space-y-3">
+              <details className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-colors group" data-testid="grama-faq-0">
+                <summary className="px-6 py-4 cursor-pointer font-semibold text-slc-navy hover:text-slc-blue transition-colors list-none flex items-center justify-between">
+                  What is a public record?
+                  <span className="text-slate-400 group-open:rotate-180 transition-transform text-lg">&#9662;</span>
+                </summary>
+                <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                  As defined in Utah Code Ann. § 63G-2-103, a record prepared, owned, received or retained by a governmental entity that is not private, controlled, or protected.
+                </div>
+              </details>
+              <details className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-colors group" data-testid="grama-faq-1">
+                <summary className="px-6 py-4 cursor-pointer font-semibold text-slc-navy hover:text-slc-blue transition-colors list-none flex items-center justify-between">
+                  What are private, controlled and protected records?
+                  <span className="text-slate-400 group-open:rotate-180 transition-transform text-lg">&#9662;</span>
+                </summary>
+                <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                  Private records relate to individual's private interests. Controlled records contain medical/psychiatric/psychological data. Protected records include ongoing investigations.
+                </div>
+              </details>
+              <details className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-colors group" data-testid="grama-faq-2">
+                <summary className="px-6 py-4 cursor-pointer font-semibold text-slc-navy hover:text-slc-blue transition-colors list-none flex items-center justify-between">
+                  Who can initiate a GRAMA request?
+                  <span className="text-slate-400 group-open:rotate-180 transition-transform text-lg">&#9662;</span>
+                </summary>
+                <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                  Any person can make a request, but disclosure is regulated. If you are the subject (arrestee or victim), you may access info not available to the general public.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-6 border border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <h3 className="font-bold text-slc-navy mb-1 text-sm uppercase tracking-wide">Contact & Hours</h3>
+                <p className="text-sm text-slate-600">Any questions call <strong className="text-slc-navy">(801) 799-3101</strong>. Hours: Mon–Fri, 12–4 p.m.</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-slc-navy mb-1 text-sm uppercase tracking-wide">Helpful Links</h3>
+                <div className="flex flex-col gap-1">
+                  <a href="https://le.utah.gov/xcode/Title63G/Chapter2/63G-2.html?v=C63G-2_1800010118000101" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-slc-blue font-bold hover:underline" data-testid="link-grama-utah-law">
+                    Utah GRAMA Law <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <a href="http://archives.utah.gov/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-slc-blue font-bold hover:underline" data-testid="link-grama-utah-archives">
+                    Utah Archives and Records <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

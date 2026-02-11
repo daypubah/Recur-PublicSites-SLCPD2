@@ -1,13 +1,23 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { Coffee, Users, Compass, Eye, Zap, HeartHandshake, Brain, Building, ThumbsUp, ThumbsDown, ExternalLink, Phone, Mail } from "lucide-react";
+import { Coffee, Users, Compass, Eye, Zap, HeartHandshake, Brain, Building, ThumbsUp, ThumbsDown, ExternalLink, Phone, Mail, MapPin, Clock, ChevronDown, Shield, Car } from "lucide-react";
+import { useState } from "react";
 
-const programs = [
-  { title: "Coffee with a Cop", desc: "An opportunity for the public to meet with officers in a comfortable environment and talk about any subject — from crime trends to neighborhood nuisance issues, public safety management to how to join our team.", icon: Coffee, color: "bg-amber-50 border-amber-200" },
-  { title: "Community Liaison Officers", desc: "If you have a problem in your neighborhood — from graffiti to loud parties, drug dealers to gangs — your Community Liaison Officer is ready to connect you with the law enforcement and community resources necessary to address the issue.", icon: Users, color: "bg-blue-50 border-blue-200" },
-  { title: "Law Enforcement Explorers", desc: "The Law Enforcement Explorer Program (Post #2471) is open to young men and women ages 14 to 20. Sponsored by the Salt Lake City Police Department, it provides hands-on learning about law enforcement careers.", icon: Compass, color: "bg-green-50 border-green-200" },
-  { title: "Neighborhood Watch", desc: "One of the most effective and least expensive ways to prevent crime and reduce fear. It forges bonds among area residents, helps reduce burglaries, robberies and car prowls, and improves relations between law enforcement and the community.", icon: Eye, color: "bg-purple-50 border-purple-200" },
-  { title: "SpeedWatch SLC", desc: "SpeedWatchSLC aims to help educate the public about traffic safety. Find useful information related to speed and other traffic issues in your area.", icon: Zap, color: "bg-red-50 border-red-200" },
+const cloOfficers = [
+  { name: "Det. Eldon Oliver", districts: "Districts 1, 2", phone: "385-549-9262", email: "eldon.oliver@slcgov.com" },
+  { name: "Det. Marie Stewart", districts: "Districts 3, 4", phone: "801-799-3012", email: "marie.stewart@slcgov.com" },
+  { name: "Det. Sam Fallows", districts: "Districts 5, 6, 7", phone: "801-799-3625", email: "samuel.fallows@slcgov.com" },
+  { name: "Det. Ezra Bitseedy", districts: "Business Community", phone: "801-799-3674", email: "ezra.bitseedy@slcgov.com" },
+];
+
+const coffeeLocations = [
+  { date: "Jan 18", location: "Culpa Coffee", address: "77 W 200 S", time: "10–11:30am" },
+  { date: "Mar 22", location: "Beans and Brews", address: "2707 S Highland Dr", time: "10–11:30am" },
+  { date: "Apr 2", location: "Starbucks inside Target", address: "1110 S 300 W", time: "10–11:30am" },
+  { date: "May 14", location: "Starbucks", address: "80 S Main", time: "10–11:30am" },
+  { date: "Jun 26", location: "Rockwell Ice Cream", address: "115 S Regent", time: "5–6pm" },
+  { date: "Jul 25", location: "Sweetaly Gelato", address: "1527 S 1500 E", time: "4–6pm" },
+  { date: "Sep 25", location: "Publik Ed's", address: "210 S University", time: "8–9:30am" },
 ];
 
 const cccTeams = [
@@ -16,7 +26,15 @@ const cccTeams = [
   { name: "CIT (Crisis Intervention Team)", desc: "Specially trained law enforcement officers with tactics to effectively deal with situations involving people experiencing a mental health crisis. Officers are trained to identify characteristics of various mental disorders and provide safer interventions.", icon: Brain, color: "bg-purple-50" },
 ];
 
+type ProgramKey = "coffee" | "clo" | "explorers" | "watch" | "speed";
+
 export default function Community() {
+  const [openProgram, setOpenProgram] = useState<ProgramKey | null>(null);
+
+  const toggle = (key: ProgramKey) => {
+    setOpenProgram(openProgram === key ? null : key);
+  };
+
   return (
     <div className="min-h-screen flex flex-col font-sans bg-white">
       <Navigation />
@@ -45,22 +63,237 @@ export default function Community() {
         <section>
           <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2 text-center">Community Engagement Programs</h2>
           <p className="text-center text-slate-500 mb-10">Get involved and make a difference in your neighborhood</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {programs.map((p, i) => (
-              <div key={i} className={`rounded-xl p-6 border bg-white border-slate-200 hover:border-slc-blue hover:shadow-lg transition-all group`} data-testid={`card-program-${i}`}>
-                <div className="w-10 h-10 rounded-lg bg-slc-navy/5 group-hover:bg-slc-blue/10 transition-colors flex items-center justify-center mb-3">
-                  <p.icon className="w-5 h-5 text-slc-navy" />
+
+          <div className="space-y-4">
+
+            {/* Coffee with a Cop */}
+            <div className="rounded-xl border border-slate-200 overflow-hidden" data-testid="card-program-0">
+              <button
+                onClick={() => toggle("coffee")}
+                className="w-full flex items-center gap-4 p-5 text-left hover:bg-slate-50 transition-colors"
+                data-testid="button-toggle-coffee"
+              >
+                <div className="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center flex-shrink-0">
+                  <Coffee className="w-5 h-5 text-slc-navy" />
                 </div>
-                <h3 className="font-bold text-slc-navy mb-2">{p.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{p.desc}</p>
+                <h3 className="font-bold text-slc-navy flex-1 text-lg">Coffee with a Cop</h3>
+                <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${openProgram === "coffee" ? "rotate-180" : ""}`} />
+              </button>
+              {openProgram === "coffee" && (
+                <div className="px-5 pb-6 pt-0 border-t border-slate-100">
+                  <p className="text-slate-600 leading-relaxed mt-4 mb-6">
+                    Coffee with a Cop is an opportunity for the public to meet with officers in a comfortable environment and talk about any subject — from crime trends to neighborhood nuisance issues, public safety management to how to join our team.
+                  </p>
+
+                  <h4 className="font-semibold text-slc-navy mb-3 flex items-center gap-2">
+                    <Clock className="w-4 h-4" /> 2024 Locations
+                  </h4>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+                    {coffeeLocations.map((loc, i) => (
+                      <div key={i} className="bg-amber-50 rounded-lg p-3 border border-amber-100" data-testid={`card-coffee-location-${i}`}>
+                        <p className="text-xs font-bold text-amber-700 mb-1">{loc.date}</p>
+                        <p className="text-sm font-semibold text-slc-navy">{loc.location}</p>
+                        <p className="text-xs text-slate-500 flex items-center gap-1 mt-1">
+                          <MapPin className="w-3 h-3" /> {loc.address}
+                        </p>
+                        <p className="text-xs text-slate-500 flex items-center gap-1">
+                          <Clock className="w-3 h-3" /> {loc.time}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="bg-slate-50 rounded-lg p-4 flex flex-wrap gap-4 items-center text-sm">
+                    <span className="font-semibold text-slc-navy">Contact:</span>
+                    <span className="flex items-center gap-1.5 text-slate-600"><Phone className="w-3.5 h-3.5" /> (801) 799-3367</span>
+                    <a href="mailto:SLCPDOutreach@slc.gov" className="flex items-center gap-1.5 text-slc-blue hover:underline"><Mail className="w-3.5 h-3.5" /> SLCPDOutreach@slc.gov</a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Community Liaison Officers */}
+            <div className="rounded-xl border border-slate-200 overflow-hidden" data-testid="card-program-1">
+              <button
+                onClick={() => toggle("clo")}
+                className="w-full flex items-center gap-4 p-5 text-left hover:bg-slate-50 transition-colors"
+                data-testid="button-toggle-clo"
+              >
+                <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
+                  <Users className="w-5 h-5 text-slc-navy" />
+                </div>
+                <h3 className="font-bold text-slc-navy flex-1 text-lg">Community Liaison Officers</h3>
+                <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${openProgram === "clo" ? "rotate-180" : ""}`} />
+              </button>
+              {openProgram === "clo" && (
+                <div className="px-5 pb-6 pt-0 border-t border-slate-100">
+                  <p className="text-slate-600 leading-relaxed mt-4 mb-6">
+                    The Salt Lake City Police Department has special officers devoted to grassroots problem-solving within the community. The Community Liaison Officers attend monthly community council meetings within the City's seven City Council Districts. While these officers share and receive a lot of information at these meetings, it is daily interaction with residents that fosters the trust necessary to tackle public safety issues together. If you have a problem in your neighborhood—from graffiti to loud parties, drug dealers to gangs—your Community Liaison Officer is ready to connect you with the law enforcement and community resources necessary to address the issue.
+                  </p>
+
+                  <h4 className="font-semibold text-slc-navy mb-3 flex items-center gap-2">
+                    <Shield className="w-4 h-4" /> Your Community Liaison Officers
+                  </h4>
+                  <div className="grid sm:grid-cols-2 gap-3 mb-6">
+                    {cloOfficers.map((officer, i) => (
+                      <div key={i} className="bg-blue-50 rounded-lg p-4 border border-blue-100" data-testid={`card-clo-officer-${i}`}>
+                        <p className="font-semibold text-slc-navy">{officer.name}</p>
+                        <p className="text-sm text-slc-blue font-medium mt-1">{officer.districts}</p>
+                        <div className="mt-2 space-y-1">
+                          <p className="text-xs text-slate-600 flex items-center gap-1.5">
+                            <Phone className="w-3 h-3" /> {officer.phone}
+                          </p>
+                          <a href={`mailto:${officer.email}`} className="text-xs text-slc-blue hover:underline flex items-center gap-1.5">
+                            <Mail className="w-3 h-3" /> {officer.email}
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <a
+                    href="https://slcgov.maps.arcgis.com/apps/instant/lookup/index.html?appid=e51eab2f279849739b952e8bea7d7530"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-slc-navy text-white rounded-lg text-sm font-medium hover:bg-slc-navy/90 transition-colors"
+                    data-testid="link-district-map"
+                  >
+                    <MapPin className="w-4 h-4" /> Find Your District <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+            </div>
+
+            {/* Law Enforcement Explorers */}
+            <div className="rounded-xl border border-slate-200 overflow-hidden" data-testid="card-program-2">
+              <button
+                onClick={() => toggle("explorers")}
+                className="w-full flex items-center gap-4 p-5 text-left hover:bg-slate-50 transition-colors"
+                data-testid="button-toggle-explorers"
+              >
+                <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
+                  <Compass className="w-5 h-5 text-slc-navy" />
+                </div>
+                <h3 className="font-bold text-slc-navy flex-1 text-lg">Law Enforcement Explorers</h3>
+                <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${openProgram === "explorers" ? "rotate-180" : ""}`} />
+              </button>
+              {openProgram === "explorers" && (
+                <div className="px-5 pb-6 pt-0 border-t border-slate-100">
+                  <p className="text-slate-600 leading-relaxed mt-4 mb-4">
+                    The Law Enforcement Explorer Program is a specialized Post of Learning for Life. Post #2471, which is sponsored by the Salt Lake City Police Department, is open to young men and women from the ages of 14 to 20. It provides hands-on learning about law enforcement careers through practical experiences and community involvement.
+                  </p>
+
+                  <div className="bg-green-50 rounded-lg p-4 border border-green-100 text-sm text-slate-600">
+                    <p className="font-semibold text-slc-navy mb-1">Interested in joining?</p>
+                    <p>Contact the Community Outreach Unit at <span className="font-medium">(801) 799-3367</span> or email <a href="mailto:SLCPDOutreach@slc.gov" className="text-slc-blue hover:underline">SLCPDOutreach@slc.gov</a> for more information.</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Neighborhood Watch */}
+            <div className="rounded-xl border border-slate-200 overflow-hidden" data-testid="card-program-3">
+              <button
+                onClick={() => toggle("watch")}
+                className="w-full flex items-center gap-4 p-5 text-left hover:bg-slate-50 transition-colors"
+                data-testid="button-toggle-watch"
+              >
+                <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center flex-shrink-0">
+                  <Eye className="w-5 h-5 text-slc-navy" />
+                </div>
+                <h3 className="font-bold text-slc-navy flex-1 text-lg">Neighborhood Watch</h3>
+                <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${openProgram === "watch" ? "rotate-180" : ""}`} />
+              </button>
+              {openProgram === "watch" && (
+                <div className="px-5 pb-6 pt-0 border-t border-slate-100">
+                  <p className="text-slate-600 leading-relaxed mt-4 mb-4">
+                    Neighborhood Watch is one of the most effective and least expensive ways to prevent crime and reduce fear. It fights the isolation that crime both creates and feeds upon. It forges bonds among area residents; helps reduce burglaries, robberies and car prowls; and improves relations between law enforcement and the community. Any community resident can join and learn how to make their homes more secure, watch out for each other and the neighborhood, and report activities that raise their suspicions. You may form a Neighborhood Watch group around any geographical unit: a block, apartment complex or business area.
+                  </p>
+
+                  <div className="bg-purple-50 rounded-lg p-4 border border-purple-100 mb-4">
+                    <h4 className="font-semibold text-slc-navy mb-2">How to Get Started</h4>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      To form a Neighborhood Watch group, contact the Police Department's Neighborhood Watch Coordinator at <span className="font-medium">(801) 799-3367</span>. The Coordinator will provide you with a Neighborhood Watch guide and explain how to get your group started.
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-lg p-4 mb-4">
+                    <h4 className="font-semibold text-slc-navy mb-2">Available Resources</h4>
+                    <p className="text-sm text-slate-600">The following resources are available from the Neighborhood Watch Coordinator:</p>
+                    <ul className="text-sm text-slate-600 mt-2 space-y-1 list-disc list-inside">
+                      <li>Meeting flier</li>
+                      <li>Neighborhood Watch brochure</li>
+                      <li>Home security checklist</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-lg p-4 flex flex-wrap gap-4 items-center text-sm">
+                    <span className="font-semibold text-slc-navy">Contact:</span>
+                    <span className="flex items-center gap-1.5 text-slate-600"><Phone className="w-3.5 h-3.5" /> (801) 799-3367</span>
+                    <a href="mailto:SLCPDOutreach@slcgov.com" className="flex items-center gap-1.5 text-slc-blue hover:underline"><Mail className="w-3.5 h-3.5" /> SLCPDOutreach@slcgov.com</a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* SpeedWatch SLC */}
+            <div className="rounded-xl border border-slate-200 overflow-hidden" data-testid="card-program-4">
+              <button
+                onClick={() => toggle("speed")}
+                className="w-full flex items-center gap-4 p-5 text-left hover:bg-slate-50 transition-colors"
+                data-testid="button-toggle-speed"
+              >
+                <div className="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center flex-shrink-0">
+                  <Zap className="w-5 h-5 text-slc-navy" />
+                </div>
+                <h3 className="font-bold text-slc-navy flex-1 text-lg">SpeedWatch SLC</h3>
+                <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${openProgram === "speed" ? "rotate-180" : ""}`} />
+              </button>
+              {openProgram === "speed" && (
+                <div className="px-5 pb-6 pt-0 border-t border-slate-100">
+                  <p className="text-slate-600 leading-relaxed mt-4 mb-4">
+                    One of the top complaints received by SLCPD comes from residents who say people speed through their neighborhoods. SpeedWatchSLC aims to help educate the public about this important public safety issue.
+                  </p>
+
+                  <div className="bg-red-50 rounded-lg p-4 border border-red-100 mb-4">
+                    <h4 className="font-semibold text-slc-navy mb-2 flex items-center gap-2">
+                      <Car className="w-4 h-4" /> Motors Unit
+                    </h4>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Motors consists of many well-trained motorcycle riders who are responsible for traffic enforcement throughout the City. The motorcycle squad utilizes BMW and Harley-Davidson motorcycles, which enable the officers to move freely through congested traffic and more effectively accomplish their mission. The unit deploys City-wide to address major traffic concerns, and it responds to citizen complaints in neighborhoods. Motors officers educate the public about safe driving while enforcing the laws.
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-lg p-4 mb-4">
+                    <h4 className="font-semibold text-slc-navy mb-2">Request Enforcement in Your Area</h4>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-3">
+                      To request enforcement in your area, send an email to <a href="mailto:SLCPDMotor@slc.gov" className="text-slc-blue hover:underline font-medium">SLCPDMotor@slc.gov</a>. Be sure to include:
+                    </p>
+                    <ul className="text-sm text-slate-600 space-y-1 list-disc list-inside">
+                      <li>Address of traffic issue</li>
+                      <li>Nature of traffic issue (e.g., speeding, cars that run stop lights, crosswalk issues, etc.)</li>
+                      <li>General time issue occurs</li>
+                      <li>Phone number or email address if you'd like a response</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-slate-50 rounded-lg p-4 flex flex-wrap gap-4 items-center text-sm">
+                    <span className="font-semibold text-slc-navy">Contact Motors Unit:</span>
+                    <a href="mailto:SLCPDMotor@slc.gov" className="flex items-center gap-1.5 text-slc-blue hover:underline"><Mail className="w-3.5 h-3.5" /> SLCPDMotor@slc.gov</a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Community Outreach Unit contact card */}
+            <div className="rounded-xl p-6 border bg-slate-50 border-slate-200 flex flex-col sm:flex-row gap-4 items-center justify-center text-center sm:text-left" data-testid="card-program-outreach">
+              <Phone className="w-8 h-8 text-slc-blue flex-shrink-0" />
+              <div>
+                <h3 className="font-bold text-slc-navy mb-1">Community Outreach Unit</h3>
+                <p className="text-sm text-slate-600 mb-1">For all community engagement inquiries</p>
+                <p className="text-sm font-medium text-slc-navy">(801) 799-3367</p>
+                <a href="mailto:SLCPDOutreach@slc.gov" className="text-xs text-slc-blue hover:underline">SLCPDOutreach@slc.gov</a>
               </div>
-            ))}
-            <div className="rounded-xl p-6 border bg-slate-50 border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-center items-center text-center" data-testid="card-program-outreach">
-              <Phone className="w-8 h-8 text-slc-blue mb-3" />
-              <h3 className="font-bold text-slc-navy mb-1">Community Outreach Unit</h3>
-              <p className="text-sm text-slate-600 mb-2">For all community engagement inquiries</p>
-              <p className="text-sm font-medium text-slc-navy">(801) 799-3367</p>
-              <a href="mailto:SLCPDOutreach@slc.gov" className="text-xs text-slc-blue hover:underline mt-1">SLCPDOutreach@slc.gov</a>
             </div>
           </div>
         </section>
