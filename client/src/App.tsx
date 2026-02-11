@@ -109,7 +109,8 @@ function AppContent() {
   });
   const [location] = useLocation();
 
-  const isPublicRoute = PUBLIC_ROUTES.includes(location);
+  const normalizedLocation = location.toLowerCase().replace(/\/+$/, "") || "/";
+  const isPublicRoute = PUBLIC_ROUTES.some(r => r.toLowerCase() === normalizedLocation);
 
   if (isPublicRoute) {
     return (
