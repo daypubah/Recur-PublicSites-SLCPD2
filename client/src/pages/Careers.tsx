@@ -15,17 +15,29 @@ export default function Careers() {
     <div className="min-h-screen flex flex-col font-sans bg-white">
       <Navigation />
 
-      <section className="bg-slc-navy text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-serif font-black mb-4" data-testid="text-careers-title">Join Our Team</h1>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto">We are recruiting the best and brightest individuals to serve the community as part of the Salt Lake City Police Department.</p>
+      <section className="relative min-h-[400px] md:min-h-[450px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-slc-navy via-[#1a2557] to-[#0d1233]"></div>
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }}></div>
+
+        <div className="container mx-auto px-4 py-20 relative z-10 text-center">
+          <div className="inline-block px-4 py-1.5 mb-6 rounded-full bg-slc-gold/20 border border-slc-gold/50 text-slc-gold text-xs font-bold tracking-widest uppercase backdrop-blur-md">
+            Career Opportunities
+          </div>
+          <h1 className="text-4xl md:text-6xl font-serif font-black mb-6 tracking-tight text-white max-w-4xl mx-auto leading-[1.15]" data-testid="text-careers-title">
+            Join Our Team
+          </h1>
+          <p className="text-white/85 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+            We are recruiting the <span className="font-bold text-white">best and brightest</span> individuals to serve the community as part of the Salt Lake City Police Department.
+          </p>
         </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
       </section>
 
       <div className="container mx-auto px-4 py-16 max-w-6xl space-y-20">
 
         <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-blue-50 rounded-2xl p-8 border border-blue-200" data-testid="card-sworn">
+          <div className="bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all" data-testid="card-sworn">
             <div className="w-12 h-12 rounded-xl bg-slc-navy flex items-center justify-center mb-4">
               <Shield className="w-6 h-6 text-slc-gold" />
             </div>
@@ -36,7 +48,7 @@ export default function Careers() {
             </a>
           </div>
 
-          <div className="bg-green-50 rounded-2xl p-8 border border-green-200" data-testid="card-civilian">
+          <div className="bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all" data-testid="card-civilian">
             <div className="w-12 h-12 rounded-xl bg-slc-navy flex items-center justify-center mb-4">
               <Users className="w-6 h-6 text-slc-gold" />
             </div>
