@@ -21,9 +21,10 @@ import Newsroom from "@/pages/Newsroom";
 import InternalAffairs from "@/pages/InternalAffairs";
 import SurveyInternal from "@/pages/SurveyInternal";
 import SurveyExternal from "@/pages/SurveyExternal";
+import SurveyFlyer from "@/pages/SurveyFlyer";
 
 const SITE_PASSWORD = "SLCPD2026";
-const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal", "/strategy"];
+const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal", "/strategy", "/survey-flyer"];
 
 function SitePasswordGate({ onUnlock }: { onUnlock: () => void }) {
   const [password, setPassword] = useState("");
@@ -98,6 +99,7 @@ function ProtectedRouter() {
       <Route path="/internal-affairs" component={InternalAffairs} />
       <Route path="/surveyInternal" component={SurveyInternal} />
       <Route path="/surveyExternal" component={SurveyExternal} />
+      <Route path="/survey-flyer" component={SurveyFlyer} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -118,6 +120,7 @@ function AppContent() {
         <Route path="/surveyInternal" component={SurveyInternal} />
         <Route path="/surveyExternal" component={SurveyExternal} />
         <Route path="/strategy" component={Strategy} />
+        <Route path="/survey-flyer" component={SurveyFlyer} />
       </Switch>
     );
   }
