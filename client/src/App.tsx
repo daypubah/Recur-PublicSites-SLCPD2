@@ -23,7 +23,7 @@ import SurveyInternal from "@/pages/SurveyInternal";
 import SurveyExternal from "@/pages/SurveyExternal";
 
 const SITE_PASSWORD = "SLCPD2026";
-const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal"];
+const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal", "/strategy"];
 
 function SitePasswordGate({ onUnlock }: { onUnlock: () => void }) {
   const [password, setPassword] = useState("");
@@ -116,6 +116,7 @@ function AppContent() {
       <Switch>
         <Route path="/surveyInternal" component={SurveyInternal} />
         <Route path="/surveyExternal" component={SurveyExternal} />
+        <Route path="/strategy" component={Strategy} />
       </Switch>
     );
   }
