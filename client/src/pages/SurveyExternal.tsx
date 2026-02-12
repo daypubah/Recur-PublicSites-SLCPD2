@@ -14,77 +14,239 @@ import {
 
 const STRATEGY_PASSWORD = "SLCPD2026";
 
-const NEIGHBORHOODS = [
-  "Avenues",
-  "Capitol Hill",
-  "Central City / Downtown",
-  "East Bench",
-  "East Central",
-  "Fairpark",
-  "Foothill / Sunnyside",
-  "Glendale",
-  "Jordan Meadows",
-  "Liberty Wells",
-  "Marmalade",
-  "Poplar Grove",
-  "Rose Park",
-  "Sugar House",
-  "Westpointe",
-  "Yalecrest",
-  "Other / Outside SLC",
-];
+const translations = {
+  en: {
+    passwordTitle: "Community Safety Survey",
+    passwordSubtitle: "Enter the access code to participate in this survey.",
+    passwordPlaceholder: "Enter access code",
+    passwordButton: "Access",
+    passwordError: "Incorrect access code. Please try again.",
 
-const EFFECTIVENESS_AREAS = [
-  "Responding quickly to emergencies",
-  "Investigating and solving crimes",
-  "Customer service and professionalism",
-  "Meeting community needs",
-  "Youth education and outreach",
-  "Traffic safety enforcement",
-  "Keeping neighborhoods informed",
-  "Using technology to improve service",
-  "Listening to community concerns",
-  "Holding offenders accountable",
-  "Supporting victims of crime",
-  "Addressing homelessness-related issues",
-];
+    surveyTitle: "Community Safety Survey",
+    surveySubtitle: "Help the Salt Lake City Police Department understand your priorities and how we can better serve your community.",
+    anonymous: "All responses are anonymous",
 
-const CRIME_PROBLEMS = [
-  "Property crime (theft, burglary, car break-ins)",
-  "Violent crime (assault, robbery)",
-  "Drug activity",
-  "Gang-related activity",
-  "Traffic safety (speeding, reckless driving)",
-  "Domestic violence",
-  "Vandalism and graffiti",
-  "Public intoxication / substance abuse",
-  "Homelessness-related safety concerns",
-  "Fraud and financial crimes",
-  "Noise complaints / quality of life",
-  "Juvenile crime",
-];
+    step1Title: "Your Neighborhood",
+    step1Subtitle: "Help us understand which part of Salt Lake City you're from",
+    step2Title: "Safety & Responsiveness",
+    step2Subtitle: "How safe do you feel and how responsive is SLCPD in your area?",
+    step3Title: "SLCPD Effectiveness",
+    step3Subtitle: "Where is SLCPD doing well? Select the areas where you feel the department is most effective.",
+    step4Title: "Crime Concerns & Priorities",
+    step4Subtitle: "What are the biggest safety issues in your community?",
+    step5Title: "Your Voice",
+    step5Subtitle: "What else should SLCPD know to better serve your community?",
 
-const PRIORITY_OPTIONS = [
-  "Faster response times",
-  "More visible police presence in neighborhoods",
-  "Better community-police relationships",
-  "Reducing violent crime",
-  "Addressing property crime",
-  "Traffic safety and enforcement",
-  "Youth programs and prevention",
-  "Mental health and crisis response",
-  "Transparency and accountability",
-  "Drug enforcement",
-  "Neighborhood-specific policing strategies",
-  "Better communication and public updates",
-  "Officer training and professionalism",
-  "Support for victims and vulnerable populations",
-];
+    neighborhoodLabel: "Which neighborhood do you live in or are most familiar with?",
+    safetyLabel: "How safe do you feel in your neighborhood?",
+    safetyLow: "Very Unsafe",
+    safetyHigh: "Very Safe",
+    safetyImprovedLabel: "Has your feeling of safety improved in the last 6 months?",
+    safetyImprovedOptions: ["Yes, improved", "About the same", "No, gotten worse", "Not sure"],
+    responsivenessLabel: "How responsive is SLCPD to crime in your neighborhood?",
+    responsivenessLow: "Not Responsive",
+    responsivenessHigh: "Very Responsive",
+    staffingLabel: "Do you feel SLCPD staffing is adequate to meet your community's needs?",
+    staffingOptions: ["Yes, adequate", "Somewhat", "No, not enough", "Not sure"],
+    effectivenessLabel: "Where do you feel SLCPD is most effective? (Select up to 4)",
+    crimeProblemsLabel: "What are the top crime problems in your community? (Select up to 3)",
+    prioritiesLabel: "What should be SLCPD's top priorities going forward? (Select up to 5)",
+    betterPreparedLabel: "What situations do you think SLCPD needs to be better prepared to handle?",
+    betterPreparedPlaceholder: "For example: mental health crises, large public events, neighborhood-specific issues, youth-related concerns, etc.",
+    additionalLabel: "Any additional feedback for the department? (Optional)",
+    additionalPlaceholder: "Share anything else you'd like SLCPD leadership to know — positive or constructive.",
 
-function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
+    selectUpTo: "Select up to",
+    chosen: "chosen",
+
+    back: "Back",
+    next: "Next",
+    submit: "Submit Survey",
+    stepOf: "of",
+    step: "Step",
+
+    thankYouTitle: "Thank You for Your Feedback",
+    thankYouMessage: "Your response has been recorded. Community input is essential to shaping how SLCPD serves Salt Lake City. Together, we can build a safer, more connected community.",
+    thankYouNote: "Survey results will be reviewed by SLCPD leadership as part of the department's strategic planning process. All responses are anonymous and will be reported in aggregate only.",
+
+    submitError: "There was an error submitting your response. Please try again.",
+
+    footerNote: "This survey is part of SLCPD's commitment to community-driven policing. Your honest feedback helps us serve you better.",
+
+    neighborhoods: ["Avenues", "Capitol Hill", "Central City / Downtown", "East Bench", "East Central", "Fairpark", "Foothill / Sunnyside", "Glendale", "Jordan Meadows", "Liberty Wells", "Marmalade", "Poplar Grove", "Rose Park", "Sugar House", "Westpointe", "Yalecrest", "Other / Outside SLC"],
+
+    effectivenessAreas: [
+      "Responding quickly to emergencies",
+      "Investigating and solving crimes",
+      "Customer service and professionalism",
+      "Meeting community needs",
+      "Youth education and outreach",
+      "Traffic safety enforcement",
+      "Keeping neighborhoods informed",
+      "Using technology to improve service",
+      "Listening to community concerns",
+      "Holding offenders accountable",
+      "Supporting victims of crime",
+      "Addressing homelessness-related issues",
+    ],
+
+    crimeProblems: [
+      "Property crime (theft, burglary, car break-ins)",
+      "Violent crime (assault, robbery)",
+      "Drug activity",
+      "Gang-related activity",
+      "Traffic safety (speeding, reckless driving)",
+      "Domestic violence",
+      "Vandalism and graffiti",
+      "Public intoxication / substance abuse",
+      "Homelessness-related safety concerns",
+      "Fraud and financial crimes",
+      "Noise complaints / quality of life",
+      "Juvenile crime",
+    ],
+
+    priorityOptions: [
+      "Faster response times",
+      "More visible police presence in neighborhoods",
+      "Better community-police relationships",
+      "Reducing violent crime",
+      "Addressing property crime",
+      "Traffic safety and enforcement",
+      "Youth programs and prevention",
+      "Mental health and crisis response",
+      "Transparency and accountability",
+      "Drug enforcement",
+      "Neighborhood-specific policing strategies",
+      "Better communication and public updates",
+      "Officer training and professionalism",
+      "Support for victims and vulnerable populations",
+    ],
+  },
+  es: {
+    passwordTitle: "Encuesta de Seguridad Comunitaria",
+    passwordSubtitle: "Ingrese el código de acceso para participar en esta encuesta.",
+    passwordPlaceholder: "Ingrese el código de acceso",
+    passwordButton: "Acceder",
+    passwordError: "Código de acceso incorrecto. Por favor, intente de nuevo.",
+
+    surveyTitle: "Encuesta de Seguridad Comunitaria",
+    surveySubtitle: "Ayude al Departamento de Policía de Salt Lake City a comprender sus prioridades y cómo podemos servir mejor a su comunidad.",
+    anonymous: "Todas las respuestas son anónimas",
+
+    step1Title: "Su Vecindario",
+    step1Subtitle: "Ayúdenos a comprender de qué parte de Salt Lake City es usted",
+    step2Title: "Seguridad y Capacidad de Respuesta",
+    step2Subtitle: "¿Qué tan seguro se siente y qué tan receptivo es SLCPD en su área?",
+    step3Title: "Efectividad de SLCPD",
+    step3Subtitle: "¿Dónde está haciendo un buen trabajo SLCPD? Seleccione las áreas donde considera que el departamento es más efectivo.",
+    step4Title: "Preocupaciones de Crimen y Prioridades",
+    step4Subtitle: "¿Cuáles son los mayores problemas de seguridad en su comunidad?",
+    step5Title: "Su Voz",
+    step5Subtitle: "¿Qué más debería saber SLCPD para servir mejor a su comunidad?",
+
+    neighborhoodLabel: "¿En qué vecindario vive o con cuál está más familiarizado?",
+    safetyLabel: "¿Qué tan seguro se siente en su vecindario?",
+    safetyLow: "Muy Inseguro",
+    safetyHigh: "Muy Seguro",
+    safetyImprovedLabel: "¿Ha mejorado su sensación de seguridad en los últimos 6 meses?",
+    safetyImprovedOptions: ["Sí, ha mejorado", "Más o menos igual", "No, ha empeorado", "No estoy seguro"],
+    responsivenessLabel: "¿Qué tan receptivo es SLCPD al crimen en su vecindario?",
+    responsivenessLow: "No Receptivo",
+    responsivenessHigh: "Muy Receptivo",
+    staffingLabel: "¿Considera que el personal de SLCPD es adecuado para satisfacer las necesidades de su comunidad?",
+    staffingOptions: ["Sí, adecuado", "Algo", "No, no es suficiente", "No estoy seguro"],
+    effectivenessLabel: "¿Dónde considera que SLCPD es más efectivo? (Seleccione hasta 4)",
+    crimeProblemsLabel: "¿Cuáles son los principales problemas de crimen en su comunidad? (Seleccione hasta 3)",
+    prioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD en el futuro? (Seleccione hasta 5)",
+    betterPreparedLabel: "¿Qué situaciones cree que SLCPD necesita estar mejor preparado para manejar?",
+    betterPreparedPlaceholder: "Por ejemplo: crisis de salud mental, grandes eventos públicos, problemas específicos del vecindario, preocupaciones relacionadas con jóvenes, etc.",
+    additionalLabel: "¿Algún comentario adicional para el departamento? (Opcional)",
+    additionalPlaceholder: "Comparta cualquier otra cosa que le gustaría que el liderazgo de SLCPD sepa — positiva o constructiva.",
+
+    selectUpTo: "Seleccione hasta",
+    chosen: "elegidos",
+
+    back: "Atrás",
+    next: "Siguiente",
+    submit: "Enviar Encuesta",
+    stepOf: "de",
+    step: "Paso",
+
+    thankYouTitle: "Gracias por Sus Comentarios",
+    thankYouMessage: "Su respuesta ha sido registrada. La opinión de la comunidad es esencial para dar forma a cómo SLCPD sirve a Salt Lake City. Juntos, podemos construir una comunidad más segura y conectada.",
+    thankYouNote: "Los resultados de la encuesta serán revisados por el liderazgo de SLCPD como parte del proceso de planificación estratégica del departamento. Todas las respuestas son anónimas y se informarán solo de forma agregada.",
+
+    submitError: "Hubo un error al enviar su respuesta. Por favor, intente de nuevo.",
+
+    footerNote: "Esta encuesta es parte del compromiso de SLCPD con la vigilancia impulsada por la comunidad. Sus comentarios honestos nos ayudan a servirle mejor.",
+
+    neighborhoods: ["Avenues", "Capitol Hill", "Central City / Downtown", "East Bench", "East Central", "Fairpark", "Foothill / Sunnyside", "Glendale", "Jordan Meadows", "Liberty Wells", "Marmalade", "Poplar Grove", "Rose Park", "Sugar House", "Westpointe", "Yalecrest", "Otro / Fuera de SLC"],
+
+    effectivenessAreas: [
+      "Responder rápidamente a emergencias",
+      "Investigar y resolver crímenes",
+      "Servicio al cliente y profesionalismo",
+      "Satisfacer las necesidades de la comunidad",
+      "Educación y alcance juvenil",
+      "Aplicación de seguridad vial",
+      "Mantener informados a los vecindarios",
+      "Usar tecnología para mejorar el servicio",
+      "Escuchar las preocupaciones de la comunidad",
+      "Responsabilizar a los infractores",
+      "Apoyar a las víctimas del crimen",
+      "Abordar problemas relacionados con la falta de vivienda",
+    ],
+
+    crimeProblems: [
+      "Delitos contra la propiedad (robo, allanamiento, asalto a vehículos)",
+      "Crimen violento (agresión, robo a mano armada)",
+      "Actividad de drogas",
+      "Actividad relacionada con pandillas",
+      "Seguridad vial (exceso de velocidad, conducción imprudente)",
+      "Violencia doméstica",
+      "Vandalismo y grafiti",
+      "Intoxicación pública / abuso de sustancias",
+      "Preocupaciones de seguridad relacionadas con la falta de vivienda",
+      "Fraude y delitos financieros",
+      "Quejas por ruido / calidad de vida",
+      "Crimen juvenil",
+    ],
+
+    priorityOptions: [
+      "Tiempos de respuesta más rápidos",
+      "Mayor presencia policial visible en los vecindarios",
+      "Mejores relaciones comunidad-policía",
+      "Reducir el crimen violento",
+      "Abordar el crimen contra la propiedad",
+      "Seguridad y aplicación del tráfico",
+      "Programas juveniles y prevención",
+      "Salud mental y respuesta a crisis",
+      "Transparencia y rendición de cuentas",
+      "Aplicación de la ley contra las drogas",
+      "Estrategias policiales específicas del vecindario",
+      "Mejor comunicación y actualizaciones públicas",
+      "Capacitación y profesionalismo de los oficiales",
+      "Apoyo a víctimas y poblaciones vulnerables",
+    ],
+  },
+};
+
+const en = translations.en;
+
+function LanguageToggle({ lang, setLang }: { lang: 'en' | 'es'; setLang: (l: 'en' | 'es') => void }) {
+  return (
+    <div className="flex items-center gap-1 bg-white/10 rounded-full p-1">
+      <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'bg-white text-slc-navy' : 'text-white/70 hover:text-white'}`}>EN</button>
+      <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'es' ? 'bg-white text-slc-navy' : 'text-white/70 hover:text-white'}`}>ES</button>
+    </div>
+  );
+}
+
+function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang: 'en' | 'es'; setLang: (l: 'en' | 'es') => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const t = translations[lang];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,20 +263,26 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
       <Navigation />
       <div className="flex-1 flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center">
+          <div className="flex justify-center mb-4">
+            <div className="flex items-center gap-1 bg-slc-navy/10 rounded-full p-1">
+              <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'bg-slc-navy text-white' : 'text-slc-navy/50 hover:text-slc-navy'}`}>EN</button>
+              <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'es' ? 'bg-slc-navy text-white' : 'text-slc-navy/50 hover:text-slc-navy'}`}>ES</button>
+            </div>
+          </div>
           <div className="w-20 h-20 bg-slc-navy rounded-2xl flex items-center justify-center mx-auto mb-8">
             <Lock className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-3xl font-serif font-bold text-slc-navy mb-3" data-testid="text-ext-survey-locked">
-            Community Safety Survey
+            {t.passwordTitle}
           </h1>
           <p className="text-slate-500 mb-8">
-            Enter the access code to participate in this survey.
+            {t.passwordSubtitle}
           </p>
           <form onSubmit={handleSubmit} className="flex gap-3">
             <div className="relative grow">
               <Input
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter access code"
+                placeholder={t.passwordPlaceholder}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className={`h-12 text-lg pr-12 ${error ? "border-red-400 ring-2 ring-red-100" : ""}`}
@@ -129,11 +297,11 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
               </button>
             </div>
             <Button type="submit" className="h-12 px-8 bg-slc-navy hover:bg-slc-navy/90 text-white font-bold" data-testid="button-ext-survey-unlock">
-              Access
+              {t.passwordButton}
             </Button>
           </form>
           {error && (
-            <p className="text-red-500 text-sm mt-3 font-medium" data-testid="text-ext-survey-password-error">Incorrect access code. Please try again.</p>
+            <p className="text-red-500 text-sm mt-3 font-medium" data-testid="text-ext-survey-password-error">{t.passwordError}</p>
           )}
         </div>
       </div>
@@ -144,16 +312,22 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
 
 function CheckboxGroup({
   options,
+  displayOptions,
   selected,
   onChange,
   maxSelections,
   label,
+  selectUpToText,
+  chosenText,
 }: {
   options: string[];
+  displayOptions: string[];
   selected: string[];
   onChange: (val: string[]) => void;
   maxSelections?: number;
   label?: string;
+  selectUpToText?: string;
+  chosenText?: string;
 }) {
   const toggle = (option: string) => {
     if (selected.includes(option)) {
@@ -166,10 +340,10 @@ function CheckboxGroup({
   return (
     <div>
       {label && maxSelections && (
-        <p className="text-sm text-slate-500 mb-3">Select up to {maxSelections} — {selected.length}/{maxSelections} chosen</p>
+        <p className="text-sm text-slate-500 mb-3">{selectUpToText || "Select up to"} {maxSelections} — {selected.length}/{maxSelections} {chosenText || "chosen"}</p>
       )}
       <div className="grid sm:grid-cols-2 gap-2">
-        {options.map((option) => {
+        {options.map((option, idx) => {
           const isSelected = selected.includes(option);
           const isDisabled = !isSelected && maxSelections !== undefined && selected.length >= maxSelections;
           return (
@@ -193,7 +367,7 @@ function CheckboxGroup({
                 }`}>
                   {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
                 </div>
-                {option}
+                {displayOptions[idx]}
               </div>
             </button>
           );
@@ -242,6 +416,8 @@ function ScaleInput({
 }
 
 function SurveyForm() {
+  const [lang, setLang] = useState<'en' | 'es'>('en');
+  const t = translations[lang];
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
 
@@ -267,28 +443,28 @@ function SurveyForm() {
 
   const steps = [
     {
-      title: "Your Neighborhood",
-      subtitle: "Help us understand which part of Salt Lake City you're from",
+      title: t.step1Title,
+      subtitle: t.step1Subtitle,
       validate: () => neighborhood !== "",
     },
     {
-      title: "Safety & Responsiveness",
-      subtitle: "How safe do you feel and how responsive is SLCPD in your area?",
+      title: t.step2Title,
+      subtitle: t.step2Subtitle,
       validate: () => safetyRating !== "" && safetyImproved !== "" && responsivenessRating !== "" && staffingAdequacy !== "",
     },
     {
-      title: "SLCPD Effectiveness",
-      subtitle: "Where is SLCPD doing well? Select the areas where you feel the department is most effective.",
+      title: t.step3Title,
+      subtitle: t.step3Subtitle,
       validate: () => effectivenessAreas.length > 0,
     },
     {
-      title: "Crime Concerns & Priorities",
-      subtitle: "What are the biggest safety issues in your community?",
+      title: t.step4Title,
+      subtitle: t.step4Subtitle,
       validate: () => topCrimeProblems.length > 0 && topPriorities.length > 0,
     },
     {
-      title: "Your Voice",
-      subtitle: "What else should SLCPD know to better serve your community?",
+      title: t.step5Title,
+      subtitle: t.step5Subtitle,
       validate: () => betterPrepared.trim().length > 0,
     },
   ];
@@ -318,14 +494,14 @@ function SurveyForm() {
               <CheckCircle2 className="w-10 h-10 text-emerald-600" />
             </div>
             <h1 className="text-3xl font-serif font-bold text-slc-navy mb-4" data-testid="text-ext-survey-submitted">
-              Thank You for Your Feedback
+              {t.thankYouTitle}
             </h1>
             <p className="text-slate-600 leading-relaxed mb-8">
-              Your response has been recorded. Community input is essential to shaping how SLCPD serves Salt Lake City. Together, we can build a safer, more connected community.
+              {t.thankYouMessage}
             </p>
             <div className="bg-slc-navy/5 rounded-xl p-6 text-left">
               <p className="text-sm text-slate-600 leading-relaxed">
-                Survey results will be reviewed by SLCPD leadership as part of the department's strategic planning process. All responses are anonymous and will be reported in aggregate only.
+                {t.thankYouNote}
               </p>
             </div>
           </div>
@@ -345,17 +521,20 @@ function SurveyForm() {
           <div className="absolute left-1/4 bottom-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
         </div>
         <div className="container mx-auto px-4 py-12 md:py-16 relative z-10 text-center">
+          <div className="flex items-center justify-end mb-4">
+            <LanguageToggle lang={lang} setLang={setLang} />
+          </div>
           <div className="flex items-center justify-center gap-3 mb-4">
             <Users className="w-8 h-8 text-slc-gold" />
             <ClipboardList className="w-8 h-8 text-slc-gold" />
           </div>
           <h1 className="text-3xl md:text-4xl font-serif font-black text-white mb-3" data-testid="text-ext-survey-title">
-            Community Safety Survey
+            {t.surveyTitle}
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
-            Help the Salt Lake City Police Department understand your priorities and how we can better serve your community.
+            {t.surveySubtitle}
           </p>
-          <p className="text-white/40 text-sm mt-3">All responses are anonymous</p>
+          <p className="text-white/40 text-sm mt-3">{t.anonymous}</p>
         </div>
       </section>
 
@@ -376,7 +555,7 @@ function SurveyForm() {
         <Card className="border-slate-200 shadow-lg">
           <CardContent className="p-8">
             <div className="mb-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-slc-blue">Step {step + 1} of {steps.length}</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-slc-blue">{t.step} {step + 1} {t.stepOf} {steps.length}</span>
             </div>
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{steps[step].title}</h2>
             <p className="text-slate-500 mb-8">{steps[step].subtitle}</p>
@@ -384,9 +563,9 @@ function SurveyForm() {
             {step === 0 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">Which neighborhood do you live in or are most familiar with?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.neighborhoodLabel}</label>
                   <div className="grid sm:grid-cols-2 gap-2">
-                    {NEIGHBORHOODS.map((n) => (
+                    {en.neighborhoods.map((n, idx) => (
                       <button
                         key={n}
                         type="button"
@@ -398,7 +577,7 @@ function SurveyForm() {
                         }`}
                         data-testid={`button-neighborhood-${n.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
                       >
-                        {n}
+                        {t.neighborhoods[idx]}
                       </button>
                     ))}
                   </div>
@@ -409,19 +588,19 @@ function SurveyForm() {
             {step === 1 && (
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">How safe do you feel in your neighborhood?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}</label>
                   <ScaleInput
                     value={safetyRating}
                     onChange={setSafetyRating}
-                    lowLabel="Very Unsafe"
-                    highLabel="Very Safe"
+                    lowLabel={t.safetyLow}
+                    highLabel={t.safetyHigh}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">Has your feeling of safety improved in the last 6 months?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.safetyImprovedLabel}</label>
                   <div className="flex gap-3">
-                    {["Yes, improved", "About the same", "No, gotten worse", "Not sure"].map((opt) => (
+                    {en.safetyImprovedOptions.map((opt, idx) => (
                       <button
                         key={opt}
                         type="button"
@@ -433,26 +612,26 @@ function SurveyForm() {
                         }`}
                         data-testid={`button-safety-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
                       >
-                        {opt}
+                        {t.safetyImprovedOptions[idx]}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">How responsive is SLCPD to crime in your neighborhood?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.responsivenessLabel}</label>
                   <ScaleInput
                     value={responsivenessRating}
                     onChange={setResponsivenessRating}
-                    lowLabel="Not Responsive"
-                    highLabel="Very Responsive"
+                    lowLabel={t.responsivenessLow}
+                    highLabel={t.responsivenessHigh}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">Do you feel SLCPD staffing is adequate to meet your community's needs?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingLabel}</label>
                   <div className="flex gap-3">
-                    {["Yes, adequate", "Somewhat", "No, not enough", "Not sure"].map((opt) => (
+                    {en.staffingOptions.map((opt, idx) => (
                       <button
                         key={opt}
                         type="button"
@@ -464,7 +643,7 @@ function SurveyForm() {
                         }`}
                         data-testid={`button-staffing-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
                       >
-                        {opt}
+                        {t.staffingOptions[idx]}
                       </button>
                     ))}
                   </div>
@@ -475,13 +654,16 @@ function SurveyForm() {
             {step === 2 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">Where do you feel SLCPD is most effective? (Select up to 4)</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.effectivenessLabel}</label>
                   <CheckboxGroup
-                    options={EFFECTIVENESS_AREAS}
+                    options={en.effectivenessAreas}
+                    displayOptions={t.effectivenessAreas}
                     selected={effectivenessAreas}
                     onChange={setEffectivenessAreas}
                     maxSelections={4}
                     label="effectiveness"
+                    selectUpToText={t.selectUpTo}
+                    chosenText={t.chosen}
                   />
                 </div>
               </div>
@@ -490,24 +672,30 @@ function SurveyForm() {
             {step === 3 && (
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What are the top crime problems in your community? (Select up to 3)</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}</label>
                   <CheckboxGroup
-                    options={CRIME_PROBLEMS}
+                    options={en.crimeProblems}
+                    displayOptions={t.crimeProblems}
                     selected={topCrimeProblems}
                     onChange={setTopCrimeProblems}
                     maxSelections={3}
                     label="crime problems"
+                    selectUpToText={t.selectUpTo}
+                    chosenText={t.chosen}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What should be SLCPD's top priorities going forward? (Select up to 5)</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.prioritiesLabel}</label>
                   <CheckboxGroup
-                    options={PRIORITY_OPTIONS}
+                    options={en.priorityOptions}
+                    displayOptions={t.priorityOptions}
                     selected={topPriorities}
                     onChange={setTopPriorities}
                     maxSelections={5}
                     label="priorities"
+                    selectUpToText={t.selectUpTo}
+                    chosenText={t.chosen}
                   />
                 </div>
               </div>
@@ -516,9 +704,9 @@ function SurveyForm() {
             {step === 4 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What situations do you think SLCPD needs to be better prepared to handle?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.betterPreparedLabel}</label>
                   <Textarea
-                    placeholder="For example: mental health crises, large public events, neighborhood-specific issues, youth-related concerns, etc."
+                    placeholder={t.betterPreparedPlaceholder}
                     value={betterPrepared}
                     onChange={(e) => setBetterPrepared(e.target.value)}
                     className="min-h-[120px] resize-none"
@@ -527,9 +715,9 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">Any additional feedback for the department? (Optional)</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalLabel}</label>
                   <Textarea
-                    placeholder="Share anything else you'd like SLCPD leadership to know — positive or constructive."
+                    placeholder={t.additionalPlaceholder}
                     value={additionalFeedback}
                     onChange={(e) => setAdditionalFeedback(e.target.value)}
                     className="min-h-[100px] resize-none"
@@ -542,7 +730,7 @@ function SurveyForm() {
             {mutation.isError && (
               <div className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
                 <AlertCircle className="w-5 h-5 shrink-0" />
-                There was an error submitting your response. Please try again.
+                {t.submitError}
               </div>
             )}
 
@@ -555,7 +743,7 @@ function SurveyForm() {
                 className="gap-2"
                 data-testid="button-ext-survey-prev"
               >
-                <ChevronLeft className="w-4 h-4" /> Back
+                <ChevronLeft className="w-4 h-4" /> {t.back}
               </Button>
 
               {step < steps.length - 1 ? (
@@ -566,7 +754,7 @@ function SurveyForm() {
                   className="bg-slc-navy hover:bg-slc-navy/90 text-white gap-2"
                   data-testid="button-ext-survey-next"
                 >
-                  Next <ChevronRight className="w-4 h-4" />
+                  {t.next} <ChevronRight className="w-4 h-4" />
                 </Button>
               ) : (
                 <Button
@@ -576,7 +764,7 @@ function SurveyForm() {
                   className="bg-slc-blue hover:bg-slc-blue/90 text-white gap-2"
                   data-testid="button-ext-survey-submit"
                 >
-                  <Send className="w-4 h-4" /> Submit Survey
+                  <Send className="w-4 h-4" /> {t.submit}
                 </Button>
               )}
             </div>
@@ -584,7 +772,7 @@ function SurveyForm() {
         </Card>
 
         <p className="text-center text-xs text-slate-400 mt-6">
-          This survey is part of SLCPD's commitment to community-driven policing. Your honest feedback helps us serve you better.
+          {t.footerNote}
         </p>
       </div>
 

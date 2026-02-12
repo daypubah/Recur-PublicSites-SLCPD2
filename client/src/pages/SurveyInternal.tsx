@@ -14,69 +14,257 @@ import {
 
 const STRATEGY_PASSWORD = "SLCPD2026";
 
-const DIVISIONS = [
-  "Pioneer Division",
-  "Liberty Division",
-  "Central Division (Headquarters)",
-  "Special Operations",
-  "Investigations / Detective Bureau",
-  "Training Division",
-  "Professional Standards / Internal Affairs",
-  "Administrative Services",
-  "Community Intelligence / RTCC",
-  "Other",
-];
+const translations = {
+  en: {
+    passwordTitle: "Internal Employee Survey",
+    passwordSubtitle: "This survey is for SLCPD employees only. Enter the access code to continue.",
+    passwordPlaceholder: "Enter access code",
+    passwordButton: "Access",
+    passwordError: "Incorrect access code. Please try again.",
 
-const TRAINING_OPTIONS = [
-  "De-escalation & Crisis Intervention",
-  "Use of Force / Legal Updates",
-  "Leadership & Supervisory Skills",
-  "Technology & Digital Systems",
-  "Community-Oriented Policing",
-  "Mental Health & Behavioral Response",
-  "Traffic Safety & DUI Enforcement",
-  "Investigative Techniques",
-  "Firearms & Tactical Training",
-  "Wellness & Resilience",
-  "Cultural Competency & Implicit Bias",
-  "Report Writing & Documentation",
-];
+    surveyTitle: "SLCPD Internal Employee Survey",
+    surveySubtitle: "Your voice matters. Help shape the department's strategic direction by sharing your honest perspective.",
+    anonymous: "All responses are anonymous",
 
-const INVESTMENT_OPTIONS = [
-  "Better equipment and technology",
-  "Competitive pay and benefits",
-  "Mental health and wellness programs",
-  "Career development and promotion pathways",
-  "Improved facilities and workspaces",
-  "More staffing to reduce workload",
-  "Training and professional development",
-  "Flexible scheduling and work-life balance",
-  "Recognition and appreciation programs",
-  "Peer support and mentorship programs",
-];
+    step1Title: "About You",
+    step1Subtitle: "Tell us a bit about your role (all responses are anonymous)",
+    step2Title: "Morale & Retention",
+    step2Subtitle: "Help us understand how you're feeling about the department",
+    step3Title: "Improvements & Training",
+    step3Subtitle: "What would make the biggest difference for you?",
+    step4Title: "Specialty Squads & Investments",
+    step4Subtitle: "How well are our specialized units performing, and where should we invest?",
+    step5Title: "Top Priorities",
+    step5Subtitle: "Choose the 5 priorities that would have the greatest impact on your job satisfaction and make you feel valued by the department.",
 
-const PRIORITY_OPTIONS = [
-  "Staffing levels and recruitment",
-  "Officer safety and wellness",
-  "Community trust and engagement",
-  "Reducing violent crime",
-  "Traffic safety",
-  "Technology modernization",
-  "Leadership development",
-  "Transparency and accountability",
-  "Specialty unit effectiveness",
-  "Major event preparedness (Temple, Olympics)",
-  "Behavioral health response capabilities",
-  "Facilities and fleet improvements",
-  "Data-driven decision making",
-  "Interagency partnerships",
-  "Professional standards and training",
-];
+    roleLabel: "What is your role type?",
+    roleOptions: ["Sworn Officer", "Civilian Employee"],
+    divisionLabel: "Which division are you assigned to?",
+    divisions: [
+      "Pioneer Division",
+      "Liberty Division",
+      "Central Division (Headquarters)",
+      "Special Operations",
+      "Investigations / Detective Bureau",
+      "Training Division",
+      "Professional Standards / Internal Affairs",
+      "Administrative Services",
+      "Community Intelligence / RTCC",
+      "Other",
+    ],
+    yearsLabel: "How many years have you been with the department?",
+    yearsOptions: ["0–5 years", "6–10 years", "11–20 years", "21+ years"],
 
-function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
+    moraleLabel: "How would you rate your current morale within the department?",
+    moraleLow: "Very Low",
+    moraleHigh: "Excellent",
+    retentionLabel: "What would make you want to stay with SLCPD longer?",
+    retentionPlaceholder: "Be honest — what changes, support, or improvements would make the biggest difference for you personally?",
+
+    improvementLabel: "What is the one thing you'd most like to see improved in the department?",
+    improvementPlaceholder: "This could be about operations, culture, equipment, leadership, communication — anything you think needs attention.",
+    trainingLabel: "What are your top training needs? (Select up to 3)",
+    trainingOptions: [
+      "De-escalation & Crisis Intervention",
+      "Use of Force / Legal Updates",
+      "Leadership & Supervisory Skills",
+      "Technology & Digital Systems",
+      "Community-Oriented Policing",
+      "Mental Health & Behavioral Response",
+      "Traffic Safety & DUI Enforcement",
+      "Investigative Techniques",
+      "Firearms & Tactical Training",
+      "Wellness & Resilience",
+      "Cultural Competency & Implicit Bias",
+      "Report Writing & Documentation",
+    ],
+
+    specialtyLabel: "How effective do you feel our specialty squads are?",
+    specialtyLow: "Not Effective",
+    specialtyHigh: "Highly Effective",
+    investmentLabel: "What are the 3 most important investments the department could make to support our people?",
+    investmentOptions: [
+      "Better equipment and technology",
+      "Competitive pay and benefits",
+      "Mental health and wellness programs",
+      "Career development and promotion pathways",
+      "Improved facilities and workspaces",
+      "More staffing to reduce workload",
+      "Training and professional development",
+      "Flexible scheduling and work-life balance",
+      "Recognition and appreciation programs",
+      "Peer support and mentorship programs",
+    ],
+
+    priorityOptions: [
+      "Staffing levels and recruitment",
+      "Officer safety and wellness",
+      "Community trust and engagement",
+      "Reducing violent crime",
+      "Traffic safety",
+      "Technology modernization",
+      "Leadership development",
+      "Transparency and accountability",
+      "Specialty unit effectiveness",
+      "Major event preparedness (Temple, Olympics)",
+      "Behavioral health response capabilities",
+      "Facilities and fleet improvements",
+      "Data-driven decision making",
+      "Interagency partnerships",
+      "Professional standards and training",
+    ],
+
+    selectUpTo: "Select up to",
+    chosen: "chosen",
+
+    back: "Back",
+    next: "Next",
+    submit: "Submit Survey",
+    stepOf: "of",
+    step: "Step",
+
+    thankYouTitle: "Thank You for Your Input",
+    thankYouMessage: "Your response has been recorded anonymously. Your feedback is critical to shaping the department's strategic priorities and improving the workplace for everyone.",
+    thankYouNote: "Your responses will be reviewed by the Strategy Committee as part of the Adaptive Public Safety Strategy development process. Results will be shared in aggregate — no individual responses will be identifiable.",
+
+    submitError: "There was an error submitting your response. Please try again.",
+
+    footerNote: "This survey is part of the SLCPD Adaptive Public Safety Strategy development process. Your honest feedback is valued.",
+  },
+  es: {
+    passwordTitle: "Encuesta Interna para Empleados",
+    passwordSubtitle: "Esta encuesta es solo para empleados de SLCPD. Ingrese el código de acceso para continuar.",
+    passwordPlaceholder: "Ingrese el código de acceso",
+    passwordButton: "Acceder",
+    passwordError: "Código de acceso incorrecto. Por favor, intente de nuevo.",
+
+    surveyTitle: "Encuesta Interna para Empleados de SLCPD",
+    surveySubtitle: "Su voz importa. Ayude a dar forma a la dirección estratégica del departamento compartiendo su perspectiva honesta.",
+    anonymous: "Todas las respuestas son anónimas",
+
+    step1Title: "Acerca de Usted",
+    step1Subtitle: "Cuéntenos un poco sobre su rol (todas las respuestas son anónimas)",
+    step2Title: "Moral y Retención",
+    step2Subtitle: "Ayúdenos a comprender cómo se siente acerca del departamento",
+    step3Title: "Mejoras y Capacitación",
+    step3Subtitle: "¿Qué haría la mayor diferencia para usted?",
+    step4Title: "Escuadrones Especializados e Inversiones",
+    step4Subtitle: "¿Qué tan bien están funcionando nuestras unidades especializadas y dónde deberíamos invertir?",
+    step5Title: "Principales Prioridades",
+    step5Subtitle: "Elija las 5 prioridades que tendrían el mayor impacto en su satisfacción laboral y le harían sentir valorado por el departamento.",
+
+    roleLabel: "¿Cuál es su tipo de rol?",
+    roleOptions: ["Oficial Juramentado", "Empleado Civil"],
+    divisionLabel: "¿A qué división está asignado?",
+    divisions: [
+      "División Pioneer",
+      "División Liberty",
+      "División Central (Sede)",
+      "Operaciones Especiales",
+      "Investigaciones / Oficina de Detectives",
+      "División de Capacitación",
+      "Estándares Profesionales / Asuntos Internos",
+      "Servicios Administrativos",
+      "Inteligencia Comunitaria / RTCC",
+      "Otro",
+    ],
+    yearsLabel: "¿Cuántos años lleva en el departamento?",
+    yearsOptions: ["0–5 años", "6–10 años", "11–20 años", "21+ años"],
+
+    moraleLabel: "¿Cómo calificaría su moral actual dentro del departamento?",
+    moraleLow: "Muy Baja",
+    moraleHigh: "Excelente",
+    retentionLabel: "¿Qué le haría querer quedarse más tiempo en SLCPD?",
+    retentionPlaceholder: "Sea honesto — ¿qué cambios, apoyo o mejoras harían la mayor diferencia para usted personalmente?",
+
+    improvementLabel: "¿Qué es lo que más le gustaría ver mejorado en el departamento?",
+    improvementPlaceholder: "Esto puede ser sobre operaciones, cultura, equipo, liderazgo, comunicación — cualquier cosa que crea que necesita atención.",
+    trainingLabel: "¿Cuáles son sus principales necesidades de capacitación? (Seleccione hasta 3)",
+    trainingOptions: [
+      "Desescalada e Intervención en Crisis",
+      "Uso de la Fuerza / Actualizaciones Legales",
+      "Habilidades de Liderazgo y Supervisión",
+      "Tecnología y Sistemas Digitales",
+      "Policía Orientada a la Comunidad",
+      "Salud Mental y Respuesta Conductual",
+      "Seguridad Vial y Aplicación de DUI",
+      "Técnicas de Investigación",
+      "Capacitación en Armas de Fuego y Táctica",
+      "Bienestar y Resiliencia",
+      "Competencia Cultural y Sesgo Implícito",
+      "Redacción de Informes y Documentación",
+    ],
+
+    specialtyLabel: "¿Qué tan efectivos considera que son nuestros escuadrones especializados?",
+    specialtyLow: "No Efectivo",
+    specialtyHigh: "Muy Efectivo",
+    investmentLabel: "¿Cuáles son las 3 inversiones más importantes que el departamento podría hacer para apoyar a nuestro personal?",
+    investmentOptions: [
+      "Mejor equipo y tecnología",
+      "Pago y beneficios competitivos",
+      "Programas de salud mental y bienestar",
+      "Desarrollo profesional y caminos de promoción",
+      "Instalaciones y espacios de trabajo mejorados",
+      "Más personal para reducir la carga de trabajo",
+      "Capacitación y desarrollo profesional",
+      "Horarios flexibles y equilibrio trabajo-vida",
+      "Programas de reconocimiento y apreciación",
+      "Programas de apoyo entre pares y mentoría",
+    ],
+
+    priorityOptions: [
+      "Niveles de personal y reclutamiento",
+      "Seguridad y bienestar de los oficiales",
+      "Confianza y participación comunitaria",
+      "Reducir el crimen violento",
+      "Seguridad vial",
+      "Modernización tecnológica",
+      "Desarrollo de liderazgo",
+      "Transparencia y rendición de cuentas",
+      "Efectividad de unidades especializadas",
+      "Preparación para eventos importantes (Templo, Olimpiadas)",
+      "Capacidades de respuesta de salud conductual",
+      "Mejoras de instalaciones y flota",
+      "Toma de decisiones basada en datos",
+      "Asociaciones interinstitucionales",
+      "Estándares profesionales y capacitación",
+    ],
+
+    selectUpTo: "Seleccione hasta",
+    chosen: "elegidos",
+
+    back: "Atrás",
+    next: "Siguiente",
+    submit: "Enviar Encuesta",
+    stepOf: "de",
+    step: "Paso",
+
+    thankYouTitle: "Gracias por Su Contribución",
+    thankYouMessage: "Su respuesta ha sido registrada de forma anónima. Sus comentarios son fundamentales para dar forma a las prioridades estratégicas del departamento y mejorar el lugar de trabajo para todos.",
+    thankYouNote: "Sus respuestas serán revisadas por el Comité de Estrategia como parte del proceso de desarrollo de la Estrategia Adaptiva de Seguridad Pública. Los resultados se compartirán de forma agregada — ninguna respuesta individual será identificable.",
+
+    submitError: "Hubo un error al enviar su respuesta. Por favor, intente de nuevo.",
+
+    footerNote: "Esta encuesta es parte del proceso de desarrollo de la Estrategia Adaptiva de Seguridad Pública de SLCPD. Sus comentarios honestos son valorados.",
+  },
+};
+
+const en = translations.en;
+
+function LanguageToggle({ lang, setLang }: { lang: 'en' | 'es'; setLang: (l: 'en' | 'es') => void }) {
+  return (
+    <div className="flex items-center gap-1 bg-white/10 rounded-full p-1">
+      <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'bg-white text-slc-navy' : 'text-white/70 hover:text-white'}`}>EN</button>
+      <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'es' ? 'bg-white text-slc-navy' : 'text-white/70 hover:text-white'}`}>ES</button>
+    </div>
+  );
+}
+
+function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang: 'en' | 'es'; setLang: (l: 'en' | 'es') => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const t = translations[lang];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,20 +281,26 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
       <Navigation />
       <div className="flex-1 flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center">
+          <div className="flex justify-center mb-4">
+            <div className="flex items-center gap-1 bg-slc-navy/10 rounded-full p-1">
+              <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'bg-slc-navy text-white' : 'text-slc-navy/50 hover:text-slc-navy'}`}>EN</button>
+              <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'es' ? 'bg-slc-navy text-white' : 'text-slc-navy/50 hover:text-slc-navy'}`}>ES</button>
+            </div>
+          </div>
           <div className="w-20 h-20 bg-slc-navy rounded-2xl flex items-center justify-center mx-auto mb-8">
             <Lock className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-3xl font-serif font-bold text-slc-navy mb-3" data-testid="text-survey-locked">
-            Internal Employee Survey
+            {t.passwordTitle}
           </h1>
           <p className="text-slate-500 mb-8">
-            This survey is for SLCPD employees only. Enter the access code to continue.
+            {t.passwordSubtitle}
           </p>
           <form onSubmit={handleSubmit} className="flex gap-3">
             <div className="relative grow">
               <Input
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter access code"
+                placeholder={t.passwordPlaceholder}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className={`h-12 text-lg pr-12 ${error ? "border-red-400 ring-2 ring-red-100" : ""}`}
@@ -121,11 +315,11 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
               </button>
             </div>
             <Button type="submit" className="h-12 px-8 bg-slc-navy hover:bg-slc-navy/90 text-white font-bold" data-testid="button-survey-unlock">
-              Access
+              {t.passwordButton}
             </Button>
           </form>
           {error && (
-            <p className="text-red-500 text-sm mt-3 font-medium" data-testid="text-survey-password-error">Incorrect access code. Please try again.</p>
+            <p className="text-red-500 text-sm mt-3 font-medium" data-testid="text-survey-password-error">{t.passwordError}</p>
           )}
         </div>
       </div>
@@ -136,16 +330,22 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
 
 function CheckboxGroup({
   options,
+  displayOptions,
   selected,
   onChange,
   maxSelections,
   label,
+  selectUpToText,
+  chosenText,
 }: {
   options: string[];
+  displayOptions: string[];
   selected: string[];
   onChange: (val: string[]) => void;
   maxSelections?: number;
   label?: string;
+  selectUpToText?: string;
+  chosenText?: string;
 }) {
   const toggle = (option: string) => {
     if (selected.includes(option)) {
@@ -158,10 +358,10 @@ function CheckboxGroup({
   return (
     <div>
       {label && maxSelections && (
-        <p className="text-sm text-slate-500 mb-3">Select up to {maxSelections} — {selected.length}/{maxSelections} chosen</p>
+        <p className="text-sm text-slate-500 mb-3">{selectUpToText || "Select up to"} {maxSelections} — {selected.length}/{maxSelections} {chosenText || "chosen"}</p>
       )}
       <div className="grid sm:grid-cols-2 gap-2">
-        {options.map((option) => {
+        {options.map((option, idx) => {
           const isSelected = selected.includes(option);
           const isDisabled = !isSelected && maxSelections !== undefined && selected.length >= maxSelections;
           return (
@@ -185,7 +385,7 @@ function CheckboxGroup({
                 }`}>
                   {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
                 </div>
-                {option}
+                {displayOptions[idx]}
               </div>
             </button>
           );
@@ -234,6 +434,8 @@ function ScaleInput({
 }
 
 function SurveyForm() {
+  const [lang, setLang] = useState<'en' | 'es'>('en');
+  const t = translations[lang];
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
 
@@ -259,28 +461,28 @@ function SurveyForm() {
 
   const steps = [
     {
-      title: "About You",
-      subtitle: "Tell us a bit about your role (all responses are anonymous)",
+      title: t.step1Title,
+      subtitle: t.step1Subtitle,
       validate: () => roleType !== "" && division !== "" && yearsOfService !== "",
     },
     {
-      title: "Morale & Retention",
-      subtitle: "Help us understand how you're feeling about the department",
+      title: t.step2Title,
+      subtitle: t.step2Subtitle,
       validate: () => moraleRating !== "" && retention.trim().length > 0,
     },
     {
-      title: "Improvements & Training",
-      subtitle: "What would make the biggest difference for you?",
+      title: t.step3Title,
+      subtitle: t.step3Subtitle,
       validate: () => improvement.trim().length > 0 && trainingNeeds.length > 0,
     },
     {
-      title: "Specialty Squads & Investments",
-      subtitle: "How well are our specialized units performing, and where should we invest?",
+      title: t.step4Title,
+      subtitle: t.step4Subtitle,
       validate: () => specialtySquadRating !== "" && investmentsInPeople.length > 0,
     },
     {
-      title: "Top Priorities",
-      subtitle: "Choose the 5 priorities that would have the greatest impact on your job satisfaction",
+      title: t.step5Title,
+      subtitle: t.step5Subtitle,
       validate: () => topPriorities.length === 5,
     },
   ];
@@ -310,14 +512,14 @@ function SurveyForm() {
               <CheckCircle2 className="w-10 h-10 text-emerald-600" />
             </div>
             <h1 className="text-3xl font-serif font-bold text-slc-navy mb-4" data-testid="text-survey-submitted">
-              Thank You for Your Input
+              {t.thankYouTitle}
             </h1>
             <p className="text-slate-600 leading-relaxed mb-8">
-              Your response has been recorded anonymously. Your feedback is critical to shaping the department's strategic priorities and improving the workplace for everyone.
+              {t.thankYouMessage}
             </p>
             <div className="bg-slc-navy/5 rounded-xl p-6 text-left">
               <p className="text-sm text-slate-600 leading-relaxed">
-                Your responses will be reviewed by the Strategy Committee as part of the Adaptive Public Safety Strategy development process. Results will be shared in aggregate — no individual responses will be identifiable.
+                {t.thankYouNote}
               </p>
             </div>
           </div>
@@ -337,17 +539,20 @@ function SurveyForm() {
           <div className="absolute left-1/4 bottom-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
         </div>
         <div className="container mx-auto px-4 py-12 md:py-16 relative z-10 text-center">
+          <div className="flex items-center justify-end mb-4">
+            <LanguageToggle lang={lang} setLang={setLang} />
+          </div>
           <div className="flex items-center justify-center gap-3 mb-4">
             <Shield className="w-8 h-8 text-slc-gold" />
             <ClipboardList className="w-8 h-8 text-slc-gold" />
           </div>
           <h1 className="text-3xl md:text-4xl font-serif font-black text-white mb-3" data-testid="text-survey-title">
-            SLCPD Internal Employee Survey
+            {t.surveyTitle}
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
-            Your voice matters. Help shape the department's strategic direction by sharing your honest perspective.
+            {t.surveySubtitle}
           </p>
-          <p className="text-white/40 text-sm mt-3">All responses are anonymous</p>
+          <p className="text-white/40 text-sm mt-3">{t.anonymous}</p>
         </div>
       </section>
 
@@ -368,7 +573,7 @@ function SurveyForm() {
         <Card className="border-slate-200 shadow-lg">
           <CardContent className="p-8">
             <div className="mb-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-slc-blue">Step {step + 1} of {steps.length}</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-slc-blue">{t.step} {step + 1} {t.stepOf} {steps.length}</span>
             </div>
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{steps[step].title}</h2>
             <p className="text-slate-500 mb-8">{steps[step].subtitle}</p>
@@ -376,9 +581,9 @@ function SurveyForm() {
             {step === 0 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What is your role type?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleLabel}</label>
                   <div className="flex gap-3">
-                    {["Sworn Officer", "Civilian Employee"].map((role) => (
+                    {en.roleOptions.map((role, idx) => (
                       <button
                         key={role}
                         type="button"
@@ -390,16 +595,16 @@ function SurveyForm() {
                         }`}
                         data-testid={`button-role-${role.replace(/\s+/g, "-").toLowerCase()}`}
                       >
-                        {role}
+                        {t.roleOptions[idx]}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">Which division are you assigned to?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.divisionLabel}</label>
                   <div className="grid sm:grid-cols-2 gap-2">
-                    {DIVISIONS.map((div) => (
+                    {en.divisions.map((div, idx) => (
                       <button
                         key={div}
                         type="button"
@@ -411,16 +616,16 @@ function SurveyForm() {
                         }`}
                         data-testid={`button-division-${div.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
                       >
-                        {div}
+                        {t.divisions[idx]}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">How many years have you been with the department?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsLabel}</label>
                   <div className="flex gap-3">
-                    {["0–5 years", "6–10 years", "11–20 years", "21+ years"].map((yrs) => (
+                    {en.yearsOptions.map((yrs, idx) => (
                       <button
                         key={yrs}
                         type="button"
@@ -432,7 +637,7 @@ function SurveyForm() {
                         }`}
                         data-testid={`button-years-${yrs.replace(/\s+/g, "-").toLowerCase()}`}
                       >
-                        {yrs}
+                        {t.yearsOptions[idx]}
                       </button>
                     ))}
                   </div>
@@ -443,19 +648,19 @@ function SurveyForm() {
             {step === 1 && (
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">How would you rate your current morale within the department?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.moraleLabel}</label>
                   <ScaleInput
                     value={moraleRating}
                     onChange={setMoraleRating}
-                    lowLabel="Very Low"
-                    highLabel="Excellent"
+                    lowLabel={t.moraleLow}
+                    highLabel={t.moraleHigh}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What would make you want to stay with SLCPD longer?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.retentionLabel}</label>
                   <Textarea
-                    placeholder="Be honest — what changes, support, or improvements would make the biggest difference for you personally?"
+                    placeholder={t.retentionPlaceholder}
                     value={retention}
                     onChange={(e) => setRetention(e.target.value)}
                     className="min-h-[120px] resize-none"
@@ -468,9 +673,9 @@ function SurveyForm() {
             {step === 2 && (
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What is the one thing you'd most like to see improved in the department?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.improvementLabel}</label>
                   <Textarea
-                    placeholder="This could be about operations, culture, equipment, leadership, communication — anything you think needs attention."
+                    placeholder={t.improvementPlaceholder}
                     value={improvement}
                     onChange={(e) => setImprovement(e.target.value)}
                     className="min-h-[120px] resize-none"
@@ -479,13 +684,16 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What are your top training needs? (Select up to 3)</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.trainingLabel}</label>
                   <CheckboxGroup
-                    options={TRAINING_OPTIONS}
+                    options={en.trainingOptions}
+                    displayOptions={t.trainingOptions}
                     selected={trainingNeeds}
                     onChange={setTrainingNeeds}
                     maxSelections={3}
                     label="training"
+                    selectUpToText={t.selectUpTo}
+                    chosenText={t.chosen}
                   />
                 </div>
               </div>
@@ -494,23 +702,26 @@ function SurveyForm() {
             {step === 3 && (
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">How effective do you feel our specialty squads are?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.specialtyLabel}</label>
                   <ScaleInput
                     value={specialtySquadRating}
                     onChange={setSpecialtySquadRating}
-                    lowLabel="Not Effective"
-                    highLabel="Highly Effective"
+                    lowLabel={t.specialtyLow}
+                    highLabel={t.specialtyHigh}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">What are the 3 most important investments the department could make to support our people?</label>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.investmentLabel}</label>
                   <CheckboxGroup
-                    options={INVESTMENT_OPTIONS}
+                    options={en.investmentOptions}
+                    displayOptions={t.investmentOptions}
                     selected={investmentsInPeople}
                     onChange={setInvestmentsInPeople}
                     maxSelections={3}
                     label="investments"
+                    selectUpToText={t.selectUpTo}
+                    chosenText={t.chosen}
                   />
                 </div>
               </div>
@@ -520,14 +731,17 @@ function SurveyForm() {
               <div className="space-y-6">
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">
-                    Choose the 5 priorities that would have the greatest impact on your job satisfaction and make you feel valued by the department.
+                    {t.step5Subtitle}
                   </label>
                   <CheckboxGroup
-                    options={PRIORITY_OPTIONS}
+                    options={en.priorityOptions}
+                    displayOptions={t.priorityOptions}
                     selected={topPriorities}
                     onChange={setTopPriorities}
                     maxSelections={5}
                     label="priorities"
+                    selectUpToText={t.selectUpTo}
+                    chosenText={t.chosen}
                   />
                 </div>
               </div>
@@ -536,7 +750,7 @@ function SurveyForm() {
             {mutation.isError && (
               <div className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
                 <AlertCircle className="w-5 h-5 shrink-0" />
-                There was an error submitting your response. Please try again.
+                {t.submitError}
               </div>
             )}
 
@@ -549,7 +763,7 @@ function SurveyForm() {
                 className="gap-2"
                 data-testid="button-survey-prev"
               >
-                <ChevronLeft className="w-4 h-4" /> Back
+                <ChevronLeft className="w-4 h-4" /> {t.back}
               </Button>
 
               {step < steps.length - 1 ? (
@@ -560,7 +774,7 @@ function SurveyForm() {
                   className="bg-slc-navy hover:bg-slc-navy/90 text-white gap-2"
                   data-testid="button-survey-next"
                 >
-                  Next <ChevronRight className="w-4 h-4" />
+                  {t.next} <ChevronRight className="w-4 h-4" />
                 </Button>
               ) : (
                 <Button
@@ -570,7 +784,7 @@ function SurveyForm() {
                   className="bg-slc-blue hover:bg-slc-blue/90 text-white gap-2"
                   data-testid="button-survey-submit"
                 >
-                  <Send className="w-4 h-4" /> Submit Survey
+                  <Send className="w-4 h-4" /> {t.submit}
                 </Button>
               )}
             </div>
@@ -578,7 +792,7 @@ function SurveyForm() {
         </Card>
 
         <p className="text-center text-xs text-slate-400 mt-6">
-          This survey is part of the SLCPD Adaptive Public Safety Strategy development process. Your honest feedback is valued.
+          {t.footerNote}
         </p>
       </div>
 
