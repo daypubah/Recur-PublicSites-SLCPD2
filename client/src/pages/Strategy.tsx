@@ -195,6 +195,7 @@ function StrategyContent() {
     { id: "roadmap", label: "Multi-Phase Roadmap" },
     { id: "next-steps", label: "Suggested Next Steps" },
     { id: "staffing-ecosystem", label: "Workforce Staffing Ecosystem" },
+    { id: "city-plan", label: "City Public Safety Plan Alignment" },
   ];
 
   const scrollTo = (id: string) => {
@@ -399,6 +400,18 @@ function StrategyContent() {
     addBullet("6. Monitor and assess performance through continuous review");
     y += 4;
     addBody("Reference: Wilson, J.M. & Grammich, C.A. (2025). Adopting a Systems Approach to Police Staffing. COPS Office, U.S. Department of Justice.");
+
+    addHeading("16. Alignment with the City Public Safety Plan", 14);
+    addBody("In January 2025, Salt Lake City published its Public Safety Plan — a comprehensive strategy addressing the intersection of public safety, homelessness, and criminal justice. SLCPD plays a central role, particularly within the Sequential Intercept Model (SIM) framework.");
+    addBody("SLCPD operates at two primary SIM intercepts: Community Prevention (outreach, diversion, and early intervention) and Law Enforcement (targeted enforcement, public order, and crisis response).");
+    y += 4;
+    addBody("Active Operational Initiatives:");
+    addBullet("Community Impact Division (CID) — Increases proactive policing and community outreach downtown with focus on crime reduction, livability, and trust-building");
+    addBullet("Violent Criminal Apprehension Team (VCAT) — 20-officer unit targeting gang activity, fentanyl, and firearms; partners with DEA and U.S. Attorney's Office");
+    addBullet("Community Connections Team (CCT) — Detectives paired with behavioral health clinicians and social workers for targeted support during operations");
+    addBullet("Diversified Response Teams — Social workers, park rangers, and community responders handling calls that don't require sworn officers");
+    y += 4;
+    addBody("High Utilizer Population: The City's plan identifies individuals with complex needs — mental health, substance use, trauma, chronic homelessness — who cycle through law enforcement, jails, ERs, and shelters. SLCPD accounts for 28% of Salt Lake County jail bookings, with 47% involving individuals experiencing homelessness. Breaking this cycle requires coordinated action across the entire SIM.");
 
     y += 20;
     addPageIfNeeded(60);
@@ -655,8 +668,10 @@ function StrategyContent() {
                 { title: "Transparency, communication & data sharing", icon: BarChart3 },
                 { title: "Community education and outreach", icon: MessageSquare },
                 { title: "Support for victims & vulnerable populations", icon: Heart },
+                { title: "Community Impact Division (CID) & downtown safety", icon: Shield },
+                { title: "Diversified response & co-responder integration", icon: Users },
               ],
-              metrics: ["Violent crime rates", "Repeat calls for service", "Traffic fatalities", "Clearance rates", "Community trust indicators", "Response-time reliability"],
+              metrics: ["Violent crime rates", "Repeat calls for service", "Traffic fatalities", "Clearance rates", "Community trust indicators", "Response-time reliability", "High utilizer contact reduction", "Diversified response call diversion rate"],
             },
             {
               id: "future", num: "8", pillarName: "Our Future", color: "violet",
@@ -945,6 +960,8 @@ function StrategyContent() {
                     { theme: "Domestic Violence Strategy", slcpd: true, denver: true, boise: true, austin: true, phoenix: true, doc: false },
                     { theme: "Multi-Phase Implementation", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
                     { theme: "Workload-Based Staffing Analysis", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
+                    { theme: "Sequential Intercept Model Alignment", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
+                    { theme: "High Utilizer / Repeat Offender Strategy", slcpd: true, denver: true, boise: false, austin: false, phoenix: true, doc: true },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
                       <td className="p-3 font-medium text-slc-navy">{row.theme}</td>
@@ -1074,6 +1091,7 @@ function StrategyContent() {
                 { gap: "Interagency Olympics Planning Committee", detail: "Planning for 2034 should begin now with a dedicated liaison role and interagency coordination framework — including federal, state, and international partners.", severity: "high" },
                 { gap: "Budget & Resource Forecasting", detail: "The Temple Open House and Olympics will require significant budget forecasting for overtime, equipment, technology, and mutual aid. This is not addressed in the current strategy.", severity: "high" },
                 { gap: "Workload-Based Staffing Model", detail: "The COPS Office recommends workload-based allocation as the most evidence-based approach to determining staffing levels. SLCPD should conduct a formal workload analysis to objectively assess whether current staffing meets actual demand.", severity: "medium" },
+                { gap: "High Utilizer Intervention Strategy", detail: "The City's Public Safety Plan identifies a critical population cycling through law enforcement, jails, ERs, and shelters. SLCPD needs a formalized strategy for coordinated intervention with courts, treatment providers, and re-entry services to reduce repeat contacts.", severity: "high" },
               ].map((item, i) => (
                 <div key={i} className={`rounded-xl border p-4 flex items-start gap-4 ${item.severity === "high" ? "border-red-200 bg-red-50/50" : "border-amber-200 bg-amber-50/50"}`}>
                   <div className={`w-2 h-2 rounded-full shrink-0 mt-2 ${item.severity === "high" ? "bg-red-500" : "bg-amber-500"}`}></div>
@@ -1104,7 +1122,7 @@ function StrategyContent() {
             <div className="space-y-3">
               {[
                 { phase: "Phase 1", desc: "Strategy framework & initial priorities", status: "Current" },
-                { phase: "Phase 2", desc: "Metrics, dashboards & governance refinement", status: "" },
+                { phase: "Phase 2", desc: "Metrics, dashboards & governance refinement — aligned with City Public Safety Plan tracking", status: "" },
                 { phase: "Phase 3", desc: "Capability maturity & operational integration", status: "" },
                 { phase: "Phase 4", desc: "Public-facing transparency & reporting", status: "" },
                 { phase: "Phase 5", desc: "Ongoing adaptive review & renewal", status: "" },
@@ -1142,6 +1160,7 @@ function StrategyContent() {
                     { title: "Establish a Major Events Planning Workstream", desc: "Create a dedicated cross-functional team for the Temple Open House and 2034 Olympics. Assign a project lead and begin scoping interagency coordination requirements." },
                     { title: "Convene Strategy Committee for Document Review", desc: "Schedule a formal review session with leadership to validate, challenge, and refine the priorities outlined in this working draft." },
                     { title: "Define Response Time Benchmarks", desc: "Establish measurable response-time targets for priority calls (e.g., under 5 minutes for emergency calls) to close the gap identified in peer comparisons." },
+                    { title: "Align SLCPD Strategy with City Public Safety Plan", desc: "Ensure SLCPD's adaptive strategy is fully integrated with the City's January 2025 Public Safety Plan, particularly around the Sequential Intercept Model, High Utilizer intervention, and CID/VCAT/CCT operational coordination." },
                   ],
                 },
                 {
@@ -1269,6 +1288,76 @@ function StrategyContent() {
             </blockquote>
 
             <SectionNotes sectionId="staffing-ecosystem" sectionLabel="Workforce Staffing Ecosystem" />
+          </section>
+
+          <section id="city-plan" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-gold">
+              16. Alignment with the City Public Safety Plan
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              In January 2025, Salt Lake City published its Public Safety Plan — a comprehensive, system-wide strategy addressing the intersection of public safety, homelessness, and criminal justice. SLCPD plays a central role in this plan, particularly within the Sequential Intercept Model (SIM) framework that maps how individuals move through community prevention, law enforcement, courts, corrections, and re-entry.
+            </p>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Sequential Intercept Model</h3>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-4">
+              The SIM identifies six intercepts where intervention can reduce cycling through the criminal justice system. SLCPD operates primarily at two intercepts:
+            </p>
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              <div className="bg-emerald-50 rounded-xl border border-slate-200 p-6 shadow-sm border-t-4 border-t-emerald-500">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shrink-0">
+                    <Shield className="w-4 h-4 text-white" />
+                  </div>
+                  <h4 className="font-bold text-slc-navy text-sm">Community Prevention</h4>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">Outreach, diversion, and early intervention before law enforcement contact. SLCPD's Community Connections Team (CCT) and diversified response units — social workers, park rangers, and community responders — address needs that don't require sworn officers, connecting individuals to shelter, treatment, and support services.</p>
+              </div>
+              <div className="bg-blue-50 rounded-xl border border-slate-200 p-6 shadow-sm border-t-4 border-t-slc-blue">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-slc-blue flex items-center justify-center shrink-0">
+                    <Target className="w-4 h-4 text-white" />
+                  </div>
+                  <h4 className="font-bold text-slc-navy text-sm">Law Enforcement</h4>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">Targeted enforcement, public order, and crisis response. The Community Impact Division (CID) increases officer presence downtown with three objectives: reducing crime through targeted enforcement, improving livability, and building community trust. The Violent Criminal Apprehension Team (VCAT) targets gang activity, fentanyl distribution, and firearms offenses.</p>
+              </div>
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Active Operational Initiatives</h3>
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              {[
+                { icon: Shield, title: "Community Impact Division (CID)", desc: "Launched to increase proactive policing and community outreach downtown. Three objectives: crime reduction through targeted enforcement and rapid response, improving livability by addressing public nuisances and problem locations, and building trust through visible, accessible, community-oriented policing." },
+                { icon: Target, title: "Violent Criminal Apprehension Team (VCAT)", desc: "A 20-officer unit enhancing the Special Investigations Unit and Gang Unit to form a cohesive response to drug and firearm offenses — particularly fentanyl and gang-related crime. Partners with the U.S. Attorney's Office, District Attorney, and DEA Salt Lake Metro Drug Task Force." },
+                { icon: Users, title: "Community Connections Team (CCT)", desc: "Highly-trained detectives paired with behavioral health clinicians and licensed clinical social workers. Provides targeted support during operations, emphasizing emergency shelter access, treatment referrals, and reducing the cycle of individuals through shelters and jails." },
+                { icon: Heart, title: "Diversified Response Teams", desc: "Social workers, park rangers, and community responders who resolve calls that don't require sworn officers — freeing police to focus on core public safety. The City is conducting a systemwide efficiency analysis to better integrate these teams with SLCPD operations." },
+              ].map((item, i) => (
+                <div key={i} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-slc-navy flex items-center justify-center shrink-0">
+                      <item.icon className="w-4 h-4 text-white" />
+                    </div>
+                    <h4 className="font-bold text-slc-navy text-sm">{item.title}</h4>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">High Utilizer Population</h3>
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-6">
+              <h4 className="font-bold text-slc-navy mb-3 flex items-center gap-2">
+                <AlertTriangleIcon className="w-5 h-5 text-amber-600" />
+                Addressing the High Utilizer Population
+              </h4>
+              <p className="text-sm text-slate-700 leading-relaxed mb-4">
+                The City's Public Safety Plan identifies a critical population: individuals with complex needs — mental health conditions, substance use disorders, trauma, and chronic homelessness — who cycle repeatedly through law enforcement contacts, jail bookings, emergency rooms, and shelters without meaningful intervention. SLCPD accounts for 28% of all Salt Lake County jail bookings, with 47% of those individuals self-reporting as experiencing homelessness.
+              </p>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Breaking this cycle requires coordinated action across the entire Sequential Intercept Model — not just at the law enforcement stage. SLCPD's strategy aligns enforcement with diversion, treatment referral, and re-entry support to reduce repeat contacts and improve outcomes for both individuals and the community.
+              </p>
+            </div>
+
+            <SectionNotes sectionId="city-plan" sectionLabel="City Public Safety Plan Alignment" />
           </section>
 
           <section className="scroll-mt-24">

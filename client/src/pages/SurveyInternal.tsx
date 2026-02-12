@@ -84,6 +84,12 @@ const translations = {
     specialtyHigh: "Highly Effective",
     civilianizationLabel: "Are there tasks currently performed by sworn officers that could be handled by civilian specialists?",
     civilianizationPlaceholder: "Examples might include report taking, non-emergency call response, traffic accident investigation, administrative duties, data entry, evidence processing, or other functions. What tasks do you think could be reassigned?",
+    systemCoordinationLabel: "How well does SLCPD coordinate with other parts of the system (courts, jail, re-entry services, outreach teams)?",
+    systemCoordinationLow: "Very Poorly",
+    systemCoordinationHigh: "Very Well",
+    diversifiedResponseLabel: "How effective are our diversified response teams (social workers, community responders, park rangers) at handling calls that don't require sworn officers?",
+    diversifiedResponseLow: "Not Effective",
+    diversifiedResponseHigh: "Highly Effective",
     investmentLabel: "What are the 3 most important investments the department could make to support our people?",
     investmentOptions: [
       "Better equipment and technology",
@@ -202,6 +208,12 @@ const translations = {
     specialtyHigh: "Muy Efectivo",
     civilianizationLabel: "¿Hay tareas actualmente realizadas por oficiales juramentados que podrían ser manejadas por especialistas civiles?",
     civilianizationPlaceholder: "Ejemplos podrían incluir toma de reportes, respuesta a llamadas no urgentes, investigación de accidentes de tráfico, tareas administrativas, entrada de datos, procesamiento de evidencia u otras funciones. ¿Qué tareas cree que podrían reasignarse?",
+    systemCoordinationLabel: "¿Qué tan bien se coordina SLCPD con otras partes del sistema (tribunales, cárcel, servicios de reintegración, equipos de alcance comunitario)?",
+    systemCoordinationLow: "Muy Mal",
+    systemCoordinationHigh: "Muy Bien",
+    diversifiedResponseLabel: "¿Qué tan efectivos son nuestros equipos de respuesta diversificada (trabajadores sociales, respondedores comunitarios, guardaparques) para manejar llamadas que no requieren oficiales juramentados?",
+    diversifiedResponseLow: "No Efectivo",
+    diversifiedResponseHigh: "Muy Efectivo",
     investmentLabel: "¿Cuáles son las 3 inversiones más importantes que el departamento podría hacer para apoyar a nuestro personal?",
     investmentOptions: [
       "Mejor equipo y tecnología",
@@ -404,11 +416,13 @@ function ScaleInput({
   onChange,
   lowLabel,
   highLabel,
+  name = "default",
 }: {
   value: string;
   onChange: (val: string) => void;
   lowLabel: string;
   highLabel: string;
+  name?: string;
 }) {
   return (
     <div>
@@ -427,7 +441,7 @@ function ScaleInput({
                 ? "bg-slc-blue text-white border-slc-blue shadow-md scale-110"
                 : "bg-white text-slate-600 border-slate-200 hover:border-slc-blue/50 hover:bg-blue-50"
             }`}
-            data-testid={`scale-${n}`}
+            data-testid={`scale-${name}-${n}`}
           >
             {n}
           </button>
@@ -452,6 +466,8 @@ function SurveyForm() {
   const [trainingNeeds, setTrainingNeeds] = useState<string[]>([]);
   const [specialtySquadRating, setSpecialtySquadRating] = useState("");
   const [civilianization, setCivilianization] = useState("");
+  const [systemCoordination, setSystemCoordination] = useState("");
+  const [diversifiedResponse, setDiversifiedResponse] = useState("");
   const [investmentsInPeople, setInvestmentsInPeople] = useState<string[]>([]);
   const [topPriorities, setTopPriorities] = useState<string[]>([]);
 
@@ -503,6 +519,8 @@ function SurveyForm() {
       trainingNeeds,
       specialtySquadRating,
       civilianization,
+      systemCoordination,
+      diversifiedResponse,
       investmentsInPeople,
       topPriorities,
     });
@@ -660,6 +678,7 @@ function SurveyForm() {
                     onChange={setMoraleRating}
                     lowLabel={t.moraleLow}
                     highLabel={t.moraleHigh}
+                    name="morale"
                   />
                 </div>
 
@@ -714,6 +733,7 @@ function SurveyForm() {
                     onChange={setSpecialtySquadRating}
                     lowLabel={t.specialtyLow}
                     highLabel={t.specialtyHigh}
+                    name="specialty"
                   />
                 </div>
 
@@ -725,6 +745,28 @@ function SurveyForm() {
                     onChange={(e) => setCivilianization(e.target.value)}
                     className="min-h-[120px] resize-none"
                     data-testid="input-civilianization"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.systemCoordinationLabel}</label>
+                  <ScaleInput
+                    value={systemCoordination}
+                    onChange={setSystemCoordination}
+                    lowLabel={t.systemCoordinationLow}
+                    highLabel={t.systemCoordinationHigh}
+                    name="system-coordination"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.diversifiedResponseLabel}</label>
+                  <ScaleInput
+                    value={diversifiedResponse}
+                    onChange={setDiversifiedResponse}
+                    lowLabel={t.diversifiedResponseLow}
+                    highLabel={t.diversifiedResponseHigh}
+                    name="diversified-response"
                   />
                 </div>
 
