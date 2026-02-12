@@ -30,14 +30,37 @@ const translations = {
 
     step1Title: "About You",
     step1Subtitle: "Tell us a bit about your role (all responses are anonymous)",
-    step2Title: "Morale & Retention",
-    step2Subtitle: "Help us understand how you're feeling about the department",
-    step3Title: "Improvements & Training",
-    step3Subtitle: "What would make the biggest difference for you?",
+    step2Title: "Morale & Culture",
+    step2Subtitle: "Help us understand how you're feeling about the department — and what's changed",
+    step3Title: "Operations & Reality",
+    step3Subtitle: "Where do things break down between policy and practice?",
     step4Title: "Specialty Squads & Investments",
     step4Subtitle: "How well are our specialized units performing, and where should we invest?",
-    step5Title: "Top Priorities",
-    step5Subtitle: "Choose the 5 priorities that would have the greatest impact on your job satisfaction and make you feel valued by the department.",
+    step5Title: "Future of the Department",
+    step5Subtitle: "Help us think ahead — where are we headed and what do we need?",
+    step6Title: "Hard Questions",
+    step6Subtitle: "These questions are meant to challenge assumptions. Be as honest as you can.",
+    step7Title: "Top Priorities",
+    step7Subtitle: "Choose the 5 priorities that would have the greatest impact on your job satisfaction and make you feel valued by the department.",
+
+    decisionHesitancyLabel: "What decisions are you hesitant to make now that you wouldn't have hesitated to make five years ago? Why?",
+    decisionHesitancyPlaceholder: "Think about how the job has changed — what do you second-guess now, and what's driving that hesitation?",
+    workaroundsLabel: "What problems do we currently work around instead of solving — and what are the consequences over time?",
+    workaroundsPlaceholder: "Think about informal fixes, shortcuts, or issues everyone knows about but nobody addresses directly.",
+    policyGapsLabel: "Where do policies, practices, or systems make sense on paper but break down in real-world operations?",
+    policyGapsPlaceholder: "What looks good in a manual or briefing but doesn't hold up on the street or in daily work?",
+    fiveYearStrugglesLabel: "If we changed nothing over the next five years, where do you think this department would struggle the most — and why?",
+    fiveYearStrugglesPlaceholder: "Think about trends, staffing, community needs, technology, or anything else that could become a major challenge.",
+    futureCapabilitiesLabel: "What capabilities does this department need more of in five years than it does today? What capabilities matter less?",
+    futureCapabilitiesPlaceholder: "Consider new skills, technologies, roles, or approaches we should be building toward — and what we might need less of.",
+    resourceReallocationLabel: "If resources stayed flat, where should the department reallocate time, attention, or effort to have the biggest impact?",
+    resourceReallocationPlaceholder: "We can't do everything. Where should we focus, and what should we deprioritize?",
+    unrealisticExpectationsLabel: "What expectations placed on officers today are no longer realistic for the future of policing?",
+    unrealisticExpectationsPlaceholder: "Think about response times, caseloads, duties, public expectations, or mandates that may no longer make sense.",
+    unproductiveActivitiesLabel: "What are we doing that looks productive but doesn't meaningfully improve outcomes?",
+    unproductiveActivitiesPlaceholder: "Think about reports, meetings, processes, or activities that take time but don't create real results.",
+    uncomfortableConversationsLabel: "What uncomfortable conversations does this department need to have if it wants to be successful in five years?",
+    uncomfortableConversationsPlaceholder: "No wrong answers — what topics do we avoid that we shouldn't?",
 
     roleLabel: "What is your role type?",
     roleOptions: ["Sworn Officer", "Civilian Employee"],
@@ -154,14 +177,37 @@ const translations = {
 
     step1Title: "Acerca de Usted",
     step1Subtitle: "Cuéntenos un poco sobre su rol (todas las respuestas son anónimas)",
-    step2Title: "Moral y Retención",
-    step2Subtitle: "Ayúdenos a comprender cómo se siente acerca del departamento",
-    step3Title: "Mejoras y Capacitación",
-    step3Subtitle: "¿Qué haría la mayor diferencia para usted?",
+    step2Title: "Moral y Cultura",
+    step2Subtitle: "Ayúdenos a comprender cómo se siente acerca del departamento — y qué ha cambiado",
+    step3Title: "Operaciones y Realidad",
+    step3Subtitle: "¿Dónde fallan las cosas entre la política y la práctica?",
     step4Title: "Escuadrones Especializados e Inversiones",
     step4Subtitle: "¿Qué tan bien están funcionando nuestras unidades especializadas y dónde deberíamos invertir?",
-    step5Title: "Principales Prioridades",
-    step5Subtitle: "Elija las 5 prioridades que tendrían el mayor impacto en su satisfacción laboral y le harían sentir valorado por el departamento.",
+    step5Title: "Futuro del Departamento",
+    step5Subtitle: "Ayúdenos a pensar en el futuro — ¿hacia dónde vamos y qué necesitamos?",
+    step6Title: "Preguntas Difíciles",
+    step6Subtitle: "Estas preguntas están diseñadas para cuestionar suposiciones. Sea lo más honesto posible.",
+    step7Title: "Principales Prioridades",
+    step7Subtitle: "Elija las 5 prioridades que tendrían el mayor impacto en su satisfacción laboral y le harían sentir valorado por el departamento.",
+
+    decisionHesitancyLabel: "¿Qué decisiones duda en tomar ahora que no habría dudado hace cinco años? ¿Por qué?",
+    decisionHesitancyPlaceholder: "Piense en cómo ha cambiado el trabajo — ¿qué cuestiona ahora y qué impulsa esa vacilación?",
+    workaroundsLabel: "¿Qué problemas evitamos resolver y en su lugar trabajamos alrededor de ellos — y cuáles son las consecuencias con el tiempo?",
+    workaroundsPlaceholder: "Piense en soluciones informales, atajos o problemas que todos conocen pero nadie aborda directamente.",
+    policyGapsLabel: "¿Dónde las políticas, prácticas o sistemas tienen sentido en papel pero fallan en las operaciones del mundo real?",
+    policyGapsPlaceholder: "¿Qué se ve bien en un manual o reunión informativa pero no se sostiene en la calle o en el trabajo diario?",
+    fiveYearStrugglesLabel: "Si no cambiáramos nada en los próximos cinco años, ¿dónde cree que el departamento tendría más dificultades — y por qué?",
+    fiveYearStrugglesPlaceholder: "Piense en tendencias, personal, necesidades comunitarias, tecnología o cualquier otra cosa que podría convertirse en un desafío importante.",
+    futureCapabilitiesLabel: "¿Qué capacidades necesita más este departamento en cinco años que hoy? ¿Qué capacidades importan menos?",
+    futureCapabilitiesPlaceholder: "Considere nuevas habilidades, tecnologías, roles o enfoques que deberíamos desarrollar — y lo que podríamos necesitar menos.",
+    resourceReallocationLabel: "Si los recursos se mantuvieran igual, ¿dónde debería el departamento reasignar tiempo, atención o esfuerzo para tener el mayor impacto?",
+    resourceReallocationPlaceholder: "No podemos hacer todo. ¿Dónde deberíamos enfocarnos y qué deberíamos despriorizar?",
+    unrealisticExpectationsLabel: "¿Qué expectativas impuestas a los oficiales hoy ya no son realistas para el futuro de la policía?",
+    unrealisticExpectationsPlaceholder: "Piense en tiempos de respuesta, cargas de casos, deberes, expectativas públicas o mandatos que ya no tienen sentido.",
+    unproductiveActivitiesLabel: "¿Qué estamos haciendo que parece productivo pero no mejora significativamente los resultados?",
+    unproductiveActivitiesPlaceholder: "Piense en informes, reuniones, procesos o actividades que toman tiempo pero no crean resultados reales.",
+    uncomfortableConversationsLabel: "¿Qué conversaciones incómodas necesita tener este departamento si quiere tener éxito en cinco años?",
+    uncomfortableConversationsPlaceholder: "No hay respuestas incorrectas — ¿qué temas evitamos que no deberíamos?",
 
     roleLabel: "¿Cuál es su tipo de rol?",
     roleOptions: ["Oficial Juramentado", "Empleado Civil"],
@@ -558,13 +604,22 @@ function SurveyForm() {
   const [yearsOfService, setYearsOfService] = useState("");
   const [moraleRating, setMoraleRating] = useState("");
   const [retention, setRetention] = useState("");
+  const [decisionHesitancy, setDecisionHesitancy] = useState("");
   const [improvement, setImprovement] = useState("");
+  const [workarounds, setWorkarounds] = useState("");
+  const [policyGaps, setPolicyGaps] = useState("");
   const [trainingNeeds, setTrainingNeeds] = useState<string[]>([]);
   const [specialtySquadRating, setSpecialtySquadRating] = useState("");
   const [civilianization, setCivilianization] = useState("");
   const [systemCoordination, setSystemCoordination] = useState("");
   const [diversifiedResponse, setDiversifiedResponse] = useState("");
   const [investmentsInPeople, setInvestmentsInPeople] = useState<string[]>([]);
+  const [fiveYearStruggles, setFiveYearStruggles] = useState("");
+  const [futureCapabilities, setFutureCapabilities] = useState("");
+  const [resourceReallocation, setResourceReallocation] = useState("");
+  const [unrealisticExpectations, setUnrealisticExpectations] = useState("");
+  const [unproductiveActivities, setUnproductiveActivities] = useState("");
+  const [uncomfortableConversations, setUncomfortableConversations] = useState("");
   const [topPriorities, setTopPriorities] = useState<string[]>([]);
 
   const mutation = useMutation({
@@ -600,6 +655,16 @@ function SurveyForm() {
     {
       title: t.step5Title,
       subtitle: t.step5Subtitle,
+      validate: () => fiveYearStruggles.trim().length > 0,
+    },
+    {
+      title: t.step6Title,
+      subtitle: t.step6Subtitle,
+      validate: () => true,
+    },
+    {
+      title: t.step7Title,
+      subtitle: t.step7Subtitle,
       validate: () => topPriorities.length === 5,
     },
   ];
@@ -611,12 +676,21 @@ function SurveyForm() {
       yearsOfService,
       moraleRating,
       retention,
+      decisionHesitancy: decisionHesitancy || undefined,
       improvement,
+      workarounds: workarounds || undefined,
+      policyGaps: policyGaps || undefined,
       trainingNeeds,
       specialtySquadRating,
       civilianization,
       systemCoordination,
       diversifiedResponse,
+      fiveYearStruggles: fiveYearStruggles || undefined,
+      futureCapabilities: futureCapabilities || undefined,
+      resourceReallocation: resourceReallocation || undefined,
+      unrealisticExpectations: unrealisticExpectations || undefined,
+      unproductiveActivities: unproductiveActivities || undefined,
+      uncomfortableConversations: uncomfortableConversations || undefined,
       investmentsInPeople,
       topPriorities,
     });
@@ -780,6 +854,17 @@ function SurveyForm() {
                 </div>
 
                 <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.decisionHesitancyLabel}</label>
+                  <Textarea
+                    placeholder={t.decisionHesitancyPlaceholder}
+                    value={decisionHesitancy}
+                    onChange={(e) => setDecisionHesitancy(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-decision-hesitancy"
+                  />
+                </div>
+
+                <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">{t.retentionLabel}</label>
                   <Textarea
                     placeholder={t.retentionPlaceholder}
@@ -790,11 +875,33 @@ function SurveyForm() {
                   />
                 </div>
               </div>
-              <SectionNotes sectionId="int-survey-morale-retention" sectionLabel="Morale & Retention" />
+              <SectionNotes sectionId="int-survey-morale-culture" sectionLabel="Morale & Culture" />
             </>)}
 
             {step === 2 && (<>
               <div className="space-y-8">
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.workaroundsLabel}</label>
+                  <Textarea
+                    placeholder={t.workaroundsPlaceholder}
+                    value={workarounds}
+                    onChange={(e) => setWorkarounds(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-workarounds"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.policyGapsLabel}</label>
+                  <Textarea
+                    placeholder={t.policyGapsPlaceholder}
+                    value={policyGaps}
+                    onChange={(e) => setPolicyGaps(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-policy-gaps"
+                  />
+                </div>
+
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">{t.improvementLabel}</label>
                   <Textarea
@@ -820,7 +927,7 @@ function SurveyForm() {
                   />
                 </div>
               </div>
-              <SectionNotes sectionId="int-survey-improvements-training" sectionLabel="Improvements & Training" />
+              <SectionNotes sectionId="int-survey-operations-reality" sectionLabel="Operations & Reality" />
             </>)}
 
             {step === 3 && (<>
@@ -887,10 +994,86 @@ function SurveyForm() {
             </>)}
 
             {step === 4 && (<>
+              <div className="space-y-8">
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.fiveYearStrugglesLabel}</label>
+                  <Textarea
+                    placeholder={t.fiveYearStrugglesPlaceholder}
+                    value={fiveYearStruggles}
+                    onChange={(e) => setFiveYearStruggles(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-five-year-struggles"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.futureCapabilitiesLabel}</label>
+                  <Textarea
+                    placeholder={t.futureCapabilitiesPlaceholder}
+                    value={futureCapabilities}
+                    onChange={(e) => setFutureCapabilities(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-future-capabilities"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.resourceReallocationLabel}</label>
+                  <Textarea
+                    placeholder={t.resourceReallocationPlaceholder}
+                    value={resourceReallocation}
+                    onChange={(e) => setResourceReallocation(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-resource-reallocation"
+                  />
+                </div>
+              </div>
+              <SectionNotes sectionId="int-survey-future" sectionLabel="Future of the Department" />
+            </>)}
+
+            {step === 5 && (<>
+              <div className="space-y-8">
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.unrealisticExpectationsLabel}</label>
+                  <Textarea
+                    placeholder={t.unrealisticExpectationsPlaceholder}
+                    value={unrealisticExpectations}
+                    onChange={(e) => setUnrealisticExpectations(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-unrealistic-expectations"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.unproductiveActivitiesLabel}</label>
+                  <Textarea
+                    placeholder={t.unproductiveActivitiesPlaceholder}
+                    value={unproductiveActivities}
+                    onChange={(e) => setUnproductiveActivities(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-unproductive-activities"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.uncomfortableConversationsLabel}</label>
+                  <Textarea
+                    placeholder={t.uncomfortableConversationsPlaceholder}
+                    value={uncomfortableConversations}
+                    onChange={(e) => setUncomfortableConversations(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-uncomfortable-conversations"
+                  />
+                </div>
+              </div>
+              <SectionNotes sectionId="int-survey-hard-questions" sectionLabel="Hard Questions" />
+            </>)}
+
+            {step === 6 && (<>
               <div className="space-y-6">
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">
-                    {t.step5Subtitle}
+                    {t.step7Subtitle}
                   </label>
                   <CheckboxGroup
                     options={en.priorityOptions}
