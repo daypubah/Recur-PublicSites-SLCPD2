@@ -235,9 +235,9 @@ const en = translations.en;
 
 function LanguageToggle({ lang, setLang }: { lang: 'en' | 'es'; setLang: (l: 'en' | 'es') => void }) {
   return (
-    <div className="flex items-center gap-1 bg-white/10 rounded-full p-1">
-      <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'bg-white text-slc-navy' : 'text-white/70 hover:text-white'}`}>EN</button>
-      <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'es' ? 'bg-white text-slc-navy' : 'text-white/70 hover:text-white'}`}>ES</button>
+    <div className="flex items-center gap-1 bg-white/20 backdrop-blur-sm rounded-full p-1.5 border border-white/30 shadow-lg">
+      <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>English</button>
+      <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>Español</button>
     </div>
   );
 }
@@ -264,9 +264,9 @@ function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang:
       <div className="flex-1 flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center">
           <div className="flex justify-center mb-4">
-            <div className="flex items-center gap-1 bg-slc-navy/10 rounded-full p-1">
-              <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'bg-slc-navy text-white' : 'text-slc-navy/50 hover:text-slc-navy'}`}>EN</button>
-              <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'es' ? 'bg-slc-navy text-white' : 'text-slc-navy/50 hover:text-slc-navy'}`}>ES</button>
+            <div className="flex items-center gap-1 bg-slc-navy/10 rounded-full p-1.5 border border-slc-navy/20">
+              <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>English</button>
+              <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>Español</button>
             </div>
           </div>
           <div className="w-20 h-20 bg-slc-navy rounded-2xl flex items-center justify-center mx-auto mb-8">
@@ -539,13 +539,13 @@ function SurveyForm() {
       </section>
 
       <div className="container mx-auto px-4 py-10 max-w-5xl">
-        <div className="flex items-center gap-1 mb-8">
+        <div className="flex items-center gap-2 mb-8">
           {steps.map((s, i) => (
-            <div key={i} className="flex-1 flex flex-col items-center">
+            <div key={i} className="flex-1 flex flex-col items-center min-w-0">
               <div className={`w-full h-2 rounded-full transition-all ${
                 i < step ? "bg-slc-blue" : i === step ? "bg-slc-gold" : "bg-slate-200"
               }`}></div>
-              <span className={`text-[10px] mt-2 font-medium ${
+              <span className={`text-[10px] mt-2 font-medium text-center leading-tight min-h-[2.5em] flex items-center ${
                 i <= step ? "text-slc-navy" : "text-slate-400"
               }`}>{s.title}</span>
             </div>
