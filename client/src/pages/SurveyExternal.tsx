@@ -5,11 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { format } from "date-fns";
+import type { StrategyNote } from "@shared/schema";
 import {
   Lock, Eye, EyeOff, Shield, CheckCircle2, ClipboardList,
-  ChevronRight, ChevronLeft, Send, AlertCircle, Users,
+  ChevronRight, ChevronLeft, Send, AlertCircle, Users, StickyNote, ChevronUp, ChevronDown, User,
 } from "lucide-react";
 
 const STRATEGY_PASSWORD = "SLCPD2026";
@@ -415,6 +417,100 @@ function ScaleInput({
   );
 }
 
+function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionLabel: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [authorName, setAuthorName] = useState("");
+  const [content, setContent] = useState("");
+  const queryClient = useQueryClient();
+
+  const { data: notes = [] } = useQuery<StrategyNote[]>({
+    queryKey: ["/api/strategy-notes", `sectionId=${sectionId}`],
+    queryFn: async () => {
+      const res = await fetch(`/api/strategy-notes?sectionId=${sectionId}`);
+      return res.json();
+    },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: { sectionId: string; authorName: string; content: string }) => {
+      await apiRequest("POST", "/api/strategy-notes", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/strategy-notes", `sectionId=${sectionId}`] });
+      setContent("");
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!authorName.trim() || !content.trim()) return;
+    mutation.mutate({ sectionId, authorName: authorName.trim(), content: content.trim() });
+  };
+
+  return (
+    <div className="mt-6 border-t border-slate-200 pt-4">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slc-blue transition-colors"
+        data-testid={`button-notes-toggle-${sectionId}`}
+      >
+        <StickyNote className="w-4 h-4" />
+        <span>Committee Feedback ({notes.length})</span>
+        {isOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+      </button>
+
+      {isOpen && (
+        <div className="mt-4 space-y-4">
+          {notes.length > 0 && (
+            <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
+              {notes.map((note) => (
+                <div key={note.id} className="bg-amber-50 border border-amber-100 rounded-lg p-4" data-testid={`note-${note.id}`}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <User className="w-3.5 h-3.5 text-amber-600" />
+                    <span className="text-sm font-semibold text-amber-900">{note.authorName}</span>
+                    <span className="text-xs text-amber-600">{format(new Date(note.createdAt), "MMM d, yyyy 'at' h:mm a")}</span>
+                  </div>
+                  <p className="text-sm text-amber-800 leading-relaxed">{note.content}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="bg-slate-50 rounded-lg p-4 border border-slate-200">
+            <div className="flex gap-3 mb-3">
+              <Input
+                placeholder="Your name"
+                value={authorName}
+                onChange={(e) => setAuthorName(e.target.value)}
+                className="h-9 text-sm max-w-[200px]"
+                data-testid={`input-note-author-${sectionId}`}
+              />
+            </div>
+            <div className="flex gap-2">
+              <Textarea
+                placeholder={`Add feedback about "${sectionLabel}"...`}
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                className="text-sm min-h-[60px] resize-none"
+                data-testid={`input-note-content-${sectionId}`}
+              />
+              <Button
+                type="submit"
+                size="sm"
+                className="bg-slc-blue hover:bg-slc-blue/90 text-white self-end shrink-0"
+                disabled={mutation.isPending || !authorName.trim() || !content.trim()}
+                data-testid={`button-note-submit-${sectionId}`}
+              >
+                <Send className="w-4 h-4" />
+              </Button>
+            </div>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function SurveyForm() {
   const [lang, setLang] = useState<'en' | 'es'>('en');
   const t = translations[lang];
@@ -560,7 +656,7 @@ function SurveyForm() {
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{steps[step].title}</h2>
             <p className="text-slate-500 mb-8">{steps[step].subtitle}</p>
 
-            {step === 0 && (
+            {step === 0 && (<>
               <div className="space-y-6">
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">{t.neighborhoodLabel}</label>
@@ -583,9 +679,10 @@ function SurveyForm() {
                   </div>
                 </div>
               </div>
-            )}
+              <SectionNotes sectionId="ext-survey-neighborhood" sectionLabel="Your Neighborhood" />
+            </>)}
 
-            {step === 1 && (
+            {step === 1 && (<>
               <div className="space-y-8">
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}</label>
@@ -649,9 +746,10 @@ function SurveyForm() {
                   </div>
                 </div>
               </div>
-            )}
+              <SectionNotes sectionId="ext-survey-safety-responsiveness" sectionLabel="Safety & Responsiveness" />
+            </>)}
 
-            {step === 2 && (
+            {step === 2 && (<>
               <div className="space-y-6">
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">{t.effectivenessLabel}</label>
@@ -667,9 +765,10 @@ function SurveyForm() {
                   />
                 </div>
               </div>
-            )}
+              <SectionNotes sectionId="ext-survey-effectiveness" sectionLabel="SLCPD Effectiveness" />
+            </>)}
 
-            {step === 3 && (
+            {step === 3 && (<>
               <div className="space-y-8">
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}</label>
@@ -699,9 +798,10 @@ function SurveyForm() {
                   />
                 </div>
               </div>
-            )}
+              <SectionNotes sectionId="ext-survey-crime-priorities" sectionLabel="Crime Concerns & Priorities" />
+            </>)}
 
-            {step === 4 && (
+            {step === 4 && (<>
               <div className="space-y-6">
                 <div>
                   <label className="block text-sm font-semibold text-slc-navy mb-3">{t.betterPreparedLabel}</label>
@@ -725,7 +825,8 @@ function SurveyForm() {
                   />
                 </div>
               </div>
-            )}
+              <SectionNotes sectionId="ext-survey-your-voice" sectionLabel="Your Voice" />
+            </>)}
 
             {mutation.isError && (
               <div className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
