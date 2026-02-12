@@ -194,6 +194,7 @@ function StrategyContent() {
     { id: "gaps", label: "Strategic Gaps & Major Events" },
     { id: "roadmap", label: "Multi-Phase Roadmap" },
     { id: "next-steps", label: "Suggested Next Steps" },
+    { id: "staffing-ecosystem", label: "Workforce Staffing Ecosystem" },
   ];
 
   const scrollTo = (id: string) => {
@@ -380,6 +381,24 @@ function StrategyContent() {
     addBullet("Phase 3: Capability maturity and operational integration");
     addBullet("Phase 4: Public-facing transparency and reporting");
     addBullet("Phase 5: Ongoing adaptive review and renewal");
+
+    addHeading("14. Workforce Staffing Ecosystem", 14);
+    addBody("Effective workforce management requires viewing staffing as an interconnected ecosystem. Drawing from federal research by the COPS Office (Wilson & Grammich, 2025), SLCPD is adopting a systems approach that considers strategy, workforce context, and operational environment as interdependent components.");
+    addBody("Workload-Based Staffing: SLCPD will adopt a workload-based approach that systematically analyzes staffing needs based on actual demand, service style, and agency characteristics — grounding resource allocation in evidence rather than perception.");
+    addBullet("Civilianization & Alternative Delivery — Civilian specialists for 311, non-emergency reports, traffic investigations, and mental health response");
+    addBullet("Succession Planning — Intentional leadership development with career path optimization");
+    addBullet("Cohort Distribution Management — Monitoring experience balance across the workforce");
+    addBullet("Retention as Strategy — Investing in culture, leadership, career development, and wellness");
+    y += 4;
+    addBody("Six-Step Workforce Planning Model:");
+    addBullet("1. Determine efficient allocation level through workload analysis");
+    addBullet("2. Establish workforce goals (skills, diversity, cohort balance)");
+    addBullet("3. Assess existing circumstances vs. optimal workforce");
+    addBullet("4. Formulate strategy balancing staffing, efficiency, and alternatives");
+    addBullet("5. Implement strategy with operational awareness");
+    addBullet("6. Monitor and assess performance through continuous review");
+    y += 4;
+    addBody("Reference: Wilson, J.M. & Grammich, C.A. (2025). Adopting a Systems Approach to Police Staffing. COPS Office, U.S. Department of Justice.");
 
     y += 20;
     addPageIfNeeded(60);
@@ -620,8 +639,10 @@ function StrategyContent() {
                 { title: "Leadership & supervisor development", icon: GraduationCap },
                 { title: "Wellness and health initiatives", icon: Activity },
                 { title: "Career pathways & People Development Team", icon: TrendingUp },
+                { title: "Succession planning & leadership pipeline", icon: TrendingUp },
+                { title: "Civilianization & alternative service delivery", icon: Users },
               ],
-              metrics: ["Vacancy rate", "Attrition by years of service", "Training completion", "Performance review completion", "Employee engagement", "Injury & sick-leave trends"],
+              metrics: ["Vacancy rate", "Attrition by years of service", "Training completion", "Performance review completion", "Employee engagement", "Injury & sick-leave trends", "Cohort distribution balance", "Civilianization ratio"],
             },
             {
               id: "community", num: "7", pillarName: "Our Community", color: "emerald",
@@ -923,6 +944,7 @@ function StrategyContent() {
                     { theme: "Juvenile Intervention & Prevention", slcpd: true, denver: true, boise: false, austin: true, phoenix: true, doc: true },
                     { theme: "Domestic Violence Strategy", slcpd: true, denver: true, boise: true, austin: true, phoenix: true, doc: false },
                     { theme: "Multi-Phase Implementation", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
+                    { theme: "Workload-Based Staffing Analysis", slcpd: true, denver: false, boise: false, austin: false, phoenix: false, doc: false },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
                       <td className="p-3 font-medium text-slc-navy">{row.theme}</td>
@@ -1051,6 +1073,7 @@ function StrategyContent() {
                 { gap: "Place-Based Violence Reduction", detail: "Denver PD's Place Network Investigations (PNI) model targets locations rather than individuals. This evidence-based approach could complement SLCPD's hot-spot strategies.", severity: "medium" },
                 { gap: "Interagency Olympics Planning Committee", detail: "Planning for 2034 should begin now with a dedicated liaison role and interagency coordination framework — including federal, state, and international partners.", severity: "high" },
                 { gap: "Budget & Resource Forecasting", detail: "The Temple Open House and Olympics will require significant budget forecasting for overtime, equipment, technology, and mutual aid. This is not addressed in the current strategy.", severity: "high" },
+                { gap: "Workload-Based Staffing Model", detail: "The COPS Office recommends workload-based allocation as the most evidence-based approach to determining staffing levels. SLCPD should conduct a formal workload analysis to objectively assess whether current staffing meets actual demand.", severity: "medium" },
               ].map((item, i) => (
                 <div key={i} className={`rounded-xl border p-4 flex items-start gap-4 ${item.severity === "high" ? "border-red-200 bg-red-50/50" : "border-amber-200 bg-amber-50/50"}`}>
                   <div className={`w-2 h-2 rounded-full shrink-0 mt-2 ${item.severity === "high" ? "bg-red-500" : "bg-amber-500"}`}></div>
@@ -1178,6 +1201,74 @@ function StrategyContent() {
             </div>
 
             <SectionNotes sectionId="next-steps" sectionLabel="Suggested Next Steps" />
+          </section>
+
+          <section id="staffing-ecosystem" className="scroll-mt-24">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+              15. Workforce Staffing Ecosystem
+            </h2>
+            <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+              Effective workforce management requires viewing staffing as an interconnected ecosystem — not just a headcount problem. Drawing from federal research by the COPS Office (Wilson & Grammich, 2025), SLCPD is adopting a systems approach that considers strategy, workforce context, and operational environment as interdependent components.
+            </p>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Workload-Based Staffing Analysis</h3>
+            <div className="bg-slate-50 rounded-xl border border-slate-200 p-6 mb-8">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-slc-blue flex items-center justify-center shrink-0">
+                  <BarChart3 className="w-5 h-5 text-white" />
+                </div>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  Traditional staffing methods — per capita ratios, minimum staffing levels, or authorized strength — have significant limitations. SLCPD will adopt a workload-based approach that systematically analyzes staffing needs based on actual demand (calls for service), service style (how much discretionary time officers should have), and agency characteristics. This evidence-based method grounds resource allocation decisions in objectivity rather than subjective perception, enabling a conversation about what is needed rather than what is wanted.
+                </p>
+              </div>
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Key Ecosystem Components</h3>
+            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+              {[
+                { icon: Users, title: "Civilianization & Alternative Delivery", desc: "Not all police work requires sworn officers. Civilian specialists can manage 311 systems, handle non-emergency reports, investigate traffic accidents, and respond to mental health crises — increasing budget flexibility, enhancing skill mix, and allowing sworn officers to focus on core public safety functions." },
+                { icon: TrendingUp, title: "Succession Planning", desc: "Developing future leaders requires intentional planning. SLCPD will assess leadership requirements, identify personnel development needs, and create optimal career paths — ensuring continuity in management quality, which research shows is directly linked to reduced violent crime and reduced use of force." },
+                { icon: Layers, title: "Cohort Distribution Management", desc: "A balanced workforce requires managing the distribution of officers across the experience continuum. Too many junior officers creates supervision strain; too many senior officers creates succession risk. SLCPD will monitor cohort balance to maintain organizational stability." },
+                { icon: Target, title: "Retention as a Staffing Strategy", desc: "Retention is more cost-effective than recruitment. Given that it can take over a year to hire and train a recruit but only two weeks to lose an officer, SLCPD will invest in retention strategies including culture, leadership quality, career development, and wellness — treating retention as a primary workforce tool, not an afterthought." },
+              ].map((item, i) => (
+                <div key={i} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-slc-navy flex items-center justify-center shrink-0">
+                      <item.icon className="w-4 h-4 text-white" />
+                    </div>
+                    <h4 className="font-bold text-slc-navy text-sm">{item.title}</h4>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Six-Step Workforce Planning Model</h3>
+            <div className="space-y-3 mb-8">
+              {[
+                "Determine efficient allocation level through workload analysis",
+                "Establish workforce goals (skills, diversity, cohort balance)",
+                "Assess existing circumstances vs. optimal workforce",
+                "Formulate strategy balancing staffing, efficiency, and alternatives",
+                "Implement strategy with operational awareness and adaptability",
+                "Monitor and assess performance through continuous review",
+              ].map((step, i) => (
+                <div key={i} className="rounded-xl border border-slate-200 bg-white p-4 flex items-center gap-4">
+                  <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-sm font-bold text-slate-500 shrink-0">
+                    {i + 1}
+                  </div>
+                  <span className="text-sm text-slate-700 font-medium">{step}</span>
+                </div>
+              ))}
+            </div>
+
+            <blockquote className="border-l-4 border-slc-blue pl-6 py-2 bg-blue-50/50 rounded-r-lg">
+              <p className="text-slate-600 italic leading-relaxed text-sm">
+                Based on: Wilson, J.M. & Grammich, C.A. (2025). <em>Adopting a Systems Approach to Police Staffing</em>. COPS Office, U.S. Department of Justice.
+              </p>
+            </blockquote>
+
+            <SectionNotes sectionId="staffing-ecosystem" sectionLabel="Workforce Staffing Ecosystem" />
           </section>
 
           <section className="scroll-mt-24">

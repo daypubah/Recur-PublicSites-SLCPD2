@@ -82,6 +82,8 @@ const translations = {
     specialtyLabel: "How effective do you feel our specialty squads are?",
     specialtyLow: "Not Effective",
     specialtyHigh: "Highly Effective",
+    civilianizationLabel: "Are there tasks currently performed by sworn officers that could be handled by civilian specialists?",
+    civilianizationPlaceholder: "Examples might include report taking, non-emergency call response, traffic accident investigation, administrative duties, data entry, evidence processing, or other functions. What tasks do you think could be reassigned?",
     investmentLabel: "What are the 3 most important investments the department could make to support our people?",
     investmentOptions: [
       "Better equipment and technology",
@@ -198,6 +200,8 @@ const translations = {
     specialtyLabel: "¿Qué tan efectivos considera que son nuestros escuadrones especializados?",
     specialtyLow: "No Efectivo",
     specialtyHigh: "Muy Efectivo",
+    civilianizationLabel: "¿Hay tareas actualmente realizadas por oficiales juramentados que podrían ser manejadas por especialistas civiles?",
+    civilianizationPlaceholder: "Ejemplos podrían incluir toma de reportes, respuesta a llamadas no urgentes, investigación de accidentes de tráfico, tareas administrativas, entrada de datos, procesamiento de evidencia u otras funciones. ¿Qué tareas cree que podrían reasignarse?",
     investmentLabel: "¿Cuáles son las 3 inversiones más importantes que el departamento podría hacer para apoyar a nuestro personal?",
     investmentOptions: [
       "Mejor equipo y tecnología",
@@ -447,6 +451,7 @@ function SurveyForm() {
   const [improvement, setImprovement] = useState("");
   const [trainingNeeds, setTrainingNeeds] = useState<string[]>([]);
   const [specialtySquadRating, setSpecialtySquadRating] = useState("");
+  const [civilianization, setCivilianization] = useState("");
   const [investmentsInPeople, setInvestmentsInPeople] = useState<string[]>([]);
   const [topPriorities, setTopPriorities] = useState<string[]>([]);
 
@@ -497,6 +502,7 @@ function SurveyForm() {
       improvement,
       trainingNeeds,
       specialtySquadRating,
+      civilianization,
       investmentsInPeople,
       topPriorities,
     });
@@ -708,6 +714,17 @@ function SurveyForm() {
                     onChange={setSpecialtySquadRating}
                     lowLabel={t.specialtyLow}
                     highLabel={t.specialtyHigh}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.civilianizationLabel}</label>
+                  <Textarea
+                    placeholder={t.civilianizationPlaceholder}
+                    value={civilianization}
+                    onChange={(e) => setCivilianization(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-civilianization"
                   />
                 </div>
 
