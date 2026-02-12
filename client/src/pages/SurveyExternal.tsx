@@ -455,7 +455,7 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
         data-testid={`button-notes-toggle-${sectionId}`}
       >
         <StickyNote className="w-4 h-4" />
-        <span>Committee Feedback ({notes.length})</span>
+        <span>Feedback ({notes.length})</span>
         {isOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
       </button>
 
@@ -871,6 +871,12 @@ function SurveyForm() {
             </div>
           </CardContent>
         </Card>
+
+        <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-6">
+          <h3 className="text-lg font-serif font-bold text-slc-navy mb-2">Overall Survey Feedback</h3>
+          <p className="text-sm text-slate-500 mb-4">Share your overall thoughts about this survey — questions we should add, remove, or reword.</p>
+          <SectionNotes sectionId="ext-survey-overall" sectionLabel="Overall Community Survey" />
+        </div>
 
         <p className="text-center text-xs text-slate-400 mt-6">
           {t.footerNote}

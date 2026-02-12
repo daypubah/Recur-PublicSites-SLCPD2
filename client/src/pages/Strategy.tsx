@@ -120,7 +120,7 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
         data-testid={`button-notes-toggle-${sectionId}`}
       >
         <StickyNote className="w-4 h-4" />
-        <span>Notes & Feedback ({notes.length})</span>
+        <span>Feedback ({notes.length})</span>
         {isOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
       </button>
 
@@ -1358,6 +1358,14 @@ function StrategyContent() {
             </div>
 
             <SectionNotes sectionId="city-plan" sectionLabel="City Public Safety Plan Alignment" />
+          </section>
+
+          <section className="scroll-mt-24 mt-12">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-8">
+              <h3 className="text-lg font-serif font-bold text-slc-navy mb-2">Overall Strategy Feedback</h3>
+              <p className="text-sm text-slate-500 mb-4">Share your overall thoughts, concerns, or suggestions about the strategy document as a whole.</p>
+              <SectionNotes sectionId="strategy-overall" sectionLabel="Overall Strategy" />
+            </div>
           </section>
 
           <section className="scroll-mt-24">
