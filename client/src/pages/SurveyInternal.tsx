@@ -18,15 +18,15 @@ const STRATEGY_PASSWORD = "SLCPD2026";
 
 const translations = {
   en: {
-    passwordTitle: "Internal Employee Survey",
+    passwordTitle: "Employee Strategic Survey 2026",
     passwordSubtitle: "This survey is for SLCPD employees only. Enter the access code to continue.",
     passwordPlaceholder: "Enter access code",
     passwordButton: "Access",
     passwordError: "Incorrect access code. Please try again.",
 
-    surveyTitle: "SLCPD Internal Employee Survey",
-    surveySubtitle: "Your voice matters. Help shape the department's strategic direction by sharing your honest perspective.",
-    anonymous: "All responses are anonymous",
+    surveyTitle: "Employee Strategic Survey 2026",
+    surveySubtitle: "We need to hear from you. You are on the front lines every day — your insights, experience, and honest feedback are essential to building SLCPD's strategic plan. This is your chance to shape our department's future.",
+    anonymous: "100% anonymous — speak freely, no names attached",
 
     step1Title: "About You",
     step1Subtitle: "Tell us a bit about your role (all responses are anonymous)",
@@ -157,23 +157,23 @@ const translations = {
     step: "Step",
 
     thankYouTitle: "Thank You for Your Input",
-    thankYouMessage: "Your response has been recorded anonymously. Your feedback is critical to shaping the department's strategic priorities and improving the workplace for everyone.",
+    thankYouMessage: "Your response has been recorded anonymously. Leadership is listening — your answers drive real change. Together, we'll shape training, resources, and department priorities.",
     thankYouNote: "Your responses will be reviewed by the Strategy Committee as part of the Adaptive Public Safety Strategy development process. Results will be shared in aggregate — no individual responses will be identifiable.",
 
     submitError: "There was an error submitting your response. Please try again.",
 
-    footerNote: "This survey is part of the SLCPD Adaptive Public Safety Strategy development process. Your honest feedback is valued.",
+    footerNote: "\"Protecting Utah's Capital City by Serving with Strength and Purpose\"",
   },
   es: {
-    passwordTitle: "Encuesta Interna para Empleados",
+    passwordTitle: "Encuesta Estratégica para Empleados 2026",
     passwordSubtitle: "Esta encuesta es solo para empleados de SLCPD. Ingrese el código de acceso para continuar.",
     passwordPlaceholder: "Ingrese el código de acceso",
     passwordButton: "Acceder",
     passwordError: "Código de acceso incorrecto. Por favor, intente de nuevo.",
 
-    surveyTitle: "Encuesta Interna para Empleados de SLCPD",
-    surveySubtitle: "Su voz importa. Ayude a dar forma a la dirección estratégica del departamento compartiendo su perspectiva honesta.",
-    anonymous: "Todas las respuestas son anónimas",
+    surveyTitle: "Encuesta Estratégica para Empleados 2026",
+    surveySubtitle: "Necesitamos escucharlo. Usted está en la primera línea todos los días — sus conocimientos, experiencia y comentarios honestos son esenciales para construir el plan estratégico de SLCPD. Esta es su oportunidad de dar forma al futuro de nuestro departamento.",
+    anonymous: "100% anónimo — hable libremente, sin nombres adjuntos",
 
     step1Title: "Acerca de Usted",
     step1Subtitle: "Cuéntenos un poco sobre su rol (todas las respuestas son anónimas)",
@@ -304,12 +304,12 @@ const translations = {
     step: "Paso",
 
     thankYouTitle: "Gracias por Su Contribución",
-    thankYouMessage: "Su respuesta ha sido registrada de forma anónima. Sus comentarios son fundamentales para dar forma a las prioridades estratégicas del departamento y mejorar el lugar de trabajo para todos.",
+    thankYouMessage: "Su respuesta ha sido registrada de forma anónima. El liderazgo está escuchando — sus respuestas impulsan cambios reales. Juntos, daremos forma a la capacitación, los recursos y las prioridades del departamento.",
     thankYouNote: "Sus respuestas serán revisadas por el Comité de Estrategia como parte del proceso de desarrollo de la Estrategia Adaptiva de Seguridad Pública. Los resultados se compartirán de forma agregada — ninguna respuesta individual será identificable.",
 
     submitError: "Hubo un error al enviar su respuesta. Por favor, intente de nuevo.",
 
-    footerNote: "Esta encuesta es parte del proceso de desarrollo de la Estrategia Adaptiva de Seguridad Pública de SLCPD. Sus comentarios honestos son valorados.",
+    footerNote: "\"Protegiendo la Capital de Utah Sirviendo con Fuerza y Propósito\"",
   },
 };
 

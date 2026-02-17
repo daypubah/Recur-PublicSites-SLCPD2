@@ -18,15 +18,15 @@ const STRATEGY_PASSWORD = "SLCPD2026";
 
 const translations = {
   en: {
-    passwordTitle: "Community Safety Survey",
+    passwordTitle: "Community Survey 2026",
     passwordSubtitle: "Enter the access code to participate in this survey.",
     passwordPlaceholder: "Enter access code",
     passwordButton: "Access",
     passwordError: "Incorrect access code. Please try again.",
 
-    surveyTitle: "Community Safety Survey",
-    surveySubtitle: "Help the Salt Lake City Police Department understand your priorities and how we can better serve your community.",
-    anonymous: "All responses are anonymous",
+    surveyTitle: "Community Survey 2026",
+    surveySubtitle: "Your voice matters. Help us build a safer Salt Lake City! This brief survey lets you share what matters most about public safety in your neighborhood. Your feedback directly shapes our department's strategy.",
+    anonymous: "100% anonymous — your honesty matters",
 
     step1Title: "Your Neighborhood",
     step1Subtitle: "Help us understand which part of Salt Lake City you're from",
@@ -68,12 +68,12 @@ const translations = {
     step: "Step",
 
     thankYouTitle: "Thank You for Your Feedback",
-    thankYouMessage: "Your response has been recorded. Community input is essential to shaping how SLCPD serves Salt Lake City. Together, we can build a safer, more connected community.",
+    thankYouMessage: "Your response has been recorded. Your feedback directly shapes SLCPD's 2026 Strategic Plan, identifies your neighborhood's safety priorities, and strengthens police-community partnerships.",
     thankYouNote: "Survey results will be reviewed by SLCPD leadership as part of the department's strategic planning process. All responses are anonymous and will be reported in aggregate only.",
 
     submitError: "There was an error submitting your response. Please try again.",
 
-    footerNote: "This survey is part of SLCPD's commitment to community-driven policing. Your honest feedback helps us serve you better.",
+    footerNote: "\"Protecting Utah's Capital City by Serving with Strength and Purpose\"",
 
     neighborhoods: ["Avenues", "Capitol Hill", "Central City / Downtown", "East Bench", "East Central", "Fairpark", "Foothill / Sunnyside", "Glendale", "Jordan Meadows", "Liberty Wells", "Marmalade", "Poplar Grove", "Rose Park", "Sugar House", "Westpointe", "Yalecrest", "Other / Outside SLC"],
 
@@ -125,15 +125,15 @@ const translations = {
     ],
   },
   es: {
-    passwordTitle: "Encuesta de Seguridad Comunitaria",
+    passwordTitle: "Encuesta Comunitaria 2026",
     passwordSubtitle: "Ingrese el código de acceso para participar en esta encuesta.",
     passwordPlaceholder: "Ingrese el código de acceso",
     passwordButton: "Acceder",
     passwordError: "Código de acceso incorrecto. Por favor, intente de nuevo.",
 
-    surveyTitle: "Encuesta de Seguridad Comunitaria",
-    surveySubtitle: "Ayude al Departamento de Policía de Salt Lake City a comprender sus prioridades y cómo podemos servir mejor a su comunidad.",
-    anonymous: "Todas las respuestas son anónimas",
+    surveyTitle: "Encuesta Comunitaria 2026",
+    surveySubtitle: "Su voz importa. ¡Ayúdenos a construir una Salt Lake City más segura! Esta breve encuesta le permite compartir lo que más importa sobre la seguridad pública en su vecindario. Sus comentarios dan forma directa a la estrategia de nuestro departamento.",
+    anonymous: "100% anónimo — su honestidad importa",
 
     step1Title: "Su Vecindario",
     step1Subtitle: "Ayúdenos a comprender de qué parte de Salt Lake City es usted",
@@ -175,12 +175,12 @@ const translations = {
     step: "Paso",
 
     thankYouTitle: "Gracias por Sus Comentarios",
-    thankYouMessage: "Su respuesta ha sido registrada. La opinión de la comunidad es esencial para dar forma a cómo SLCPD sirve a Salt Lake City. Juntos, podemos construir una comunidad más segura y conectada.",
+    thankYouMessage: "Su respuesta ha sido registrada. Sus comentarios dan forma directa al Plan Estratégico 2026 de SLCPD, identifican las prioridades de seguridad de su vecindario y fortalecen las asociaciones entre la policía y la comunidad.",
     thankYouNote: "Los resultados de la encuesta serán revisados por el liderazgo de SLCPD como parte del proceso de planificación estratégica del departamento. Todas las respuestas son anónimas y se informarán solo de forma agregada.",
 
     submitError: "Hubo un error al enviar su respuesta. Por favor, intente de nuevo.",
 
-    footerNote: "Esta encuesta es parte del compromiso de SLCPD con la vigilancia impulsada por la comunidad. Sus comentarios honestos nos ayudan a servirle mejor.",
+    footerNote: "\"Protegiendo la Capital de Utah Sirviendo con Fuerza y Propósito\"",
 
     neighborhoods: ["Avenues", "Capitol Hill", "Central City / Downtown", "East Bench", "East Central", "Fairpark", "Foothill / Sunnyside", "Glendale", "Jordan Meadows", "Liberty Wells", "Marmalade", "Poplar Grove", "Rose Park", "Sugar House", "Westpointe", "Yalecrest", "Otro / Fuera de SLC"],
 
