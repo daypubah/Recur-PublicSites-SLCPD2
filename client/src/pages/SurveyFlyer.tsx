@@ -23,7 +23,7 @@ function drawFrame(doc: jsPDF, pageWidth: number, pageHeight: number) {
   doc.setFillColor(255, 255, 255);
   doc.rect(0, 0, pageWidth, pageHeight, "F");
 
-  doc.setDrawColor(19, 27, 77);
+  doc.setDrawColor(0, 86, 149);
   doc.setLineWidth(1.5);
   doc.rect(8, 8, pageWidth - 16, pageHeight - 16, "S");
 
@@ -31,7 +31,7 @@ function drawFrame(doc: jsPDF, pageWidth: number, pageHeight: number) {
   doc.setLineWidth(0.8);
   doc.rect(11, 11, pageWidth - 22, pageHeight - 22, "S");
 
-  doc.setFillColor(19, 27, 77);
+  doc.setFillColor(0, 86, 149);
   doc.rect(0, 0, pageWidth, 5, "F");
   doc.rect(0, pageHeight - 5, pageWidth, 5, "F");
 }
@@ -45,7 +45,7 @@ function drawLogo(doc: jsPDF, logoImg: HTMLImageElement, pageWidth: number) {
 }
 
 function drawMissionBar(doc: jsPDF, pageWidth: number, y: number) {
-  doc.setFillColor(19, 27, 77);
+  doc.setFillColor(0, 86, 149);
   doc.roundedRect(30, y, pageWidth - 60, 18, 2, 2, "F");
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
@@ -60,7 +60,7 @@ async function generateInternalPDF() {
 
   const logoImg = await loadLogo();
   const qrDataUrl = await QRCode.toDataURL(INTERNAL_URL, {
-    width: 600, margin: 0, color: { dark: "#131B4D", light: "#FFFFFF" }, errorCorrectionLevel: "H",
+    width: 600, margin: 0, color: { dark: "#005695", light: "#FFFFFF" }, errorCorrectionLevel: "H",
   });
 
   drawFrame(doc, pageWidth, pageHeight);
@@ -70,7 +70,7 @@ async function generateInternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(34, 130, 201);
+  doc.setTextColor(0, 156, 209);
   doc.text("SALT LAKE CITY POLICE DEPARTMENT", pageWidth / 2, y, { align: "center" });
   y += 6;
 
@@ -80,7 +80,7 @@ async function generateInternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(26);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("WE NEED TO", pageWidth / 2, y, { align: "center" });
   y += 10;
   doc.text("HEAR FROM YOU", pageWidth / 2, y, { align: "center" });
@@ -90,7 +90,7 @@ async function generateInternalPDF() {
   doc.roundedRect(pageWidth / 2 - 55, y, 110, 9, 2, 2, "F");
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("EMPLOYEE STRATEGIC SURVEY 2026", pageWidth / 2, y + 6.5, { align: "center" });
   y += 14;
 
@@ -112,7 +112,7 @@ async function generateInternalPDF() {
   const qrBorderPad = 3;
   const qrTotalSize = qrBoxSize + qrBorderPad * 2;
   const qrBoxX = (pageWidth - qrTotalSize) / 2;
-  doc.setDrawColor(19, 27, 77);
+  doc.setDrawColor(0, 86, 149);
   doc.setLineWidth(1);
   doc.roundedRect(qrBoxX, y, qrTotalSize, qrTotalSize, 3, 3, "S");
   doc.addImage(qrDataUrl, "PNG", qrBoxX + qrBorderPad, y + qrBorderPad, qrBoxSize, qrBoxSize);
@@ -120,7 +120,7 @@ async function generateInternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("SCAN WITH YOUR PHONE", pageWidth / 2, y, { align: "center" });
   y += 5;
 
@@ -136,7 +136,7 @@ async function generateInternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("WHY YOUR VOICE MATTERS", pageWidth / 2, y, { align: "center" });
   y += 8;
 
@@ -152,7 +152,7 @@ async function generateInternalPDF() {
   ];
   const bulletX = 40;
   reasons.forEach((r) => {
-    doc.setFillColor(34, 130, 201);
+    doc.setFillColor(0, 156, 209);
     doc.circle(bulletX, y - 1, 1.2, "F");
     doc.text(r, bulletX + 5, y, { align: "left" });
     y += 6;
@@ -171,7 +171,7 @@ async function generateExternalPDF() {
 
   const logoImg = await loadLogo();
   const qrDataUrl = await QRCode.toDataURL(EXTERNAL_URL, {
-    width: 600, margin: 0, color: { dark: "#131B4D", light: "#FFFFFF" }, errorCorrectionLevel: "H",
+    width: 600, margin: 0, color: { dark: "#005695", light: "#FFFFFF" }, errorCorrectionLevel: "H",
   });
 
   drawFrame(doc, pageWidth, pageHeight);
@@ -181,7 +181,7 @@ async function generateExternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(34, 130, 201);
+  doc.setTextColor(0, 156, 209);
   doc.text("SALT LAKE CITY POLICE DEPARTMENT", pageWidth / 2, y, { align: "center" });
   y += 6;
 
@@ -191,7 +191,7 @@ async function generateExternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(26);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("YOUR VOICE", pageWidth / 2, y, { align: "center" });
   y += 10;
   doc.text("MATTERS", pageWidth / 2, y, { align: "center" });
@@ -201,7 +201,7 @@ async function generateExternalPDF() {
   doc.roundedRect(pageWidth / 2 - 45, y, 90, 9, 2, 2, "F");
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("COMMUNITY SURVEY 2026", pageWidth / 2, y + 6.5, { align: "center" });
   y += 14;
 
@@ -223,7 +223,7 @@ async function generateExternalPDF() {
   const qrBorderPad = 3;
   const qrTotalSize = qrBoxSize + qrBorderPad * 2;
   const qrBoxX = (pageWidth - qrTotalSize) / 2;
-  doc.setDrawColor(19, 27, 77);
+  doc.setDrawColor(0, 86, 149);
   doc.setLineWidth(1);
   doc.roundedRect(qrBoxX, y, qrTotalSize, qrTotalSize, 3, 3, "S");
   doc.addImage(qrDataUrl, "PNG", qrBoxX + qrBorderPad, y + qrBorderPad, qrBoxSize, qrBoxSize);
@@ -231,7 +231,7 @@ async function generateExternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("SCAN TO TAKE THE SURVEY", pageWidth / 2, y, { align: "center" });
   y += 5;
 
@@ -247,7 +247,7 @@ async function generateExternalPDF() {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(19, 27, 77);
+  doc.setTextColor(0, 86, 149);
   doc.text("WHY YOUR FEEDBACK IS CRITICAL", pageWidth / 2, y, { align: "center" });
   y += 8;
 
@@ -263,7 +263,7 @@ async function generateExternalPDF() {
   ];
   const bulletX = 45;
   reasons.forEach((r) => {
-    doc.setFillColor(34, 130, 201);
+    doc.setFillColor(0, 156, 209);
     doc.circle(bulletX, y - 1, 1.2, "F");
     doc.text(r, bulletX + 5, y, { align: "left" });
     y += 6;

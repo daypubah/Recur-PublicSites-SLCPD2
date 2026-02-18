@@ -44,7 +44,7 @@ function SitePasswordGate({ onUnlock }: { onUnlock: () => void }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 font-sans" style={{ background: "linear-gradient(135deg, #131B4D 0%, #1a2463 40%, #2282C9 100%)" }}>
+    <div className="min-h-screen flex items-center justify-center px-4 font-sans" style={{ background: "linear-gradient(135deg, #005695 0%, #006aaa 40%, #009CD1 100%)" }}>
       <div className="max-w-md w-full text-center">
         <div className="flex items-center justify-center mb-6">
           <img src={slcpdLogo} alt="SLCPD Logo" className="w-32 h-32 object-contain" />

@@ -17,8 +17,8 @@ Preferred communication style: Simple, everyday language.
 - **State/Data Fetching**: TanStack React Query for server state management
 - **Styling**: Tailwind CSS v4 (using `@import "tailwindcss"` syntax) with CSS variables for theming
 - **UI Components**: shadcn/ui (new-york style) built on Radix UI primitives — components live in `client/src/components/ui/`
-- **Fonts**: Open Sans (body) and Merriweather (serif/headings), loaded from Google Fonts
-- **Custom Colors**: `slc-blue` (#2282C9) and `slc-navy` (#131B4D) are defined as custom Tailwind theme colors in `client/src/index.css`
+- **Fonts**: Open Sans (primary/body) and Lora (secondary/serif headings), loaded from Google Fonts — per Salt Lake City Abridged Style Guide Winter 2025
+- **Custom Colors**: Official Sego Lily palette — `slc-blue` (#009CD1), `slc-navy` (#005695), `slc-gold` (#F2A900) defined as custom Tailwind theme colors in `client/src/index.css`
 
 The frontend source lives in `client/src/`. The entry point is `client/src/main.tsx`, which renders `App.tsx`. Pages are in `client/src/pages/`, and reusable layout components (Navigation, Footer, Pillars) are in `client/src/components/`.
 
@@ -37,7 +37,7 @@ The frontend source lives in `client/src/`. The entry point is `client/src/main.
 | `/internal-affairs` | InternalAffairs | IA info, complaint/compliment forms, Civilian Review Board |
 | `/strategy` | Strategy | Password-protected internal strategic planning page (password: SLCPD2026) |
 
-**Brand Colors:** Navy (#131B4D), Blue (#2282C9), Gold (#F2A900 — `slc-gold` in CSS)
+**Brand Colors (Sego Lily Palette):** Navy (#005695), Blue (#009CD1), Gold (#F2A900), Dark Teal (#174A5D)
 
 Path aliases:
 - `@/*` → `client/src/*`
@@ -95,5 +95,5 @@ The `shared/` directory contains code used by both frontend and backend — prim
 ## External Dependencies
 
 - **PostgreSQL** — Primary database, connected via `DATABASE_URL` environment variable. Uses `pg` (node-postgres) driver with `connect-pg-simple` for session storage capability.
-- **Google Fonts** — Open Sans and Merriweather loaded via CDN in `client/index.html`
+- **Google Fonts** — Open Sans and Lora loaded via CDN in `client/index.html`
 - **Replit Plugins** — `@replit/vite-plugin-runtime-error-modal`, `@replit/vite-plugin-cartographer`, and `@replit/vite-plugin-dev-banner` for development experience on Replit (conditionally loaded)

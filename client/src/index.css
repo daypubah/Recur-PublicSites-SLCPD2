@@ -37,8 +37,8 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   
-  --color-slc-blue: hsl(205 71% 46%);
-  --color-slc-navy: hsl(232 60% 19%);
+  --color-slc-blue: hsl(195 100% 41%);
+  --color-slc-navy: hsl(205 100% 29%);
   --color-slc-gold: hsl(43 100% 47%);
   
   --font-sans: "Open Sans", system-ui, sans-serif;
@@ -46,19 +46,19 @@
 }
 
 :root {
-  /* SLC Blue: #2282C9 -> 205, 71%, 46% */
-  /* SLC Navy: #131B4D -> 232, 60%, 19% */
+  /* SLC Blue: #009CD1 -> 195, 100%, 41% */
+  /* SLC Navy: #005695 -> 205, 100%, 29% */
   
   --background: 0 0% 100%;
-  --foreground: 232 60% 19%; /* Using Navy for text for high contrast/brand alignment */
+  --foreground: 205 100% 29%; /* Using Navy for text for high contrast/brand alignment */
 
   --card: 0 0% 100%;
-  --card-foreground: 232 60% 19%;
+  --card-foreground: 205 100% 29%;
  
   --popover: 0 0% 100%;
-  --popover-foreground: 232 60% 19%;
+  --popover-foreground: 205 100% 29%;
  
-  --primary: 205 71% 46%; /* SLCPD Blue */
+  --primary: 195 100% 41%; /* SLCPD Blue #009CD1 */
   --primary-foreground: 0 0% 100%;
  
   --secondary: 210 40% 96.1%;
@@ -75,7 +75,7 @@
 
   --border: 214.3 31.8% 91.4%;
   --input: 214.3 31.8% 91.4%;
-  --ring: 205 71% 46%;
+  --ring: 195 100% 41%;
  
   --radius: 0.5rem;
 }
@@ -90,7 +90,7 @@
   --popover: 222.2 84% 4.9%;
   --popover-foreground: 210 40% 98%;
  
-  --primary: 205 71% 46%;
+  --primary: 195 100% 41%;
   --primary-foreground: 0 0% 100%;
  
   --secondary: 217.2 32.6% 17.5%;
@@ -107,7 +107,7 @@
  
   --border: 217.2 32.6% 17.5%;
   --input: 217.2 32.6% 17.5%;
-  --ring: 205 71% 46%;
+  --ring: 195 100% 41%;
 }
 
 @layer base {
