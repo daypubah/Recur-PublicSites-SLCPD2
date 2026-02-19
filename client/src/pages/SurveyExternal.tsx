@@ -1222,30 +1222,14 @@ function SurveyForm() {
   const [npImpactfulChange, setNpImpactfulChange] = useState("");
   const [npAdditionalFeedback, setNpAdditionalFeedback] = useState("");
 
-  const communityMutation = useMutation({
+  const surveyMutation = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
       await apiRequest("POST", "/api/survey-external", data);
     },
     onSuccess: () => setSubmitted(true),
   });
 
-  const businessMutation = useMutation({
-    mutationFn: async (data: Record<string, unknown>) => {
-      await apiRequest("POST", "/api/survey-business", data);
-    },
-    onSuccess: () => setSubmitted(true),
-  });
-
-  const partnerMutation = useMutation({
-    mutationFn: async (data: Record<string, unknown>) => {
-      await apiRequest("POST", "/api/survey-partner", data);
-    },
-    onSuccess: () => setSubmitted(true),
-  });
-
-  const activeMutation = selectedRole === "community" ? communityMutation
-    : selectedRole === "business" ? businessMutation
-    : partnerMutation;
+  const activeMutation = surveyMutation;
 
   const roleSteps: Record<RoleType, { title: string; subtitle: string; validate: () => boolean }[]> = {
     community: [
@@ -1287,7 +1271,8 @@ function SurveyForm() {
 
   const handleSubmit = () => {
     if (selectedRole === "community") {
-      communityMutation.mutate({
+      surveyMutation.mutate({
+        respondentType: "community",
         neighborhood: commNeighborhood,
         safetyRating: commSafetyRating,
         safetyImproved: commSafetyImproved,
@@ -1300,7 +1285,8 @@ function SurveyForm() {
         additionalFeedback: commAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "business") {
-      businessMutation.mutate({
+      surveyMutation.mutate({
+        respondentType: "business",
         businessType: bizBusinessType,
         neighborhood: bizNeighborhood,
         businessSize: bizBusinessSize,
@@ -1316,7 +1302,8 @@ function SurveyForm() {
         additionalFeedback: bizAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "criminal_justice") {
-      partnerMutation.mutate({
+      surveyMutation.mutate({
+        respondentType: "criminal_justice",
         partnerType: "Criminal Justice",
         organizationName: partnerOrgName.trim() || null,
         roleTitle: partnerRoleTitle.trim() || null,
@@ -1333,7 +1320,8 @@ function SurveyForm() {
         additionalFeedback: cjAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "government") {
-      partnerMutation.mutate({
+      surveyMutation.mutate({
+        respondentType: "government",
         partnerType: "Government",
         organizationName: partnerOrgName.trim() || null,
         roleTitle: partnerRoleTitle.trim() || null,
@@ -1350,7 +1338,8 @@ function SurveyForm() {
         additionalFeedback: govAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "nonprofit") {
-      partnerMutation.mutate({
+      surveyMutation.mutate({
+        respondentType: "nonprofit",
         partnerType: "Nonprofit/Advocacy",
         organizationName: partnerOrgName.trim() || null,
         roleTitle: partnerRoleTitle.trim() || null,

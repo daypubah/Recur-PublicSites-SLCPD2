@@ -5,8 +5,6 @@ import {
   type StrategyNote, type InsertStrategyNote, strategyNotes,
   type SurveyResponse, type InsertSurveyResponse, surveyResponses,
   type ExternalSurveyResponse, type InsertExternalSurvey, externalSurveyResponses,
-  type BusinessSurveyResponse, type InsertBusinessSurvey, businessSurveyResponses,
-  type PartnerSurveyResponse, type InsertPartnerSurvey, partnerSurveyResponses,
 } from "@shared/schema";
 import { db } from "./db";
 import { desc, eq } from "drizzle-orm";
@@ -30,12 +28,6 @@ export interface IStorage {
 
   createExternalSurveyResponse(response: InsertExternalSurvey): Promise<ExternalSurveyResponse>;
   getExternalSurveyResponses(): Promise<ExternalSurveyResponse[]>;
-
-  createBusinessSurveyResponse(response: InsertBusinessSurvey): Promise<BusinessSurveyResponse>;
-  getBusinessSurveyResponses(): Promise<BusinessSurveyResponse[]>;
-
-  createPartnerSurveyResponse(response: InsertPartnerSurvey): Promise<PartnerSurveyResponse>;
-  getPartnerSurveyResponses(): Promise<PartnerSurveyResponse[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -99,24 +91,6 @@ export class DatabaseStorage implements IStorage {
 
   async getExternalSurveyResponses(): Promise<ExternalSurveyResponse[]> {
     return db.select().from(externalSurveyResponses).orderBy(desc(externalSurveyResponses.submittedAt));
-  }
-
-  async createBusinessSurveyResponse(response: InsertBusinessSurvey): Promise<BusinessSurveyResponse> {
-    const [created] = await db.insert(businessSurveyResponses).values(response).returning();
-    return created;
-  }
-
-  async getBusinessSurveyResponses(): Promise<BusinessSurveyResponse[]> {
-    return db.select().from(businessSurveyResponses).orderBy(desc(businessSurveyResponses.submittedAt));
-  }
-
-  async createPartnerSurveyResponse(response: InsertPartnerSurvey): Promise<PartnerSurveyResponse> {
-    const [created] = await db.insert(partnerSurveyResponses).values(response).returning();
-    return created;
-  }
-
-  async getPartnerSurveyResponses(): Promise<PartnerSurveyResponse[]> {
-    return db.select().from(partnerSurveyResponses).orderBy(desc(partnerSurveyResponses.submittedAt));
   }
 }
 

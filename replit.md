@@ -75,8 +75,7 @@ Key server files:
 3. `contact_submissions` — id, name, email, phone, subject, message, submittedAt
 4. `strategy_notes` — id, sectionId, authorName, content, createdAt
 5. `survey_responses` — id, roleType, division, yearsOfService, moraleRating, retention, improvement, trainingNeeds[], specialtySquadRating, civilianization, systemCoordination, diversifiedResponse, decisionHesitancy, workarounds, policyGaps, fiveYearStruggles, futureCapabilities, resourceReallocation, unrealisticExpectations, unproductiveActivities, uncomfortableConversations, investmentsInPeople[], topPriorities[], submittedAt
-6. `external_survey_responses` — id, neighborhood, safetyRating, safetyImproved, responsivenessRating, staffingAdequacy, effectivenessAreas[], topCrimeProblems[], topPriorities[], betterPrepared, additionalFeedback, submittedAt
-7. `business_survey_responses` — id, businessType, neighborhood, businessSize, yearsInBusiness, safetyRating, crimeImpact, crimeTypes[], responsivenessRating, policeVisibilityRating, effectivenessAreas[], topPriorities[], additionalNeeds, additionalFeedback, submittedAt
+6. `external_survey_responses` — id, respondentType, neighborhood, safetyRating, safetyImproved, responsivenessRating, staffingAdequacy, effectivenessAreas[], topCrimeProblems[], topPriorities[], betterPrepared, additionalFeedback, businessType, businessSize, yearsInBusiness, crimeImpact, crimeTypes[], policeVisibilityRating, additionalNeeds, partnerType, organizationName, roleTitle, coordinationRating, communicationRating, reportQualityRating, multiAgencyRating, communicationGaps[], challengeAreas[], trainingNeeds[], collaborationFeedback, submittedAt
 
 ### API Endpoints
 
@@ -91,10 +90,8 @@ Key server files:
 | GET | `/api/contact` | List contact submissions |
 | POST | `/api/survey` | Submit internal employee survey |
 | GET | `/api/survey` | List internal survey responses |
-| POST | `/api/survey-external` | Submit community citizen survey |
-| GET | `/api/survey-external` | List community survey responses |
-| POST | `/api/survey-business` | Submit business community survey |
-| GET | `/api/survey-business` | List business survey responses |
+| POST | `/api/survey-external` | Submit external survey (all respondent types: community, business, criminal justice, government, nonprofit) |
+| GET | `/api/survey-external` | List all external survey responses |
 | GET | `/api/strategy-notes` | Get strategy notes (optional sectionId filter) |
 | POST | `/api/strategy-notes` | Create strategy note |
 

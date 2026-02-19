@@ -106,16 +106,35 @@ export type SurveyResponse = typeof surveyResponses.$inferSelect;
 
 export const externalSurveyResponses = pgTable("external_survey_responses", {
   id: serial("id").primaryKey(),
-  neighborhood: text("neighborhood").notNull(),
-  safetyRating: text("safety_rating").notNull(),
-  safetyImproved: text("safety_improved").notNull(),
-  responsivenessRating: text("responsiveness_rating").notNull(),
-  staffingAdequacy: text("staffing_adequacy").notNull(),
-  effectivenessAreas: text("effectiveness_areas").array().notNull(),
-  topCrimeProblems: text("top_crime_problems").array().notNull(),
-  topPriorities: text("top_priorities").array().notNull(),
-  betterPrepared: text("better_prepared").notNull(),
+  respondentType: text("respondent_type").notNull(),
+  neighborhood: text("neighborhood"),
+  safetyRating: text("safety_rating"),
+  safetyImproved: text("safety_improved"),
+  responsivenessRating: text("responsiveness_rating"),
+  staffingAdequacy: text("staffing_adequacy"),
+  effectivenessAreas: text("effectiveness_areas").array(),
+  topCrimeProblems: text("top_crime_problems").array(),
+  topPriorities: text("top_priorities").array(),
+  betterPrepared: text("better_prepared"),
   additionalFeedback: text("additional_feedback"),
+  businessType: text("business_type"),
+  businessSize: text("business_size"),
+  yearsInBusiness: text("years_in_business"),
+  crimeImpact: text("crime_impact"),
+  crimeTypes: text("crime_types").array(),
+  policeVisibilityRating: text("police_visibility_rating"),
+  additionalNeeds: text("additional_needs"),
+  partnerType: text("partner_type"),
+  organizationName: text("organization_name"),
+  roleTitle: text("role_title"),
+  coordinationRating: text("coordination_rating"),
+  communicationRating: text("communication_rating"),
+  reportQualityRating: text("report_quality_rating"),
+  multiAgencyRating: text("multi_agency_rating"),
+  communicationGaps: text("communication_gaps").array(),
+  challengeAreas: text("challenge_areas").array(),
+  trainingNeeds: text("training_needs").array(),
+  collaborationFeedback: text("collaboration_feedback"),
   submittedAt: timestamp("submitted_at").defaultNow().notNull(),
 });
 
@@ -125,54 +144,3 @@ export const insertExternalSurveySchema = createInsertSchema(externalSurveyRespo
 });
 export type InsertExternalSurvey = z.infer<typeof insertExternalSurveySchema>;
 export type ExternalSurveyResponse = typeof externalSurveyResponses.$inferSelect;
-
-export const businessSurveyResponses = pgTable("business_survey_responses", {
-  id: serial("id").primaryKey(),
-  businessType: text("business_type").notNull(),
-  neighborhood: text("neighborhood").notNull(),
-  businessSize: text("business_size").notNull(),
-  yearsInBusiness: text("years_in_business").notNull(),
-  safetyRating: text("safety_rating").notNull(),
-  crimeImpact: text("crime_impact").notNull(),
-  crimeTypes: text("crime_types").array().notNull(),
-  responsivenessRating: text("responsiveness_rating").notNull(),
-  policeVisibilityRating: text("police_visibility_rating").notNull(),
-  effectivenessAreas: text("effectiveness_areas").array().notNull(),
-  topPriorities: text("top_priorities").array().notNull(),
-  additionalNeeds: text("additional_needs"),
-  additionalFeedback: text("additional_feedback"),
-  submittedAt: timestamp("submitted_at").defaultNow().notNull(),
-});
-
-export const insertBusinessSurveySchema = createInsertSchema(businessSurveyResponses).omit({
-  id: true,
-  submittedAt: true,
-});
-export type InsertBusinessSurvey = z.infer<typeof insertBusinessSurveySchema>;
-export type BusinessSurveyResponse = typeof businessSurveyResponses.$inferSelect;
-
-export const partnerSurveyResponses = pgTable("partner_survey_responses", {
-  id: serial("id").primaryKey(),
-  partnerType: text("partner_type").notNull(),
-  organizationName: text("organization_name"),
-  roleTitle: text("role_title"),
-  coordinationRating: text("coordination_rating").notNull(),
-  communicationRating: text("communication_rating").notNull(),
-  reportQualityRating: text("report_quality_rating"),
-  multiAgencyRating: text("multi_agency_rating"),
-  communicationGaps: text("communication_gaps").array(),
-  effectivenessAreas: text("effectiveness_areas").array().notNull(),
-  challengeAreas: text("challenge_areas").array().notNull(),
-  topPriorities: text("top_priorities").array().notNull(),
-  trainingNeeds: text("training_needs").array(),
-  collaborationFeedback: text("collaboration_feedback"),
-  additionalFeedback: text("additional_feedback"),
-  submittedAt: timestamp("submitted_at").defaultNow().notNull(),
-});
-
-export const insertPartnerSurveySchema = createInsertSchema(partnerSurveyResponses).omit({
-  id: true,
-  submittedAt: true,
-});
-export type InsertPartnerSurvey = z.infer<typeof insertPartnerSurveySchema>;
-export type PartnerSurveyResponse = typeof partnerSurveyResponses.$inferSelect;
