@@ -43,14 +43,14 @@ const translations = {
     step7Title: "Top Priorities",
     step7Subtitle: "Choose the 5 priorities that would have the greatest impact on your job satisfaction and make you feel valued by the department.",
 
-    decisionHesitancyLabel: "What decisions are you hesitant to make now that you wouldn't have hesitated to make five years ago? Why?",
-    decisionHesitancyPlaceholder: "Think about how the job has changed — what do you second-guess now, and what's driving that hesitation?",
-    workaroundsLabel: "What problems do we currently work around instead of solving — and what are the consequences over time?",
-    workaroundsPlaceholder: "Think about informal fixes, shortcuts, or issues everyone knows about but nobody addresses directly.",
-    policyGapsLabel: "Where do policies, practices, or systems make sense on paper but break down in real-world operations?",
-    policyGapsPlaceholder: "What looks good in a manual or briefing but doesn't hold up on the street or in daily work?",
-    fiveYearStrugglesLabel: "If we changed nothing over the next five years, where do you think this department would struggle the most — and why?",
-    fiveYearStrugglesPlaceholder: "Your colleagues have highlighted technology gaps, staffing, retirement equity, change fatigue, and community trust. What else concerns you about the next five years?",
+    decisionHesitancyLabel: "How has your decision-making changed over the last five years? Are there decisions you feel more confident about, and are there areas where you feel more hesitation?",
+    decisionHesitancyPlaceholder: "Think about how the job has evolved — what's gotten better in terms of your confidence, and where do new barriers or uncertainties exist?",
+    workaroundsLabel: "If you could fix one operational challenge that the department currently works around, what would it be and why?",
+    workaroundsPlaceholder: "Think about informal fixes, recurring frustrations, or known issues — what would you solve first if you had the chance?",
+    policyGapsLabel: "If you could rewrite one department policy or procedure, which would it be and why?",
+    policyGapsPlaceholder: "Think about a policy that creates confusion, slows you down, or doesn't match how the work actually gets done.",
+    fiveYearStrugglesLabel: "If we changed nothing over the next five years, where would the department struggle most — and what solutions do you see?",
+    fiveYearStrugglesPlaceholder: "Your colleagues have highlighted technology gaps, staffing, retirement equity, and community trust. What concerns you, and what ideas do you have to address it?",
     futureCapabilitiesLabel: "What capabilities does this department need more of in five years than it does today? What capabilities matter less?",
     futureCapabilitiesPlaceholder: "Colleagues have mentioned AI, drones, robotics, civilian specialists, and advanced training. What capabilities should we build — and what matters less going forward?",
     resourceReallocationLabel: "If resources stayed flat, where should the department reallocate time, attention, or effort to have the biggest impact?",
@@ -63,18 +63,20 @@ const translations = {
     uncomfortableConversationsPlaceholder: "No wrong answers — what topics do we avoid that we shouldn't?",
 
     roleLabel: "What is your role type?",
-    roleOptions: ["Sworn Officer", "Civilian Employee"],
+    roleOptions: ["Sworn Officer", "Professional Staff"],
     divisionLabel: "Which division are you assigned to?",
     divisions: [
       "Pioneer Division",
       "Liberty Division",
       "Central Division (Headquarters)",
+      "Airport Division",
       "Special Operations",
       "Investigations / Detective Bureau",
       "Training Division",
       "Professional Standards / Internal Affairs",
       "Administrative Services",
       "Community Intelligence / RTCC",
+      "Chief of Staff / Executive",
       "Other",
     ],
     yearsLabel: "How many years have you been with the department?",
@@ -104,17 +106,27 @@ const translations = {
       "Peer Support & Officer Wellness",
     ],
 
-    specialtyLabel: "How effective do you feel our specialty squads are?",
-    specialtyLow: "Not Effective",
-    specialtyHigh: "Highly Effective",
-    civilianizationLabel: "Are there tasks currently performed by sworn officers that could be handled by civilian specialists?",
-    civilianizationPlaceholder: "Respondents have suggested civilian specialists for report taking, non-emergency calls, training instruction (fitness, firearms, tactics), data entry, evidence processing, and administrative duties. What else could be reassigned?",
+    specialtyLabel: "Which specialty areas do you feel are most essential to the department? (Select up to 3)",
+    specialtyOptions: [
+      "SWAT / Tactical",
+      "K9 Unit",
+      "Gang Unit",
+      "Traffic / DUI Enforcement",
+      "Bike Squad",
+      "Homeless Outreach Team",
+      "Victim Advocates",
+      "Community Policing / Liaison",
+      "Park Rangers",
+      "Problem-Oriented Policing",
+      "Digital Forensics / Cyber",
+    ],
+    civilianizationLabel: "Are there tasks currently performed by sworn officers that could be handled by professional staff specialists?",
+    civilianizationPlaceholder: "Respondents have suggested professional staff specialists for report taking, non-emergency calls, training instruction (fitness, firearms, tactics), data entry, evidence processing, and administrative duties. What else could be reassigned?",
     systemCoordinationLabel: "How well does SLCPD coordinate with other parts of the system (courts, jail, re-entry services, outreach teams)?",
     systemCoordinationLow: "Very Poorly",
     systemCoordinationHigh: "Very Well",
     diversifiedResponseLabel: "How effective are our diversified response teams (social workers, community responders, park rangers) at handling calls that don't require sworn officers?",
-    diversifiedResponseLow: "Not Effective",
-    diversifiedResponseHigh: "Highly Effective",
+    diversifiedResponseOptions: ["Not Effective", "Somewhat Effective", "Effective", "Highly Effective", "Unsure / No Interaction"],
     investmentLabel: "What are the 3 most important investments the department could make to support our people?",
     investmentOptions: [
       "Better equipment and technology",
@@ -130,21 +142,19 @@ const translations = {
     ],
 
     priorityOptions: [
-      "Staffing levels and recruitment",
-      "Officer safety and wellness",
-      "Community trust and engagement",
-      "Reducing violent crime",
-      "Traffic safety",
-      "Technology modernization",
-      "Leadership development",
-      "Transparency and accountability",
-      "Specialty unit effectiveness",
+      "Staffing levels — so officers can take time off and avoid burnout",
+      "Competitive pay, benefits, and retirement equity",
+      "Career growth — promotions, specialization, and development opportunities",
+      "Leadership that listens, trusts, and respects employees",
+      "Technology and tools that make the job easier",
+      "Training that keeps pace with the job's demands",
+      "Officer safety and wellness support",
+      "Community trust and positive engagement",
+      "Clear, practical policies that work in the field",
       "Major event preparedness (Temple, Olympics)",
       "Behavioral health response capabilities",
-      "Facilities and fleet improvements",
-      "Data-driven decision making",
-      "Interagency partnerships",
-      "Change management & organizational stability",
+      "Data-driven decision making and transparency",
+      "Change management — time for changes to settle before adding more",
     ],
 
     selectUpTo: "Select up to",
@@ -171,15 +181,15 @@ const translations = {
     heardThemes: [
       { theme: "Technology & Innovation", detail: "Strong interest in AI, drones, robotics, and keeping pace with rapidly advancing technology. Officers want investment in tools that multiply their effectiveness." },
       { theme: "Staffing & Recruitment", detail: "Consistently the #1 priority. Workload concerns tied directly to staffing levels, burnout, and the need for sustainable scheduling." },
-      { theme: "Civilian Specialists", detail: "Creative ideas for using civilian experts — from fitness and firearms training instructors to data analysis and evidence processing — to build institutional knowledge." },
+      { theme: "Professional Staff Specialists", detail: "Creative ideas for using professional staff experts — from fitness and firearms training instructors to data analysis and evidence processing — to build institutional knowledge." },
       { theme: "Retirement & Benefits Equity", detail: "The Tier 2 retirement gap (2011–2020 hires) is a growing concern as those officers advance in their careers." },
       { theme: "Change Management", detail: "Employees want continuous improvement but need time for changes to settle. Too many changes at once creates uncertainty." },
       { theme: "Realistic Expectations", detail: "Officers are expected to fill too many roles — tactician, counselor, social worker, leader — and the department needs to acknowledge these limitations while striving for excellence." },
       { theme: "Policy Clarity", detail: "Overly complex policies create confusion and misinterpretation. Simpler, clearer guidance is needed." },
     ],
     heardUpdates: [
-      { update: "Survey questions refined", detail: "We've updated training options and priority lists based on your feedback — adding AI & Emerging Technology, Retirement Equity, and Change Management to reflect what you're telling us matters most." },
-      { update: "Civilian specialist exploration", detail: "The Strategy Committee is evaluating specific roles where civilian specialists could build lasting institutional expertise." },
+      { update: "Survey questions refined", detail: "We've reworded questions based on your feedback — reframing negatively-biased questions for balance, adding specialty squad and diversified response options, updating priority lists to match workplace satisfaction themes, and reducing redundancy to respect your time." },
+      { update: "Professional staff specialist exploration", detail: "The Strategy Committee is evaluating specific roles where professional staff specialists could build lasting institutional expertise." },
       { update: "Technology roadmap in development", detail: "Your feedback on AI, drones, and emerging tech is being incorporated into the department's five-year technology strategy." },
     ],
   },
@@ -209,14 +219,14 @@ const translations = {
     step7Title: "Principales Prioridades",
     step7Subtitle: "Elija las 5 prioridades que tendrían el mayor impacto en su satisfacción laboral y le harían sentir valorado por el departamento.",
 
-    decisionHesitancyLabel: "¿Qué decisiones duda en tomar ahora que no habría dudado hace cinco años? ¿Por qué?",
-    decisionHesitancyPlaceholder: "Piense en cómo ha cambiado el trabajo — ¿qué cuestiona ahora y qué impulsa esa vacilación?",
-    workaroundsLabel: "¿Qué problemas evitamos resolver y en su lugar trabajamos alrededor de ellos — y cuáles son las consecuencias con el tiempo?",
-    workaroundsPlaceholder: "Piense en soluciones informales, atajos o problemas que todos conocen pero nadie aborda directamente.",
-    policyGapsLabel: "¿Dónde las políticas, prácticas o sistemas tienen sentido en papel pero fallan en las operaciones del mundo real?",
-    policyGapsPlaceholder: "¿Qué se ve bien en un manual o reunión informativa pero no se sostiene en la calle o en el trabajo diario?",
-    fiveYearStrugglesLabel: "Si no cambiáramos nada en los próximos cinco años, ¿dónde cree que el departamento tendría más dificultades — y por qué?",
-    fiveYearStrugglesPlaceholder: "Sus colegas han destacado brechas tecnológicas, personal, equidad en jubilación, fatiga por cambios y confianza comunitaria. ¿Qué más le preocupa sobre los próximos cinco años?",
+    decisionHesitancyLabel: "¿Cómo ha cambiado su toma de decisiones en los últimos cinco años? ¿Hay decisiones en las que se siente más seguro y áreas donde siente más vacilación?",
+    decisionHesitancyPlaceholder: "Piense en cómo ha evolucionado el trabajo — ¿qué ha mejorado en términos de su confianza, y dónde existen nuevas barreras o incertidumbres?",
+    workaroundsLabel: "Si pudiera solucionar un desafío operativo que el departamento actualmente evita resolver, ¿cuál sería y por qué?",
+    workaroundsPlaceholder: "Piense en soluciones informales, frustraciones recurrentes o problemas conocidos — ¿qué solucionaría primero si tuviera la oportunidad?",
+    policyGapsLabel: "Si pudiera reescribir una política o procedimiento del departamento, ¿cuál sería y por qué?",
+    policyGapsPlaceholder: "Piense en una política que crea confusión, lo frena o no coincide con cómo se realiza realmente el trabajo.",
+    fiveYearStrugglesLabel: "Si no cambiáramos nada en los próximos cinco años, ¿dónde tendría más dificultades el departamento — y qué soluciones ve?",
+    fiveYearStrugglesPlaceholder: "Sus colegas han destacado brechas tecnológicas, personal, equidad en jubilación y confianza comunitaria. ¿Qué le preocupa y qué ideas tiene para abordarlo?",
     futureCapabilitiesLabel: "¿Qué capacidades necesita más este departamento en cinco años que hoy? ¿Qué capacidades importan menos?",
     futureCapabilitiesPlaceholder: "Los colegas han mencionado IA, drones, robótica, especialistas civiles y capacitación avanzada. ¿Qué capacidades deberíamos desarrollar — y qué importa menos en el futuro?",
     resourceReallocationLabel: "Si los recursos se mantuvieran igual, ¿dónde debería el departamento reasignar tiempo, atención o esfuerzo para tener el mayor impacto?",
@@ -229,18 +239,20 @@ const translations = {
     uncomfortableConversationsPlaceholder: "No hay respuestas incorrectas — ¿qué temas evitamos que no deberíamos?",
 
     roleLabel: "¿Cuál es su tipo de rol?",
-    roleOptions: ["Oficial Juramentado", "Empleado Civil"],
+    roleOptions: ["Oficial Juramentado", "Personal Profesional"],
     divisionLabel: "¿A qué división está asignado?",
     divisions: [
       "División Pioneer",
       "División Liberty",
       "División Central (Sede)",
+      "División del Aeropuerto",
       "Operaciones Especiales",
       "Investigaciones / Oficina de Detectives",
       "División de Capacitación",
       "Estándares Profesionales / Asuntos Internos",
       "Servicios Administrativos",
       "Inteligencia Comunitaria / RTCC",
+      "Jefe de Personal / Ejecutivo",
       "Otro",
     ],
     yearsLabel: "¿Cuántos años lleva en el departamento?",
@@ -270,17 +282,27 @@ const translations = {
       "Apoyo entre Pares y Bienestar del Oficial",
     ],
 
-    specialtyLabel: "¿Qué tan efectivos considera que son nuestros escuadrones especializados?",
-    specialtyLow: "No Efectivo",
-    specialtyHigh: "Muy Efectivo",
-    civilianizationLabel: "¿Hay tareas actualmente realizadas por oficiales juramentados que podrían ser manejadas por especialistas civiles?",
-    civilianizationPlaceholder: "Los encuestados han sugerido especialistas civiles para toma de reportes, llamadas no urgentes, instrucción de capacitación (fitness, armas, tácticas), entrada de datos, procesamiento de evidencia y tareas administrativas. ¿Qué más podría reasignarse?",
+    specialtyLabel: "¿Qué áreas especializadas considera más esenciales para el departamento? (Seleccione hasta 3)",
+    specialtyOptions: [
+      "SWAT / Táctico",
+      "Unidad K9",
+      "Unidad de Pandillas",
+      "Tráfico / Aplicación de DUI",
+      "Escuadrón de Bicicletas",
+      "Equipo de Alcance a Personas sin Hogar",
+      "Defensores de Víctimas",
+      "Policía Comunitaria / Enlace",
+      "Guardaparques",
+      "Policía Orientada a Problemas",
+      "Forensics Digital / Ciber",
+    ],
+    civilianizationLabel: "¿Hay tareas actualmente realizadas por oficiales juramentados que podrían ser manejadas por especialistas de personal profesional?",
+    civilianizationPlaceholder: "Los encuestados han sugerido especialistas de personal profesional para toma de reportes, llamadas no urgentes, instrucción de capacitación (fitness, armas, tácticas), entrada de datos, procesamiento de evidencia y tareas administrativas. ¿Qué más podría reasignarse?",
     systemCoordinationLabel: "¿Qué tan bien se coordina SLCPD con otras partes del sistema (tribunales, cárcel, servicios de reintegración, equipos de alcance comunitario)?",
     systemCoordinationLow: "Muy Mal",
     systemCoordinationHigh: "Muy Bien",
     diversifiedResponseLabel: "¿Qué tan efectivos son nuestros equipos de respuesta diversificada (trabajadores sociales, respondedores comunitarios, guardaparques) para manejar llamadas que no requieren oficiales juramentados?",
-    diversifiedResponseLow: "No Efectivo",
-    diversifiedResponseHigh: "Muy Efectivo",
+    diversifiedResponseOptions: ["No Efectivo", "Algo Efectivo", "Efectivo", "Muy Efectivo", "No Sé / Sin Interacción"],
     investmentLabel: "¿Cuáles son las 3 inversiones más importantes que el departamento podría hacer para apoyar a nuestro personal?",
     investmentOptions: [
       "Mejor equipo y tecnología",
@@ -296,21 +318,19 @@ const translations = {
     ],
 
     priorityOptions: [
-      "Niveles de personal y reclutamiento",
+      "Niveles de personal — para que los oficiales puedan descansar y evitar el agotamiento",
+      "Pago competitivo, beneficios y equidad en jubilación",
+      "Crecimiento profesional — promociones, especialización y oportunidades de desarrollo",
+      "Liderazgo que escucha, confía y respeta a los empleados",
+      "Tecnología y herramientas que faciliten el trabajo",
+      "Capacitación que esté al ritmo de las demandas del trabajo",
       "Seguridad y bienestar de los oficiales",
-      "Confianza y participación comunitaria",
-      "Reducir el crimen violento",
-      "Seguridad vial",
-      "Modernización tecnológica",
-      "Desarrollo de liderazgo",
-      "Transparencia y rendición de cuentas",
-      "Efectividad de unidades especializadas",
+      "Confianza comunitaria y participación positiva",
+      "Políticas claras y prácticas que funcionen en el campo",
       "Preparación para eventos importantes (Templo, Olimpiadas)",
       "Capacidades de respuesta de salud conductual",
-      "Mejoras de instalaciones y flota",
-      "Toma de decisiones basada en datos",
-      "Asociaciones interinstitucionales",
-      "Gestión del cambio y estabilidad organizacional",
+      "Toma de decisiones basada en datos y transparencia",
+      "Gestión del cambio — tiempo para que los cambios se asienten antes de agregar más",
     ],
 
     selectUpTo: "Seleccione hasta",
@@ -337,15 +357,15 @@ const translations = {
     heardThemes: [
       { theme: "Tecnología e Innovación", detail: "Fuerte interés en IA, drones, robótica y mantenerse al día con la tecnología que avanza rápidamente. Los oficiales quieren inversión en herramientas que multipliquen su efectividad." },
       { theme: "Personal y Reclutamiento", detail: "Consistentemente la prioridad #1. Las preocupaciones sobre la carga de trabajo están directamente vinculadas a los niveles de personal, el agotamiento y la necesidad de horarios sostenibles." },
-      { theme: "Especialistas Civiles", detail: "Ideas creativas para usar expertos civiles — desde instructores de fitness y armas hasta análisis de datos y procesamiento de evidencia — para construir conocimiento institucional." },
+      { theme: "Especialistas de Personal Profesional", detail: "Ideas creativas para usar expertos de personal profesional — desde instructores de fitness y armas hasta análisis de datos y procesamiento de evidencia — para construir conocimiento institucional." },
       { theme: "Equidad en Jubilación y Beneficios", detail: "La brecha de jubilación Tier 2 (contratados 2011–2020) es una preocupación creciente a medida que esos oficiales avanzan en sus carreras." },
       { theme: "Gestión del Cambio", detail: "Los empleados quieren mejora continua pero necesitan tiempo para que los cambios se asienten. Demasiados cambios a la vez crean incertidumbre." },
       { theme: "Expectativas Realistas", detail: "Se espera que los oficiales cumplan demasiados roles — táctico, consejero, trabajador social, líder — y el departamento necesita reconocer estas limitaciones mientras se esfuerza por la excelencia." },
       { theme: "Claridad de Políticas", detail: "Las políticas demasiado complejas crean confusión y mala interpretación. Se necesita orientación más simple y clara." },
     ],
     heardUpdates: [
-      { update: "Preguntas de encuesta refinadas", detail: "Hemos actualizado las opciones de capacitación y listas de prioridades basándonos en sus comentarios — agregando IA y Tecnología Emergente, Equidad en Jubilación y Gestión del Cambio para reflejar lo que nos dicen que más importa." },
-      { update: "Exploración de especialistas civiles", detail: "El Comité de Estrategia está evaluando roles específicos donde especialistas civiles podrían construir experiencia institucional duradera." },
+      { update: "Preguntas de encuesta refinadas", detail: "Hemos reformulado preguntas basándonos en sus comentarios — reenmarcando preguntas sesgadas negativamente para equilibrio, agregando opciones de escuadrones especializados y respuesta diversificada, actualizando listas de prioridades para coincidir con temas de satisfacción laboral, y reduciendo redundancia para respetar su tiempo." },
+      { update: "Exploración de especialistas de personal profesional", detail: "El Comité de Estrategia está evaluando roles específicos donde especialistas de personal profesional podrían construir experiencia institucional duradera." },
       { update: "Hoja de ruta tecnológica en desarrollo", detail: "Sus comentarios sobre IA, drones y tecnología emergente se están incorporando en la estrategia tecnológica de cinco años del departamento." },
     ],
   },
@@ -647,7 +667,7 @@ function SurveyForm() {
   const [workarounds, setWorkarounds] = useState("");
   const [policyGaps, setPolicyGaps] = useState("");
   const [trainingNeeds, setTrainingNeeds] = useState<string[]>([]);
-  const [specialtySquadRating, setSpecialtySquadRating] = useState("");
+  const [specialtySquads, setSpecialtySquads] = useState<string[]>([]);
   const [civilianization, setCivilianization] = useState("");
   const [systemCoordination, setSystemCoordination] = useState("");
   const [diversifiedResponse, setDiversifiedResponse] = useState("");
@@ -688,7 +708,7 @@ function SurveyForm() {
     {
       title: t.step4Title,
       subtitle: t.step4Subtitle,
-      validate: () => specialtySquadRating !== "" && investmentsInPeople.length > 0,
+      validate: () => specialtySquads.length > 0 && investmentsInPeople.length > 0,
     },
     {
       title: t.step5Title,
@@ -719,7 +739,7 @@ function SurveyForm() {
       workarounds: workarounds || undefined,
       policyGaps: policyGaps || undefined,
       trainingNeeds,
-      specialtySquadRating,
+      specialtySquadRating: specialtySquads.join(", "),
       civilianization,
       systemCoordination,
       diversifiedResponse,
@@ -971,13 +991,16 @@ function SurveyForm() {
             {step === 3 && (<>
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.specialtyLabel}</label>
-                  <ScaleInput
-                    value={specialtySquadRating}
-                    onChange={setSpecialtySquadRating}
-                    lowLabel={t.specialtyLow}
-                    highLabel={t.specialtyHigh}
-                    name="specialty"
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.specialtyLabel}</label>
+                  <CheckboxGroup
+                    options={en.specialtyOptions}
+                    displayOptions={t.specialtyOptions}
+                    selected={specialtySquads}
+                    onChange={setSpecialtySquads}
+                    maxSelections={3}
+                    label="specialty"
+                    selectUpToText={t.selectUpTo}
+                    chosenText={t.chosen}
                   />
                 </div>
 
@@ -1004,14 +1027,24 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.diversifiedResponseLabel}</label>
-                  <ScaleInput
-                    value={diversifiedResponse}
-                    onChange={setDiversifiedResponse}
-                    lowLabel={t.diversifiedResponseLow}
-                    highLabel={t.diversifiedResponseHigh}
-                    name="diversified-response"
-                  />
+                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.diversifiedResponseLabel}</label>
+                  <div className="flex flex-wrap gap-2">
+                    {en.diversifiedResponseOptions.map((option: string, idx: number) => (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setDiversifiedResponse(option)}
+                        className={`py-3 px-4 rounded-lg border text-sm font-medium transition-all ${
+                          diversifiedResponse === option
+                            ? "bg-slc-blue text-white border-slc-blue"
+                            : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                        }`}
+                        data-testid={`button-diversified-${option.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
+                      >
+                        {t.diversifiedResponseOptions[idx]}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <div>
@@ -1055,16 +1088,6 @@ function SurveyForm() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.resourceReallocationLabel}</label>
-                  <Textarea
-                    placeholder={t.resourceReallocationPlaceholder}
-                    value={resourceReallocation}
-                    onChange={(e) => setResourceReallocation(e.target.value)}
-                    className="min-h-[120px] resize-none"
-                    data-testid="input-resource-reallocation"
-                  />
-                </div>
               </div>
               <SectionNotes sectionId="int-survey-future" sectionLabel="Future of the Department" />
             </>)}
@@ -1079,17 +1102,6 @@ function SurveyForm() {
                     onChange={(e) => setUnrealisticExpectations(e.target.value)}
                     className="min-h-[120px] resize-none"
                     data-testid="input-unrealistic-expectations"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.unproductiveActivitiesLabel}</label>
-                  <Textarea
-                    placeholder={t.unproductiveActivitiesPlaceholder}
-                    value={unproductiveActivities}
-                    onChange={(e) => setUnproductiveActivities(e.target.value)}
-                    className="min-h-[120px] resize-none"
-                    data-testid="input-unproductive-activities"
                   />
                 </div>
 

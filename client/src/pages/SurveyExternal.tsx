@@ -70,8 +70,8 @@ const translations = {
     commEffectivenessLabel: "Where do you feel SLCPD is most effective? (Select up to 4)",
     crimeProblemsLabel: "What are the top crime problems in your community? (Select up to 3)",
     commPrioritiesLabel: "What should be SLCPD's top priorities going forward? (Select up to 5)",
-    betterPreparedLabel: "What situations do you think SLCPD needs to be better prepared to handle?",
-    betterPreparedPlaceholder: "Respondents have mentioned property crime prevention, visible neighborhood patrol, youth engagement, and mental health crises. What situations concern you most?",
+    betterPreparedLabel: "What public safety challenges do you think SLCPD should prioritize preparing for in the future?",
+    betterPreparedPlaceholder: "Think about emerging trends, underserved needs, or situations where the response could be stronger — property crime, mental health crises, youth engagement, visible patrol, or anything else that matters to you.",
     additionalLabel: "Any additional feedback for the department? (Optional)",
     additionalPlaceholder: "Your neighbors have told us they want more visible officers, better crime prevention, and stronger community partnerships. What else should we know?",
 
@@ -485,8 +485,8 @@ const translations = {
     commEffectivenessLabel: "¿Dónde considera que SLCPD es más efectivo? (Seleccione hasta 4)",
     crimeProblemsLabel: "¿Cuáles son los principales problemas de crimen en su comunidad? (Seleccione hasta 3)",
     commPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD en el futuro? (Seleccione hasta 5)",
-    betterPreparedLabel: "¿Qué situaciones cree que SLCPD necesita estar mejor preparado para manejar?",
-    betterPreparedPlaceholder: "Los encuestados han mencionado prevención de delitos contra la propiedad, patrullaje visible en vecindarios, participación juvenil y crisis de salud mental. ¿Qué situaciones le preocupan más?",
+    betterPreparedLabel: "¿Qué desafíos de seguridad pública cree que SLCPD debería priorizar prepararse para el futuro?",
+    betterPreparedPlaceholder: "Piense en tendencias emergentes, necesidades desatendidas o situaciones donde la respuesta podría ser más fuerte — delitos contra la propiedad, crisis de salud mental, participación juvenil, patrullaje visible o cualquier otra cosa que le importe.",
     additionalLabel: "¿Algún comentario adicional para el departamento? (Opcional)",
     additionalPlaceholder: "Sus vecinos nos han dicho que quieren más oficiales visibles, mejor prevención del crimen y asociaciones comunitarias más fuertes. ¿Qué más deberíamos saber?",
 
