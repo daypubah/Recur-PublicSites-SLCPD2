@@ -36,6 +36,9 @@ The frontend source lives in `client/src/`. The entry point is `client/src/main.
 | `/news` | Newsroom | News articles from API, media contact info |
 | `/internal-affairs` | InternalAffairs | IA info, complaint/compliment forms, Civilian Review Board |
 | `/strategy` | Strategy | Password-protected internal strategic planning page (password: SLCPD2026) |
+| `/surveyInternal` | SurveyInternal | Password-protected employee strategic survey (bilingual EN/ES) |
+| `/surveyExternal` | SurveyExternal | Password-protected community citizen survey (bilingual EN/ES) |
+| `/surveyBusiness` | SurveyBusiness | Password-protected business community survey (bilingual EN/ES) |
 
 **Brand Colors (Sego Lily Palette):** Navy (#005695), Blue (#009CD1), Gold (#F2A900), Dark Teal (#174A5D)
 
@@ -70,6 +73,10 @@ Key server files:
 1. `news_articles` — id, title, category, summary, content, imageUrl, publishedAt, featured
 2. `alerts` — id, message, type, linkText, linkUrl, active, createdAt
 3. `contact_submissions` — id, name, email, phone, subject, message, submittedAt
+4. `strategy_notes` — id, sectionId, authorName, content, createdAt
+5. `survey_responses` — id, roleType, division, yearsOfService, moraleRating, retention, improvement, trainingNeeds[], specialtySquadRating, civilianization, systemCoordination, diversifiedResponse, decisionHesitancy, workarounds, policyGaps, fiveYearStruggles, futureCapabilities, resourceReallocation, unrealisticExpectations, unproductiveActivities, uncomfortableConversations, investmentsInPeople[], topPriorities[], submittedAt
+6. `external_survey_responses` — id, neighborhood, safetyRating, safetyImproved, responsivenessRating, staffingAdequacy, effectivenessAreas[], topCrimeProblems[], topPriorities[], betterPrepared, additionalFeedback, submittedAt
+7. `business_survey_responses` — id, businessType, neighborhood, businessSize, yearsInBusiness, safetyRating, crimeImpact, crimeTypes[], responsivenessRating, policeVisibilityRating, effectivenessAreas[], topPriorities[], additionalNeeds, additionalFeedback, submittedAt
 
 ### API Endpoints
 
@@ -82,6 +89,14 @@ Key server files:
 | POST | `/api/alerts` | Create alert |
 | POST | `/api/contact` | Submit contact form |
 | GET | `/api/contact` | List contact submissions |
+| POST | `/api/survey` | Submit internal employee survey |
+| GET | `/api/survey` | List internal survey responses |
+| POST | `/api/survey-external` | Submit community citizen survey |
+| GET | `/api/survey-external` | List community survey responses |
+| POST | `/api/survey-business` | Submit business community survey |
+| GET | `/api/survey-business` | List business survey responses |
+| GET | `/api/strategy-notes` | Get strategy notes (optional sectionId filter) |
+| POST | `/api/strategy-notes` | Create strategy note |
 
 ### Shared Code
 
