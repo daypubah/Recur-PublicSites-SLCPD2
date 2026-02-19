@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
-import { Download, FileText, Printer, Users } from "lucide-react";
+import { Download, FileText, Printer, Users, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const INTERNAL_URL = "https://slcpd2026.com/surveyInternal";
