@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
-import { Download, FileText, Printer, Users, Building2 } from "lucide-react";
+import { Download, FileText, Printer, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const INTERNAL_URL = "https://slcpd2026.com/surveyInternal";
@@ -202,16 +202,17 @@ async function generateExternalPDF() {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(0, 86, 149);
-  doc.text("COMMUNITY SURVEY 2026", pageWidth / 2, y + 6.5, { align: "center" });
+  doc.text("EXTERNAL SURVEY 2026", pageWidth / 2, y + 6.5, { align: "center" });
   y += 14;
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
   doc.setTextColor(60, 60, 80);
   const introLines = [
-    "Help us build a safer Salt Lake City! This brief survey lets you",
-    "share what matters most about public safety in your neighborhood.",
-    "Your feedback directly shapes our department's strategy.",
+    "Whether you're a resident, business owner, justice partner, or",
+    "community organization — we want to hear from you. This survey",
+    "tailors questions to your perspective. Your feedback directly",
+    "shapes our department's 2026 strategic plan.",
   ];
   introLines.forEach((line) => {
     doc.text(line, pageWidth / 2, y, { align: "center" });
@@ -272,7 +273,7 @@ async function generateExternalPDF() {
 
   drawMissionBar(doc, pageWidth, y);
 
-  doc.save("SLCPD_Community_Survey_Flyer.pdf");
+  doc.save("SLCPD_External_Survey_Flyer.pdf");
 }
 
 export default function SurveyFlyer() {
@@ -347,20 +348,20 @@ export default function SurveyFlyer() {
             <div className="w-12 h-12 bg-slc-gold/20 rounded-xl flex items-center justify-center mx-auto mb-4">
               <Users className="w-6 h-6 text-slc-gold" />
             </div>
-            <h2 className="text-xl font-bold text-white mb-1">Community Survey</h2>
-            <p className="text-blue-300 text-xs mb-4">For public outreach — events, community centers, meetings</p>
+            <h2 className="text-xl font-bold text-white mb-1">External Survey</h2>
+            <p className="text-blue-300 text-xs mb-4">For community, business, justice partners, and organizations</p>
 
             <div className="bg-white/5 rounded-xl p-4 mb-4 border border-white/10 text-left">
               <div className="flex items-center gap-2 mb-3">
                 <FileText className="w-5 h-5 text-slc-gold" />
                 <div>
-                  <p className="text-white font-semibold text-xs">SLCPD Community Survey Flyer</p>
+                  <p className="text-white font-semibold text-xs">SLCPD External Survey Flyer</p>
                   <p className="text-blue-300 text-[10px]">8.5" x 11" &bull; Ink-friendly white design</p>
                 </div>
               </div>
               <ul className="text-blue-200 text-[10px] space-y-1">
                 <li className="flex items-center gap-1.5"><span className="text-slc-gold">&#9733;</span> QR code to surveyExternal</li>
-                <li className="flex items-center gap-1.5"><span className="text-slc-gold">&#9733;</span> Community-focused messaging</li>
+                <li className="flex items-center gap-1.5"><span className="text-slc-gold">&#9733;</span> Tailored for all external audiences</li>
                 <li className="flex items-center gap-1.5"><span className="text-slc-gold">&#9733;</span> SLCPD badge and branding</li>
               </ul>
             </div>
@@ -379,7 +380,7 @@ export default function SurveyFlyer() {
               ) : (
                 <span className="flex items-center gap-2">
                   <Download className="w-4 h-4" />
-                  Download Community Flyer
+                  Download External Flyer
                 </span>
               )}
             </Button>

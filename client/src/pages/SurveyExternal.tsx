@@ -12,32 +12,49 @@ import type { StrategyNote } from "@shared/schema";
 import {
   Lock, Eye, EyeOff, Shield, CheckCircle2, ClipboardList,
   ChevronRight, ChevronLeft, Send, AlertCircle, Users, StickyNote, ChevronUp, ChevronDown, User,
+  Building2, Briefcase, Scale, Landmark, Heart,
 } from "lucide-react";
 
 const STRATEGY_PASSWORD = "SLCPD2026";
 
+type RoleType = "community" | "business" | "criminal_justice" | "government" | "nonprofit";
+
 const translations = {
   en: {
-    passwordTitle: "Community Survey 2026",
+    passwordTitle: "External Survey 2026",
     passwordSubtitle: "Enter the access code to participate in this survey.",
     passwordPlaceholder: "Enter access code",
     passwordButton: "Access",
     passwordError: "Incorrect access code. Please try again.",
 
-    surveyTitle: "Community Survey 2026",
-    surveySubtitle: "Your voice matters. Help us build a safer Salt Lake City! This brief survey lets you share what matters most about public safety in your neighborhood. Your feedback directly shapes our department's strategy.",
+    surveyTitle: "External Survey 2026",
+    surveySubtitle: "Your voice matters. Help us build a safer Salt Lake City! This brief survey lets you share what matters most about public safety. Your feedback directly shapes our department's strategy.",
     anonymous: "100% anonymous — your honesty matters",
 
-    step1Title: "Your Neighborhood",
-    step1Subtitle: "Help us understand which part of Salt Lake City you're from",
-    step2Title: "Safety & Responsiveness",
-    step2Subtitle: "How safe do you feel and how responsive is SLCPD in your area?",
-    step3Title: "SLCPD Effectiveness",
-    step3Subtitle: "Where is SLCPD doing well? Select the areas where you feel the department is most effective.",
-    step4Title: "Crime Concerns & Priorities",
-    step4Subtitle: "What are the biggest safety issues in your community?",
-    step5Title: "Your Voice",
-    step5Subtitle: "What else should SLCPD know to better serve your community?",
+    roleSelectionTitle: "Tell Us Who You Are",
+    roleSelectionSubtitle: "Select the role that best describes you so we can ask the most relevant questions.",
+    roleCommunity: "Community Member / Resident",
+    roleCommunityDesc: "I live in or frequent Salt Lake City neighborhoods",
+    roleBusiness: "Business Owner / Operator",
+    roleBusinessDesc: "I own or operate a business in Salt Lake City",
+    roleCriminalJustice: "Criminal Justice Partner",
+    roleCriminalJusticeDesc: "I work in the criminal justice system",
+    roleGovernment: "Government Partner",
+    roleGovernmentDesc: "I work in a government agency",
+    roleNonprofit: "Nonprofit / Advocacy Organization",
+    roleNonprofitDesc: "I work with a nonprofit or advocacy group",
+
+    // Community branch
+    commStep1Title: "Your Neighborhood",
+    commStep1Subtitle: "Help us understand which part of Salt Lake City you're from",
+    commStep2Title: "Safety & Responsiveness",
+    commStep2Subtitle: "How safe do you feel and how responsive is SLCPD in your area?",
+    commStep3Title: "SLCPD Effectiveness",
+    commStep3Subtitle: "Where is SLCPD doing well? Select the areas where you feel the department is most effective.",
+    commStep4Title: "Crime Concerns & Priorities",
+    commStep4Subtitle: "What are the biggest safety issues in your community?",
+    commStep5Title: "Your Voice",
+    commStep5Subtitle: "What else should SLCPD know to better serve your community?",
 
     neighborhoodLabel: "Which neighborhood do you live in or are most familiar with?",
     safetyLabel: "How safe do you feel in your neighborhood?",
@@ -50,34 +67,16 @@ const translations = {
     responsivenessHigh: "Very Responsive",
     staffingLabel: "Do you feel SLCPD staffing is adequate to meet your community's needs?",
     staffingOptions: ["Yes, adequate", "Somewhat", "No, not enough", "Not sure"],
-    effectivenessLabel: "Where do you feel SLCPD is most effective? (Select up to 4)",
+    commEffectivenessLabel: "Where do you feel SLCPD is most effective? (Select up to 4)",
     crimeProblemsLabel: "What are the top crime problems in your community? (Select up to 3)",
-    prioritiesLabel: "What should be SLCPD's top priorities going forward? (Select up to 5)",
+    commPrioritiesLabel: "What should be SLCPD's top priorities going forward? (Select up to 5)",
     betterPreparedLabel: "What situations do you think SLCPD needs to be better prepared to handle?",
     betterPreparedPlaceholder: "Respondents have mentioned property crime prevention, visible neighborhood patrol, youth engagement, and mental health crises. What situations concern you most?",
     additionalLabel: "Any additional feedback for the department? (Optional)",
     additionalPlaceholder: "Your neighbors have told us they want more visible officers, better crime prevention, and stronger community partnerships. What else should we know?",
 
-    selectUpTo: "Select up to",
-    chosen: "chosen",
-
-    back: "Back",
-    next: "Next",
-    submit: "Submit Survey",
-    stepOf: "of",
-    step: "Step",
-
-    thankYouTitle: "Thank You for Your Feedback",
-    thankYouMessage: "Your response has been recorded. Your feedback directly shapes SLCPD's 2026 Strategic Plan, identifies your neighborhood's safety priorities, and strengthens police-community partnerships.",
-    thankYouNote: "Survey results will be reviewed by SLCPD leadership as part of the department's strategic planning process. All responses are anonymous and will be reported in aggregate only.",
-
-    submitError: "There was an error submitting your response. Please try again.",
-
-    footerNote: "\"Protecting Utah's Capital City by Serving with Strength and Purpose\"",
-
     neighborhoods: ["Avenues", "Capitol Hill", "Central City / Downtown", "East Bench", "East Central", "Fairpark", "Foothill / Sunnyside", "Glendale", "Jordan Meadows", "Liberty Wells", "Marmalade", "Poplar Grove", "Rose Park", "Sugar House", "Westpointe", "Yalecrest", "Other / Outside SLC"],
-
-    effectivenessAreas: [
+    commEffectivenessAreas: [
       "Responding quickly to emergencies",
       "Investigating and solving crimes",
       "Customer service and professionalism",
@@ -91,7 +90,6 @@ const translations = {
       "Supporting victims of crime",
       "Preventing crime, not just responding to it",
     ],
-
     crimeProblems: [
       "Property crime (theft, burglary, car break-ins)",
       "Violent crime (assault, robbery)",
@@ -106,8 +104,7 @@ const translations = {
       "Porch piracy and package theft",
       "Juvenile crime",
     ],
-
-    priorityOptions: [
+    commPriorityOptions: [
       "Faster response times",
       "More visible police presence in neighborhoods",
       "Better community-police relationships",
@@ -123,6 +120,303 @@ const translations = {
       "Officer training and professionalism",
       "Support for victims and vulnerable populations",
     ],
+
+    // Business branch
+    bizStep1Title: "About Your Business",
+    bizStep1Subtitle: "Tell us about your business in Salt Lake City",
+    bizStep2Title: "Safety & Crime Impact",
+    bizStep2Subtitle: "How has crime affected your business and how safe do you feel?",
+    bizStep3Title: "SLCPD Effectiveness",
+    bizStep3Subtitle: "How well is SLCPD serving the business community?",
+    bizStep4Title: "Priorities & Needs",
+    bizStep4Subtitle: "What should SLCPD prioritize to better support local businesses?",
+    bizStep5Title: "Your Voice",
+    bizStep5Subtitle: "Share any additional feedback for SLCPD about serving the business community.",
+
+    businessTypeLabel: "What type of business do you operate?",
+    bizNeighborhoodLabel: "Which neighborhood is your business located in?",
+    businessSizeLabel: "How many employees does your business have?",
+    yearsInBusinessLabel: "How long has your business been operating?",
+    bizSafetyLabel: "How safe do you feel at and around your business?",
+    policeVisibilityLabel: "How visible is SLCPD's presence near your business?",
+    policeVisibilityLow: "Never See Officers",
+    policeVisibilityHigh: "Very Visible",
+    crimeImpactLabel: "How has crime impacted your business operations in the past year?",
+    crimeImpactPlaceholder: "Consider theft, vandalism, employee safety concerns, customer deterrence, increased security costs, or any other impacts on your business.",
+    crimeTypesLabel: "What types of crime have affected your business? (Select up to 4)",
+    bizResponsivenessLabel: "How responsive is SLCPD when your business reports a crime or concern?",
+    bizEffectivenessLabel: "Where do you feel SLCPD is most effective for businesses? (Select up to 4)",
+    bizPrioritiesLabel: "What should be SLCPD's top priorities for businesses? (Select exactly 5)",
+    additionalNeedsLabel: "What specific safety resources or services would most benefit your business?",
+    additionalNeedsPlaceholder: "Think about security consultations, crime prevention programs, direct communication channels, business watch groups, or other services that would help.",
+    bizAdditionalFeedbackLabel: "Any additional feedback for SLCPD about serving the business community?",
+    bizAdditionalFeedbackPlaceholder: "Share what SLCPD is doing well, where they can improve, or ideas for better business-police partnerships.",
+
+    businessTypes: [
+      "Retail/Storefront",
+      "Restaurant/Food Service",
+      "Professional Services/Office",
+      "Healthcare/Medical",
+      "Hospitality/Hotel",
+      "Construction/Trades",
+      "Nonprofit/Community Organization",
+      "Entertainment/Nightlife",
+      "Auto/Transportation",
+      "Other",
+    ],
+    businessSizes: ["1–5 employees", "6–25 employees", "26–100 employees", "100+ employees"],
+    yearsOptions: ["Less than 1 year", "1–5 years", "6–15 years", "16+ years"],
+    bizCrimeTypes: [
+      "Shoplifting and retail theft",
+      "Vandalism and property damage",
+      "Vehicle break-ins (customer/employee)",
+      "Robbery or armed robbery",
+      "Trespassing and loitering",
+      "Drug activity near business",
+      "Burglary (after hours break-in)",
+      "Fraud and financial crimes",
+      "Graffiti",
+      "Employee theft",
+      "Threats or harassment of staff",
+      "Cybercrime or online fraud",
+    ],
+    bizEffectivenessAreas: [
+      "Responding quickly to business emergencies",
+      "Investigating crimes against businesses",
+      "Patrolling commercial areas regularly",
+      "Connecting businesses with crime prevention resources",
+      "Addressing homelessness impacts on businesses",
+      "Enforcing traffic safety near businesses",
+      "Providing safety assessments for businesses",
+      "Communicating about local crime trends",
+      "Holding repeat offenders accountable",
+      "Supporting business district safety initiatives",
+      "Building relationships with business owners",
+      "Addressing organized retail crime",
+    ],
+    bizPriorityOptions: [
+      "Faster police response to business crimes",
+      "More visible police presence in commercial areas",
+      "Dedicated business liaison officers",
+      "Property crime prevention programs",
+      "Retail theft task force",
+      "Better communication about crime trends",
+      "Traffic safety around business districts",
+      "Mental health and crisis response for incidents at businesses",
+      "Organized retail crime enforcement",
+      "Neighborhood-specific business safety plans",
+      "After-hours patrol and security checks",
+      "Business watch programs and partnerships",
+      "Graffiti and vandalism prevention",
+      "Youth employment and diversion programs",
+    ],
+
+    // Criminal Justice Partner branch
+    cjStep1Title: "About You",
+    cjStep1Subtitle: "Tell us about your role (optional)",
+    cjStep2Title: "Partnership Quality",
+    cjStep2Subtitle: "Rate the effectiveness of your partnership with SLCPD",
+    cjStep3Title: "Communication & Operations",
+    cjStep3Subtitle: "Identify communication gaps and operational improvement areas",
+    cjStep4Title: "Strategic Focus & Training",
+    cjStep4Subtitle: "Help us prioritize future focus areas and training opportunities",
+
+    organizationNameLabel: "Organization name (optional)",
+    roleTitleLabel: "Your role/title (optional)",
+
+    cjOverallLabel: "Overall partnership effectiveness",
+    cjCommunicationLabel: "Communication effectiveness",
+    cjReportQualityLabel: "Report/investigation quality",
+    cjMultiAgencyLabel: "Multi-agency coordination",
+
+    effectivenessScale: ["Very Effective", "Effective", "Neutral", "Ineffective", "Very Ineffective"],
+    qualityScale: ["Excellent", "Good", "Average", "Below Average", "Poor"],
+
+    cjCommGapsLabel: "Where do communication gaps most commonly occur? (Select all that apply)",
+    cjCommGaps: [
+      "Case follow-up",
+      "Report clarity/completeness",
+      "Officer availability for court",
+      "Evidence submission",
+      "Warrants/probable cause documentation",
+      "Interagency coordination",
+      "Critical incident communication",
+      "Victim notification",
+    ],
+    cjOpsImprovementLabel: "What operational areas need the most improvement? (Select up to 3)",
+    cjOpsImprovements: [
+      "Case processing efficiency",
+      "Evidence handling procedures",
+      "Court preparation and testimony",
+      "Warrant coordination",
+      "Information sharing between agencies",
+      "Behavioral health case coordination",
+      "Juvenile case processing",
+      "Technology/digital evidence capabilities",
+    ],
+    cjTrendsLabel: "What emerging trends should SLCPD prioritize over the next 3–5 years? (Select top 3)",
+    cjTrends: [
+      "Violent crime",
+      "Property crime",
+      "Drug-related crime",
+      "Behavioral health/mental health response",
+      "Homelessness-related issues",
+      "Repeat offenders",
+      "Juvenile crime",
+      "Technology/digital evidence",
+      "Victim support and services",
+      "Community trust",
+      "Domestic violence",
+    ],
+    cjTrainingLabel: "What joint training opportunities would benefit both agencies? (Select all that apply)",
+    cjTraining: [
+      "Report writing/case preparation",
+      "Legal updates",
+      "Evidence collection/handling",
+      "Testifying in court",
+      "Behavioral health response",
+      "Trauma-informed response",
+      "Interagency coordination protocols",
+      "Digital evidence processing",
+    ],
+    cjImpactfulChangeLabel: "What single change by SLCPD would have the greatest positive impact on the justice system?",
+    cjImpactfulChangePlaceholder: "Describe the most impactful change SLCPD could make...",
+    cjAdditionalLabel: "Any additional feedback? (Optional)",
+    cjAdditionalPlaceholder: "Share any other thoughts for SLCPD leadership...",
+
+    // Government Partner branch
+    govStep1Title: "About You",
+    govStep1Subtitle: "Tell us about your role (optional)",
+    govStep2Title: "Partnership Quality",
+    govStep2Subtitle: "Rate the effectiveness of interagency coordination with SLCPD",
+    govStep3Title: "Coordination & Gaps",
+    govStep3Subtitle: "Identify coordination gaps and areas of excellence",
+    govStep4Title: "Strategic Focus",
+    govStep4Subtitle: "Help us prioritize future strategic directions",
+
+    govOverallLabel: "Overall interagency coordination effectiveness",
+    govCommunicationLabel: "Communication between agencies",
+    govDataSharingLabel: "Data sharing and reporting quality",
+    govMultiDeptLabel: "Multi-department coordination on public safety",
+
+    govCoordGapsLabel: "Where do coordination gaps most commonly occur? (Select all that apply)",
+    govCoordGaps: [
+      "Policy alignment",
+      "Resource sharing",
+      "Data/information exchange",
+      "Public communication consistency",
+      "Budget/funding coordination",
+      "Emergency response protocols",
+      "Community engagement alignment",
+      "Legislative/regulatory compliance",
+    ],
+    govExcelsLabel: "Where does SLCPD excel? (Select up to 4)",
+    govExcels: [
+      "Emergency response",
+      "Community engagement",
+      "Crime reduction strategies",
+      "Interagency task forces",
+      "Public communication",
+      "Youth programs",
+      "Traffic safety",
+      "Data-driven policing",
+      "Victim services",
+      "Transparency and accountability",
+    ],
+    govPrioritiesLabel: "What should be the strategic priorities for the next 3–5 years? (Select top 3)",
+    govPriorities: [
+      "Violent crime reduction",
+      "Homelessness and public safety",
+      "Behavioral health integration",
+      "Community trust building",
+      "Technology modernization",
+      "Workforce development",
+      "Traffic safety",
+      "Youth crime prevention",
+      "Domestic violence response",
+      "Data sharing infrastructure",
+      "Environmental crimes",
+    ],
+    govImpactfulChangeLabel: "What single change by SLCPD would most improve government collaboration?",
+    govImpactfulChangePlaceholder: "Describe the most impactful change for interagency collaboration...",
+    govAdditionalLabel: "Any additional feedback? (Optional)",
+    govAdditionalPlaceholder: "Share any other thoughts for SLCPD leadership...",
+
+    // Nonprofit branch
+    npStep1Title: "About Your Organization",
+    npStep1Subtitle: "Tell us about your organization (optional)",
+    npStep2Title: "Partnership Quality",
+    npStep2Subtitle: "Rate the effectiveness of collaboration with SLCPD",
+    npStep3Title: "Community Impact",
+    npStep3Subtitle: "Help us understand where SLCPD can better support communities",
+    npStep4Title: "Strategic Priorities",
+    npStep4Subtitle: "Help us prioritize police-community relations improvements",
+
+    npOverallLabel: "Overall collaboration effectiveness",
+    npCommunicationLabel: "Communication with community organizations",
+    npResponsivenessLabel: "Responsiveness to community needs",
+    npCoordinationLabel: "Coordination on shared populations",
+
+    npSupportLabel: "Where could SLCPD better support communities? (Select all that apply)",
+    npSupportAreas: [
+      "Behavioral health crisis response",
+      "Homelessness outreach coordination",
+      "Domestic violence victim support",
+      "Youth diversion programs",
+      "Immigrant/refugee community relations",
+      "Re-entry support coordination",
+      "Substance abuse intervention",
+      "Cultural competency",
+      "Language access services",
+    ],
+    npEffectiveLabel: "Where is SLCPD currently effective? (Select up to 4)",
+    npEffectiveAreas: [
+      "Crisis intervention",
+      "Community meetings/engagement",
+      "Victim advocacy",
+      "Youth programs",
+      "Neighborhood safety",
+      "Transparency",
+      "Training and professionalism",
+      "Cultural awareness",
+      "Responsiveness to vulnerable populations",
+    ],
+    npPrioritiesLabel: "What should be the top priorities for police-community relations? (Select top 3)",
+    npPriorities: [
+      "De-escalation and crisis response",
+      "Alternative response models (co-responder, etc.)",
+      "Community-based prevention programs",
+      "Restorative justice approaches",
+      "Transparency and civilian oversight",
+      "Officer training on cultural competency",
+      "Mental health and substance abuse partnerships",
+      "Youth engagement and mentorship",
+      "Immigrant community trust building",
+      "Accountability and use-of-force policies",
+      "Victim services expansion",
+    ],
+    npImpactfulChangeLabel: "What single change by SLCPD would most benefit community organizations?",
+    npImpactfulChangePlaceholder: "Describe the most impactful change for community organizations...",
+    npAdditionalLabel: "Any additional feedback? (Optional)",
+    npAdditionalPlaceholder: "Share any other thoughts for SLCPD leadership...",
+
+    selectUpTo: "Select up to",
+    selectAll: "Select all that apply",
+    chosen: "chosen",
+
+    back: "Back",
+    next: "Next",
+    submit: "Submit Survey",
+    stepOf: "of",
+    step: "Step",
+
+    thankYouTitle: "Thank You for Your Feedback",
+    thankYouMessage: "Your response has been recorded. Your feedback directly shapes SLCPD's 2026 Strategic Plan, identifies safety priorities, and strengthens partnerships.",
+    thankYouNote: "Survey results will be reviewed by SLCPD leadership as part of the department's strategic planning process. All responses are anonymous and will be reported in aggregate only.",
+
+    submitError: "There was an error submitting your response. Please try again.",
+
+    footerNote: "\"Protecting Utah's Capital City by Serving with Strength and Purpose\"",
 
     whatWeveHeardTitle: "What We've Heard So Far",
     whatWeveHeardSubtitle: "Based on early community survey responses, here are the themes emerging from your neighbors:",
@@ -143,26 +437,39 @@ const translations = {
     ],
   },
   es: {
-    passwordTitle: "Encuesta Comunitaria 2026",
+    passwordTitle: "Encuesta Externa 2026",
     passwordSubtitle: "Ingrese el código de acceso para participar en esta encuesta.",
     passwordPlaceholder: "Ingrese el código de acceso",
     passwordButton: "Acceder",
     passwordError: "Código de acceso incorrecto. Por favor, intente de nuevo.",
 
-    surveyTitle: "Encuesta Comunitaria 2026",
-    surveySubtitle: "Su voz importa. ¡Ayúdenos a construir una Salt Lake City más segura! Esta breve encuesta le permite compartir lo que más importa sobre la seguridad pública en su vecindario. Sus comentarios dan forma directa a la estrategia de nuestro departamento.",
+    surveyTitle: "Encuesta Externa 2026",
+    surveySubtitle: "Su voz importa. ¡Ayúdenos a construir una Salt Lake City más segura! Esta breve encuesta le permite compartir lo que más importa sobre la seguridad pública. Sus comentarios dan forma directa a la estrategia de nuestro departamento.",
     anonymous: "100% anónimo — su honestidad importa",
 
-    step1Title: "Su Vecindario",
-    step1Subtitle: "Ayúdenos a comprender de qué parte de Salt Lake City es usted",
-    step2Title: "Seguridad y Capacidad de Respuesta",
-    step2Subtitle: "¿Qué tan seguro se siente y qué tan receptivo es SLCPD en su área?",
-    step3Title: "Efectividad de SLCPD",
-    step3Subtitle: "¿Dónde está haciendo un buen trabajo SLCPD? Seleccione las áreas donde considera que el departamento es más efectivo.",
-    step4Title: "Preocupaciones de Crimen y Prioridades",
-    step4Subtitle: "¿Cuáles son los mayores problemas de seguridad en su comunidad?",
-    step5Title: "Su Voz",
-    step5Subtitle: "¿Qué más debería saber SLCPD para servir mejor a su comunidad?",
+    roleSelectionTitle: "Díganos Quién Es Usted",
+    roleSelectionSubtitle: "Seleccione el rol que mejor lo describe para que podamos hacer las preguntas más relevantes.",
+    roleCommunity: "Miembro de la Comunidad / Residente",
+    roleCommunityDesc: "Vivo en o frecuento los vecindarios de Salt Lake City",
+    roleBusiness: "Dueño / Operador de Negocio",
+    roleBusinessDesc: "Soy dueño o opero un negocio en Salt Lake City",
+    roleCriminalJustice: "Socio de Justicia Penal",
+    roleCriminalJusticeDesc: "Trabajo en el sistema de justicia penal",
+    roleGovernment: "Socio Gubernamental",
+    roleGovernmentDesc: "Trabajo en una agencia gubernamental",
+    roleNonprofit: "Organización Sin Fines de Lucro / Defensa",
+    roleNonprofitDesc: "Trabajo con un grupo sin fines de lucro o de defensa",
+
+    commStep1Title: "Su Vecindario",
+    commStep1Subtitle: "Ayúdenos a comprender de qué parte de Salt Lake City es usted",
+    commStep2Title: "Seguridad y Capacidad de Respuesta",
+    commStep2Subtitle: "¿Qué tan seguro se siente y qué tan receptivo es SLCPD en su área?",
+    commStep3Title: "Efectividad de SLCPD",
+    commStep3Subtitle: "¿Dónde está haciendo un buen trabajo SLCPD? Seleccione las áreas donde considera que el departamento es más efectivo.",
+    commStep4Title: "Preocupaciones de Crimen y Prioridades",
+    commStep4Subtitle: "¿Cuáles son los mayores problemas de seguridad en su comunidad?",
+    commStep5Title: "Su Voz",
+    commStep5Subtitle: "¿Qué más debería saber SLCPD para servir mejor a su comunidad?",
 
     neighborhoodLabel: "¿En qué vecindario vive o con cuál está más familiarizado?",
     safetyLabel: "¿Qué tan seguro se siente en su vecindario?",
@@ -175,34 +482,16 @@ const translations = {
     responsivenessHigh: "Muy Receptivo",
     staffingLabel: "¿Considera que el personal de SLCPD es adecuado para satisfacer las necesidades de su comunidad?",
     staffingOptions: ["Sí, adecuado", "Algo", "No, no es suficiente", "No estoy seguro"],
-    effectivenessLabel: "¿Dónde considera que SLCPD es más efectivo? (Seleccione hasta 4)",
+    commEffectivenessLabel: "¿Dónde considera que SLCPD es más efectivo? (Seleccione hasta 4)",
     crimeProblemsLabel: "¿Cuáles son los principales problemas de crimen en su comunidad? (Seleccione hasta 3)",
-    prioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD en el futuro? (Seleccione hasta 5)",
+    commPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD en el futuro? (Seleccione hasta 5)",
     betterPreparedLabel: "¿Qué situaciones cree que SLCPD necesita estar mejor preparado para manejar?",
     betterPreparedPlaceholder: "Los encuestados han mencionado prevención de delitos contra la propiedad, patrullaje visible en vecindarios, participación juvenil y crisis de salud mental. ¿Qué situaciones le preocupan más?",
     additionalLabel: "¿Algún comentario adicional para el departamento? (Opcional)",
     additionalPlaceholder: "Sus vecinos nos han dicho que quieren más oficiales visibles, mejor prevención del crimen y asociaciones comunitarias más fuertes. ¿Qué más deberíamos saber?",
 
-    selectUpTo: "Seleccione hasta",
-    chosen: "elegidos",
-
-    back: "Atrás",
-    next: "Siguiente",
-    submit: "Enviar Encuesta",
-    stepOf: "de",
-    step: "Paso",
-
-    thankYouTitle: "Gracias por Sus Comentarios",
-    thankYouMessage: "Su respuesta ha sido registrada. Sus comentarios dan forma directa al Plan Estratégico 2026 de SLCPD, identifican las prioridades de seguridad de su vecindario y fortalecen las asociaciones entre la policía y la comunidad.",
-    thankYouNote: "Los resultados de la encuesta serán revisados por el liderazgo de SLCPD como parte del proceso de planificación estratégica del departamento. Todas las respuestas son anónimas y se informarán solo de forma agregada.",
-
-    submitError: "Hubo un error al enviar su respuesta. Por favor, intente de nuevo.",
-
-    footerNote: "\"Protegiendo la Capital de Utah Sirviendo con Fuerza y Propósito\"",
-
     neighborhoods: ["Avenues", "Capitol Hill", "Central City / Downtown", "East Bench", "East Central", "Fairpark", "Foothill / Sunnyside", "Glendale", "Jordan Meadows", "Liberty Wells", "Marmalade", "Poplar Grove", "Rose Park", "Sugar House", "Westpointe", "Yalecrest", "Otro / Fuera de SLC"],
-
-    effectivenessAreas: [
+    commEffectivenessAreas: [
       "Responder rápidamente a emergencias",
       "Investigar y resolver crímenes",
       "Servicio al cliente y profesionalismo",
@@ -216,7 +505,6 @@ const translations = {
       "Apoyar a las víctimas del crimen",
       "Prevenir el crimen, no solo responder a él",
     ],
-
     crimeProblems: [
       "Delitos contra la propiedad (robo, allanamiento, asalto a vehículos)",
       "Crimen violento (agresión, robo a mano armada)",
@@ -231,8 +519,7 @@ const translations = {
       "Robo de paquetes y piratería de porches",
       "Crimen juvenil",
     ],
-
-    priorityOptions: [
+    commPriorityOptions: [
       "Tiempos de respuesta más rápidos",
       "Mayor presencia policial visible en los vecindarios",
       "Mejores relaciones comunidad-policía",
@@ -248,6 +535,299 @@ const translations = {
       "Capacitación y profesionalismo de los oficiales",
       "Apoyo a víctimas y poblaciones vulnerables",
     ],
+
+    bizStep1Title: "Sobre Su Negocio",
+    bizStep1Subtitle: "Cuéntenos sobre su negocio en Salt Lake City",
+    bizStep2Title: "Seguridad e Impacto del Crimen",
+    bizStep2Subtitle: "¿Cómo ha afectado el crimen a su negocio y qué tan seguro se siente?",
+    bizStep3Title: "Efectividad de SLCPD",
+    bizStep3Subtitle: "¿Qué tan bien está sirviendo SLCPD a la comunidad empresarial?",
+    bizStep4Title: "Prioridades y Necesidades",
+    bizStep4Subtitle: "¿Qué debería priorizar SLCPD para apoyar mejor a los negocios locales?",
+    bizStep5Title: "Su Voz",
+    bizStep5Subtitle: "Comparta cualquier comentario adicional para SLCPD sobre el servicio a la comunidad empresarial.",
+
+    businessTypeLabel: "¿Qué tipo de negocio opera?",
+    bizNeighborhoodLabel: "¿En qué vecindario se encuentra su negocio?",
+    businessSizeLabel: "¿Cuántos empleados tiene su negocio?",
+    yearsInBusinessLabel: "¿Cuánto tiempo ha estado operando su negocio?",
+    bizSafetyLabel: "¿Qué tan seguro se siente en y alrededor de su negocio?",
+    policeVisibilityLabel: "¿Qué tan visible es la presencia de SLCPD cerca de su negocio?",
+    policeVisibilityLow: "Nunca Veo Oficiales",
+    policeVisibilityHigh: "Muy Visible",
+    crimeImpactLabel: "¿Cómo ha impactado el crimen las operaciones de su negocio en el último año?",
+    crimeImpactPlaceholder: "Considere robos, vandalismo, preocupaciones de seguridad de empleados, disuasión de clientes, costos de seguridad aumentados u otros impactos en su negocio.",
+    crimeTypesLabel: "¿Qué tipos de crimen han afectado su negocio? (Seleccione hasta 4)",
+    bizResponsivenessLabel: "¿Qué tan receptivo es SLCPD cuando su negocio reporta un crimen o preocupación?",
+    bizEffectivenessLabel: "¿Dónde considera que SLCPD es más efectivo para los negocios? (Seleccione hasta 4)",
+    bizPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD para los negocios? (Seleccione exactamente 5)",
+    additionalNeedsLabel: "¿Qué recursos o servicios de seguridad específicos beneficiarían más a su negocio?",
+    additionalNeedsPlaceholder: "Piense en consultas de seguridad, programas de prevención del crimen, canales de comunicación directa, grupos de vigilancia empresarial u otros servicios que ayudarían.",
+    bizAdditionalFeedbackLabel: "¿Algún comentario adicional para SLCPD sobre el servicio a la comunidad empresarial?",
+    bizAdditionalFeedbackPlaceholder: "Comparta lo que SLCPD está haciendo bien, dónde pueden mejorar o ideas para mejores asociaciones entre negocios y policía.",
+
+    businessTypes: [
+      "Venta al por menor/Tienda",
+      "Restaurante/Servicio de comida",
+      "Servicios profesionales/Oficina",
+      "Salud/Médico",
+      "Hospitalidad/Hotel",
+      "Construcción/Oficios",
+      "Organización sin fines de lucro/Comunitaria",
+      "Entretenimiento/Vida nocturna",
+      "Auto/Transporte",
+      "Otro",
+    ],
+    businessSizes: ["1–5 empleados", "6–25 empleados", "26–100 empleados", "100+ empleados"],
+    yearsOptions: ["Menos de 1 año", "1–5 años", "6–15 años", "16+ años"],
+    bizCrimeTypes: [
+      "Hurto en tiendas y robo minorista",
+      "Vandalismo y daños a la propiedad",
+      "Robos de vehículos (clientes/empleados)",
+      "Robo o robo a mano armada",
+      "Invasión de propiedad y merodeo",
+      "Actividad de drogas cerca del negocio",
+      "Allanamiento (robo fuera de horario)",
+      "Fraude y delitos financieros",
+      "Grafiti",
+      "Robo por empleados",
+      "Amenazas o acoso al personal",
+      "Cibercrimen o fraude en línea",
+    ],
+    bizEffectivenessAreas: [
+      "Responder rápidamente a emergencias empresariales",
+      "Investigar crímenes contra negocios",
+      "Patrullar áreas comerciales regularmente",
+      "Conectar negocios con recursos de prevención del crimen",
+      "Abordar impactos de la falta de vivienda en negocios",
+      "Hacer cumplir la seguridad vial cerca de negocios",
+      "Proporcionar evaluaciones de seguridad para negocios",
+      "Comunicar sobre tendencias de crimen local",
+      "Responsabilizar a infractores reincidentes",
+      "Apoyar iniciativas de seguridad del distrito empresarial",
+      "Construir relaciones con dueños de negocios",
+      "Abordar el crimen minorista organizado",
+    ],
+    bizPriorityOptions: [
+      "Respuesta policial más rápida a crímenes contra negocios",
+      "Mayor presencia policial visible en áreas comerciales",
+      "Oficiales de enlace empresarial dedicados",
+      "Programas de prevención de delitos contra la propiedad",
+      "Fuerza de tarea contra el robo minorista",
+      "Mejor comunicación sobre tendencias de crimen",
+      "Seguridad vial alrededor de distritos empresariales",
+      "Salud mental y respuesta a crisis para incidentes en negocios",
+      "Aplicación de la ley contra el crimen minorista organizado",
+      "Planes de seguridad empresarial específicos por vecindario",
+      "Patrullaje fuera de horario y controles de seguridad",
+      "Programas de vigilancia empresarial y asociaciones",
+      "Prevención de grafiti y vandalismo",
+      "Programas de empleo juvenil y desvío",
+    ],
+
+    cjStep1Title: "Sobre Usted",
+    cjStep1Subtitle: "Cuéntenos sobre su rol (opcional)",
+    cjStep2Title: "Calidad de la Asociación",
+    cjStep2Subtitle: "Califique la efectividad de su asociación con SLCPD",
+    cjStep3Title: "Comunicación y Operaciones",
+    cjStep3Subtitle: "Identifique brechas de comunicación y áreas de mejora operativa",
+    cjStep4Title: "Enfoque Estratégico y Capacitación",
+    cjStep4Subtitle: "Ayúdenos a priorizar áreas de enfoque y oportunidades de capacitación futuras",
+
+    organizationNameLabel: "Nombre de la organización (opcional)",
+    roleTitleLabel: "Su cargo/título (opcional)",
+
+    cjOverallLabel: "Efectividad general de la asociación",
+    cjCommunicationLabel: "Efectividad de la comunicación",
+    cjReportQualityLabel: "Calidad de reportes/investigaciones",
+    cjMultiAgencyLabel: "Coordinación multi-agencia",
+
+    effectivenessScale: ["Muy Efectivo", "Efectivo", "Neutral", "Inefectivo", "Muy Inefectivo"],
+    qualityScale: ["Excelente", "Bueno", "Promedio", "Por Debajo del Promedio", "Deficiente"],
+
+    cjCommGapsLabel: "¿Dónde ocurren más comúnmente las brechas de comunicación? (Seleccione todas las que apliquen)",
+    cjCommGaps: [
+      "Seguimiento de casos",
+      "Claridad/completitud de reportes",
+      "Disponibilidad de oficiales para el tribunal",
+      "Envío de evidencia",
+      "Documentación de órdenes/causa probable",
+      "Coordinación interagencial",
+      "Comunicación de incidentes críticos",
+      "Notificación a víctimas",
+    ],
+    cjOpsImprovementLabel: "¿Qué áreas operativas necesitan más mejora? (Seleccione hasta 3)",
+    cjOpsImprovements: [
+      "Eficiencia en procesamiento de casos",
+      "Procedimientos de manejo de evidencia",
+      "Preparación y testimonio en tribunal",
+      "Coordinación de órdenes judiciales",
+      "Intercambio de información entre agencias",
+      "Coordinación de casos de salud conductual",
+      "Procesamiento de casos juveniles",
+      "Capacidades de tecnología/evidencia digital",
+    ],
+    cjTrendsLabel: "¿Qué tendencias emergentes debería priorizar SLCPD en los próximos 3–5 años? (Seleccione las 3 principales)",
+    cjTrends: [
+      "Crimen violento",
+      "Crimen contra la propiedad",
+      "Crimen relacionado con drogas",
+      "Respuesta de salud conductual/mental",
+      "Problemas relacionados con la falta de vivienda",
+      "Infractores reincidentes",
+      "Crimen juvenil",
+      "Tecnología/evidencia digital",
+      "Apoyo y servicios a víctimas",
+      "Confianza comunitaria",
+      "Violencia doméstica",
+    ],
+    cjTrainingLabel: "¿Qué oportunidades de capacitación conjunta beneficiarían a ambas agencias? (Seleccione todas las que apliquen)",
+    cjTraining: [
+      "Redacción de reportes/preparación de casos",
+      "Actualizaciones legales",
+      "Recolección/manejo de evidencia",
+      "Testimonio en tribunal",
+      "Respuesta de salud conductual",
+      "Respuesta informada por trauma",
+      "Protocolos de coordinación interagencial",
+      "Procesamiento de evidencia digital",
+    ],
+    cjImpactfulChangeLabel: "¿Qué cambio único de SLCPD tendría el mayor impacto positivo en el sistema de justicia?",
+    cjImpactfulChangePlaceholder: "Describa el cambio más impactante que SLCPD podría hacer...",
+    cjAdditionalLabel: "¿Algún comentario adicional? (Opcional)",
+    cjAdditionalPlaceholder: "Comparta cualquier otro pensamiento para el liderazgo de SLCPD...",
+
+    govStep1Title: "Sobre Usted",
+    govStep1Subtitle: "Cuéntenos sobre su rol (opcional)",
+    govStep2Title: "Calidad de la Asociación",
+    govStep2Subtitle: "Califique la efectividad de la coordinación interagencial con SLCPD",
+    govStep3Title: "Coordinación y Brechas",
+    govStep3Subtitle: "Identifique brechas de coordinación y áreas de excelencia",
+    govStep4Title: "Enfoque Estratégico",
+    govStep4Subtitle: "Ayúdenos a priorizar direcciones estratégicas futuras",
+
+    govOverallLabel: "Efectividad general de coordinación interagencial",
+    govCommunicationLabel: "Comunicación entre agencias",
+    govDataSharingLabel: "Calidad de intercambio de datos y reportes",
+    govMultiDeptLabel: "Coordinación multi-departamental en seguridad pública",
+
+    govCoordGapsLabel: "¿Dónde ocurren más comúnmente las brechas de coordinación? (Seleccione todas las que apliquen)",
+    govCoordGaps: [
+      "Alineación de políticas",
+      "Compartir recursos",
+      "Intercambio de datos/información",
+      "Consistencia en comunicación pública",
+      "Coordinación de presupuesto/financiamiento",
+      "Protocolos de respuesta de emergencia",
+      "Alineación de participación comunitaria",
+      "Cumplimiento legislativo/regulatorio",
+    ],
+    govExcelsLabel: "¿Dónde sobresale SLCPD? (Seleccione hasta 4)",
+    govExcels: [
+      "Respuesta de emergencia",
+      "Participación comunitaria",
+      "Estrategias de reducción del crimen",
+      "Fuerzas de tarea interagenciales",
+      "Comunicación pública",
+      "Programas juveniles",
+      "Seguridad vial",
+      "Vigilancia basada en datos",
+      "Servicios a víctimas",
+      "Transparencia y rendición de cuentas",
+    ],
+    govPrioritiesLabel: "¿Cuáles deberían ser las prioridades estratégicas para los próximos 3–5 años? (Seleccione las 3 principales)",
+    govPriorities: [
+      "Reducción del crimen violento",
+      "Falta de vivienda y seguridad pública",
+      "Integración de salud conductual",
+      "Construcción de confianza comunitaria",
+      "Modernización tecnológica",
+      "Desarrollo de la fuerza laboral",
+      "Seguridad vial",
+      "Prevención del crimen juvenil",
+      "Respuesta a la violencia doméstica",
+      "Infraestructura de intercambio de datos",
+      "Crímenes ambientales",
+    ],
+    govImpactfulChangeLabel: "¿Qué cambio único de SLCPD mejoraría más la colaboración gubernamental?",
+    govImpactfulChangePlaceholder: "Describa el cambio más impactante para la colaboración interagencial...",
+    govAdditionalLabel: "¿Algún comentario adicional? (Opcional)",
+    govAdditionalPlaceholder: "Comparta cualquier otro pensamiento para el liderazgo de SLCPD...",
+
+    npStep1Title: "Sobre Su Organización",
+    npStep1Subtitle: "Cuéntenos sobre su organización (opcional)",
+    npStep2Title: "Calidad de la Asociación",
+    npStep2Subtitle: "Califique la efectividad de la colaboración con SLCPD",
+    npStep3Title: "Impacto Comunitario",
+    npStep3Subtitle: "Ayúdenos a entender dónde SLCPD puede apoyar mejor a las comunidades",
+    npStep4Title: "Prioridades Estratégicas",
+    npStep4Subtitle: "Ayúdenos a priorizar mejoras en las relaciones policía-comunidad",
+
+    npOverallLabel: "Efectividad general de colaboración",
+    npCommunicationLabel: "Comunicación con organizaciones comunitarias",
+    npResponsivenessLabel: "Capacidad de respuesta a las necesidades comunitarias",
+    npCoordinationLabel: "Coordinación en poblaciones compartidas",
+
+    npSupportLabel: "¿Dónde podría SLCPD apoyar mejor a las comunidades? (Seleccione todas las que apliquen)",
+    npSupportAreas: [
+      "Respuesta a crisis de salud conductual",
+      "Coordinación de alcance a personas sin hogar",
+      "Apoyo a víctimas de violencia doméstica",
+      "Programas de desvío juvenil",
+      "Relaciones con comunidades inmigrantes/refugiadas",
+      "Coordinación de apoyo para reintegración",
+      "Intervención por abuso de sustancias",
+      "Competencia cultural",
+      "Servicios de acceso lingüístico",
+    ],
+    npEffectiveLabel: "¿Dónde es actualmente efectivo SLCPD? (Seleccione hasta 4)",
+    npEffectiveAreas: [
+      "Intervención en crisis",
+      "Reuniones/participación comunitaria",
+      "Defensa de víctimas",
+      "Programas juveniles",
+      "Seguridad del vecindario",
+      "Transparencia",
+      "Capacitación y profesionalismo",
+      "Conciencia cultural",
+      "Capacidad de respuesta a poblaciones vulnerables",
+    ],
+    npPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades para las relaciones policía-comunidad? (Seleccione las 3 principales)",
+    npPriorities: [
+      "Desescalamiento y respuesta a crisis",
+      "Modelos de respuesta alternativa (co-respondedor, etc.)",
+      "Programas de prevención basados en la comunidad",
+      "Enfoques de justicia restaurativa",
+      "Transparencia y supervisión civil",
+      "Capacitación de oficiales en competencia cultural",
+      "Asociaciones de salud mental y abuso de sustancias",
+      "Participación y mentoría juvenil",
+      "Construcción de confianza con comunidades inmigrantes",
+      "Políticas de rendición de cuentas y uso de la fuerza",
+      "Expansión de servicios a víctimas",
+    ],
+    npImpactfulChangeLabel: "¿Qué cambio único de SLCPD beneficiaría más a las organizaciones comunitarias?",
+    npImpactfulChangePlaceholder: "Describa el cambio más impactante para las organizaciones comunitarias...",
+    npAdditionalLabel: "¿Algún comentario adicional? (Opcional)",
+    npAdditionalPlaceholder: "Comparta cualquier otro pensamiento para el liderazgo de SLCPD...",
+
+    selectUpTo: "Seleccione hasta",
+    selectAll: "Seleccione todas las que apliquen",
+    chosen: "elegidos",
+
+    back: "Atrás",
+    next: "Siguiente",
+    submit: "Enviar Encuesta",
+    stepOf: "de",
+    step: "Paso",
+
+    thankYouTitle: "Gracias por Sus Comentarios",
+    thankYouMessage: "Su respuesta ha sido registrada. Sus comentarios dan forma directa al Plan Estratégico 2026 de SLCPD, identifican prioridades de seguridad y fortalecen asociaciones.",
+    thankYouNote: "Los resultados de la encuesta serán revisados por el liderazgo de SLCPD como parte del proceso de planificación estratégica del departamento. Todas las respuestas son anónimas y se informarán solo de forma agregada.",
+
+    submitError: "Hubo un error al enviar su respuesta. Por favor, intente de nuevo.",
+
+    footerNote: "\"Protegiendo la Capital de Utah Sirviendo con Fuerza y Propósito\"",
 
     whatWeveHeardTitle: "Lo que Hemos Escuchado Hasta Ahora",
     whatWeveHeardSubtitle: "Según las primeras respuestas de la encuesta comunitaria, estos son los temas que surgen de sus vecinos:",
@@ -453,6 +1033,43 @@ function ScaleInput({
   );
 }
 
+function RatingScale({
+  value,
+  onChange,
+  options,
+  displayOptions,
+  label,
+}: {
+  value: string;
+  onChange: (val: string) => void;
+  options: string[];
+  displayOptions: string[];
+  label: string;
+}) {
+  return (
+    <div>
+      <label className="block text-sm font-semibold text-slc-navy mb-3">{label}</label>
+      <div className="flex flex-wrap gap-2">
+        {options.map((opt, idx) => (
+          <button
+            key={opt}
+            type="button"
+            onClick={() => onChange(opt)}
+            className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all ${
+              value === opt
+                ? "bg-slc-blue text-white border-slc-blue shadow-md"
+                : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50 hover:bg-blue-50/30"
+            }`}
+            data-testid={`rating-${opt.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
+          >
+            {displayOptions[idx]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionLabel: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [authorName, setAuthorName] = useState("");
@@ -552,68 +1169,204 @@ function SurveyForm() {
   const t = translations[lang];
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<RoleType | null>(null);
 
-  const [neighborhood, setNeighborhood] = useState("");
-  const [safetyRating, setSafetyRating] = useState("");
-  const [safetyImproved, setSafetyImproved] = useState("");
-  const [responsivenessRating, setResponsivenessRating] = useState("");
-  const [staffingAdequacy, setStaffingAdequacy] = useState("");
-  const [effectivenessAreas, setEffectivenessAreas] = useState<string[]>([]);
-  const [topCrimeProblems, setTopCrimeProblems] = useState<string[]>([]);
-  const [topPriorities, setTopPriorities] = useState<string[]>([]);
-  const [betterPrepared, setBetterPrepared] = useState("");
-  const [additionalFeedback, setAdditionalFeedback] = useState("");
+  const [commNeighborhood, setCommNeighborhood] = useState("");
+  const [commSafetyRating, setCommSafetyRating] = useState("");
+  const [commSafetyImproved, setCommSafetyImproved] = useState("");
+  const [commResponsivenessRating, setCommResponsivenessRating] = useState("");
+  const [commStaffingAdequacy, setCommStaffingAdequacy] = useState("");
+  const [commEffectivenessAreas, setCommEffectivenessAreas] = useState<string[]>([]);
+  const [commTopCrimeProblems, setCommTopCrimeProblems] = useState<string[]>([]);
+  const [commTopPriorities, setCommTopPriorities] = useState<string[]>([]);
+  const [commBetterPrepared, setCommBetterPrepared] = useState("");
+  const [commAdditionalFeedback, setCommAdditionalFeedback] = useState("");
 
-  const mutation = useMutation({
+  const [bizBusinessType, setBizBusinessType] = useState("");
+  const [bizNeighborhood, setBizNeighborhood] = useState("");
+  const [bizBusinessSize, setBizBusinessSize] = useState("");
+  const [bizYearsInBusiness, setBizYearsInBusiness] = useState("");
+  const [bizSafetyRating, setBizSafetyRating] = useState("");
+  const [bizPoliceVisibilityRating, setBizPoliceVisibilityRating] = useState("");
+  const [bizCrimeImpact, setBizCrimeImpact] = useState("");
+  const [bizCrimeTypes, setBizCrimeTypes] = useState<string[]>([]);
+  const [bizResponsivenessRating, setBizResponsivenessRating] = useState("");
+  const [bizEffectivenessAreas, setBizEffectivenessAreas] = useState<string[]>([]);
+  const [bizTopPriorities, setBizTopPriorities] = useState<string[]>([]);
+  const [bizAdditionalNeeds, setBizAdditionalNeeds] = useState("");
+  const [bizAdditionalFeedback, setBizAdditionalFeedback] = useState("");
+
+  const [partnerOrgName, setPartnerOrgName] = useState("");
+  const [partnerRoleTitle, setPartnerRoleTitle] = useState("");
+  const [partnerRating1, setPartnerRating1] = useState("");
+  const [partnerRating2, setPartnerRating2] = useState("");
+  const [partnerRating3, setPartnerRating3] = useState("");
+  const [partnerRating4, setPartnerRating4] = useState("");
+
+  const [cjCommGaps, setCjCommGaps] = useState<string[]>([]);
+  const [cjOpsImprovements, setCjOpsImprovements] = useState<string[]>([]);
+  const [cjTrends, setCjTrends] = useState<string[]>([]);
+  const [cjTraining, setCjTraining] = useState<string[]>([]);
+  const [cjImpactfulChange, setCjImpactfulChange] = useState("");
+  const [cjAdditionalFeedback, setCjAdditionalFeedback] = useState("");
+
+  const [govCoordGaps, setGovCoordGaps] = useState<string[]>([]);
+  const [govExcels, setGovExcels] = useState<string[]>([]);
+  const [govPriorities, setGovPriorities] = useState<string[]>([]);
+  const [govImpactfulChange, setGovImpactfulChange] = useState("");
+  const [govAdditionalFeedback, setGovAdditionalFeedback] = useState("");
+
+  const [npSupportAreas, setNpSupportAreas] = useState<string[]>([]);
+  const [npEffectiveAreas, setNpEffectiveAreas] = useState<string[]>([]);
+  const [npPriorities, setNpPriorities] = useState<string[]>([]);
+  const [npImpactfulChange, setNpImpactfulChange] = useState("");
+  const [npAdditionalFeedback, setNpAdditionalFeedback] = useState("");
+
+  const communityMutation = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
       await apiRequest("POST", "/api/survey-external", data);
     },
-    onSuccess: () => {
-      setSubmitted(true);
-    },
+    onSuccess: () => setSubmitted(true),
   });
 
-  const steps = [
-    {
-      title: t.step1Title,
-      subtitle: t.step1Subtitle,
-      validate: () => neighborhood !== "",
+  const businessMutation = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/survey-business", data);
     },
-    {
-      title: t.step2Title,
-      subtitle: t.step2Subtitle,
-      validate: () => safetyRating !== "" && safetyImproved !== "" && responsivenessRating !== "" && staffingAdequacy !== "",
+    onSuccess: () => setSubmitted(true),
+  });
+
+  const partnerMutation = useMutation({
+    mutationFn: async (data: Record<string, unknown>) => {
+      await apiRequest("POST", "/api/survey-partner", data);
     },
-    {
-      title: t.step3Title,
-      subtitle: t.step3Subtitle,
-      validate: () => effectivenessAreas.length > 0,
-    },
-    {
-      title: t.step4Title,
-      subtitle: t.step4Subtitle,
-      validate: () => topCrimeProblems.length > 0 && topPriorities.length > 0,
-    },
-    {
-      title: t.step5Title,
-      subtitle: t.step5Subtitle,
-      validate: () => betterPrepared.trim().length > 0,
-    },
-  ];
+    onSuccess: () => setSubmitted(true),
+  });
+
+  const activeMutation = selectedRole === "community" ? communityMutation
+    : selectedRole === "business" ? businessMutation
+    : partnerMutation;
+
+  const roleSteps: Record<RoleType, { title: string; subtitle: string; validate: () => boolean }[]> = {
+    community: [
+      { title: t.commStep1Title, subtitle: t.commStep1Subtitle, validate: () => commNeighborhood !== "" },
+      { title: t.commStep2Title, subtitle: t.commStep2Subtitle, validate: () => commSafetyRating !== "" && commSafetyImproved !== "" && commResponsivenessRating !== "" && commStaffingAdequacy !== "" },
+      { title: t.commStep3Title, subtitle: t.commStep3Subtitle, validate: () => commEffectivenessAreas.length > 0 },
+      { title: t.commStep4Title, subtitle: t.commStep4Subtitle, validate: () => commTopCrimeProblems.length > 0 && commTopPriorities.length > 0 },
+      { title: t.commStep5Title, subtitle: t.commStep5Subtitle, validate: () => commBetterPrepared.trim().length > 0 },
+    ],
+    business: [
+      { title: t.bizStep1Title, subtitle: t.bizStep1Subtitle, validate: () => bizBusinessType !== "" && bizNeighborhood !== "" && bizBusinessSize !== "" && bizYearsInBusiness !== "" },
+      { title: t.bizStep2Title, subtitle: t.bizStep2Subtitle, validate: () => bizSafetyRating !== "" && bizPoliceVisibilityRating !== "" && bizCrimeImpact.trim().length > 0 && bizCrimeTypes.length > 0 },
+      { title: t.bizStep3Title, subtitle: t.bizStep3Subtitle, validate: () => bizResponsivenessRating !== "" && bizEffectivenessAreas.length > 0 },
+      { title: t.bizStep4Title, subtitle: t.bizStep4Subtitle, validate: () => bizTopPriorities.length === 5 },
+      { title: t.bizStep5Title, subtitle: t.bizStep5Subtitle, validate: () => true },
+    ],
+    criminal_justice: [
+      { title: t.cjStep1Title, subtitle: t.cjStep1Subtitle, validate: () => true },
+      { title: t.cjStep2Title, subtitle: t.cjStep2Subtitle, validate: () => partnerRating1 !== "" && partnerRating2 !== "" && partnerRating3 !== "" && partnerRating4 !== "" },
+      { title: t.cjStep3Title, subtitle: t.cjStep3Subtitle, validate: () => cjCommGaps.length > 0 && cjOpsImprovements.length > 0 },
+      { title: t.cjStep4Title, subtitle: t.cjStep4Subtitle, validate: () => cjTrends.length > 0 && cjTraining.length > 0 && cjImpactfulChange.trim().length > 0 },
+    ],
+    government: [
+      { title: t.govStep1Title, subtitle: t.govStep1Subtitle, validate: () => true },
+      { title: t.govStep2Title, subtitle: t.govStep2Subtitle, validate: () => partnerRating1 !== "" && partnerRating2 !== "" && partnerRating3 !== "" && partnerRating4 !== "" },
+      { title: t.govStep3Title, subtitle: t.govStep3Subtitle, validate: () => govCoordGaps.length > 0 && govExcels.length > 0 },
+      { title: t.govStep4Title, subtitle: t.govStep4Subtitle, validate: () => govPriorities.length > 0 && govImpactfulChange.trim().length > 0 },
+    ],
+    nonprofit: [
+      { title: t.npStep1Title, subtitle: t.npStep1Subtitle, validate: () => true },
+      { title: t.npStep2Title, subtitle: t.npStep2Subtitle, validate: () => partnerRating1 !== "" && partnerRating2 !== "" && partnerRating3 !== "" && partnerRating4 !== "" },
+      { title: t.npStep3Title, subtitle: t.npStep3Subtitle, validate: () => npSupportAreas.length > 0 && npEffectiveAreas.length > 0 },
+      { title: t.npStep4Title, subtitle: t.npStep4Subtitle, validate: () => npPriorities.length > 0 && npImpactfulChange.trim().length > 0 },
+    ],
+  };
+
+  const steps = selectedRole ? roleSteps[selectedRole] : [];
+  const branchStep = step - 1;
 
   const handleSubmit = () => {
-    mutation.mutate({
-      neighborhood,
-      safetyRating,
-      safetyImproved,
-      responsivenessRating,
-      staffingAdequacy,
-      effectivenessAreas,
-      topCrimeProblems,
-      topPriorities,
-      betterPrepared,
-      additionalFeedback: additionalFeedback.trim() || null,
-    });
+    if (selectedRole === "community") {
+      communityMutation.mutate({
+        neighborhood: commNeighborhood,
+        safetyRating: commSafetyRating,
+        safetyImproved: commSafetyImproved,
+        responsivenessRating: commResponsivenessRating,
+        staffingAdequacy: commStaffingAdequacy,
+        effectivenessAreas: commEffectivenessAreas,
+        topCrimeProblems: commTopCrimeProblems,
+        topPriorities: commTopPriorities,
+        betterPrepared: commBetterPrepared,
+        additionalFeedback: commAdditionalFeedback.trim() || null,
+      });
+    } else if (selectedRole === "business") {
+      businessMutation.mutate({
+        businessType: bizBusinessType,
+        neighborhood: bizNeighborhood,
+        businessSize: bizBusinessSize,
+        yearsInBusiness: bizYearsInBusiness,
+        safetyRating: bizSafetyRating,
+        crimeImpact: bizCrimeImpact,
+        crimeTypes: bizCrimeTypes,
+        responsivenessRating: bizResponsivenessRating,
+        policeVisibilityRating: bizPoliceVisibilityRating,
+        effectivenessAreas: bizEffectivenessAreas,
+        topPriorities: bizTopPriorities,
+        additionalNeeds: bizAdditionalNeeds.trim() || null,
+        additionalFeedback: bizAdditionalFeedback.trim() || null,
+      });
+    } else if (selectedRole === "criminal_justice") {
+      partnerMutation.mutate({
+        partnerType: "Criminal Justice",
+        organizationName: partnerOrgName.trim() || null,
+        roleTitle: partnerRoleTitle.trim() || null,
+        coordinationRating: partnerRating1,
+        communicationRating: partnerRating2,
+        reportQualityRating: partnerRating3,
+        multiAgencyRating: partnerRating4,
+        communicationGaps: cjCommGaps,
+        effectivenessAreas: cjTraining,
+        challengeAreas: cjOpsImprovements,
+        topPriorities: cjTrends,
+        trainingNeeds: cjTraining,
+        collaborationFeedback: cjImpactfulChange.trim() || null,
+        additionalFeedback: cjAdditionalFeedback.trim() || null,
+      });
+    } else if (selectedRole === "government") {
+      partnerMutation.mutate({
+        partnerType: "Government",
+        organizationName: partnerOrgName.trim() || null,
+        roleTitle: partnerRoleTitle.trim() || null,
+        coordinationRating: partnerRating1,
+        communicationRating: partnerRating2,
+        reportQualityRating: partnerRating3,
+        multiAgencyRating: partnerRating4,
+        communicationGaps: govCoordGaps,
+        effectivenessAreas: govExcels,
+        challengeAreas: govCoordGaps,
+        topPriorities: govPriorities,
+        trainingNeeds: [],
+        collaborationFeedback: govImpactfulChange.trim() || null,
+        additionalFeedback: govAdditionalFeedback.trim() || null,
+      });
+    } else if (selectedRole === "nonprofit") {
+      partnerMutation.mutate({
+        partnerType: "Nonprofit/Advocacy",
+        organizationName: partnerOrgName.trim() || null,
+        roleTitle: partnerRoleTitle.trim() || null,
+        coordinationRating: partnerRating1,
+        communicationRating: partnerRating2,
+        reportQualityRating: partnerRating3,
+        multiAgencyRating: partnerRating4,
+        communicationGaps: npSupportAreas,
+        effectivenessAreas: npEffectiveAreas,
+        challengeAreas: npSupportAreas,
+        topPriorities: npPriorities,
+        trainingNeeds: [],
+        collaborationFeedback: npImpactfulChange.trim() || null,
+        additionalFeedback: npAdditionalFeedback.trim() || null,
+      });
+    }
   };
 
   if (submitted) {
@@ -643,6 +1396,498 @@ function SurveyForm() {
     );
   }
 
+  const roleCards: { role: RoleType; icon: React.ReactNode; label: string; desc: string }[] = [
+    { role: "community", icon: <Users className="w-8 h-8" />, label: t.roleCommunity, desc: t.roleCommunityDesc },
+    { role: "business", icon: <Building2 className="w-8 h-8" />, label: t.roleBusiness, desc: t.roleBusinessDesc },
+    { role: "criminal_justice", icon: <Scale className="w-8 h-8" />, label: t.roleCriminalJustice, desc: t.roleCriminalJusticeDesc },
+    { role: "government", icon: <Landmark className="w-8 h-8" />, label: t.roleGovernment, desc: t.roleGovernmentDesc },
+    { role: "nonprofit", icon: <Heart className="w-8 h-8" />, label: t.roleNonprofit, desc: t.roleNonprofitDesc },
+  ];
+
+  const canGoNext = step === 0
+    ? selectedRole !== null
+    : steps[branchStep]?.validate() ?? false;
+
+  const isLastStep = step > 0 && branchStep === steps.length - 1;
+  const totalDisplaySteps = steps.length + 1;
+
+  const renderRoleSelection = () => (
+    <>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {roleCards.map((rc) => (
+          <button
+            key={rc.role}
+            type="button"
+            onClick={() => setSelectedRole(rc.role)}
+            className={`text-left p-6 rounded-xl border-2 transition-all ${
+              selectedRole === rc.role
+                ? "bg-slc-blue/10 border-slc-blue shadow-lg"
+                : "bg-white border-slate-200 hover:border-slc-blue/50 hover:shadow-md"
+            }`}
+            data-testid={`button-role-${rc.role}`}
+          >
+            <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${
+              selectedRole === rc.role ? "bg-slc-blue text-white" : "bg-slate-100 text-slc-navy"
+            }`}>
+              {rc.icon}
+            </div>
+            <h3 className="font-bold text-slc-navy text-sm mb-1">{rc.label}</h3>
+            <p className="text-xs text-slate-500">{rc.desc}</p>
+          </button>
+        ))}
+      </div>
+      <SectionNotes sectionId="ext-survey-role-selection" sectionLabel="Role Selection" />
+    </>
+  );
+
+  const renderCommunityStep = (s: number) => {
+    if (s === 0) return (
+      <>
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.neighborhoodLabel}</label>
+            <div className="grid sm:grid-cols-2 gap-2">
+              {en.neighborhoods.map((n, idx) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setCommNeighborhood(n)}
+                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+                    commNeighborhood === n
+                      ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium"
+                      : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                  }`}
+                  data-testid={`button-neighborhood-${n.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
+                >
+                  {t.neighborhoods[idx]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <SectionNotes sectionId="ext-survey-neighborhood" sectionLabel="Your Neighborhood" />
+      </>
+    );
+    if (s === 1) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}</label>
+            <ScaleInput value={commSafetyRating} onChange={setCommSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.safetyImprovedLabel}</label>
+            <div className="flex gap-3">
+              {en.safetyImprovedOptions.map((opt, idx) => (
+                <button key={opt} type="button" onClick={() => setCommSafetyImproved(opt)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                    commSafetyImproved === opt ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                  }`}
+                  data-testid={`button-safety-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
+                >{t.safetyImprovedOptions[idx]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.responsivenessLabel}</label>
+            <ScaleInput value={commResponsivenessRating} onChange={setCommResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingLabel}</label>
+            <div className="flex gap-3">
+              {en.staffingOptions.map((opt, idx) => (
+                <button key={opt} type="button" onClick={() => setCommStaffingAdequacy(opt)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                    commStaffingAdequacy === opt ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                  }`}
+                  data-testid={`button-staffing-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
+                >{t.staffingOptions[idx]}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <SectionNotes sectionId="ext-survey-safety-responsiveness" sectionLabel="Safety & Responsiveness" />
+      </>
+    );
+    if (s === 2) return (
+      <>
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.commEffectivenessLabel}</label>
+            <CheckboxGroup options={en.commEffectivenessAreas} displayOptions={t.commEffectivenessAreas} selected={commEffectivenessAreas} onChange={setCommEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+        </div>
+        <SectionNotes sectionId="ext-survey-effectiveness" sectionLabel="SLCPD Effectiveness" />
+      </>
+    );
+    if (s === 3) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}</label>
+            <CheckboxGroup options={en.crimeProblems} displayOptions={t.crimeProblems} selected={commTopCrimeProblems} onChange={setCommTopCrimeProblems} maxSelections={3} label="crime problems" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.commPrioritiesLabel}</label>
+            <CheckboxGroup options={en.commPriorityOptions} displayOptions={t.commPriorityOptions} selected={commTopPriorities} onChange={setCommTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+        </div>
+        <SectionNotes sectionId="ext-survey-crime-priorities" sectionLabel="Crime Concerns & Priorities" />
+      </>
+    );
+    if (s === 4) return (
+      <>
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.betterPreparedLabel}</label>
+            <Textarea placeholder={t.betterPreparedPlaceholder} value={commBetterPrepared} onChange={(e) => setCommBetterPrepared(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-ext-better-prepared" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalLabel}</label>
+            <Textarea placeholder={t.additionalPlaceholder} value={commAdditionalFeedback} onChange={(e) => setCommAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-ext-additional-feedback" />
+          </div>
+        </div>
+        <SectionNotes sectionId="ext-survey-your-voice" sectionLabel="Your Voice" />
+      </>
+    );
+    return null;
+  };
+
+  const renderBusinessStep = (s: number) => {
+    if (s === 0) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.businessTypeLabel}</label>
+            <div className="grid sm:grid-cols-2 gap-2">
+              {en.businessTypes.map((bt, idx) => (
+                <button key={bt} type="button" onClick={() => setBizBusinessType(bt)}
+                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+                    bizBusinessType === bt ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                  }`}
+                  data-testid={`biz-button-type-${bt.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
+                >{t.businessTypes[idx]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizNeighborhoodLabel}</label>
+            <div className="grid sm:grid-cols-2 gap-2">
+              {en.neighborhoods.map((n, idx) => (
+                <button key={n} type="button" onClick={() => setBizNeighborhood(n)}
+                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+                    bizNeighborhood === n ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                  }`}
+                  data-testid={`biz-button-neighborhood-${n.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
+                >{t.neighborhoods[idx]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.businessSizeLabel}</label>
+            <div className="flex gap-3">
+              {en.businessSizes.map((sz, idx) => (
+                <button key={sz} type="button" onClick={() => setBizBusinessSize(sz)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                    bizBusinessSize === sz ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                  }`}
+                  data-testid={`biz-button-size-${sz.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
+                >{t.businessSizes[idx]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsInBusinessLabel}</label>
+            <div className="flex gap-3">
+              {en.yearsOptions.map((yr, idx) => (
+                <button key={yr} type="button" onClick={() => setBizYearsInBusiness(yr)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                    bizYearsInBusiness === yr ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                  }`}
+                  data-testid={`biz-button-years-${yr.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
+                >{t.yearsOptions[idx]}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </>
+    );
+    if (s === 1) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.bizSafetyLabel}</label>
+            <ScaleInput value={bizSafetyRating} onChange={setBizSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.policeVisibilityLabel}</label>
+            <ScaleInput value={bizPoliceVisibilityRating} onChange={setBizPoliceVisibilityRating} lowLabel={t.policeVisibilityLow} highLabel={t.policeVisibilityHigh} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeImpactLabel}</label>
+            <Textarea placeholder={t.crimeImpactPlaceholder} value={bizCrimeImpact} onChange={(e) => setBizCrimeImpact(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-crime-impact" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeTypesLabel}</label>
+            <CheckboxGroup options={en.bizCrimeTypes} displayOptions={t.bizCrimeTypes} selected={bizCrimeTypes} onChange={setBizCrimeTypes} maxSelections={4} label="crime types" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+        </div>
+      </>
+    );
+    if (s === 2) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.bizResponsivenessLabel}</label>
+            <ScaleInput value={bizResponsivenessRating} onChange={setBizResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizEffectivenessLabel}</label>
+            <CheckboxGroup options={en.bizEffectivenessAreas} displayOptions={t.bizEffectivenessAreas} selected={bizEffectivenessAreas} onChange={setBizEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+        </div>
+        <SectionNotes sectionId="biz-survey-effectiveness" sectionLabel="SLCPD Effectiveness" />
+      </>
+    );
+    if (s === 3) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizPrioritiesLabel}</label>
+            <CheckboxGroup options={en.bizPriorityOptions} displayOptions={t.bizPriorityOptions} selected={bizTopPriorities} onChange={setBizTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalNeedsLabel}</label>
+            <Textarea placeholder={t.additionalNeedsPlaceholder} value={bizAdditionalNeeds} onChange={(e) => setBizAdditionalNeeds(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-additional-needs" />
+          </div>
+        </div>
+      </>
+    );
+    if (s === 4) return (
+      <>
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizAdditionalFeedbackLabel}</label>
+            <Textarea placeholder={t.bizAdditionalFeedbackPlaceholder} value={bizAdditionalFeedback} onChange={(e) => setBizAdditionalFeedback(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-additional-feedback" />
+          </div>
+        </div>
+        <SectionNotes sectionId="biz-survey-voice" sectionLabel="Your Voice" />
+      </>
+    );
+    return null;
+  };
+
+  const renderCJStep = (s: number) => {
+    if (s === 0) return (
+      <>
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.organizationNameLabel}</label>
+            <Input value={partnerOrgName} onChange={(e) => setPartnerOrgName(e.target.value)} placeholder={t.organizationNameLabel} data-testid="input-cj-org-name" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
+            <Input value={partnerRoleTitle} onChange={(e) => setPartnerRoleTitle(e.target.value)} placeholder={t.roleTitleLabel} data-testid="input-cj-role-title" />
+          </div>
+        </div>
+        <SectionNotes sectionId="cj-survey-about" sectionLabel="About You" />
+      </>
+    );
+    if (s === 1) return (
+      <>
+        <div className="space-y-8">
+          <RatingScale value={partnerRating1} onChange={setPartnerRating1} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.cjOverallLabel} />
+          <RatingScale value={partnerRating2} onChange={setPartnerRating2} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.cjCommunicationLabel} />
+          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.qualityScale} displayOptions={t.qualityScale} label={t.cjReportQualityLabel} />
+          <RatingScale value={partnerRating4} onChange={setPartnerRating4} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.cjMultiAgencyLabel} />
+        </div>
+        <SectionNotes sectionId="cj-survey-partnership" sectionLabel="Partnership Quality" />
+      </>
+    );
+    if (s === 2) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjCommGapsLabel}</label>
+            <CheckboxGroup options={en.cjCommGaps} displayOptions={t.cjCommGaps} selected={cjCommGaps} onChange={setCjCommGaps} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjOpsImprovementLabel}</label>
+            <CheckboxGroup options={en.cjOpsImprovements} displayOptions={t.cjOpsImprovements} selected={cjOpsImprovements} onChange={setCjOpsImprovements} maxSelections={3} label="ops" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+        </div>
+        <SectionNotes sectionId="cj-survey-communication" sectionLabel="Communication & Operations" />
+      </>
+    );
+    if (s === 3) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrendsLabel}</label>
+            <CheckboxGroup options={en.cjTrends} displayOptions={t.cjTrends} selected={cjTrends} onChange={setCjTrends} maxSelections={3} label="trends" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrainingLabel}</label>
+            <CheckboxGroup options={en.cjTraining} displayOptions={t.cjTraining} selected={cjTraining} onChange={setCjTraining} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjImpactfulChangeLabel}</label>
+            <Textarea placeholder={t.cjImpactfulChangePlaceholder} value={cjImpactfulChange} onChange={(e) => setCjImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-cj-impactful-change" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjAdditionalLabel}</label>
+            <Textarea placeholder={t.cjAdditionalPlaceholder} value={cjAdditionalFeedback} onChange={(e) => setCjAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-cj-additional-feedback" />
+          </div>
+        </div>
+        <SectionNotes sectionId="cj-survey-strategic" sectionLabel="Strategic Focus & Training" />
+      </>
+    );
+    return null;
+  };
+
+  const renderGovStep = (s: number) => {
+    if (s === 0) return (
+      <>
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.organizationNameLabel}</label>
+            <Input value={partnerOrgName} onChange={(e) => setPartnerOrgName(e.target.value)} placeholder={t.organizationNameLabel} data-testid="input-gov-org-name" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
+            <Input value={partnerRoleTitle} onChange={(e) => setPartnerRoleTitle(e.target.value)} placeholder={t.roleTitleLabel} data-testid="input-gov-role-title" />
+          </div>
+        </div>
+        <SectionNotes sectionId="gov-survey-about" sectionLabel="About You" />
+      </>
+    );
+    if (s === 1) return (
+      <>
+        <div className="space-y-8">
+          <RatingScale value={partnerRating1} onChange={setPartnerRating1} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.govOverallLabel} />
+          <RatingScale value={partnerRating2} onChange={setPartnerRating2} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.govCommunicationLabel} />
+          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.qualityScale} displayOptions={t.qualityScale} label={t.govDataSharingLabel} />
+          <RatingScale value={partnerRating4} onChange={setPartnerRating4} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.govMultiDeptLabel} />
+        </div>
+        <SectionNotes sectionId="gov-survey-partnership" sectionLabel="Partnership Quality" />
+      </>
+    );
+    if (s === 2) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govCoordGapsLabel}</label>
+            <CheckboxGroup options={en.govCoordGaps} displayOptions={t.govCoordGaps} selected={govCoordGaps} onChange={setGovCoordGaps} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govExcelsLabel}</label>
+            <CheckboxGroup options={en.govExcels} displayOptions={t.govExcels} selected={govExcels} onChange={setGovExcels} maxSelections={4} label="excels" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+        </div>
+        <SectionNotes sectionId="gov-survey-coordination" sectionLabel="Coordination & Gaps" />
+      </>
+    );
+    if (s === 3) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govPrioritiesLabel}</label>
+            <CheckboxGroup options={en.govPriorities} displayOptions={t.govPriorities} selected={govPriorities} onChange={setGovPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govImpactfulChangeLabel}</label>
+            <Textarea placeholder={t.govImpactfulChangePlaceholder} value={govImpactfulChange} onChange={(e) => setGovImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-gov-impactful-change" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govAdditionalLabel}</label>
+            <Textarea placeholder={t.govAdditionalPlaceholder} value={govAdditionalFeedback} onChange={(e) => setGovAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-gov-additional-feedback" />
+          </div>
+        </div>
+        <SectionNotes sectionId="gov-survey-strategic" sectionLabel="Strategic Focus" />
+      </>
+    );
+    return null;
+  };
+
+  const renderNonprofitStep = (s: number) => {
+    if (s === 0) return (
+      <>
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.organizationNameLabel}</label>
+            <Input value={partnerOrgName} onChange={(e) => setPartnerOrgName(e.target.value)} placeholder={t.organizationNameLabel} data-testid="input-np-org-name" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
+            <Input value={partnerRoleTitle} onChange={(e) => setPartnerRoleTitle(e.target.value)} placeholder={t.roleTitleLabel} data-testid="input-np-role-title" />
+          </div>
+        </div>
+        <SectionNotes sectionId="np-survey-about" sectionLabel="About Your Organization" />
+      </>
+    );
+    if (s === 1) return (
+      <>
+        <div className="space-y-8">
+          <RatingScale value={partnerRating1} onChange={setPartnerRating1} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npOverallLabel} />
+          <RatingScale value={partnerRating2} onChange={setPartnerRating2} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npCommunicationLabel} />
+          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.qualityScale} displayOptions={t.qualityScale} label={t.npResponsivenessLabel} />
+          <RatingScale value={partnerRating4} onChange={setPartnerRating4} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npCoordinationLabel} />
+        </div>
+        <SectionNotes sectionId="np-survey-partnership" sectionLabel="Partnership Quality" />
+      </>
+    );
+    if (s === 2) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npSupportLabel}</label>
+            <CheckboxGroup options={en.npSupportAreas} displayOptions={t.npSupportAreas} selected={npSupportAreas} onChange={setNpSupportAreas} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npEffectiveLabel}</label>
+            <CheckboxGroup options={en.npEffectiveAreas} displayOptions={t.npEffectiveAreas} selected={npEffectiveAreas} onChange={setNpEffectiveAreas} maxSelections={4} label="effective" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+        </div>
+        <SectionNotes sectionId="np-survey-community" sectionLabel="Community Impact" />
+      </>
+    );
+    if (s === 3) return (
+      <>
+        <div className="space-y-8">
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npPrioritiesLabel}</label>
+            <CheckboxGroup options={en.npPriorities} displayOptions={t.npPriorities} selected={npPriorities} onChange={setNpPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel}</label>
+            <Textarea placeholder={t.npImpactfulChangePlaceholder} value={npImpactfulChange} onChange={(e) => setNpImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npAdditionalLabel}</label>
+            <Textarea placeholder={t.npAdditionalPlaceholder} value={npAdditionalFeedback} onChange={(e) => setNpAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-np-additional-feedback" />
+          </div>
+        </div>
+        <SectionNotes sectionId="np-survey-strategic" sectionLabel="Strategic Priorities" />
+      </>
+    );
+    return null;
+  };
+
+  const renderCurrentStep = () => {
+    if (step === 0) return renderRoleSelection();
+    if (!selectedRole) return null;
+    const s = branchStep;
+    if (selectedRole === "community") return renderCommunityStep(s);
+    if (selectedRole === "business") return renderBusinessStep(s);
+    if (selectedRole === "criminal_justice") return renderCJStep(s);
+    if (selectedRole === "government") return renderGovStep(s);
+    if (selectedRole === "nonprofit") return renderNonprofitStep(s);
+    return null;
+  };
+
+  const currentTitle = step === 0 ? t.roleSelectionTitle : steps[branchStep]?.title ?? "";
+  const currentSubtitle = step === 0 ? t.roleSelectionSubtitle : steps[branchStep]?.subtitle ?? "";
+
   return (
     <div className="min-h-screen flex flex-col font-sans bg-white">
       <Navigation />
@@ -657,7 +1902,7 @@ function SurveyForm() {
             <LanguageToggle lang={lang} setLang={setLang} />
           </div>
           <div className="flex items-center justify-center gap-3 mb-4">
-            <Users className="w-8 h-8 text-slc-gold" />
+            <Shield className="w-8 h-8 text-slc-gold" />
             <ClipboardList className="w-8 h-8 text-slc-gold" />
           </div>
           <h1 className="text-3xl md:text-4xl font-serif font-black text-white mb-3" data-testid="text-ext-survey-title">
@@ -672,199 +1917,32 @@ function SurveyForm() {
 
       <div className="container mx-auto px-4 py-10 max-w-5xl">
         <div className="flex items-center gap-2 mb-8">
-          {steps.map((s, i) => (
-            <div key={i} className="flex-1 flex flex-col items-center min-w-0">
-              <div className={`w-full h-2 rounded-full transition-all ${
-                i < step ? "bg-slc-blue" : i === step ? "bg-slc-gold" : "bg-slate-200"
-              }`}></div>
-              <span className={`text-[10px] mt-2 font-medium text-center leading-tight min-h-[2.5em] flex items-center ${
-                i <= step ? "text-slc-navy" : "text-slate-400"
-              }`}>{s.title}</span>
-            </div>
-          ))}
+          {Array.from({ length: totalDisplaySteps }, (_, i) => {
+            const stepLabel = i === 0 ? t.roleSelectionTitle : steps[i - 1]?.title ?? "";
+            return (
+              <div key={i} className="flex-1 flex flex-col items-center min-w-0">
+                <div className={`w-full h-2 rounded-full transition-all ${
+                  i < step ? "bg-slc-blue" : i === step ? "bg-slc-gold" : "bg-slate-200"
+                }`}></div>
+                <span className={`text-[10px] mt-2 font-medium text-center leading-tight min-h-[2.5em] flex items-center ${
+                  i <= step ? "text-slc-navy" : "text-slate-400"
+                }`}>{stepLabel}</span>
+              </div>
+            );
+          })}
         </div>
 
         <Card className="border-slate-200 shadow-lg">
           <CardContent className="p-8">
             <div className="mb-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-slc-blue">{t.step} {step + 1} {t.stepOf} {steps.length}</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-slc-blue">{t.step} {step + 1} {t.stepOf} {totalDisplaySteps}</span>
             </div>
-            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{steps[step].title}</h2>
-            <p className="text-slate-500 mb-8">{steps[step].subtitle}</p>
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{currentTitle}</h2>
+            <p className="text-slate-500 mb-8">{currentSubtitle}</p>
 
-            {step === 0 && (<>
-              <div className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.neighborhoodLabel}</label>
-                  <div className="grid sm:grid-cols-2 gap-2">
-                    {en.neighborhoods.map((n, idx) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setNeighborhood(n)}
-                        className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
-                          neighborhood === n
-                            ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
-                        }`}
-                        data-testid={`button-neighborhood-${n.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
-                      >
-                        {t.neighborhoods[idx]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <SectionNotes sectionId="ext-survey-neighborhood" sectionLabel="Your Neighborhood" />
-            </>)}
+            {renderCurrentStep()}
 
-            {step === 1 && (<>
-              <div className="space-y-8">
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}</label>
-                  <ScaleInput
-                    value={safetyRating}
-                    onChange={setSafetyRating}
-                    lowLabel={t.safetyLow}
-                    highLabel={t.safetyHigh}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.safetyImprovedLabel}</label>
-                  <div className="flex gap-3">
-                    {en.safetyImprovedOptions.map((opt, idx) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setSafetyImproved(opt)}
-                        className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
-                          safetyImproved === opt
-                            ? "bg-slc-blue text-white border-slc-blue"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
-                        }`}
-                        data-testid={`button-safety-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
-                      >
-                        {t.safetyImprovedOptions[idx]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.responsivenessLabel}</label>
-                  <ScaleInput
-                    value={responsivenessRating}
-                    onChange={setResponsivenessRating}
-                    lowLabel={t.responsivenessLow}
-                    highLabel={t.responsivenessHigh}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingLabel}</label>
-                  <div className="flex gap-3">
-                    {en.staffingOptions.map((opt, idx) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setStaffingAdequacy(opt)}
-                        className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
-                          staffingAdequacy === opt
-                            ? "bg-slc-blue text-white border-slc-blue"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
-                        }`}
-                        data-testid={`button-staffing-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
-                      >
-                        {t.staffingOptions[idx]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <SectionNotes sectionId="ext-survey-safety-responsiveness" sectionLabel="Safety & Responsiveness" />
-            </>)}
-
-            {step === 2 && (<>
-              <div className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.effectivenessLabel}</label>
-                  <CheckboxGroup
-                    options={en.effectivenessAreas}
-                    displayOptions={t.effectivenessAreas}
-                    selected={effectivenessAreas}
-                    onChange={setEffectivenessAreas}
-                    maxSelections={4}
-                    label="effectiveness"
-                    selectUpToText={t.selectUpTo}
-                    chosenText={t.chosen}
-                  />
-                </div>
-              </div>
-              <SectionNotes sectionId="ext-survey-effectiveness" sectionLabel="SLCPD Effectiveness" />
-            </>)}
-
-            {step === 3 && (<>
-              <div className="space-y-8">
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}</label>
-                  <CheckboxGroup
-                    options={en.crimeProblems}
-                    displayOptions={t.crimeProblems}
-                    selected={topCrimeProblems}
-                    onChange={setTopCrimeProblems}
-                    maxSelections={3}
-                    label="crime problems"
-                    selectUpToText={t.selectUpTo}
-                    chosenText={t.chosen}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.prioritiesLabel}</label>
-                  <CheckboxGroup
-                    options={en.priorityOptions}
-                    displayOptions={t.priorityOptions}
-                    selected={topPriorities}
-                    onChange={setTopPriorities}
-                    maxSelections={5}
-                    label="priorities"
-                    selectUpToText={t.selectUpTo}
-                    chosenText={t.chosen}
-                  />
-                </div>
-              </div>
-              <SectionNotes sectionId="ext-survey-crime-priorities" sectionLabel="Crime Concerns & Priorities" />
-            </>)}
-
-            {step === 4 && (<>
-              <div className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.betterPreparedLabel}</label>
-                  <Textarea
-                    placeholder={t.betterPreparedPlaceholder}
-                    value={betterPrepared}
-                    onChange={(e) => setBetterPrepared(e.target.value)}
-                    className="min-h-[120px] resize-none"
-                    data-testid="input-ext-better-prepared"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalLabel}</label>
-                  <Textarea
-                    placeholder={t.additionalPlaceholder}
-                    value={additionalFeedback}
-                    onChange={(e) => setAdditionalFeedback(e.target.value)}
-                    className="min-h-[100px] resize-none"
-                    data-testid="input-ext-additional-feedback"
-                  />
-                </div>
-              </div>
-              <SectionNotes sectionId="ext-survey-your-voice" sectionLabel="Your Voice" />
-            </>)}
-
-            {mutation.isError && (
+            {activeMutation.isError && (
               <div className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
                 <AlertCircle className="w-5 h-5 shrink-0" />
                 {t.submitError}
@@ -883,11 +1961,11 @@ function SurveyForm() {
                 <ChevronLeft className="w-4 h-4" /> {t.back}
               </Button>
 
-              {step < steps.length - 1 ? (
+              {!isLastStep ? (
                 <Button
                   type="button"
                   onClick={() => setStep(step + 1)}
-                  disabled={!steps[step].validate()}
+                  disabled={!canGoNext}
                   className="bg-slc-navy hover:bg-slc-navy/90 text-white gap-2"
                   data-testid="button-ext-survey-next"
                 >
@@ -897,7 +1975,7 @@ function SurveyForm() {
                 <Button
                   type="button"
                   onClick={handleSubmit}
-                  disabled={!steps[step].validate() || mutation.isPending}
+                  disabled={!canGoNext || activeMutation.isPending}
                   className="bg-slc-blue hover:bg-slc-blue/90 text-white gap-2"
                   data-testid="button-ext-survey-submit"
                 >
@@ -911,7 +1989,7 @@ function SurveyForm() {
         <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-6">
           <h3 className="text-lg font-serif font-bold text-slc-navy mb-2">Overall Survey Feedback</h3>
           <p className="text-sm text-slate-500 mb-4">Share your overall thoughts about this survey — questions we should add, remove, or reword.</p>
-          <SectionNotes sectionId="ext-survey-overall" sectionLabel="Overall Community Survey" />
+          <SectionNotes sectionId="ext-survey-overall" sectionLabel="Overall External Survey" />
         </div>
 
         <p className="text-center text-xs text-slate-400 mt-6">
@@ -919,38 +1997,40 @@ function SurveyForm() {
         </p>
       </div>
 
-      <section className="container mx-auto px-4 py-12 max-w-5xl">
-        <div className="border-t-2 border-slc-gold pt-10">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardTitle}</h2>
-            <p className="text-slate-500">{t.whatWeveHeardSubtitle}</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4 mb-12">
-            {t.heardThemes.map((item: {theme: string; detail: string}, i: number) => (
-              <div key={i} className="bg-slate-50 rounded-xl p-5 border border-slate-200">
-                <h3 className="font-bold text-slc-navy text-sm mb-1">{item.theme}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mb-6">
-            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardUpdatesTitle}</h2>
-            <p className="text-slate-500">{t.whatWeveHeardUpdatesSubtitle}</p>
-          </div>
-          <div className="space-y-4">
-            {t.heardUpdates.map((item: {update: string; detail: string}, i: number) => (
-              <div key={i} className="bg-emerald-50 rounded-xl p-5 border border-emerald-100 flex gap-4 items-start">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-bold text-emerald-900 text-sm mb-1">{item.update}</h3>
-                  <p className="text-sm text-emerald-800 leading-relaxed">{item.detail}</p>
+      {selectedRole === "community" && (
+        <section className="container mx-auto px-4 py-12 max-w-5xl">
+          <div className="border-t-2 border-slc-gold pt-10">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardTitle}</h2>
+              <p className="text-slate-500">{t.whatWeveHeardSubtitle}</p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4 mb-12">
+              {t.heardThemes.map((item: {theme: string; detail: string}, i: number) => (
+                <div key={i} className="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                  <h3 className="font-bold text-slc-navy text-sm mb-1">{item.theme}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            <div className="text-center mb-6">
+              <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardUpdatesTitle}</h2>
+              <p className="text-slate-500">{t.whatWeveHeardUpdatesSubtitle}</p>
+            </div>
+            <div className="space-y-4">
+              {t.heardUpdates.map((item: {update: string; detail: string}, i: number) => (
+                <div key={i} className="bg-emerald-50 rounded-xl p-5 border border-emerald-100 flex gap-4 items-start">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-bold text-emerald-900 text-sm mb-1">{item.update}</h3>
+                    <p className="text-sm text-emerald-800 leading-relaxed">{item.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <Footer />
     </div>

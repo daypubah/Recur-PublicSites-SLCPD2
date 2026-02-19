@@ -21,12 +21,11 @@ import Newsroom from "@/pages/Newsroom";
 import InternalAffairs from "@/pages/InternalAffairs";
 import SurveyInternal from "@/pages/SurveyInternal";
 import SurveyExternal from "@/pages/SurveyExternal";
-import SurveyBusiness from "@/pages/SurveyBusiness";
 import SurveyFlyer from "@/pages/SurveyFlyer";
 import CrimeStatistics from "@/pages/CrimeStatistics";
 
 const SITE_PASSWORD = "SLCPD2026";
-const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal", "/surveyBusiness", "/strategy", "/survey-flyer"];
+const PUBLIC_ROUTES = ["/surveyExternal", "/surveyInternal", "/strategy", "/survey-flyer"];
 
 function SitePasswordGate({ onUnlock }: { onUnlock: () => void }) {
   const [password, setPassword] = useState("");
@@ -102,7 +101,6 @@ function ProtectedRouter() {
       <Route path="/crime-statistics" component={CrimeStatistics} />
       <Route path="/surveyInternal" component={SurveyInternal} />
       <Route path="/surveyExternal" component={SurveyExternal} />
-      <Route path="/surveyBusiness" component={SurveyBusiness} />
       <Route path="/survey-flyer" component={SurveyFlyer} />
       <Route component={NotFound} />
     </Switch>
@@ -123,7 +121,6 @@ function AppContent() {
       <Switch>
         <Route path="/surveyInternal" component={SurveyInternal} />
         <Route path="/surveyExternal" component={SurveyExternal} />
-        <Route path="/surveyBusiness" component={SurveyBusiness} />
         <Route path="/strategy" component={Strategy} />
         <Route path="/survey-flyer" component={SurveyFlyer} />
       </Switch>
