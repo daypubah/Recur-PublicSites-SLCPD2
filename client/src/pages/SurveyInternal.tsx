@@ -50,9 +50,9 @@ const translations = {
     policyGapsLabel: "Where do policies, practices, or systems make sense on paper but break down in real-world operations?",
     policyGapsPlaceholder: "What looks good in a manual or briefing but doesn't hold up on the street or in daily work?",
     fiveYearStrugglesLabel: "If we changed nothing over the next five years, where do you think this department would struggle the most — and why?",
-    fiveYearStrugglesPlaceholder: "Think about trends, staffing, community needs, technology, or anything else that could become a major challenge.",
+    fiveYearStrugglesPlaceholder: "Your colleagues have highlighted technology gaps, staffing, retirement equity, change fatigue, and community trust. What else concerns you about the next five years?",
     futureCapabilitiesLabel: "What capabilities does this department need more of in five years than it does today? What capabilities matter less?",
-    futureCapabilitiesPlaceholder: "Consider new skills, technologies, roles, or approaches we should be building toward — and what we might need less of.",
+    futureCapabilitiesPlaceholder: "Colleagues have mentioned AI, drones, robotics, civilian specialists, and advanced training. What capabilities should we build — and what matters less going forward?",
     resourceReallocationLabel: "If resources stayed flat, where should the department reallocate time, attention, or effort to have the biggest impact?",
     resourceReallocationPlaceholder: "We can't do everything. Where should we focus, and what should we deprioritize?",
     unrealisticExpectationsLabel: "What expectations placed on officers today are no longer realistic for the future of policing?",
@@ -84,10 +84,10 @@ const translations = {
     moraleLow: "Very Low",
     moraleHigh: "Excellent",
     retentionLabel: "What would make you want to stay with SLCPD longer?",
-    retentionPlaceholder: "Be honest — what changes, support, or improvements would make the biggest difference for you personally?",
+    retentionPlaceholder: "Think about pay, benefits, culture, leadership, work-life balance, retirement, technology — what would make the biggest difference?",
 
     improvementLabel: "What is the one thing you'd most like to see improved in the department?",
-    improvementPlaceholder: "This could be about operations, culture, equipment, leadership, communication — anything you think needs attention.",
+    improvementPlaceholder: "Consider technology, policy clarity, staffing, change management, training, facilities, leadership communication — what needs the most attention?",
     trainingLabel: "What are your top training needs? (Select up to 3)",
     trainingOptions: [
       "De-escalation & Crisis Intervention",
@@ -100,15 +100,15 @@ const translations = {
       "Investigative Techniques",
       "Firearms & Tactical Training",
       "Wellness & Resilience",
-      "Cultural Competency & Implicit Bias",
-      "Report Writing & Documentation",
+      "AI & Emerging Technology",
+      "Peer Support & Officer Wellness",
     ],
 
     specialtyLabel: "How effective do you feel our specialty squads are?",
     specialtyLow: "Not Effective",
     specialtyHigh: "Highly Effective",
     civilianizationLabel: "Are there tasks currently performed by sworn officers that could be handled by civilian specialists?",
-    civilianizationPlaceholder: "Examples might include report taking, non-emergency call response, traffic accident investigation, administrative duties, data entry, evidence processing, or other functions. What tasks do you think could be reassigned?",
+    civilianizationPlaceholder: "Respondents have suggested civilian specialists for report taking, non-emergency calls, training instruction (fitness, firearms, tactics), data entry, evidence processing, and administrative duties. What else could be reassigned?",
     systemCoordinationLabel: "How well does SLCPD coordinate with other parts of the system (courts, jail, re-entry services, outreach teams)?",
     systemCoordinationLow: "Very Poorly",
     systemCoordinationHigh: "Very Well",
@@ -125,7 +125,7 @@ const translations = {
       "More staffing to reduce workload",
       "Training and professional development",
       "Flexible scheduling and work-life balance",
-      "Recognition and appreciation programs",
+      "Retirement and benefits equity",
       "Peer support and mentorship programs",
     ],
 
@@ -144,7 +144,7 @@ const translations = {
       "Facilities and fleet improvements",
       "Data-driven decision making",
       "Interagency partnerships",
-      "Professional standards and training",
+      "Change management & organizational stability",
     ],
 
     selectUpTo: "Select up to",
@@ -163,6 +163,25 @@ const translations = {
     submitError: "There was an error submitting your response. Please try again.",
 
     footerNote: "\"Protecting Utah's Capital City by Serving with Strength and Purpose\"",
+
+    whatWeveHeardTitle: "What We've Heard So Far",
+    whatWeveHeardSubtitle: "Based on early survey responses, here are the key themes emerging from our employees:",
+    whatWeveHeardUpdatesTitle: "Updates Based on Your Feedback",
+    whatWeveHeardUpdatesSubtitle: "We're listening. Here's what we're doing with what you've told us:",
+    heardThemes: [
+      { theme: "Technology & Innovation", detail: "Strong interest in AI, drones, robotics, and keeping pace with rapidly advancing technology. Officers want investment in tools that multiply their effectiveness." },
+      { theme: "Staffing & Recruitment", detail: "Consistently the #1 priority. Workload concerns tied directly to staffing levels, burnout, and the need for sustainable scheduling." },
+      { theme: "Civilian Specialists", detail: "Creative ideas for using civilian experts — from fitness and firearms training instructors to data analysis and evidence processing — to build institutional knowledge." },
+      { theme: "Retirement & Benefits Equity", detail: "The Tier 2 retirement gap (2011–2020 hires) is a growing concern as those officers advance in their careers." },
+      { theme: "Change Management", detail: "Employees want continuous improvement but need time for changes to settle. Too many changes at once creates uncertainty." },
+      { theme: "Realistic Expectations", detail: "Officers are expected to fill too many roles — tactician, counselor, social worker, leader — and the department needs to acknowledge these limitations while striving for excellence." },
+      { theme: "Policy Clarity", detail: "Overly complex policies create confusion and misinterpretation. Simpler, clearer guidance is needed." },
+    ],
+    heardUpdates: [
+      { update: "Survey questions refined", detail: "We've updated training options and priority lists based on your feedback — adding AI & Emerging Technology, Retirement Equity, and Change Management to reflect what you're telling us matters most." },
+      { update: "Civilian specialist exploration", detail: "The Strategy Committee is evaluating specific roles where civilian specialists could build lasting institutional expertise." },
+      { update: "Technology roadmap in development", detail: "Your feedback on AI, drones, and emerging tech is being incorporated into the department's five-year technology strategy." },
+    ],
   },
   es: {
     passwordTitle: "Encuesta Estratégica para Empleados 2026",
@@ -197,9 +216,9 @@ const translations = {
     policyGapsLabel: "¿Dónde las políticas, prácticas o sistemas tienen sentido en papel pero fallan en las operaciones del mundo real?",
     policyGapsPlaceholder: "¿Qué se ve bien en un manual o reunión informativa pero no se sostiene en la calle o en el trabajo diario?",
     fiveYearStrugglesLabel: "Si no cambiáramos nada en los próximos cinco años, ¿dónde cree que el departamento tendría más dificultades — y por qué?",
-    fiveYearStrugglesPlaceholder: "Piense en tendencias, personal, necesidades comunitarias, tecnología o cualquier otra cosa que podría convertirse en un desafío importante.",
+    fiveYearStrugglesPlaceholder: "Sus colegas han destacado brechas tecnológicas, personal, equidad en jubilación, fatiga por cambios y confianza comunitaria. ¿Qué más le preocupa sobre los próximos cinco años?",
     futureCapabilitiesLabel: "¿Qué capacidades necesita más este departamento en cinco años que hoy? ¿Qué capacidades importan menos?",
-    futureCapabilitiesPlaceholder: "Considere nuevas habilidades, tecnologías, roles o enfoques que deberíamos desarrollar — y lo que podríamos necesitar menos.",
+    futureCapabilitiesPlaceholder: "Los colegas han mencionado IA, drones, robótica, especialistas civiles y capacitación avanzada. ¿Qué capacidades deberíamos desarrollar — y qué importa menos en el futuro?",
     resourceReallocationLabel: "Si los recursos se mantuvieran igual, ¿dónde debería el departamento reasignar tiempo, atención o esfuerzo para tener el mayor impacto?",
     resourceReallocationPlaceholder: "No podemos hacer todo. ¿Dónde deberíamos enfocarnos y qué deberíamos despriorizar?",
     unrealisticExpectationsLabel: "¿Qué expectativas impuestas a los oficiales hoy ya no son realistas para el futuro de la policía?",
@@ -231,10 +250,10 @@ const translations = {
     moraleLow: "Muy Baja",
     moraleHigh: "Excelente",
     retentionLabel: "¿Qué le haría querer quedarse más tiempo en SLCPD?",
-    retentionPlaceholder: "Sea honesto — ¿qué cambios, apoyo o mejoras harían la mayor diferencia para usted personalmente?",
+    retentionPlaceholder: "Piense en pago, beneficios, cultura, liderazgo, equilibrio trabajo-vida, jubilación, tecnología — ¿qué haría la mayor diferencia?",
 
     improvementLabel: "¿Qué es lo que más le gustaría ver mejorado en el departamento?",
-    improvementPlaceholder: "Esto puede ser sobre operaciones, cultura, equipo, liderazgo, comunicación — cualquier cosa que crea que necesita atención.",
+    improvementPlaceholder: "Considere tecnología, claridad de políticas, personal, gestión del cambio, capacitación, instalaciones, comunicación de liderazgo — ¿qué necesita más atención?",
     trainingLabel: "¿Cuáles son sus principales necesidades de capacitación? (Seleccione hasta 3)",
     trainingOptions: [
       "Desescalada e Intervención en Crisis",
@@ -247,15 +266,15 @@ const translations = {
       "Técnicas de Investigación",
       "Capacitación en Armas de Fuego y Táctica",
       "Bienestar y Resiliencia",
-      "Competencia Cultural y Sesgo Implícito",
-      "Redacción de Informes y Documentación",
+      "IA y Tecnología Emergente",
+      "Apoyo entre Pares y Bienestar del Oficial",
     ],
 
     specialtyLabel: "¿Qué tan efectivos considera que son nuestros escuadrones especializados?",
     specialtyLow: "No Efectivo",
     specialtyHigh: "Muy Efectivo",
     civilianizationLabel: "¿Hay tareas actualmente realizadas por oficiales juramentados que podrían ser manejadas por especialistas civiles?",
-    civilianizationPlaceholder: "Ejemplos podrían incluir toma de reportes, respuesta a llamadas no urgentes, investigación de accidentes de tráfico, tareas administrativas, entrada de datos, procesamiento de evidencia u otras funciones. ¿Qué tareas cree que podrían reasignarse?",
+    civilianizationPlaceholder: "Los encuestados han sugerido especialistas civiles para toma de reportes, llamadas no urgentes, instrucción de capacitación (fitness, armas, tácticas), entrada de datos, procesamiento de evidencia y tareas administrativas. ¿Qué más podría reasignarse?",
     systemCoordinationLabel: "¿Qué tan bien se coordina SLCPD con otras partes del sistema (tribunales, cárcel, servicios de reintegración, equipos de alcance comunitario)?",
     systemCoordinationLow: "Muy Mal",
     systemCoordinationHigh: "Muy Bien",
@@ -272,7 +291,7 @@ const translations = {
       "Más personal para reducir la carga de trabajo",
       "Capacitación y desarrollo profesional",
       "Horarios flexibles y equilibrio trabajo-vida",
-      "Programas de reconocimiento y apreciación",
+      "Equidad en jubilación y beneficios",
       "Programas de apoyo entre pares y mentoría",
     ],
 
@@ -291,7 +310,7 @@ const translations = {
       "Mejoras de instalaciones y flota",
       "Toma de decisiones basada en datos",
       "Asociaciones interinstitucionales",
-      "Estándares profesionales y capacitación",
+      "Gestión del cambio y estabilidad organizacional",
     ],
 
     selectUpTo: "Seleccione hasta",
@@ -310,6 +329,25 @@ const translations = {
     submitError: "Hubo un error al enviar su respuesta. Por favor, intente de nuevo.",
 
     footerNote: "\"Protegiendo la Capital de Utah Sirviendo con Fuerza y Propósito\"",
+
+    whatWeveHeardTitle: "Lo Que Hemos Escuchado Hasta Ahora",
+    whatWeveHeardSubtitle: "Basándonos en las primeras respuestas de la encuesta, estos son los temas clave que están surgiendo de nuestros empleados:",
+    whatWeveHeardUpdatesTitle: "Actualizaciones Basadas en Sus Comentarios",
+    whatWeveHeardUpdatesSubtitle: "Estamos escuchando. Esto es lo que estamos haciendo con lo que nos han dicho:",
+    heardThemes: [
+      { theme: "Tecnología e Innovación", detail: "Fuerte interés en IA, drones, robótica y mantenerse al día con la tecnología que avanza rápidamente. Los oficiales quieren inversión en herramientas que multipliquen su efectividad." },
+      { theme: "Personal y Reclutamiento", detail: "Consistentemente la prioridad #1. Las preocupaciones sobre la carga de trabajo están directamente vinculadas a los niveles de personal, el agotamiento y la necesidad de horarios sostenibles." },
+      { theme: "Especialistas Civiles", detail: "Ideas creativas para usar expertos civiles — desde instructores de fitness y armas hasta análisis de datos y procesamiento de evidencia — para construir conocimiento institucional." },
+      { theme: "Equidad en Jubilación y Beneficios", detail: "La brecha de jubilación Tier 2 (contratados 2011–2020) es una preocupación creciente a medida que esos oficiales avanzan en sus carreras." },
+      { theme: "Gestión del Cambio", detail: "Los empleados quieren mejora continua pero necesitan tiempo para que los cambios se asienten. Demasiados cambios a la vez crean incertidumbre." },
+      { theme: "Expectativas Realistas", detail: "Se espera que los oficiales cumplan demasiados roles — táctico, consejero, trabajador social, líder — y el departamento necesita reconocer estas limitaciones mientras se esfuerza por la excelencia." },
+      { theme: "Claridad de Políticas", detail: "Las políticas demasiado complejas crean confusión y mala interpretación. Se necesita orientación más simple y clara." },
+    ],
+    heardUpdates: [
+      { update: "Preguntas de encuesta refinadas", detail: "Hemos actualizado las opciones de capacitación y listas de prioridades basándonos en sus comentarios — agregando IA y Tecnología Emergente, Equidad en Jubilación y Gestión del Cambio para reflejar lo que nos dicen que más importa." },
+      { update: "Exploración de especialistas civiles", detail: "El Comité de Estrategia está evaluando roles específicos donde especialistas civiles podrían construir experiencia institucional duradera." },
+      { update: "Hoja de ruta tecnológica en desarrollo", detail: "Sus comentarios sobre IA, drones y tecnología emergente se están incorporando en la estrategia tecnológica de cinco años del departamento." },
+    ],
   },
 };
 
@@ -1144,6 +1182,39 @@ function SurveyForm() {
           {t.footerNote}
         </p>
       </div>
+
+      <section className="container mx-auto px-4 py-12 max-w-5xl">
+        <div className="border-t-2 border-slc-gold pt-10">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardTitle}</h2>
+            <p className="text-slate-500">{t.whatWeveHeardSubtitle}</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4 mb-12">
+            {t.heardThemes.map((item: {theme: string; detail: string}, i: number) => (
+              <div key={i} className="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                <h3 className="font-bold text-slc-navy text-sm mb-1">{item.theme}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mb-6">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardUpdatesTitle}</h2>
+            <p className="text-slate-500">{t.whatWeveHeardUpdatesSubtitle}</p>
+          </div>
+          <div className="space-y-4">
+            {t.heardUpdates.map((item: {update: string; detail: string}, i: number) => (
+              <div key={i} className="bg-emerald-50 rounded-xl p-5 border border-emerald-100 flex gap-4 items-start">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-bold text-emerald-900 text-sm mb-1">{item.update}</h3>
+                  <p className="text-sm text-emerald-800 leading-relaxed">{item.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>

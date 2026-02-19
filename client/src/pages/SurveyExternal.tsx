@@ -54,9 +54,9 @@ const translations = {
     crimeProblemsLabel: "What are the top crime problems in your community? (Select up to 3)",
     prioritiesLabel: "What should be SLCPD's top priorities going forward? (Select up to 5)",
     betterPreparedLabel: "What situations do you think SLCPD needs to be better prepared to handle?",
-    betterPreparedPlaceholder: "For example: mental health crises, large public events, neighborhood-specific issues, youth-related concerns, etc.",
+    betterPreparedPlaceholder: "Respondents have mentioned property crime prevention, visible neighborhood patrol, youth engagement, and mental health crises. What situations concern you most?",
     additionalLabel: "Any additional feedback for the department? (Optional)",
-    additionalPlaceholder: "Share anything else you'd like SLCPD leadership to know — positive or constructive.",
+    additionalPlaceholder: "Your neighbors have told us they want more visible officers, better crime prevention, and stronger community partnerships. What else should we know?",
 
     selectUpTo: "Select up to",
     chosen: "chosen",
@@ -89,7 +89,7 @@ const translations = {
       "Listening to community concerns",
       "Holding offenders accountable",
       "Supporting victims of crime",
-      "Addressing homelessness-related issues",
+      "Preventing crime, not just responding to it",
     ],
 
     crimeProblems: [
@@ -103,7 +103,7 @@ const translations = {
       "Public intoxication / substance abuse",
       "Homelessness-related safety concerns",
       "Fraud and financial crimes",
-      "Noise complaints / quality of life",
+      "Porch piracy and package theft",
       "Juvenile crime",
     ],
 
@@ -117,11 +117,29 @@ const translations = {
       "Youth programs and prevention",
       "Mental health and crisis response",
       "Transparency and accountability",
-      "Drug enforcement",
+      "Crime prevention and problem-solving",
       "Neighborhood-specific policing strategies",
       "Better communication and public updates",
       "Officer training and professionalism",
       "Support for victims and vulnerable populations",
+    ],
+
+    whatWeveHeardTitle: "What We've Heard So Far",
+    whatWeveHeardSubtitle: "Based on early community survey responses, here are the themes emerging from your neighbors:",
+    whatWeveHeardUpdatesTitle: "Updates Based on Your Feedback",
+    whatWeveHeardUpdatesSubtitle: "Your input is shaping how SLCPD serves Salt Lake City:",
+    heardThemes: [
+      { theme: "Property Crime Is the Top Concern", detail: "Theft, burglary, and car break-ins are the most reported safety issues. Residents want proactive prevention, not just after-the-fact response." },
+      { theme: "More Visible Police Presence", detail: "Community members want to see more officers patrolling their neighborhoods — visibility builds trust and deters crime." },
+      { theme: "Traffic Safety Matters", detail: "Speeding and reckless driving are top concerns across neighborhoods. Residents want consistent traffic enforcement." },
+      { theme: "Staffing Is Stretched Thin", detail: "Respondents consistently say there aren't enough officers to meet community needs. Adequate staffing is foundational." },
+      { theme: "Youth Programs & Prevention", detail: "Investing in youth education and outreach is seen as a key long-term strategy for building safer communities." },
+      { theme: "Transparency & Accountability", detail: "Community members want to understand how SLCPD operates and holds itself accountable. Open communication builds trust." },
+    ],
+    heardUpdates: [
+      { update: "Survey refined based on feedback", detail: "We've added crime prevention focus and more specific property crime categories based on what you've told us matters most." },
+      { update: "Neighborhood-specific strategies", detail: "SLCPD is developing tailored approaches for each neighborhood based on the specific concerns residents identify." },
+      { update: "Community partnership expansion", detail: "Your feedback is helping SLCPD identify new ways to connect with residents and strengthen police-community relationships." },
     ],
   },
   es: {
@@ -161,9 +179,9 @@ const translations = {
     crimeProblemsLabel: "¿Cuáles son los principales problemas de crimen en su comunidad? (Seleccione hasta 3)",
     prioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD en el futuro? (Seleccione hasta 5)",
     betterPreparedLabel: "¿Qué situaciones cree que SLCPD necesita estar mejor preparado para manejar?",
-    betterPreparedPlaceholder: "Por ejemplo: crisis de salud mental, grandes eventos públicos, problemas específicos del vecindario, preocupaciones relacionadas con jóvenes, etc.",
+    betterPreparedPlaceholder: "Los encuestados han mencionado prevención de delitos contra la propiedad, patrullaje visible en vecindarios, participación juvenil y crisis de salud mental. ¿Qué situaciones le preocupan más?",
     additionalLabel: "¿Algún comentario adicional para el departamento? (Opcional)",
-    additionalPlaceholder: "Comparta cualquier otra cosa que le gustaría que el liderazgo de SLCPD sepa — positiva o constructiva.",
+    additionalPlaceholder: "Sus vecinos nos han dicho que quieren más oficiales visibles, mejor prevención del crimen y asociaciones comunitarias más fuertes. ¿Qué más deberíamos saber?",
 
     selectUpTo: "Seleccione hasta",
     chosen: "elegidos",
@@ -196,7 +214,7 @@ const translations = {
       "Escuchar las preocupaciones de la comunidad",
       "Responsabilizar a los infractores",
       "Apoyar a las víctimas del crimen",
-      "Abordar problemas relacionados con la falta de vivienda",
+      "Prevenir el crimen, no solo responder a él",
     ],
 
     crimeProblems: [
@@ -210,7 +228,7 @@ const translations = {
       "Intoxicación pública / abuso de sustancias",
       "Preocupaciones de seguridad relacionadas con la falta de vivienda",
       "Fraude y delitos financieros",
-      "Quejas por ruido / calidad de vida",
+      "Robo de paquetes y piratería de porches",
       "Crimen juvenil",
     ],
 
@@ -224,11 +242,29 @@ const translations = {
       "Programas juveniles y prevención",
       "Salud mental y respuesta a crisis",
       "Transparencia y rendición de cuentas",
-      "Aplicación de la ley contra las drogas",
+      "Prevención del crimen y resolución de problemas",
       "Estrategias policiales específicas del vecindario",
       "Mejor comunicación y actualizaciones públicas",
       "Capacitación y profesionalismo de los oficiales",
       "Apoyo a víctimas y poblaciones vulnerables",
+    ],
+
+    whatWeveHeardTitle: "Lo que Hemos Escuchado Hasta Ahora",
+    whatWeveHeardSubtitle: "Según las primeras respuestas de la encuesta comunitaria, estos son los temas que surgen de sus vecinos:",
+    whatWeveHeardUpdatesTitle: "Actualizaciones Basadas en Sus Comentarios",
+    whatWeveHeardUpdatesSubtitle: "Sus comentarios están dando forma a cómo SLCPD sirve a Salt Lake City:",
+    heardThemes: [
+      { theme: "El Crimen contra la Propiedad es la Principal Preocupación", detail: "Robo, allanamiento y asalto a vehículos son los problemas de seguridad más reportados. Los residentes quieren prevención proactiva, no solo respuesta después del hecho." },
+      { theme: "Mayor Presencia Policial Visible", detail: "Los miembros de la comunidad quieren ver más oficiales patrullando sus vecindarios — la visibilidad genera confianza y disuade el crimen." },
+      { theme: "La Seguridad Vial Importa", detail: "El exceso de velocidad y la conducción imprudente son las principales preocupaciones en todos los vecindarios. Los residentes quieren aplicación consistente del tráfico." },
+      { theme: "El Personal Está Limitado", detail: "Los encuestados dicen consistentemente que no hay suficientes oficiales para satisfacer las necesidades de la comunidad. Un personal adecuado es fundamental." },
+      { theme: "Programas Juveniles y Prevención", detail: "Invertir en educación y alcance juvenil se ve como una estrategia clave a largo plazo para construir comunidades más seguras." },
+      { theme: "Transparencia y Rendición de Cuentas", detail: "Los miembros de la comunidad quieren entender cómo opera SLCPD y se responsabiliza. La comunicación abierta genera confianza." },
+    ],
+    heardUpdates: [
+      { update: "Encuesta refinada según comentarios", detail: "Hemos agregado enfoque en prevención del crimen y categorías más específicas de delitos contra la propiedad basándonos en lo que nos han dicho que más importa." },
+      { update: "Estrategias específicas por vecindario", detail: "SLCPD está desarrollando enfoques personalizados para cada vecindario basados en las preocupaciones específicas que identifican los residentes." },
+      { update: "Expansión de asociaciones comunitarias", detail: "Sus comentarios están ayudando a SLCPD a identificar nuevas formas de conectar con los residentes y fortalecer las relaciones policía-comunidad." },
     ],
   },
 };
@@ -882,6 +918,39 @@ function SurveyForm() {
           {t.footerNote}
         </p>
       </div>
+
+      <section className="container mx-auto px-4 py-12 max-w-5xl">
+        <div className="border-t-2 border-slc-gold pt-10">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardTitle}</h2>
+            <p className="text-slate-500">{t.whatWeveHeardSubtitle}</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4 mb-12">
+            {t.heardThemes.map((item: {theme: string; detail: string}, i: number) => (
+              <div key={i} className="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                <h3 className="font-bold text-slc-navy text-sm mb-1">{item.theme}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mb-6">
+            <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardUpdatesTitle}</h2>
+            <p className="text-slate-500">{t.whatWeveHeardUpdatesSubtitle}</p>
+          </div>
+          <div className="space-y-4">
+            {t.heardUpdates.map((item: {update: string; detail: string}, i: number) => (
+              <div key={i} className="bg-emerald-50 rounded-xl p-5 border border-emerald-100 flex gap-4 items-start">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-bold text-emerald-900 text-sm mb-1">{item.update}</h3>
+                  <p className="text-sm text-emerald-800 leading-relaxed">{item.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>
