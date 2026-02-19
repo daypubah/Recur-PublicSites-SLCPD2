@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -854,8 +854,8 @@ const en = translations.en;
 function LanguageToggle({ lang, setLang }: { lang: 'en' | 'es'; setLang: (l: 'en' | 'es') => void }) {
   return (
     <div className="flex items-center gap-1 bg-white/20 backdrop-blur-sm rounded-full p-1.5 border border-white/30 shadow-lg">
-      <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>English</button>
-      <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>Español</button>
+      <button data-testid="button-lang-en" onClick={() => setLang('en')} aria-label="Switch to English" className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>English</button>
+      <button data-testid="button-lang-es" onClick={() => setLang('es')} aria-label="Switch to Spanish" className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>Español</button>
     </div>
   );
 }
@@ -883,8 +883,8 @@ function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang:
         <div className="max-w-md w-full text-center">
           <div className="flex justify-center mb-4">
             <div className="flex items-center gap-1 bg-slc-navy/10 rounded-full p-1.5 border border-slc-navy/20">
-              <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>English</button>
-              <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>Español</button>
+              <button data-testid="button-lang-en" onClick={() => setLang('en')} aria-label="Switch to English" className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>English</button>
+              <button data-testid="button-lang-es" onClick={() => setLang('es')} aria-label="Switch to Spanish" className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>Español</button>
             </div>
           </div>
           <div className="w-20 h-20 bg-slc-navy rounded-2xl flex items-center justify-center mx-auto mb-8">
@@ -909,6 +909,7 @@ function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang:
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -919,7 +920,7 @@ function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang:
             </Button>
           </form>
           {error && (
-            <p className="text-red-500 text-sm mt-3 font-medium" data-testid="text-ext-survey-password-error">{t.passwordError}</p>
+            <p className="text-red-500 text-sm mt-3 font-medium" role="alert" data-testid="text-ext-survey-password-error">{t.passwordError}</p>
           )}
         </div>
       </div>
@@ -937,6 +938,7 @@ function CheckboxGroup({
   label,
   selectUpToText,
   chosenText,
+  groupId,
 }: {
   options: string[];
   displayOptions: string[];
@@ -946,6 +948,7 @@ function CheckboxGroup({
   label?: string;
   selectUpToText?: string;
   chosenText?: string;
+  groupId?: string;
 }) {
   const toggle = (option: string) => {
     if (selected.includes(option)) {
@@ -960,7 +963,7 @@ function CheckboxGroup({
       {label && maxSelections && (
         <p className="text-sm text-slate-500 mb-3">{selectUpToText || "Select up to"} {maxSelections} — {selected.length}/{maxSelections} {chosenText || "chosen"}</p>
       )}
-      <div className="grid sm:grid-cols-2 gap-2">
+      <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby={groupId}>
         {options.map((option, idx) => {
           const isSelected = selected.includes(option);
           const isDisabled = !isSelected && maxSelections !== undefined && selected.length >= maxSelections;
@@ -968,9 +971,12 @@ function CheckboxGroup({
             <button
               key={option}
               type="button"
+              role="checkbox"
+              aria-checked={isSelected}
+              aria-disabled={isDisabled}
               onClick={() => toggle(option)}
               disabled={isDisabled}
-              className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+              className={`text-left px-4 py-3 rounded-lg border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                 isSelected
                   ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium"
                   : isDisabled
@@ -1000,11 +1006,13 @@ function ScaleInput({
   onChange,
   lowLabel,
   highLabel,
+  label,
 }: {
   value: string;
   onChange: (val: string) => void;
   lowLabel: string;
   highLabel: string;
+  label?: string;
 }) {
   return (
     <div>
@@ -1012,13 +1020,16 @@ function ScaleInput({
         <span className="text-xs text-slate-400">{lowLabel}</span>
         <span className="text-xs text-slate-400">{highLabel}</span>
       </div>
-      <div className="flex gap-2">
+      <div className="flex gap-2" role="radiogroup" aria-label={label}>
         {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
           <button
             key={n}
             type="button"
+            role="radio"
+            aria-checked={value === String(n)}
+            aria-label={`${n} out of 10`}
             onClick={() => onChange(String(n))}
-            className={`flex-1 py-3 rounded-lg border text-sm font-bold transition-all ${
+            className={`flex-1 py-3 rounded-lg border text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
               value === String(n)
                 ? "bg-slc-blue text-white border-slc-blue shadow-md scale-110"
                 : "bg-white text-slate-600 border-slate-200 hover:border-slc-blue/50 hover:bg-blue-50"
@@ -1046,16 +1057,19 @@ function RatingScale({
   displayOptions: string[];
   label: string;
 }) {
+  const labelId = `rating-label-${label.substring(0, 20).replace(/\s+/g, "-").toLowerCase()}`;
   return (
     <div>
-      <label className="block text-sm font-semibold text-slc-navy mb-3">{label}</label>
-      <div className="flex flex-wrap gap-2">
+      <label id={labelId} className="block text-sm font-semibold text-slc-navy mb-3">{label}</label>
+      <div className="flex flex-wrap gap-2" role="group" aria-labelledby={labelId}>
         {options.map((opt, idx) => (
           <button
             key={opt}
             type="button"
+            role="radio"
+            aria-checked={value === opt}
             onClick={() => onChange(opt)}
-            className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all ${
+            className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
               value === opt
                 ? "bg-slc-blue text-white border-slc-blue shadow-md"
                 : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50 hover:bg-blue-50/30"
@@ -1104,6 +1118,8 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
     <div className="mt-6 border-t border-slate-200 pt-4">
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls={`notes-panel-${sectionId}`}
         className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slc-blue transition-colors"
         data-testid={`button-notes-toggle-${sectionId}`}
       >
@@ -1113,7 +1129,7 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
       </button>
 
       {isOpen && (
-        <div className="mt-4 space-y-4">
+        <div id={`notes-panel-${sectionId}`} className="mt-4 space-y-4">
           {notes.length > 0 && (
             <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
               {notes.map((note) => (
@@ -1171,6 +1187,10 @@ function SurveyForm() {
   const [lang, setLang] = useState<'en' | 'es'>('en');
   const t = translations[lang];
   const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    document.title = "Community Survey 2026 — SLCPD";
+  }, []);
   const [submitted, setSubmitted] = useState(false);
   const [selectedRole, setSelectedRole] = useState<RoleType | null>(null);
 
@@ -1405,13 +1425,15 @@ function SurveyForm() {
 
   const renderRoleSelection = () => (
     <>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" role="group" aria-label={t.roleSelectionTitle}>
         {roleCards.map((rc) => (
           <button
             key={rc.role}
             type="button"
+            role="radio"
+            aria-checked={selectedRole === rc.role}
             onClick={() => setSelectedRole(rc.role)}
-            className={`text-left p-6 rounded-xl border-2 transition-all ${
+            className={`text-left p-6 rounded-xl border-2 transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
               selectedRole === rc.role
                 ? "bg-slc-blue/10 border-slc-blue shadow-lg"
                 : "bg-white border-slate-200 hover:border-slc-blue/50 hover:shadow-md"
@@ -1437,14 +1459,16 @@ function SurveyForm() {
       <>
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.neighborhoodLabel}</label>
-            <div className="grid sm:grid-cols-2 gap-2">
+            <label id="ext-neighborhood-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.neighborhoodLabel}</label>
+            <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="ext-neighborhood-label">
               {en.neighborhoods.map((n, idx) => (
                 <button
                   key={n}
                   type="button"
+                  role="radio"
+                  aria-checked={commNeighborhood === n}
                   onClick={() => setCommNeighborhood(n)}
-                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                     commNeighborhood === n
                       ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium"
                       : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
@@ -1464,15 +1488,15 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}</label>
-            <ScaleInput value={commSafetyRating} onChange={setCommSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} />
+            <label id="ext-safety-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}</label>
+            <ScaleInput value={commSafetyRating} onChange={setCommSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} label={t.safetyLabel} />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.safetyImprovedLabel}</label>
-            <div className="flex gap-3">
+            <label id="ext-safety-improved-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.safetyImprovedLabel}</label>
+            <div className="flex gap-3" role="group" aria-labelledby="ext-safety-improved-label">
               {en.safetyImprovedOptions.map((opt, idx) => (
-                <button key={opt} type="button" onClick={() => setCommSafetyImproved(opt)}
-                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                <button key={opt} type="button" role="radio" aria-checked={commSafetyImproved === opt} onClick={() => setCommSafetyImproved(opt)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                     commSafetyImproved === opt ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
                   }`}
                   data-testid={`button-safety-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
@@ -1481,15 +1505,15 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.responsivenessLabel}</label>
-            <ScaleInput value={commResponsivenessRating} onChange={setCommResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} />
+            <label id="ext-responsiveness-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.responsivenessLabel}</label>
+            <ScaleInput value={commResponsivenessRating} onChange={setCommResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} label={t.responsivenessLabel} />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingLabel}</label>
-            <div className="flex gap-3">
+            <label id="ext-staffing-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingLabel}</label>
+            <div className="flex gap-3" role="group" aria-labelledby="ext-staffing-label">
               {en.staffingOptions.map((opt, idx) => (
-                <button key={opt} type="button" onClick={() => setCommStaffingAdequacy(opt)}
-                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                <button key={opt} type="button" role="radio" aria-checked={commStaffingAdequacy === opt} onClick={() => setCommStaffingAdequacy(opt)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                     commStaffingAdequacy === opt ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
                   }`}
                   data-testid={`button-staffing-${opt.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
@@ -1505,8 +1529,8 @@ function SurveyForm() {
       <>
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.commEffectivenessLabel}</label>
-            <CheckboxGroup options={en.commEffectivenessAreas} displayOptions={t.commEffectivenessAreas} selected={commEffectivenessAreas} onChange={setCommEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-comm-effectiveness-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.commEffectivenessLabel}</label>
+            <CheckboxGroup options={en.commEffectivenessAreas} displayOptions={t.commEffectivenessAreas} selected={commEffectivenessAreas} onChange={setCommEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-comm-effectiveness-label" />
           </div>
         </div>
         <SectionNotes sectionId="ext-survey-effectiveness" sectionLabel="SLCPD Effectiveness" />
@@ -1516,12 +1540,12 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}</label>
-            <CheckboxGroup options={en.crimeProblems} displayOptions={t.crimeProblems} selected={commTopCrimeProblems} onChange={setCommTopCrimeProblems} maxSelections={3} label="crime problems" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-crime-problems-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}</label>
+            <CheckboxGroup options={en.crimeProblems} displayOptions={t.crimeProblems} selected={commTopCrimeProblems} onChange={setCommTopCrimeProblems} maxSelections={3} label="crime problems" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-crime-problems-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.commPrioritiesLabel}</label>
-            <CheckboxGroup options={en.commPriorityOptions} displayOptions={t.commPriorityOptions} selected={commTopPriorities} onChange={setCommTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-comm-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.commPrioritiesLabel}</label>
+            <CheckboxGroup options={en.commPriorityOptions} displayOptions={t.commPriorityOptions} selected={commTopPriorities} onChange={setCommTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-comm-priorities-label" />
           </div>
         </div>
         <SectionNotes sectionId="ext-survey-crime-priorities" sectionLabel="Crime Concerns & Priorities" />
@@ -1531,12 +1555,12 @@ function SurveyForm() {
       <>
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.betterPreparedLabel}</label>
-            <Textarea placeholder={t.betterPreparedPlaceholder} value={commBetterPrepared} onChange={(e) => setCommBetterPrepared(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-ext-better-prepared" />
+            <label htmlFor="ext-better-prepared" className="block text-sm font-semibold text-slc-navy mb-3">{t.betterPreparedLabel}</label>
+            <Textarea id="ext-better-prepared" placeholder={t.betterPreparedPlaceholder} value={commBetterPrepared} onChange={(e) => setCommBetterPrepared(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-ext-better-prepared" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalLabel}</label>
-            <Textarea placeholder={t.additionalPlaceholder} value={commAdditionalFeedback} onChange={(e) => setCommAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-ext-additional-feedback" />
+            <label htmlFor="ext-additional" className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalLabel}</label>
+            <Textarea id="ext-additional" placeholder={t.additionalPlaceholder} value={commAdditionalFeedback} onChange={(e) => setCommAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-ext-additional-feedback" />
           </div>
         </div>
         <SectionNotes sectionId="ext-survey-your-voice" sectionLabel="Your Voice" />
@@ -1550,11 +1574,11 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.businessTypeLabel}</label>
-            <div className="grid sm:grid-cols-2 gap-2">
+            <label id="ext-biz-type-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.businessTypeLabel}</label>
+            <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="ext-biz-type-label">
               {en.businessTypes.map((bt, idx) => (
-                <button key={bt} type="button" onClick={() => setBizBusinessType(bt)}
-                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+                <button key={bt} type="button" role="radio" aria-checked={bizBusinessType === bt} onClick={() => setBizBusinessType(bt)}
+                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                     bizBusinessType === bt ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
                   }`}
                   data-testid={`biz-button-type-${bt.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
@@ -1563,11 +1587,11 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizNeighborhoodLabel}</label>
-            <div className="grid sm:grid-cols-2 gap-2">
+            <label id="ext-biz-neighborhood-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizNeighborhoodLabel}</label>
+            <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="ext-biz-neighborhood-label">
               {en.neighborhoods.map((n, idx) => (
-                <button key={n} type="button" onClick={() => setBizNeighborhood(n)}
-                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+                <button key={n} type="button" role="radio" aria-checked={bizNeighborhood === n} onClick={() => setBizNeighborhood(n)}
+                  className={`text-left px-4 py-3 rounded-lg border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                     bizNeighborhood === n ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
                   }`}
                   data-testid={`biz-button-neighborhood-${n.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
@@ -1576,11 +1600,11 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.businessSizeLabel}</label>
-            <div className="flex gap-3">
+            <label id="ext-biz-size-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.businessSizeLabel}</label>
+            <div className="flex gap-3" role="group" aria-labelledby="ext-biz-size-label">
               {en.businessSizes.map((sz, idx) => (
-                <button key={sz} type="button" onClick={() => setBizBusinessSize(sz)}
-                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                <button key={sz} type="button" role="radio" aria-checked={bizBusinessSize === sz} onClick={() => setBizBusinessSize(sz)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                     bizBusinessSize === sz ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
                   }`}
                   data-testid={`biz-button-size-${sz.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
@@ -1589,11 +1613,11 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsInBusinessLabel}</label>
-            <div className="flex gap-3">
+            <label id="ext-biz-years-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsInBusinessLabel}</label>
+            <div className="flex gap-3" role="group" aria-labelledby="ext-biz-years-label">
               {en.yearsOptions.map((yr, idx) => (
-                <button key={yr} type="button" onClick={() => setBizYearsInBusiness(yr)}
-                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center ${
+                <button key={yr} type="button" role="radio" aria-checked={bizYearsInBusiness === yr} onClick={() => setBizYearsInBusiness(yr)}
+                  className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all text-center focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                     bizYearsInBusiness === yr ? "bg-slc-blue text-white border-slc-blue" : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
                   }`}
                   data-testid={`biz-button-years-${yr.substring(0, 10).replace(/\s+/g, "-").toLowerCase()}`}
@@ -1608,20 +1632,20 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.bizSafetyLabel}</label>
-            <ScaleInput value={bizSafetyRating} onChange={setBizSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} />
+            <label id="ext-biz-safety-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.bizSafetyLabel}</label>
+            <ScaleInput value={bizSafetyRating} onChange={setBizSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} label={t.bizSafetyLabel} />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.policeVisibilityLabel}</label>
-            <ScaleInput value={bizPoliceVisibilityRating} onChange={setBizPoliceVisibilityRating} lowLabel={t.policeVisibilityLow} highLabel={t.policeVisibilityHigh} />
+            <label id="ext-biz-visibility-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.policeVisibilityLabel}</label>
+            <ScaleInput value={bizPoliceVisibilityRating} onChange={setBizPoliceVisibilityRating} lowLabel={t.policeVisibilityLow} highLabel={t.policeVisibilityHigh} label={t.policeVisibilityLabel} />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeImpactLabel}</label>
-            <Textarea placeholder={t.crimeImpactPlaceholder} value={bizCrimeImpact} onChange={(e) => setBizCrimeImpact(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-crime-impact" />
+            <label htmlFor="ext-biz-crime-impact" className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeImpactLabel}</label>
+            <Textarea id="ext-biz-crime-impact" placeholder={t.crimeImpactPlaceholder} value={bizCrimeImpact} onChange={(e) => setBizCrimeImpact(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-crime-impact" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeTypesLabel}</label>
-            <CheckboxGroup options={en.bizCrimeTypes} displayOptions={t.bizCrimeTypes} selected={bizCrimeTypes} onChange={setBizCrimeTypes} maxSelections={4} label="crime types" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-biz-crime-types-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeTypesLabel}</label>
+            <CheckboxGroup options={en.bizCrimeTypes} displayOptions={t.bizCrimeTypes} selected={bizCrimeTypes} onChange={setBizCrimeTypes} maxSelections={4} label="crime types" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-biz-crime-types-label" />
           </div>
         </div>
       </>
@@ -1630,12 +1654,12 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.bizResponsivenessLabel}</label>
-            <ScaleInput value={bizResponsivenessRating} onChange={setBizResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} />
+            <label id="ext-biz-responsiveness-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.bizResponsivenessLabel}</label>
+            <ScaleInput value={bizResponsivenessRating} onChange={setBizResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} label={t.bizResponsivenessLabel} />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizEffectivenessLabel}</label>
-            <CheckboxGroup options={en.bizEffectivenessAreas} displayOptions={t.bizEffectivenessAreas} selected={bizEffectivenessAreas} onChange={setBizEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-biz-effectiveness-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizEffectivenessLabel}</label>
+            <CheckboxGroup options={en.bizEffectivenessAreas} displayOptions={t.bizEffectivenessAreas} selected={bizEffectivenessAreas} onChange={setBizEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-biz-effectiveness-label" />
           </div>
         </div>
         <SectionNotes sectionId="biz-survey-effectiveness" sectionLabel="SLCPD Effectiveness" />
@@ -1645,12 +1669,12 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizPrioritiesLabel}</label>
-            <CheckboxGroup options={en.bizPriorityOptions} displayOptions={t.bizPriorityOptions} selected={bizTopPriorities} onChange={setBizTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-biz-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizPrioritiesLabel}</label>
+            <CheckboxGroup options={en.bizPriorityOptions} displayOptions={t.bizPriorityOptions} selected={bizTopPriorities} onChange={setBizTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-biz-priorities-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalNeedsLabel}</label>
-            <Textarea placeholder={t.additionalNeedsPlaceholder} value={bizAdditionalNeeds} onChange={(e) => setBizAdditionalNeeds(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-additional-needs" />
+            <label htmlFor="ext-biz-additional-needs" className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalNeedsLabel}</label>
+            <Textarea id="ext-biz-additional-needs" placeholder={t.additionalNeedsPlaceholder} value={bizAdditionalNeeds} onChange={(e) => setBizAdditionalNeeds(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-additional-needs" />
           </div>
         </div>
       </>
@@ -1659,8 +1683,8 @@ function SurveyForm() {
       <>
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.bizAdditionalFeedbackLabel}</label>
-            <Textarea placeholder={t.bizAdditionalFeedbackPlaceholder} value={bizAdditionalFeedback} onChange={(e) => setBizAdditionalFeedback(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-additional-feedback" />
+            <label htmlFor="ext-biz-additional" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizAdditionalFeedbackLabel}</label>
+            <Textarea id="ext-biz-additional" placeholder={t.bizAdditionalFeedbackPlaceholder} value={bizAdditionalFeedback} onChange={(e) => setBizAdditionalFeedback(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-additional-feedback" />
           </div>
         </div>
         <SectionNotes sectionId="biz-survey-voice" sectionLabel="Your Voice" />
@@ -1700,12 +1724,12 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjCommGapsLabel}</label>
-            <CheckboxGroup options={en.cjCommGaps} displayOptions={t.cjCommGaps} selected={cjCommGaps} onChange={setCjCommGaps} />
+            <label id="ext-cj-comm-gaps-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjCommGapsLabel}</label>
+            <CheckboxGroup options={en.cjCommGaps} displayOptions={t.cjCommGaps} selected={cjCommGaps} onChange={setCjCommGaps} groupId="ext-cj-comm-gaps-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjOpsImprovementLabel}</label>
-            <CheckboxGroup options={en.cjOpsImprovements} displayOptions={t.cjOpsImprovements} selected={cjOpsImprovements} onChange={setCjOpsImprovements} maxSelections={3} label="ops" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-cj-ops-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjOpsImprovementLabel}</label>
+            <CheckboxGroup options={en.cjOpsImprovements} displayOptions={t.cjOpsImprovements} selected={cjOpsImprovements} onChange={setCjOpsImprovements} maxSelections={3} label="ops" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-cj-ops-label" />
           </div>
         </div>
         <SectionNotes sectionId="cj-survey-communication" sectionLabel="Communication & Operations" />
@@ -1715,20 +1739,20 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrendsLabel}</label>
-            <CheckboxGroup options={en.cjTrends} displayOptions={t.cjTrends} selected={cjTrends} onChange={setCjTrends} maxSelections={3} label="trends" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-cj-trends-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrendsLabel}</label>
+            <CheckboxGroup options={en.cjTrends} displayOptions={t.cjTrends} selected={cjTrends} onChange={setCjTrends} maxSelections={3} label="trends" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-cj-trends-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrainingLabel}</label>
-            <CheckboxGroup options={en.cjTraining} displayOptions={t.cjTraining} selected={cjTraining} onChange={setCjTraining} />
+            <label id="ext-cj-training-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrainingLabel}</label>
+            <CheckboxGroup options={en.cjTraining} displayOptions={t.cjTraining} selected={cjTraining} onChange={setCjTraining} groupId="ext-cj-training-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjImpactfulChangeLabel}</label>
-            <Textarea placeholder={t.cjImpactfulChangePlaceholder} value={cjImpactfulChange} onChange={(e) => setCjImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-cj-impactful-change" />
+            <label htmlFor="ext-cj-impactful-change" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjImpactfulChangeLabel}</label>
+            <Textarea id="ext-cj-impactful-change" placeholder={t.cjImpactfulChangePlaceholder} value={cjImpactfulChange} onChange={(e) => setCjImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-cj-impactful-change" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.cjAdditionalLabel}</label>
-            <Textarea placeholder={t.cjAdditionalPlaceholder} value={cjAdditionalFeedback} onChange={(e) => setCjAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-cj-additional-feedback" />
+            <label htmlFor="ext-cj-additional" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjAdditionalLabel}</label>
+            <Textarea id="ext-cj-additional" placeholder={t.cjAdditionalPlaceholder} value={cjAdditionalFeedback} onChange={(e) => setCjAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-cj-additional-feedback" />
           </div>
         </div>
         <SectionNotes sectionId="cj-survey-strategic" sectionLabel="Strategic Focus & Training" />
@@ -1768,12 +1792,12 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govCoordGapsLabel}</label>
-            <CheckboxGroup options={en.govCoordGaps} displayOptions={t.govCoordGaps} selected={govCoordGaps} onChange={setGovCoordGaps} />
+            <label id="ext-gov-coord-gaps-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.govCoordGapsLabel}</label>
+            <CheckboxGroup options={en.govCoordGaps} displayOptions={t.govCoordGaps} selected={govCoordGaps} onChange={setGovCoordGaps} groupId="ext-gov-coord-gaps-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govExcelsLabel}</label>
-            <CheckboxGroup options={en.govExcels} displayOptions={t.govExcels} selected={govExcels} onChange={setGovExcels} maxSelections={4} label="excels" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-gov-excels-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.govExcelsLabel}</label>
+            <CheckboxGroup options={en.govExcels} displayOptions={t.govExcels} selected={govExcels} onChange={setGovExcels} maxSelections={4} label="excels" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-gov-excels-label" />
           </div>
         </div>
         <SectionNotes sectionId="gov-survey-coordination" sectionLabel="Coordination & Gaps" />
@@ -1783,16 +1807,16 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govPrioritiesLabel}</label>
-            <CheckboxGroup options={en.govPriorities} displayOptions={t.govPriorities} selected={govPriorities} onChange={setGovPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-gov-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.govPrioritiesLabel}</label>
+            <CheckboxGroup options={en.govPriorities} displayOptions={t.govPriorities} selected={govPriorities} onChange={setGovPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-gov-priorities-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govImpactfulChangeLabel}</label>
-            <Textarea placeholder={t.govImpactfulChangePlaceholder} value={govImpactfulChange} onChange={(e) => setGovImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-gov-impactful-change" />
+            <label htmlFor="ext-gov-impactful-change" className="block text-sm font-semibold text-slc-navy mb-3">{t.govImpactfulChangeLabel}</label>
+            <Textarea id="ext-gov-impactful-change" placeholder={t.govImpactfulChangePlaceholder} value={govImpactfulChange} onChange={(e) => setGovImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-gov-impactful-change" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.govAdditionalLabel}</label>
-            <Textarea placeholder={t.govAdditionalPlaceholder} value={govAdditionalFeedback} onChange={(e) => setGovAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-gov-additional-feedback" />
+            <label htmlFor="ext-gov-additional" className="block text-sm font-semibold text-slc-navy mb-3">{t.govAdditionalLabel}</label>
+            <Textarea id="ext-gov-additional" placeholder={t.govAdditionalPlaceholder} value={govAdditionalFeedback} onChange={(e) => setGovAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-gov-additional-feedback" />
           </div>
         </div>
         <SectionNotes sectionId="gov-survey-strategic" sectionLabel="Strategic Focus" />
@@ -1832,12 +1856,12 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npSupportLabel}</label>
-            <CheckboxGroup options={en.npSupportAreas} displayOptions={t.npSupportAreas} selected={npSupportAreas} onChange={setNpSupportAreas} />
+            <label id="ext-np-support-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.npSupportLabel}</label>
+            <CheckboxGroup options={en.npSupportAreas} displayOptions={t.npSupportAreas} selected={npSupportAreas} onChange={setNpSupportAreas} groupId="ext-np-support-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npEffectiveLabel}</label>
-            <CheckboxGroup options={en.npEffectiveAreas} displayOptions={t.npEffectiveAreas} selected={npEffectiveAreas} onChange={setNpEffectiveAreas} maxSelections={4} label="effective" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-np-effective-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.npEffectiveLabel}</label>
+            <CheckboxGroup options={en.npEffectiveAreas} displayOptions={t.npEffectiveAreas} selected={npEffectiveAreas} onChange={setNpEffectiveAreas} maxSelections={4} label="effective" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-np-effective-label" />
           </div>
         </div>
         <SectionNotes sectionId="np-survey-community" sectionLabel="Community Impact" />
@@ -1847,16 +1871,16 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npPrioritiesLabel}</label>
-            <CheckboxGroup options={en.npPriorities} displayOptions={t.npPriorities} selected={npPriorities} onChange={setNpPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} />
+            <label id="ext-np-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.npPrioritiesLabel}</label>
+            <CheckboxGroup options={en.npPriorities} displayOptions={t.npPriorities} selected={npPriorities} onChange={setNpPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-np-priorities-label" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel}</label>
-            <Textarea placeholder={t.npImpactfulChangePlaceholder} value={npImpactfulChange} onChange={(e) => setNpImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change" />
+            <label htmlFor="ext-np-impactful-change" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel}</label>
+            <Textarea id="ext-np-impactful-change" placeholder={t.npImpactfulChangePlaceholder} value={npImpactfulChange} onChange={(e) => setNpImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change" />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.npAdditionalLabel}</label>
-            <Textarea placeholder={t.npAdditionalPlaceholder} value={npAdditionalFeedback} onChange={(e) => setNpAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-np-additional-feedback" />
+            <label htmlFor="ext-np-additional" className="block text-sm font-semibold text-slc-navy mb-3">{t.npAdditionalLabel}</label>
+            <Textarea id="ext-np-additional" placeholder={t.npAdditionalPlaceholder} value={npAdditionalFeedback} onChange={(e) => setNpAdditionalFeedback(e.target.value)} className="min-h-[100px] resize-none" data-testid="input-np-additional-feedback" />
           </div>
         </div>
         <SectionNotes sectionId="np-survey-strategic" sectionLabel="Strategic Priorities" />
@@ -1884,6 +1908,7 @@ function SurveyForm() {
     <div className="min-h-screen flex flex-col font-sans bg-white">
       <Navigation />
 
+      <main id="main-content">
       <section className="bg-slc-navy relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="absolute -right-20 -top-20 w-96 h-96 bg-slc-blue rounded-full blur-3xl"></div>
@@ -1893,7 +1918,7 @@ function SurveyForm() {
           <div className="flex items-center justify-end mb-4">
             <LanguageToggle lang={lang} setLang={setLang} />
           </div>
-          <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="flex items-center justify-center gap-3 mb-4" aria-hidden="true">
             <Shield className="w-8 h-8 text-slc-gold" />
             <ClipboardList className="w-8 h-8 text-slc-gold" />
           </div>
@@ -1908,7 +1933,7 @@ function SurveyForm() {
       </section>
 
       <div className="container mx-auto px-4 py-10 max-w-5xl">
-        <div className="flex items-center gap-2 mb-8">
+        <div className="flex items-center gap-2 mb-8" role="progressbar" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={totalDisplaySteps} aria-label={`Step ${step + 1} of ${totalDisplaySteps}`}>
           {Array.from({ length: totalDisplaySteps }, (_, i) => {
             const stepLabel = i === 0 ? t.roleSelectionTitle : steps[i - 1]?.title ?? "";
             return (
@@ -1935,7 +1960,7 @@ function SurveyForm() {
             {renderCurrentStep()}
 
             {activeMutation.isError && (
-              <div className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
+              <div className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm" role="alert" aria-live="polite">
                 <AlertCircle className="w-5 h-5 shrink-0" />
                 {t.submitError}
               </div>
@@ -2023,6 +2048,7 @@ function SurveyForm() {
           </div>
         </section>
       )}
+      </main>
 
       <Footer />
     </div>

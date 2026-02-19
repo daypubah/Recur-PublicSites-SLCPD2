@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -376,8 +376,8 @@ const en = translations.en;
 function LanguageToggle({ lang, setLang }: { lang: 'en' | 'es'; setLang: (l: 'en' | 'es') => void }) {
   return (
     <div className="flex items-center gap-1 bg-white/20 backdrop-blur-sm rounded-full p-1.5 border border-white/30 shadow-lg">
-      <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>English</button>
-      <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>Español</button>
+      <button data-testid="button-lang-en" onClick={() => setLang('en')} aria-label="Switch to English" className={`px-4 py-2 rounded-full text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${lang === 'en' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>English</button>
+      <button data-testid="button-lang-es" onClick={() => setLang('es')} aria-label="Switch to Spanish" className={`px-4 py-2 rounded-full text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${lang === 'es' ? 'bg-white text-slc-navy shadow-md' : 'text-white hover:text-white hover:bg-white/10'}`}>Español</button>
     </div>
   );
 }
@@ -405,8 +405,8 @@ function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang:
         <div className="max-w-md w-full text-center">
           <div className="flex justify-center mb-4">
             <div className="flex items-center gap-1 bg-slc-navy/10 rounded-full p-1.5 border border-slc-navy/20">
-              <button data-testid="button-lang-en" onClick={() => setLang('en')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>English</button>
-              <button data-testid="button-lang-es" onClick={() => setLang('es')} className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${lang === 'es' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>Español</button>
+              <button data-testid="button-lang-en" onClick={() => setLang('en')} aria-label="Switch to English" className={`px-4 py-2 rounded-full text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${lang === 'en' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>English</button>
+              <button data-testid="button-lang-es" onClick={() => setLang('es')} aria-label="Switch to Spanish" className={`px-4 py-2 rounded-full text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${lang === 'es' ? 'bg-slc-navy text-white shadow-md' : 'text-slc-navy/50 hover:text-slc-navy'}`}>Español</button>
             </div>
           </div>
           <div className="w-20 h-20 bg-slc-navy rounded-2xl flex items-center justify-center mx-auto mb-8">
@@ -431,7 +431,8 @@ function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang:
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -441,7 +442,7 @@ function PasswordGate({ onUnlock, lang, setLang }: { onUnlock: () => void; lang:
             </Button>
           </form>
           {error && (
-            <p className="text-red-500 text-sm mt-3 font-medium" data-testid="text-survey-password-error">{t.passwordError}</p>
+            <p role="alert" className="text-red-500 text-sm mt-3 font-medium" data-testid="text-survey-password-error">{t.passwordError}</p>
           )}
         </div>
       </div>
@@ -457,6 +458,7 @@ function CheckboxGroup({
   onChange,
   maxSelections,
   label,
+  groupId,
   selectUpToText,
   chosenText,
 }: {
@@ -466,6 +468,7 @@ function CheckboxGroup({
   onChange: (val: string[]) => void;
   maxSelections?: number;
   label?: string;
+  groupId?: string;
   selectUpToText?: string;
   chosenText?: string;
 }) {
@@ -482,7 +485,7 @@ function CheckboxGroup({
       {label && maxSelections && (
         <p className="text-sm text-slate-500 mb-3">{selectUpToText || "Select up to"} {maxSelections} — {selected.length}/{maxSelections} {chosenText || "chosen"}</p>
       )}
-      <div className="grid sm:grid-cols-2 gap-2">
+      <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby={groupId}>
         {options.map((option, idx) => {
           const isSelected = selected.includes(option);
           const isDisabled = !isSelected && maxSelections !== undefined && selected.length >= maxSelections;
@@ -490,9 +493,12 @@ function CheckboxGroup({
             <button
               key={option}
               type="button"
+              role="checkbox"
+              aria-checked={isSelected}
+              aria-disabled={isDisabled}
               onClick={() => toggle(option)}
               disabled={isDisabled}
-              className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+              className={`text-left px-4 py-3 rounded-lg border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                 isSelected
                   ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium"
                   : isDisabled
@@ -523,12 +529,14 @@ function ScaleInput({
   lowLabel,
   highLabel,
   name = "default",
+  label,
 }: {
   value: string;
   onChange: (val: string) => void;
   lowLabel: string;
   highLabel: string;
   name?: string;
+  label?: string;
 }) {
   return (
     <div>
@@ -536,13 +544,16 @@ function ScaleInput({
         <span className="text-xs text-slate-400">{lowLabel}</span>
         <span className="text-xs text-slate-400">{highLabel}</span>
       </div>
-      <div className="flex gap-2">
+      <div className="flex gap-2" role="radiogroup" aria-label={label}>
         {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
           <button
             key={n}
             type="button"
+            role="radio"
+            aria-checked={value === String(n)}
+            aria-label={`${n} out of 10, ${lowLabel} to ${highLabel}`}
             onClick={() => onChange(String(n))}
-            className={`flex-1 py-3 rounded-lg border text-sm font-bold transition-all ${
+            className={`flex-1 py-3 rounded-lg border text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
               value === String(n)
                 ? "bg-slc-blue text-white border-slc-blue shadow-md scale-110"
                 : "bg-white text-slate-600 border-slate-200 hover:border-slc-blue/50 hover:bg-blue-50"
@@ -591,7 +602,9 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
     <div className="mt-6 border-t border-slate-200 pt-4">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slc-blue transition-colors"
+        aria-expanded={isOpen}
+        aria-controls={`notes-panel-${sectionId}`}
+        className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slc-blue transition-colors focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2"
         data-testid={`button-notes-toggle-${sectionId}`}
       >
         <StickyNote className="w-4 h-4" />
@@ -600,7 +613,7 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
       </button>
 
       {isOpen && (
-        <div className="mt-4 space-y-4">
+        <div id={`notes-panel-${sectionId}`} className="mt-4 space-y-4">
           {notes.length > 0 && (
             <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
               {notes.map((note) => (
@@ -682,6 +695,10 @@ function SurveyForm() {
   const [unproductiveActivities, setUnproductiveActivities] = useState("");
   const [uncomfortableConversations, setUncomfortableConversations] = useState("");
   const [topPriorities, setTopPriorities] = useState<string[]>([]);
+
+  useEffect(() => {
+    document.title = "Employee Strategic Survey 2026 — SLCPD";
+  }, []);
 
   const mutation = useMutation({
     mutationFn: async (data: Record<string, unknown>) => {
@@ -788,6 +805,7 @@ function SurveyForm() {
     <div className="min-h-screen flex flex-col font-sans bg-white">
       <Navigation />
 
+      <main id="main-content">
       <section className="bg-slc-navy relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="absolute -right-20 -top-20 w-96 h-96 bg-slc-blue rounded-full blur-3xl"></div>
@@ -797,7 +815,7 @@ function SurveyForm() {
           <div className="flex items-center justify-end mb-4">
             <LanguageToggle lang={lang} setLang={setLang} />
           </div>
-          <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="flex items-center justify-center gap-3 mb-4" aria-hidden="true">
             <Shield className="w-8 h-8 text-slc-gold" />
             <ClipboardList className="w-8 h-8 text-slc-gold" />
           </div>
@@ -812,7 +830,7 @@ function SurveyForm() {
       </section>
 
       <div className="container mx-auto px-4 py-10 max-w-5xl">
-        <div className="flex items-center gap-2 mb-8">
+        <div className="flex items-center gap-2 mb-8" role="progressbar" aria-label={`Step ${step + 1} of ${steps.length}`} aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={steps.length}>
           {steps.map((s, i) => (
             <div key={i} className="flex-1 flex flex-col items-center min-w-0">
               <div className={`w-full h-2 rounded-full transition-all ${
@@ -831,19 +849,22 @@ function SurveyForm() {
               <span className="text-xs font-bold uppercase tracking-widest text-slc-blue">{t.step} {step + 1} {t.stepOf} {steps.length}</span>
             </div>
             <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{steps[step].title}</h2>
-            <p className="text-slate-500 mb-8">{steps[step].subtitle}</p>
+            <p className="text-slate-500 mb-4">{steps[step].subtitle}</p>
+            <p className="text-xs text-slate-400 mb-8">All fields are required unless marked optional.</p>
 
             {step === 0 && (<>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleLabel}</label>
-                  <div className="flex gap-3">
+                  <label id="role-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.roleLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+                  <div className="flex gap-3" role="group" aria-labelledby="role-label">
                     {en.roleOptions.map((role, idx) => (
                       <button
                         key={role}
                         type="button"
+                        role="radio"
+                        aria-checked={roleType === role}
                         onClick={() => setRoleType(role)}
-                        className={`flex-1 py-3 px-4 rounded-lg border text-sm font-medium transition-all ${
+                        className={`flex-1 py-3 px-4 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                           roleType === role
                             ? "bg-slc-blue text-white border-slc-blue"
                             : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
@@ -857,14 +878,16 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.divisionLabel}</label>
-                  <div className="grid sm:grid-cols-2 gap-2">
+                  <label id="division-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.divisionLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+                  <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="division-label">
                     {en.divisions.map((div, idx) => (
                       <button
                         key={div}
                         type="button"
+                        role="radio"
+                        aria-checked={division === div}
                         onClick={() => setDivision(div)}
-                        className={`text-left px-4 py-3 rounded-lg border text-sm transition-all ${
+                        className={`text-left px-4 py-3 rounded-lg border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                           division === div
                             ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium"
                             : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
@@ -878,14 +901,16 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsLabel}</label>
-                  <div className="flex gap-3">
+                  <label id="years-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+                  <div className="flex gap-3" role="group" aria-labelledby="years-label">
                     {en.yearsOptions.map((yrs, idx) => (
                       <button
                         key={yrs}
                         type="button"
+                        role="radio"
+                        aria-checked={yearsOfService === yrs}
                         onClick={() => setYearsOfService(yrs)}
-                        className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all ${
+                        className={`flex-1 py-3 px-3 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                           yearsOfService === yrs
                             ? "bg-slc-blue text-white border-slc-blue"
                             : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
@@ -904,19 +929,21 @@ function SurveyForm() {
             {step === 1 && (<>
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.moraleLabel}</label>
+                  <label id="morale-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.moraleLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <ScaleInput
                     value={moraleRating}
                     onChange={setMoraleRating}
                     lowLabel={t.moraleLow}
                     highLabel={t.moraleHigh}
                     name="morale"
+                    label={t.moraleLabel}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.decisionHesitancyLabel}</label>
+                  <label htmlFor="decision-hesitancy-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.decisionHesitancyLabel}</label>
                   <Textarea
+                    id="decision-hesitancy-input"
                     placeholder={t.decisionHesitancyPlaceholder}
                     value={decisionHesitancy}
                     onChange={(e) => setDecisionHesitancy(e.target.value)}
@@ -926,8 +953,9 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.retentionLabel}</label>
+                  <label htmlFor="retention-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.retentionLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <Textarea
+                    id="retention-input"
                     placeholder={t.retentionPlaceholder}
                     value={retention}
                     onChange={(e) => setRetention(e.target.value)}
@@ -942,8 +970,9 @@ function SurveyForm() {
             {step === 2 && (<>
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.workaroundsLabel}</label>
+                  <label htmlFor="workarounds-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.workaroundsLabel}</label>
                   <Textarea
+                    id="workarounds-input"
                     placeholder={t.workaroundsPlaceholder}
                     value={workarounds}
                     onChange={(e) => setWorkarounds(e.target.value)}
@@ -953,8 +982,9 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.policyGapsLabel}</label>
+                  <label htmlFor="policy-gaps-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.policyGapsLabel}</label>
                   <Textarea
+                    id="policy-gaps-input"
                     placeholder={t.policyGapsPlaceholder}
                     value={policyGaps}
                     onChange={(e) => setPolicyGaps(e.target.value)}
@@ -964,8 +994,9 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.improvementLabel}</label>
+                  <label htmlFor="improvement-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.improvementLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <Textarea
+                    id="improvement-input"
                     placeholder={t.improvementPlaceholder}
                     value={improvement}
                     onChange={(e) => setImprovement(e.target.value)}
@@ -975,7 +1006,7 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.trainingLabel}</label>
+                  <label id="training-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.trainingLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <CheckboxGroup
                     options={en.trainingOptions}
                     displayOptions={t.trainingOptions}
@@ -983,6 +1014,7 @@ function SurveyForm() {
                     onChange={setTrainingNeeds}
                     maxSelections={3}
                     label="training"
+                    groupId="training-label"
                     selectUpToText={t.selectUpTo}
                     chosenText={t.chosen}
                   />
@@ -994,7 +1026,7 @@ function SurveyForm() {
             {step === 3 && (<>
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.specialtyLabel}</label>
+                  <label id="specialty-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.specialtyLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <CheckboxGroup
                     options={en.specialtyOptions}
                     displayOptions={t.specialtyOptions}
@@ -1002,14 +1034,16 @@ function SurveyForm() {
                     onChange={setSpecialtySquads}
                     maxSelections={3}
                     label="specialty"
+                    groupId="specialty-label"
                     selectUpToText={t.selectUpTo}
                     chosenText={t.chosen}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.civilianizationLabel}</label>
+                  <label htmlFor="civilianization-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.civilianizationLabel}</label>
                   <Textarea
+                    id="civilianization-input"
                     placeholder={t.civilianizationPlaceholder}
                     value={civilianization}
                     onChange={(e) => setCivilianization(e.target.value)}
@@ -1019,25 +1053,28 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-4">{t.systemCoordinationLabel}</label>
+                  <label id="system-coordination-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.systemCoordinationLabel}</label>
                   <ScaleInput
                     value={systemCoordination}
                     onChange={setSystemCoordination}
                     lowLabel={t.systemCoordinationLow}
                     highLabel={t.systemCoordinationHigh}
                     name="system-coordination"
+                    label={t.systemCoordinationLabel}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.diversifiedResponseLabel}</label>
-                  <div className="flex flex-wrap gap-2">
+                  <label id="diversified-response-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.diversifiedResponseLabel}</label>
+                  <div className="flex flex-wrap gap-2" role="group" aria-labelledby="diversified-response-label">
                     {en.diversifiedResponseOptions.map((option: string, idx: number) => (
                       <button
                         key={option}
                         type="button"
+                        role="radio"
+                        aria-checked={diversifiedResponse === option}
                         onClick={() => setDiversifiedResponse(option)}
-                        className={`py-3 px-4 rounded-lg border text-sm font-medium transition-all ${
+                        className={`py-3 px-4 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
                           diversifiedResponse === option
                             ? "bg-slc-blue text-white border-slc-blue"
                             : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
@@ -1051,7 +1088,7 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.investmentLabel}</label>
+                  <label id="investment-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.investmentLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <CheckboxGroup
                     options={en.investmentOptions}
                     displayOptions={t.investmentOptions}
@@ -1059,6 +1096,7 @@ function SurveyForm() {
                     onChange={setInvestmentsInPeople}
                     maxSelections={3}
                     label="investments"
+                    groupId="investment-label"
                     selectUpToText={t.selectUpTo}
                     chosenText={t.chosen}
                   />
@@ -1070,8 +1108,9 @@ function SurveyForm() {
             {step === 4 && (<>
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.fiveYearStrugglesLabel}</label>
+                  <label htmlFor="five-year-struggles-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.fiveYearStrugglesLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <Textarea
+                    id="five-year-struggles-input"
                     placeholder={t.fiveYearStrugglesPlaceholder}
                     value={fiveYearStruggles}
                     onChange={(e) => setFiveYearStruggles(e.target.value)}
@@ -1081,8 +1120,9 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.futureCapabilitiesLabel}</label>
+                  <label htmlFor="future-capabilities-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.futureCapabilitiesLabel}</label>
                   <Textarea
+                    id="future-capabilities-input"
                     placeholder={t.futureCapabilitiesPlaceholder}
                     value={futureCapabilities}
                     onChange={(e) => setFutureCapabilities(e.target.value)}
@@ -1098,8 +1138,9 @@ function SurveyForm() {
             {step === 5 && (<>
               <div className="space-y-8">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.unrealisticExpectationsLabel}</label>
+                  <label htmlFor="unrealistic-expectations-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.unrealisticExpectationsLabel}</label>
                   <Textarea
+                    id="unrealistic-expectations-input"
                     placeholder={t.unrealisticExpectationsPlaceholder}
                     value={unrealisticExpectations}
                     onChange={(e) => setUnrealisticExpectations(e.target.value)}
@@ -1109,8 +1150,9 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">{t.uncomfortableConversationsLabel}</label>
+                  <label htmlFor="uncomfortable-conversations-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.uncomfortableConversationsLabel}</label>
                   <Textarea
+                    id="uncomfortable-conversations-input"
                     placeholder={t.uncomfortableConversationsPlaceholder}
                     value={uncomfortableConversations}
                     onChange={(e) => setUncomfortableConversations(e.target.value)}
@@ -1125,8 +1167,8 @@ function SurveyForm() {
             {step === 6 && (<>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slc-navy mb-3">
-                    {t.step7Subtitle}
+                  <label id="priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">
+                    {t.step7Subtitle}<span className="text-red-500 ml-1" aria-hidden="true">*</span>
                   </label>
                   <CheckboxGroup
                     options={en.priorityOptions}
@@ -1135,6 +1177,7 @@ function SurveyForm() {
                     onChange={setTopPriorities}
                     maxSelections={5}
                     label="priorities"
+                    groupId="priorities-label"
                     selectUpToText={t.selectUpTo}
                     chosenText={t.chosen}
                   />
@@ -1144,7 +1187,7 @@ function SurveyForm() {
             </>)}
 
             {mutation.isError && (
-              <div className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
+              <div role="alert" aria-live="polite" className="mt-6 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
                 <AlertCircle className="w-5 h-5 shrink-0" />
                 {t.submitError}
               </div>
@@ -1156,7 +1199,7 @@ function SurveyForm() {
                 variant="outline"
                 onClick={() => setStep(step - 1)}
                 disabled={step === 0}
-                className="gap-2"
+                className="gap-2 focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2"
                 data-testid="button-survey-prev"
               >
                 <ChevronLeft className="w-4 h-4" /> {t.back}
@@ -1167,7 +1210,7 @@ function SurveyForm() {
                   type="button"
                   onClick={() => setStep(step + 1)}
                   disabled={!steps[step].validate()}
-                  className="bg-slc-navy hover:bg-slc-navy/90 text-white gap-2"
+                  className="bg-slc-navy hover:bg-slc-navy/90 text-white gap-2 focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2"
                   data-testid="button-survey-next"
                 >
                   {t.next} <ChevronRight className="w-4 h-4" />
@@ -1177,7 +1220,7 @@ function SurveyForm() {
                   type="button"
                   onClick={handleSubmit}
                   disabled={!steps[step].validate() || mutation.isPending}
-                  className="bg-slc-blue hover:bg-slc-blue/90 text-white gap-2"
+                  className="bg-slc-blue hover:bg-slc-blue/90 text-white gap-2 focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2"
                   data-testid="button-survey-submit"
                 >
                   <Send className="w-4 h-4" /> {t.submit}
@@ -1230,6 +1273,7 @@ function SurveyForm() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

@@ -40,7 +40,8 @@ export function Navigation() {
 
   return (
     <div className="w-full">
-      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-t-4 border-t-slc-gold">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-slc-navy focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-bold">Skip to main content</a>
+      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-t-4 border-t-slc-gold" aria-label="Main navigation">
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-4 group">
             <img src="/logo.png" alt="SLCPD Badge" className="h-20 w-auto drop-shadow-md group-hover:scale-105 transition-transform duration-200" />
@@ -112,6 +113,8 @@ export function Navigation() {
           <button
             className="xl:hidden p-2 text-slc-navy"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X /> : <Menu />}
           </button>
@@ -133,6 +136,8 @@ export function Navigation() {
             <button
               className="py-3 px-4 hover:bg-muted/50 rounded-lg text-lg font-medium text-foreground text-left flex items-center justify-between"
               onClick={() => setAboutOpen(!aboutOpen)}
+              aria-expanded={aboutOpen}
+              aria-label="About menu"
             >
               About
               <ChevronDown className={`h-4 w-4 transition-transform ${aboutOpen ? "rotate-180" : ""}`} />
