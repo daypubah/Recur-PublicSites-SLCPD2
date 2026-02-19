@@ -61,11 +61,15 @@ export const strategyNotes = pgTable("strategy_notes", {
   authorName: text("author_name").notNull(),
   content: text("content").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  implemented: boolean("implemented").default(false),
+  implementedAt: timestamp("implemented_at"),
 });
 
 export const insertStrategyNoteSchema = createInsertSchema(strategyNotes).omit({
   id: true,
   createdAt: true,
+  implemented: true,
+  implementedAt: true,
 });
 export type InsertStrategyNote = z.infer<typeof insertStrategyNoteSchema>;
 export type StrategyNote = typeof strategyNotes.$inferSelect;

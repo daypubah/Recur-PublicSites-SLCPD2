@@ -129,13 +129,16 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
           {notes.length > 0 && (
             <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
               {notes.map((note) => (
-                <div key={note.id} className="bg-amber-50 border border-amber-100 rounded-lg p-4" data-testid={`note-${note.id}`}>
+                <div key={note.id} className={`rounded-lg p-4 ${note.implemented ? "bg-emerald-50 border border-emerald-200" : "bg-amber-50 border border-amber-100"}`} data-testid={`note-${note.id}`}>
                   <div className="flex items-center gap-2 mb-2">
-                    <User className="w-3.5 h-3.5 text-amber-600" />
-                    <span className="text-sm font-semibold text-amber-900">{note.authorName}</span>
-                    <span className="text-xs text-amber-600">{format(new Date(note.createdAt), "MMM d, yyyy 'at' h:mm a")}</span>
+                    {note.implemented ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> : <User className="w-3.5 h-3.5 text-amber-600" />}
+                    <span className={`text-sm font-semibold ${note.implemented ? "text-emerald-900" : "text-amber-900"}`}>{note.authorName}</span>
+                    <span className={`text-xs ${note.implemented ? "text-emerald-600" : "text-amber-600"}`}>{format(new Date(note.createdAt), "MMM d, yyyy 'at' h:mm a")}</span>
+                    {note.implemented && (
+                      <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">Implemented</span>
+                    )}
                   </div>
-                  <p className="text-sm text-amber-800 leading-relaxed">{note.content}</p>
+                  <p className={`text-sm leading-relaxed ${note.implemented ? "text-emerald-800" : "text-amber-800"}`}>{note.content}</p>
                 </div>
               ))}
             </div>

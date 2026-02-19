@@ -90,6 +90,22 @@ export async function registerRoutes(
     }
   });
 
+  app.patch("/api/strategy-notes/:id/implement", async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid ID" });
+    const note = await storage.markStrategyNoteImplemented(id);
+    if (!note) return res.status(404).json({ message: "Note not found" });
+    res.json(note);
+  });
+
+  app.post("/api/strategy-notes/mark-all-implemented", async (req, res) => {
+    const notes = await storage.getStrategyNotes();
+    const results = await Promise.all(
+      notes.filter(n => !n.implemented).map(n => storage.markStrategyNoteImplemented(n.id))
+    );
+    res.json({ marked: results.length });
+  });
+
   // Survey Responses
   app.post("/api/survey", async (req, res) => {
     try {

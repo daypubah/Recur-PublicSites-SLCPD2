@@ -73,7 +73,7 @@ Key server files:
 1. `news_articles` — id, title, category, summary, content, imageUrl, publishedAt, featured
 2. `alerts` — id, message, type, linkText, linkUrl, active, createdAt
 3. `contact_submissions` — id, name, email, phone, subject, message, submittedAt
-4. `strategy_notes` — id, sectionId, authorName, content, createdAt
+4. `strategy_notes` — id, sectionId, authorName, content, createdAt, implemented, implementedAt
 5. `survey_responses` — id, roleType, division, yearsOfService, moraleRating, retention, improvement, trainingNeeds[], specialtySquadRating, civilianization, systemCoordination, diversifiedResponse, decisionHesitancy, workarounds, policyGaps, fiveYearStruggles, futureCapabilities, resourceReallocation, unrealisticExpectations, unproductiveActivities, uncomfortableConversations, investmentsInPeople[], topPriorities[], submittedAt
 6. `external_survey_responses` — id, respondentType, neighborhood, safetyRating, safetyImproved, responsivenessRating, staffingAdequacy, effectivenessAreas[], topCrimeProblems[], topPriorities[], betterPrepared, additionalFeedback, businessType, businessSize, yearsInBusiness, crimeImpact, crimeTypes[], policeVisibilityRating, additionalNeeds, partnerType, organizationName, roleTitle, coordinationRating, communicationRating, reportQualityRating, multiAgencyRating, communicationGaps[], challengeAreas[], trainingNeeds[], collaborationFeedback, submittedAt
 
@@ -94,6 +94,8 @@ Key server files:
 | GET | `/api/survey-external` | List all external survey responses |
 | GET | `/api/strategy-notes` | Get strategy notes (optional sectionId filter) |
 | POST | `/api/strategy-notes` | Create strategy note |
+| PATCH | `/api/strategy-notes/:id/implement` | Mark a strategy note as implemented |
+| POST | `/api/strategy-notes/mark-all-implemented` | Mark all unimplemented notes as implemented |
 
 ### Shared Code
 
