@@ -2014,40 +2014,6 @@ function SurveyForm() {
         </p>
       </div>
 
-      {selectedRole === "community" && (
-        <section className="container mx-auto px-4 py-12 max-w-5xl">
-          <div className="border-t-2 border-slc-gold pt-10">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardTitle}</h2>
-              <p className="text-slate-500">{t.whatWeveHeardSubtitle}</p>
-            </div>
-            <div className="grid md:grid-cols-2 gap-4 mb-12">
-              {t.heardThemes.map((item: {theme: string; detail: string}, i: number) => (
-                <div key={i} className="bg-slate-50 rounded-xl p-5 border border-slate-200">
-                  <h3 className="font-bold text-slc-navy text-sm mb-1">{item.theme}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="text-center mb-6">
-              <h2 className="text-2xl font-serif font-bold text-slc-navy mb-2">{t.whatWeveHeardUpdatesTitle}</h2>
-              <p className="text-slate-500">{t.whatWeveHeardUpdatesSubtitle}</p>
-            </div>
-            <div className="space-y-4">
-              {t.heardUpdates.map((item: {update: string; detail: string}, i: number) => (
-                <div key={i} className="bg-emerald-50 rounded-xl p-5 border border-emerald-100 flex gap-4 items-start">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-emerald-900 text-sm mb-1">{item.update}</h3>
-                    <p className="text-sm text-emerald-800 leading-relaxed">{item.detail}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
       </main>
 
       <Footer />
