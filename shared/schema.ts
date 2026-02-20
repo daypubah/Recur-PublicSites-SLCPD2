@@ -63,6 +63,7 @@ export const strategyNotes = pgTable("strategy_notes", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
   implemented: boolean("implemented").default(false),
   implementedAt: timestamp("implemented_at"),
+  implementationNote: text("implementation_note"),
 });
 
 export const insertStrategyNoteSchema = createInsertSchema(strategyNotes).omit({

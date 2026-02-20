@@ -93,7 +93,8 @@ export async function registerRoutes(
   app.patch("/api/strategy-notes/:id/implement", async (req, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(400).json({ message: "Invalid ID" });
-    const note = await storage.markStrategyNoteImplemented(id);
+    const { implementationNote } = req.body || {};
+    const note = await storage.markStrategyNoteImplemented(id, implementationNote);
     if (!note) return res.status(404).json({ message: "Note not found" });
     res.json(note);
   });

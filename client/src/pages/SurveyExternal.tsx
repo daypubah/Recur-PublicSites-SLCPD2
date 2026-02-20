@@ -418,23 +418,6 @@ const translations = {
 
     footerNote: "\"Protecting Utah's Capital City by Serving with Strength and Purpose\"",
 
-    whatWeveHeardTitle: "What We've Heard So Far",
-    whatWeveHeardSubtitle: "Based on early community survey responses, here are the themes emerging from your neighbors:",
-    whatWeveHeardUpdatesTitle: "Updates Based on Your Feedback",
-    whatWeveHeardUpdatesSubtitle: "Your input is shaping how SLCPD serves Salt Lake City:",
-    heardThemes: [
-      { theme: "Property Crime Is the Top Concern", detail: "Theft, burglary, and car break-ins are the most reported safety issues. Residents want proactive prevention, not just after-the-fact response." },
-      { theme: "More Visible Police Presence", detail: "Community members want to see more officers patrolling their neighborhoods — visibility builds trust and deters crime." },
-      { theme: "Traffic Safety Matters", detail: "Speeding and reckless driving are top concerns across neighborhoods. Residents want consistent traffic enforcement." },
-      { theme: "Staffing Is Stretched Thin", detail: "Respondents consistently say there aren't enough officers to meet community needs. Adequate staffing is foundational." },
-      { theme: "Youth Programs & Prevention", detail: "Investing in youth education and outreach is seen as a key long-term strategy for building safer communities." },
-      { theme: "Transparency & Accountability", detail: "Community members want to understand how SLCPD operates and holds itself accountable. Open communication builds trust." },
-    ],
-    heardUpdates: [
-      { update: "Survey refined based on feedback", detail: "We've added crime prevention focus and more specific property crime categories based on what you've told us matters most." },
-      { update: "Neighborhood-specific strategies", detail: "SLCPD is developing tailored approaches for each neighborhood based on the specific concerns residents identify." },
-      { update: "Community partnership expansion", detail: "Your feedback is helping SLCPD identify new ways to connect with residents and strengthen police-community relationships." },
-    ],
   },
   es: {
     passwordTitle: "Encuesta Externa 2026",
@@ -829,23 +812,6 @@ const translations = {
 
     footerNote: "\"Protegiendo la Capital de Utah Sirviendo con Fuerza y Propósito\"",
 
-    whatWeveHeardTitle: "Lo que Hemos Escuchado Hasta Ahora",
-    whatWeveHeardSubtitle: "Según las primeras respuestas de la encuesta comunitaria, estos son los temas que surgen de sus vecinos:",
-    whatWeveHeardUpdatesTitle: "Actualizaciones Basadas en Sus Comentarios",
-    whatWeveHeardUpdatesSubtitle: "Sus comentarios están dando forma a cómo SLCPD sirve a Salt Lake City:",
-    heardThemes: [
-      { theme: "El Crimen contra la Propiedad es la Principal Preocupación", detail: "Robo, allanamiento y asalto a vehículos son los problemas de seguridad más reportados. Los residentes quieren prevención proactiva, no solo respuesta después del hecho." },
-      { theme: "Mayor Presencia Policial Visible", detail: "Los miembros de la comunidad quieren ver más oficiales patrullando sus vecindarios — la visibilidad genera confianza y disuade el crimen." },
-      { theme: "La Seguridad Vial Importa", detail: "El exceso de velocidad y la conducción imprudente son las principales preocupaciones en todos los vecindarios. Los residentes quieren aplicación consistente del tráfico." },
-      { theme: "El Personal Está Limitado", detail: "Los encuestados dicen consistentemente que no hay suficientes oficiales para satisfacer las necesidades de la comunidad. Un personal adecuado es fundamental." },
-      { theme: "Programas Juveniles y Prevención", detail: "Invertir en educación y alcance juvenil se ve como una estrategia clave a largo plazo para construir comunidades más seguras." },
-      { theme: "Transparencia y Rendición de Cuentas", detail: "Los miembros de la comunidad quieren entender cómo opera SLCPD y se responsabiliza. La comunicación abierta genera confianza." },
-    ],
-    heardUpdates: [
-      { update: "Encuesta refinada según comentarios", detail: "Hemos agregado enfoque en prevención del crimen y categorías más específicas de delitos contra la propiedad basándonos en lo que nos han dicho que más importa." },
-      { update: "Estrategias específicas por vecindario", detail: "SLCPD está desarrollando enfoques personalizados para cada vecindario basados en las preocupaciones específicas que identifican los residentes." },
-      { update: "Expansión de asociaciones comunitarias", detail: "Sus comentarios están ayudando a SLCPD a identificar nuevas formas de conectar con los residentes y fortalecer las relaciones policía-comunidad." },
-    ],
   },
 };
 
@@ -1143,6 +1109,12 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
                     )}
                   </div>
                   <p className={`text-sm leading-relaxed ${note.implemented ? "text-emerald-800" : "text-amber-800"}`}>{note.content}</p>
+                  {note.implemented && note.implementationNote && (
+                    <div className="mt-2 pt-2 border-t border-emerald-200">
+                      <p className="text-xs font-semibold text-emerald-700 mb-0.5">What we did:</p>
+                      <p className="text-sm text-emerald-700 leading-relaxed">{note.implementationNote}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

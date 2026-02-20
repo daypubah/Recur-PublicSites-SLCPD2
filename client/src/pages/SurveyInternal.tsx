@@ -174,24 +174,6 @@ const translations = {
 
     footerNote: "\"Protecting Utah's Capital City by Serving with Strength and Purpose\"",
 
-    whatWeveHeardTitle: "What We've Heard So Far",
-    whatWeveHeardSubtitle: "Based on early survey responses, here are the key themes emerging from our employees:",
-    whatWeveHeardUpdatesTitle: "Updates Based on Your Feedback",
-    whatWeveHeardUpdatesSubtitle: "We're listening. Here's what we're doing with what you've told us:",
-    heardThemes: [
-      { theme: "Technology & Innovation", detail: "Strong interest in AI, drones, robotics, and keeping pace with rapidly advancing technology. Officers want investment in tools that multiply their effectiveness." },
-      { theme: "Staffing & Recruitment", detail: "Consistently the #1 priority. Workload concerns tied directly to staffing levels, burnout, and the need for sustainable scheduling." },
-      { theme: "Professional Staff Specialists", detail: "Creative ideas for using professional staff experts — from fitness and firearms training instructors to data analysis and evidence processing — to build institutional knowledge." },
-      { theme: "Retirement & Benefits Equity", detail: "The Tier 2 retirement gap (2011–2020 hires) is a growing concern as those officers advance in their careers." },
-      { theme: "Change Management", detail: "Employees want continuous improvement but need time for changes to settle. Too many changes at once creates uncertainty." },
-      { theme: "Realistic Expectations", detail: "Officers are expected to fill too many roles — tactician, counselor, social worker, leader — and the department needs to acknowledge these limitations while striving for excellence." },
-      { theme: "Policy Clarity", detail: "Overly complex policies create confusion and misinterpretation. Simpler, clearer guidance is needed." },
-    ],
-    heardUpdates: [
-      { update: "Survey questions refined", detail: "We've reworded questions based on your feedback — reframing negatively-biased questions for balance, adding specialty squad and diversified response options, updating priority lists to match workplace satisfaction themes, and reducing redundancy to respect your time." },
-      { update: "Professional staff specialist exploration", detail: "The Strategy Committee is evaluating specific roles where professional staff specialists could build lasting institutional expertise." },
-      { update: "Technology roadmap in development", detail: "Your feedback on AI, drones, and emerging tech is being incorporated into the department's five-year technology strategy." },
-    ],
   },
   es: {
     passwordTitle: "Encuesta Estratégica para Empleados 2026",
@@ -350,24 +332,6 @@ const translations = {
 
     footerNote: "\"Protegiendo la Capital de Utah Sirviendo con Fuerza y Propósito\"",
 
-    whatWeveHeardTitle: "Lo Que Hemos Escuchado Hasta Ahora",
-    whatWeveHeardSubtitle: "Basándonos en las primeras respuestas de la encuesta, estos son los temas clave que están surgiendo de nuestros empleados:",
-    whatWeveHeardUpdatesTitle: "Actualizaciones Basadas en Sus Comentarios",
-    whatWeveHeardUpdatesSubtitle: "Estamos escuchando. Esto es lo que estamos haciendo con lo que nos han dicho:",
-    heardThemes: [
-      { theme: "Tecnología e Innovación", detail: "Fuerte interés en IA, drones, robótica y mantenerse al día con la tecnología que avanza rápidamente. Los oficiales quieren inversión en herramientas que multipliquen su efectividad." },
-      { theme: "Personal y Reclutamiento", detail: "Consistentemente la prioridad #1. Las preocupaciones sobre la carga de trabajo están directamente vinculadas a los niveles de personal, el agotamiento y la necesidad de horarios sostenibles." },
-      { theme: "Especialistas de Personal Profesional", detail: "Ideas creativas para usar expertos de personal profesional — desde instructores de fitness y armas hasta análisis de datos y procesamiento de evidencia — para construir conocimiento institucional." },
-      { theme: "Equidad en Jubilación y Beneficios", detail: "La brecha de jubilación Tier 2 (contratados 2011–2020) es una preocupación creciente a medida que esos oficiales avanzan en sus carreras." },
-      { theme: "Gestión del Cambio", detail: "Los empleados quieren mejora continua pero necesitan tiempo para que los cambios se asienten. Demasiados cambios a la vez crean incertidumbre." },
-      { theme: "Expectativas Realistas", detail: "Se espera que los oficiales cumplan demasiados roles — táctico, consejero, trabajador social, líder — y el departamento necesita reconocer estas limitaciones mientras se esfuerza por la excelencia." },
-      { theme: "Claridad de Políticas", detail: "Las políticas demasiado complejas crean confusión y mala interpretación. Se necesita orientación más simple y clara." },
-    ],
-    heardUpdates: [
-      { update: "Preguntas de encuesta refinadas", detail: "Hemos reformulado preguntas basándonos en sus comentarios — reenmarcando preguntas sesgadas negativamente para equilibrio, agregando opciones de escuadrones especializados y respuesta diversificada, actualizando listas de prioridades para coincidir con temas de satisfacción laboral, y reduciendo redundancia para respetar su tiempo." },
-      { update: "Exploración de especialistas de personal profesional", detail: "El Comité de Estrategia está evaluando roles específicos donde especialistas de personal profesional podrían construir experiencia institucional duradera." },
-      { update: "Hoja de ruta tecnológica en desarrollo", detail: "Sus comentarios sobre IA, drones y tecnología emergente se están incorporando en la estrategia tecnológica de cinco años del departamento." },
-    ],
   },
 };
 
@@ -627,6 +591,12 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
                     )}
                   </div>
                   <p className={`text-sm leading-relaxed ${note.implemented ? "text-emerald-800" : "text-amber-800"}`}>{note.content}</p>
+                  {note.implemented && note.implementationNote && (
+                    <div className="mt-2 pt-2 border-t border-emerald-200">
+                      <p className="text-xs font-semibold text-emerald-700 mb-0.5">What we did:</p>
+                      <p className="text-sm text-emerald-700 leading-relaxed">{note.implementationNote}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

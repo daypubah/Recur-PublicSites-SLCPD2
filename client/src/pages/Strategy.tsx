@@ -139,6 +139,12 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
                     )}
                   </div>
                   <p className={`text-sm leading-relaxed ${note.implemented ? "text-emerald-800" : "text-amber-800"}`}>{note.content}</p>
+                  {note.implemented && note.implementationNote && (
+                    <div className="mt-2 pt-2 border-t border-emerald-200">
+                      <p className="text-xs font-semibold text-emerald-700 mb-0.5">What we did:</p>
+                      <p className="text-sm text-emerald-700 leading-relaxed">{note.implementationNote}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

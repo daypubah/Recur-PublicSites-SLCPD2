@@ -22,7 +22,7 @@ export interface IStorage {
 
   getStrategyNotes(sectionId?: string): Promise<StrategyNote[]>;
   createStrategyNote(note: InsertStrategyNote): Promise<StrategyNote>;
-  markStrategyNoteImplemented(id: number): Promise<StrategyNote | undefined>;
+  markStrategyNoteImplemented(id: number, implementationNote?: string): Promise<StrategyNote | undefined>;
 
   createSurveyResponse(response: InsertSurveyResponse): Promise<SurveyResponse>;
   getSurveyResponses(): Promise<SurveyResponse[]>;
@@ -76,9 +76,9 @@ export class DatabaseStorage implements IStorage {
     return created;
   }
 
-  async markStrategyNoteImplemented(id: number): Promise<StrategyNote | undefined> {
+  async markStrategyNoteImplemented(id: number, implementationNote?: string): Promise<StrategyNote | undefined> {
     const [updated] = await db.update(strategyNotes)
-      .set({ implemented: true, implementedAt: new Date() })
+      .set({ implemented: true, implementedAt: new Date(), implementationNote: implementationNote || null })
       .where(eq(strategyNotes.id, id))
       .returning();
     return updated;
