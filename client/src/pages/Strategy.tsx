@@ -1405,5 +1405,11 @@ function StrategyContent() {
 }
 
 export default function Strategy() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  if (!isAuthenticated) {
+    return <PasswordGate onUnlock={() => setIsAuthenticated(true)} />;
+  }
+
   return <StrategyContent />;
 }
