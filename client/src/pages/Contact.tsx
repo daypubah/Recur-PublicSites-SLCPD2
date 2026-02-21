@@ -192,8 +192,8 @@ export default function Contact() {
         <section className="flex flex-wrap gap-4 items-center justify-center text-sm">
           <span className="text-slate-400 font-medium">Stay Connected:</span>
           <a href="https://www.facebook.com/slcpd" target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:underline" data-testid="link-facebook">Facebook</a>
-          <a href="https://www.x.com/slcpd" target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:underline" data-testid="link-twitter">X (Twitter)</a>
-          <a href="https://www.youtube.com/slcpd" target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:underline" data-testid="link-youtube">YouTube</a>
+          <a href="https://x.com/slcpd" target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:underline" data-testid="link-twitter">X (Twitter)</a>
+          <a href="https://www.youtube.com/@SaltLakeCityPolice" target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:underline" data-testid="link-youtube">YouTube</a>
           <a href="https://www.instagram.com/slcpd" target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:underline" data-testid="link-instagram">Instagram</a>
         </section>
       </div>

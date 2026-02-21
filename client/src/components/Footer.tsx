@@ -19,8 +19,13 @@ export function Footer() {
               Dedicated to serving and protecting the diverse communities of Salt Lake City with integrity and respect.
             </p>
             <div className="flex gap-4">
-              {[Twitter, Facebook, Instagram, Youtube].map((Icon, i) => (
-                <a key={i} href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-slc-blue transition-colors">
+              {[
+                { Icon: Twitter, href: "https://x.com/slcpd", label: "SLCPD on X (Twitter)" },
+                { Icon: Facebook, href: "https://www.facebook.com/slcpd", label: "SLCPD on Facebook" },
+                { Icon: Instagram, href: "https://www.instagram.com/slcpd", label: "SLCPD on Instagram" },
+                { Icon: Youtube, href: "https://www.youtube.com/@SaltLakeCityPolice", label: "SLCPD on YouTube" },
+              ].map(({ Icon, href, label }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-slc-blue transition-colors">
                   <Icon className="w-5 h-5" />
                 </a>
               ))}
@@ -32,16 +37,16 @@ export function Footer() {
             <h4 className="text-lg font-bold mb-6 font-serif">Quick Links</h4>
             <ul className="space-y-4">
               {[
-                "File a Report",
-                "Request Records (GRAMA)",
-                "Bike Registration",
-                "Sex Offender Registry",
-                "Careers",
-                "Internal Affairs"
-              ].map((link) => (
-                <li key={link}>
-                  <Link href="#" className="text-white/70 hover:text-white hover:translate-x-1 transition-all inline-block text-sm">
-                    {link}
+                { label: "File a Report", href: "/services" },
+                { label: "Request Records (GRAMA)", href: "/services" },
+                { label: "Bike Registration", href: "/services" },
+                { label: "Crime Statistics", href: "/crime-statistics" },
+                { label: "Careers", href: "/careers" },
+                { label: "Internal Affairs", href: "/internal-affairs" },
+              ].map(({ label, href }) => (
+                <li key={label}>
+                  <Link href={href} className="text-white/70 hover:text-white hover:translate-x-1 transition-all inline-block text-sm">
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -89,9 +94,9 @@ export function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
           <p>&copy; 2026 Salt Lake City Police Department. All rights reserved.</p>
           <div className="flex gap-8">
-            <Link href="#">Privacy Policy</Link>
-            <Link href="#">Terms of Use</Link>
-            <Link href="#">Accessibility</Link>
+            <a href="https://www.slc.gov/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            <a href="https://www.slc.gov/disclaim/" target="_blank" rel="noopener noreferrer">Terms of Use</a>
+            <a href="https://www.slc.gov/accessibility/" target="_blank" rel="noopener noreferrer">Accessibility</a>
           </div>
         </div>
       </div>
