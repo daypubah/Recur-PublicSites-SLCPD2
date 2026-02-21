@@ -1,3 +1,4 @@
+import heroImage from "@assets/image_1771717698262.png";
 import { Navigation } from "@/components/Navigation";
 import { Pillars } from "@/components/Pillars";
 import { Footer } from "@/components/Footer";
@@ -41,9 +42,9 @@ export default function Home() {
       <section className="relative min-h-[500px] md:min-h-[600px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
             <img 
-                src="/assets/hero-community.png" 
+                src={heroImage} 
                 className="w-full h-full object-cover" 
-                alt="SLCPD officers engaging with community members" 
+                alt="Salt Lake City Police patrol vehicle on duty at dusk" 
             />
             <div className="absolute inset-0 bg-slc-navy/60"></div>
         </div>
