@@ -35,8 +35,8 @@ const translations = {
     roleSelectionSubtitle: "Select the role that best describes you so we can ask the most relevant questions.",
     roleCommunity: "Community Member / Resident",
     roleCommunityDesc: "I live in or frequent Salt Lake City neighborhoods",
-    roleBusiness: "Business Owner / Operator",
-    roleBusinessDesc: "I own or operate a business in Salt Lake City",
+    roleBusiness: "Business Owner / Operator / Employee",
+    roleBusinessDesc: "I own, operate, or work at a business in Salt Lake City",
     roleCriminalJustice: "Criminal Justice Partner",
     roleCriminalJusticeDesc: "I work in the criminal justice system",
     roleGovernment: "Government Partner",
@@ -70,7 +70,7 @@ const translations = {
     commEffectivenessLabel: "Where do you feel SLCPD is most effective? (Select up to 4)",
     crimeProblemsLabel: "What are the top crime problems in your community? (Select up to 3)",
     commPrioritiesLabel: "What should be SLCPD's top priorities going forward? (Select up to 5)",
-    betterPreparedLabel: "What public safety challenges do you think will be most important for SLCPD to address in the coming years?",
+    betterPreparedLabel: "What public safety challenges do you think will be most important for SLCPD to address in the coming years? (Optional)",
     betterPreparedPlaceholder: "Think about emerging trends, growing concerns, or unmet needs in your community — property crime, mental health crises, youth engagement, traffic safety, homelessness, or anything else you see becoming more important.",
     additionalLabel: "Any additional feedback for the department? (Optional)",
     additionalPlaceholder: "Your neighbors have told us they want more visible officers, better crime prevention, and stronger community partnerships. What else should we know?",
@@ -133,7 +133,7 @@ const translations = {
     bizStep5Title: "Your Voice",
     bizStep5Subtitle: "Share any additional feedback for SLCPD about serving the business community.",
 
-    businessTypeLabel: "What type of business do you operate?",
+    businessTypeLabel: "Tell us about your business",
     bizNeighborhoodLabel: "Which neighborhood is your business located in?",
     businessSizeLabel: "How many employees does your business have?",
     yearsInBusinessLabel: "How long has your business been operating?",
@@ -141,12 +141,12 @@ const translations = {
     policeVisibilityLabel: "How visible is SLCPD's presence near your business?",
     policeVisibilityLow: "Never See Officers",
     policeVisibilityHigh: "Very Visible",
-    crimeImpactLabel: "How has crime impacted your business operations in the past year?",
+    crimeImpactLabel: "How has crime impacted your business operations in the past year? (Optional)",
     crimeImpactPlaceholder: "Consider theft, vandalism, employee safety concerns, customer deterrence, increased security costs, or any other impacts on your business.",
     crimeTypesLabel: "What types of crime have affected your business? (Select up to 4)",
     bizResponsivenessLabel: "How responsive is SLCPD when your business reports a crime or concern?",
     bizEffectivenessLabel: "Where do you feel SLCPD is most effective for businesses? (Select up to 4)",
-    bizPrioritiesLabel: "What should be SLCPD's top priorities for businesses? (Select exactly 5)",
+    bizPrioritiesLabel: "What should be SLCPD's top priorities for businesses? (Select up to 5)",
     additionalNeedsLabel: "What specific safety resources or services would most benefit your business?",
     additionalNeedsPlaceholder: "Think about security consultations, crime prevention programs, direct communication channels, business watch groups, or other services that would help.",
     bizAdditionalFeedbackLabel: "Any additional feedback for SLCPD about serving the business community?",
@@ -227,12 +227,17 @@ const translations = {
     roleTitleDetailLabel: "If you'd like to provide more detail about your role (optional):",
 
     cjOverallLabel: "Overall partnership effectiveness",
+    cjOverallLow: "Very Ineffective",
+    cjOverallHigh: "Very Effective",
     cjCommunicationLabel: "Communication effectiveness",
+    cjCommunicationLow: "Very Ineffective",
+    cjCommunicationHigh: "Very Effective",
     cjReportQualityLabel: "Report/investigation quality",
+    cjReportQualityLow: "Poor",
+    cjReportQualityHigh: "Excellent",
     cjMultiAgencyLabel: "Multi-agency coordination",
-
-    effectivenessScale: ["Very Ineffective", "Ineffective", "Neutral", "Effective", "Very Effective"],
-    qualityScale: ["Poor", "Below Average", "Average", "Good", "Excellent"],
+    cjMultiAgencyLow: "Very Ineffective",
+    cjMultiAgencyHigh: "Very Effective",
 
     cjCommGapsLabel: "Where do communication gaps most commonly occur? (Select all that apply)",
     cjCommGaps: [
@@ -281,7 +286,9 @@ const translations = {
       "Interagency coordination protocols",
       "Digital evidence processing",
     ],
-    cjImpactfulChangeLabel: "What single change by SLCPD would have the greatest positive impact on the justice system?",
+    cjTrendsOtherLabel: "Other emerging trends (Optional)",
+    cjTrendsOtherPlaceholder: "Describe any other emerging trends...",
+    cjImpactfulChangeLabel: "What single change by SLCPD would have the greatest positive impact on the justice system? (Optional)",
     cjImpactfulChangePlaceholder: "Describe the most impactful change SLCPD could make...",
     cjAdditionalLabel: "Any additional feedback? (Optional)",
     cjAdditionalPlaceholder: "Share any other thoughts for SLCPD leadership...",
@@ -297,9 +304,17 @@ const translations = {
     govStep4Subtitle: "Help us prioritize future strategic directions",
 
     govOverallLabel: "Overall interagency coordination effectiveness",
+    govOverallLow: "Very Ineffective",
+    govOverallHigh: "Very Effective",
     govCommunicationLabel: "Communication between agencies",
+    govCommunicationLow: "Very Ineffective",
+    govCommunicationHigh: "Very Effective",
     govDataSharingLabel: "Data sharing and reporting quality",
+    govDataSharingLow: "Poor",
+    govDataSharingHigh: "Excellent",
     govMultiDeptLabel: "Multi-department coordination on public safety",
+    govMultiDeptLow: "Very Ineffective",
+    govMultiDeptHigh: "Very Effective",
 
     govCoordGapsLabel: "Where do coordination gaps most commonly occur? (Select all that apply)",
     govCoordGaps: [
@@ -339,7 +354,9 @@ const translations = {
       "Data sharing infrastructure",
       "Environmental crimes",
     ],
-    govImpactfulChangeLabel: "What single change by SLCPD would most improve government collaboration?",
+    govPrioritiesOtherLabel: "Other priorities not listed above? (Optional)",
+    govPrioritiesOtherPlaceholder: "Describe any other strategic priorities...",
+    govImpactfulChangeLabel: "What single change by SLCPD would most improve government collaboration? (Optional)",
     govImpactfulChangePlaceholder: "Describe the most impactful change for interagency collaboration...",
     govAdditionalLabel: "Any additional feedback? (Optional)",
     govAdditionalPlaceholder: "Share any other thoughts for SLCPD leadership...",
@@ -355,9 +372,17 @@ const translations = {
     npStep4Subtitle: "Help us prioritize police-community relations improvements",
 
     npOverallLabel: "Overall collaborative efforts",
+    npOverallLow: "Very Ineffective",
+    npOverallHigh: "Very Effective",
     npCommunicationLabel: "Communication with your organization",
+    npCommunicationLow: "Very Ineffective",
+    npCommunicationHigh: "Very Effective",
     npResponsivenessLabel: "Responsiveness to meet community needs",
+    npResponsivenessLow: "Very Ineffective",
+    npResponsivenessHigh: "Very Effective",
     npCoordinationLabel: "Coordination for the clients/populations your agency serves",
+    npCoordinationLow: "Very Ineffective",
+    npCoordinationHigh: "Very Effective",
 
     npSupportLabel: "Where could SLCPD better support communities? (Select all that apply)",
     npSupportAreas: [
@@ -402,8 +427,11 @@ const translations = {
     npImpactfulChangePlaceholder1: "Think about the people and communities your organization serves...",
     npImpactfulChangeLabel2: "What change(s) would most help you achieve your agency's goals?",
     npImpactfulChangePlaceholder2: "Think about what would make your organization's partnership with SLCPD more effective...",
+    npPrioritiesOtherLabel: "Other priority not listed above? (Optional)",
+    npPrioritiesOtherPlaceholder: "Describe any other priority...",
     npValuesLabel: "How well does the police department show empathy and respect while serving your agency and/or clients?",
-    npValuesScale: ["Very Poorly", "Poorly", "Neutral", "Well", "Very Well"],
+    npValuesLow: "Very Poorly",
+    npValuesHigh: "Very Well",
     npAdditionalLabel: "Any additional feedback? (Optional)",
     npAdditionalPlaceholder: "Share any other thoughts for SLCPD leadership...",
 
@@ -441,8 +469,8 @@ const translations = {
     roleSelectionSubtitle: "Seleccione el rol que mejor lo describe para que podamos hacer las preguntas más relevantes.",
     roleCommunity: "Miembro de la Comunidad / Residente",
     roleCommunityDesc: "Vivo en o frecuento los vecindarios de Salt Lake City",
-    roleBusiness: "Dueño / Operador de Negocio",
-    roleBusinessDesc: "Soy dueño o opero un negocio en Salt Lake City",
+    roleBusiness: "Dueño / Operador / Empleado de Negocio",
+    roleBusinessDesc: "Soy dueño, opero o trabajo en un negocio en Salt Lake City",
     roleCriminalJustice: "Socio de Justicia Penal",
     roleCriminalJusticeDesc: "Trabajo en el sistema de justicia penal",
     roleGovernment: "Socio Gubernamental",
@@ -475,7 +503,7 @@ const translations = {
     commEffectivenessLabel: "¿Dónde considera que SLCPD es más efectivo? (Seleccione hasta 4)",
     crimeProblemsLabel: "¿Cuáles son los principales problemas de crimen en su comunidad? (Seleccione hasta 3)",
     commPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD en el futuro? (Seleccione hasta 5)",
-    betterPreparedLabel: "¿Qué desafíos de seguridad pública cree que serán más importantes para que SLCPD aborde en los próximos años?",
+    betterPreparedLabel: "¿Qué desafíos de seguridad pública cree que serán más importantes para que SLCPD aborde en los próximos años? (Opcional)",
     betterPreparedPlaceholder: "Piense en tendencias emergentes, preocupaciones crecientes o necesidades no satisfechas en su comunidad — delitos contra la propiedad, crisis de salud mental, participación juvenil, seguridad vial, personas sin hogar o cualquier otra cosa que vea que se vuelve más importante.",
     additionalLabel: "¿Algún comentario adicional para el departamento? (Opcional)",
     additionalPlaceholder: "Sus vecinos nos han dicho que quieren más oficiales visibles, mejor prevención del crimen y asociaciones comunitarias más fuertes. ¿Qué más deberíamos saber?",
@@ -537,7 +565,7 @@ const translations = {
     bizStep5Title: "Su Voz",
     bizStep5Subtitle: "Comparta cualquier comentario adicional para SLCPD sobre el servicio a la comunidad empresarial.",
 
-    businessTypeLabel: "¿Qué tipo de negocio opera?",
+    businessTypeLabel: "Cuéntenos sobre su negocio",
     bizNeighborhoodLabel: "¿En qué vecindario se encuentra su negocio?",
     businessSizeLabel: "¿Cuántos empleados tiene su negocio?",
     yearsInBusinessLabel: "¿Cuánto tiempo ha estado operando su negocio?",
@@ -545,12 +573,12 @@ const translations = {
     policeVisibilityLabel: "¿Qué tan visible es la presencia de SLCPD cerca de su negocio?",
     policeVisibilityLow: "Nunca Veo Oficiales",
     policeVisibilityHigh: "Muy Visible",
-    crimeImpactLabel: "¿Cómo ha impactado el crimen las operaciones de su negocio en el último año?",
+    crimeImpactLabel: "¿Cómo ha impactado el crimen las operaciones de su negocio en el último año? (Opcional)",
     crimeImpactPlaceholder: "Considere robos, vandalismo, preocupaciones de seguridad de empleados, disuasión de clientes, costos de seguridad aumentados u otros impactos en su negocio.",
     crimeTypesLabel: "¿Qué tipos de crimen han afectado su negocio? (Seleccione hasta 4)",
     bizResponsivenessLabel: "¿Qué tan receptivo es SLCPD cuando su negocio reporta un crimen o preocupación?",
     bizEffectivenessLabel: "¿Dónde considera que SLCPD es más efectivo para los negocios? (Seleccione hasta 4)",
-    bizPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD para los negocios? (Seleccione exactamente 5)",
+    bizPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD para los negocios? (Seleccione hasta 5)",
     additionalNeedsLabel: "¿Qué recursos o servicios de seguridad específicos beneficiarían más a su negocio?",
     additionalNeedsPlaceholder: "Piense en consultas de seguridad, programas de prevención del crimen, canales de comunicación directa, grupos de vigilancia empresarial u otros servicios que ayudarían.",
     bizAdditionalFeedbackLabel: "¿Algún comentario adicional para SLCPD sobre el servicio a la comunidad empresarial?",
@@ -630,12 +658,17 @@ const translations = {
     roleTitleDetailLabel: "Si desea proporcionar más detalles sobre su rol (opcional):",
 
     cjOverallLabel: "Efectividad general de la asociación",
+    cjOverallLow: "Muy Inefectivo",
+    cjOverallHigh: "Muy Efectivo",
     cjCommunicationLabel: "Efectividad de la comunicación",
+    cjCommunicationLow: "Muy Inefectivo",
+    cjCommunicationHigh: "Muy Efectivo",
     cjReportQualityLabel: "Calidad de reportes/investigaciones",
+    cjReportQualityLow: "Deficiente",
+    cjReportQualityHigh: "Excelente",
     cjMultiAgencyLabel: "Coordinación multi-agencia",
-
-    effectivenessScale: ["Muy Inefectivo", "Inefectivo", "Neutral", "Efectivo", "Muy Efectivo"],
-    qualityScale: ["Deficiente", "Por Debajo del Promedio", "Promedio", "Bueno", "Excelente"],
+    cjMultiAgencyLow: "Muy Inefectivo",
+    cjMultiAgencyHigh: "Muy Efectivo",
 
     cjCommGapsLabel: "¿Dónde ocurren más comúnmente las brechas de comunicación? (Seleccione todas las que apliquen)",
     cjCommGaps: [
@@ -684,7 +717,9 @@ const translations = {
       "Protocolos de coordinación interagencial",
       "Procesamiento de evidencia digital",
     ],
-    cjImpactfulChangeLabel: "¿Qué cambio único de SLCPD tendría el mayor impacto positivo en el sistema de justicia?",
+    cjTrendsOtherLabel: "Otras tendencias emergentes (Opcional)",
+    cjTrendsOtherPlaceholder: "Describa cualquier otra tendencia emergente...",
+    cjImpactfulChangeLabel: "¿Qué cambio único de SLCPD tendría el mayor impacto positivo en el sistema de justicia? (Opcional)",
     cjImpactfulChangePlaceholder: "Describa el cambio más impactante que SLCPD podría hacer...",
     cjAdditionalLabel: "¿Algún comentario adicional? (Opcional)",
     cjAdditionalPlaceholder: "Comparta cualquier otro pensamiento para el liderazgo de SLCPD...",
@@ -699,9 +734,17 @@ const translations = {
     govStep4Subtitle: "Ayúdenos a priorizar direcciones estratégicas futuras",
 
     govOverallLabel: "Efectividad general de coordinación interagencial",
+    govOverallLow: "Muy Ineficaz",
+    govOverallHigh: "Muy Eficaz",
     govCommunicationLabel: "Comunicación entre agencias",
+    govCommunicationLow: "Muy Ineficaz",
+    govCommunicationHigh: "Muy Eficaz",
     govDataSharingLabel: "Calidad de intercambio de datos y reportes",
+    govDataSharingLow: "Pobre",
+    govDataSharingHigh: "Excelente",
     govMultiDeptLabel: "Coordinación multi-departamental en seguridad pública",
+    govMultiDeptLow: "Muy Ineficaz",
+    govMultiDeptHigh: "Muy Eficaz",
 
     govCoordGapsLabel: "¿Dónde ocurren más comúnmente las brechas de coordinación? (Seleccione todas las que apliquen)",
     govCoordGaps: [
@@ -741,7 +784,9 @@ const translations = {
       "Infraestructura de intercambio de datos",
       "Crímenes ambientales",
     ],
-    govImpactfulChangeLabel: "¿Qué cambio único de SLCPD mejoraría más la colaboración gubernamental?",
+    govPrioritiesOtherLabel: "¿Otras prioridades no listadas arriba? (Opcional)",
+    govPrioritiesOtherPlaceholder: "Describa cualquier otra prioridad estratégica...",
+    govImpactfulChangeLabel: "¿Qué cambio único de SLCPD mejoraría más la colaboración gubernamental? (Opcional)",
     govImpactfulChangePlaceholder: "Describa el cambio más impactante para la colaboración interagencial...",
     govAdditionalLabel: "¿Algún comentario adicional? (Opcional)",
     govAdditionalPlaceholder: "Comparta cualquier otro pensamiento para el liderazgo de SLCPD...",
@@ -756,9 +801,17 @@ const translations = {
     npStep4Subtitle: "Ayúdenos a priorizar mejoras en las relaciones policía-comunidad",
 
     npOverallLabel: "Esfuerzos colaborativos generales",
+    npOverallLow: "Muy Ineficaz",
+    npOverallHigh: "Muy Eficaz",
     npCommunicationLabel: "Comunicación con su organización",
+    npCommunicationLow: "Muy Ineficaz",
+    npCommunicationHigh: "Muy Eficaz",
     npResponsivenessLabel: "Capacidad de respuesta para satisfacer las necesidades comunitarias",
+    npResponsivenessLow: "Muy Ineficaz",
+    npResponsivenessHigh: "Muy Eficaz",
     npCoordinationLabel: "Coordinación para los clientes/poblaciones que atiende su agencia",
+    npCoordinationLow: "Muy Ineficaz",
+    npCoordinationHigh: "Muy Eficaz",
 
     npSupportLabel: "¿Dónde podría SLCPD apoyar mejor a las comunidades? (Seleccione todas las que apliquen)",
     npSupportAreas: [
@@ -803,8 +856,11 @@ const translations = {
     npImpactfulChangePlaceholder1: "Piense en las personas y comunidades que su organización atiende...",
     npImpactfulChangeLabel2: "¿Qué cambio(s) ayudarían más a lograr los objetivos de su agencia?",
     npImpactfulChangePlaceholder2: "Piense en qué haría más efectiva la asociación de su organización con SLCPD...",
+    npPrioritiesOtherLabel: "¿Otra prioridad no listada arriba? (Opcional)",
+    npPrioritiesOtherPlaceholder: "Describa cualquier otra prioridad...",
     npValuesLabel: "¿Qué tan bien demuestra el departamento de policía empatía y respeto al servir a su agencia y/o clientes?",
-    npValuesScale: ["Muy Mal", "Mal", "Neutral", "Bien", "Muy Bien"],
+    npValuesLow: "Muy Mal",
+    npValuesHigh: "Muy Bien",
     npAdditionalLabel: "¿Algún comentario adicional? (Opcional)",
     npAdditionalPlaceholder: "Comparta cualquier otro pensamiento para el liderazgo de SLCPD...",
 
@@ -1024,45 +1080,6 @@ function ScaleInput({
   );
 }
 
-function RatingScale({
-  value,
-  onChange,
-  options,
-  displayOptions,
-  label,
-}: {
-  value: string;
-  onChange: (val: string) => void;
-  options: string[];
-  displayOptions: string[];
-  label: string;
-}) {
-  const labelId = `rating-label-${label.substring(0, 20).replace(/\s+/g, "-").toLowerCase()}`;
-  return (
-    <div>
-      <label id={labelId} className="block text-sm font-semibold text-slc-navy mb-3">{label}</label>
-      <div className="flex flex-wrap gap-2" role="group" aria-labelledby={labelId}>
-        {options.map((opt, idx) => (
-          <button
-            key={opt}
-            type="button"
-            role="radio"
-            aria-checked={value === opt}
-            onClick={() => onChange(opt)}
-            className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
-              value === opt
-                ? "bg-slc-blue text-white border-slc-blue shadow-md"
-                : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50 hover:bg-blue-50/30"
-            }`}
-            data-testid={`rating-${opt.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
-          >
-            {displayOptions[idx]}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionLabel: string }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -1217,18 +1234,21 @@ function SurveyForm() {
   const [cjOpsImprovements, setCjOpsImprovements] = useState<string[]>([]);
   const [cjTrends, setCjTrends] = useState<string[]>([]);
   const [cjTraining, setCjTraining] = useState<string[]>([]);
+  const [cjTrendsOther, setCjTrendsOther] = useState("");
   const [cjImpactfulChange, setCjImpactfulChange] = useState("");
   const [cjAdditionalFeedback, setCjAdditionalFeedback] = useState("");
 
   const [govCoordGaps, setGovCoordGaps] = useState<string[]>([]);
   const [govExcels, setGovExcels] = useState<string[]>([]);
   const [govPriorities, setGovPriorities] = useState<string[]>([]);
+  const [govPrioritiesOther, setGovPrioritiesOther] = useState("");
   const [govImpactfulChange, setGovImpactfulChange] = useState("");
   const [govAdditionalFeedback, setGovAdditionalFeedback] = useState("");
 
   const [npSupportAreas, setNpSupportAreas] = useState<string[]>([]);
   const [npEffectiveAreas, setNpEffectiveAreas] = useState<string[]>([]);
   const [npPriorities, setNpPriorities] = useState<string[]>([]);
+  const [npPrioritiesOther, setNpPrioritiesOther] = useState("");
   const [npImpactfulChange1, setNpImpactfulChange1] = useState("");
   const [npImpactfulChange2, setNpImpactfulChange2] = useState("");
   const [npValuesRating, setNpValuesRating] = useState("");
@@ -1249,32 +1269,32 @@ function SurveyForm() {
       { title: t.commStep2Title, subtitle: t.commStep2Subtitle, validate: () => commSafetyRating !== "" && commSafetyImproved !== "" && commResponsivenessRating !== "" && commStaffingAdequacy !== "" },
       { title: t.commStep3Title, subtitle: t.commStep3Subtitle, validate: () => commEffectivenessAreas.length > 0 },
       { title: t.commStep4Title, subtitle: t.commStep4Subtitle, validate: () => commTopCrimeProblems.length > 0 && commTopPriorities.length > 0 },
-      { title: t.commStep5Title, subtitle: t.commStep5Subtitle, validate: () => commBetterPrepared.trim().length > 0 },
+      { title: t.commStep5Title, subtitle: t.commStep5Subtitle, validate: () => true },
     ],
     business: [
       { title: t.bizStep1Title, subtitle: t.bizStep1Subtitle, validate: () => bizBusinessType !== "" && bizNeighborhood !== "" && bizBusinessSize !== "" && bizYearsInBusiness !== "" },
-      { title: t.bizStep2Title, subtitle: t.bizStep2Subtitle, validate: () => bizSafetyRating !== "" && bizPoliceVisibilityRating !== "" && bizCrimeImpact.trim().length > 0 && bizCrimeTypes.length > 0 },
+      { title: t.bizStep2Title, subtitle: t.bizStep2Subtitle, validate: () => bizSafetyRating !== "" && bizPoliceVisibilityRating !== "" && bizCrimeTypes.length > 0 },
       { title: t.bizStep3Title, subtitle: t.bizStep3Subtitle, validate: () => bizResponsivenessRating !== "" && bizEffectivenessAreas.length > 0 },
-      { title: t.bizStep4Title, subtitle: t.bizStep4Subtitle, validate: () => bizTopPriorities.length === 5 },
+      { title: t.bizStep4Title, subtitle: t.bizStep4Subtitle, validate: () => bizTopPriorities.length >= 1 && bizTopPriorities.length <= 5 },
       { title: t.bizStep5Title, subtitle: t.bizStep5Subtitle, validate: () => true },
     ],
     criminal_justice: [
       { title: t.cjStep1Title, subtitle: t.cjStep1Subtitle, validate: () => true },
       { title: t.cjStep2Title, subtitle: t.cjStep2Subtitle, validate: () => partnerRating1 !== "" && partnerRating2 !== "" && partnerRating3 !== "" && partnerRating4 !== "" },
       { title: t.cjStep3Title, subtitle: t.cjStep3Subtitle, validate: () => cjCommGaps.length > 0 && cjOpsImprovements.length > 0 },
-      { title: t.cjStep4Title, subtitle: t.cjStep4Subtitle, validate: () => cjTrends.length > 0 && cjTraining.length > 0 && cjImpactfulChange.trim().length > 0 },
+      { title: t.cjStep4Title, subtitle: t.cjStep4Subtitle, validate: () => true },
     ],
     government: [
       { title: t.govStep1Title, subtitle: t.govStep1Subtitle, validate: () => true },
       { title: t.govStep2Title, subtitle: t.govStep2Subtitle, validate: () => partnerRating1 !== "" && partnerRating2 !== "" && partnerRating3 !== "" && partnerRating4 !== "" },
       { title: t.govStep3Title, subtitle: t.govStep3Subtitle, validate: () => govCoordGaps.length > 0 && govExcels.length > 0 },
-      { title: t.govStep4Title, subtitle: t.govStep4Subtitle, validate: () => govPriorities.length > 0 && govImpactfulChange.trim().length > 0 },
+      { title: t.govStep4Title, subtitle: t.govStep4Subtitle, validate: () => govPriorities.length > 0 },
     ],
     nonprofit: [
       { title: t.npStep1Title, subtitle: t.npStep1Subtitle, validate: () => true },
       { title: t.npStep2Title, subtitle: t.npStep2Subtitle, validate: () => partnerRating1 !== "" && partnerRating2 !== "" && partnerRating3 !== "" && partnerRating4 !== "" },
       { title: t.npStep3Title, subtitle: t.npStep3Subtitle, validate: () => npSupportAreas.length > 0 && npEffectiveAreas.length > 0 },
-      { title: t.npStep4Title, subtitle: t.npStep4Subtitle, validate: () => npPriorities.length > 0 && npImpactfulChange1.trim().length > 0 && npImpactfulChange2.trim().length > 0 && npValuesRating !== "" },
+      { title: t.npStep4Title, subtitle: t.npStep4Subtitle, validate: () => npPriorities.length > 0 && npValuesRating !== "" },
     ],
   };
 
@@ -1314,60 +1334,57 @@ function SurveyForm() {
         additionalFeedback: bizAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "criminal_justice") {
-      const roleInfo = partnerRoleCategory ? `${partnerRoleCategory}${partnerRoleDetail.trim() ? ` - ${partnerRoleDetail.trim()}` : ""}` : partnerRoleDetail.trim() || null;
       surveyMutation.mutate({
         respondentType: "criminal_justice",
         partnerType: "Criminal Justice",
         organizationName: partnerOrgName.trim() || null,
-        roleTitle: roleInfo,
-        coordinationRating: partnerRating1,
-        communicationRating: partnerRating2,
-        reportQualityRating: partnerRating3,
-        multiAgencyRating: partnerRating4,
+        coordinationRating: Number(partnerRating1),
+        communicationRating: Number(partnerRating2),
+        reportQualityRating: Number(partnerRating3),
+        multiAgencyRating: Number(partnerRating4),
         communicationGaps: cjCommGaps,
         effectivenessAreas: cjTraining,
         challengeAreas: cjOpsImprovements,
         topPriorities: cjTrends,
+        trendsOther: cjTrendsOther.trim() || null,
         trainingNeeds: cjTraining,
         collaborationFeedback: cjImpactfulChange.trim() || null,
         additionalFeedback: cjAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "government") {
-      const roleInfo = partnerRoleCategory ? `${partnerRoleCategory}${partnerRoleDetail.trim() ? ` - ${partnerRoleDetail.trim()}` : ""}` : partnerRoleDetail.trim() || null;
       surveyMutation.mutate({
         respondentType: "government",
         partnerType: "Government",
         organizationName: partnerOrgName.trim() || null,
-        roleTitle: roleInfo,
-        coordinationRating: partnerRating1,
-        communicationRating: partnerRating2,
-        reportQualityRating: partnerRating3,
-        multiAgencyRating: partnerRating4,
+        coordinationRating: Number(partnerRating1),
+        communicationRating: Number(partnerRating2),
+        reportQualityRating: Number(partnerRating3),
+        multiAgencyRating: Number(partnerRating4),
         communicationGaps: govCoordGaps,
         effectivenessAreas: govExcels,
         challengeAreas: govCoordGaps,
         topPriorities: govPriorities,
+        prioritiesOther: govPrioritiesOther.trim() || null,
         trainingNeeds: [],
         collaborationFeedback: govImpactfulChange.trim() || null,
         additionalFeedback: govAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "nonprofit") {
-      const roleInfo = partnerRoleCategory ? `${partnerRoleCategory}${partnerRoleDetail.trim() ? ` - ${partnerRoleDetail.trim()}` : ""}` : partnerRoleDetail.trim() || null;
       surveyMutation.mutate({
         respondentType: "nonprofit",
         partnerType: "Nonprofit/Advocacy",
         organizationName: partnerOrgName.trim() || null,
-        roleTitle: roleInfo,
-        coordinationRating: partnerRating1,
-        communicationRating: partnerRating2,
-        reportQualityRating: partnerRating3,
-        multiAgencyRating: partnerRating4,
+        coordinationRating: Number(partnerRating1),
+        communicationRating: Number(partnerRating2),
+        reportQualityRating: Number(partnerRating3),
+        multiAgencyRating: Number(partnerRating4),
         communicationGaps: npSupportAreas,
         effectivenessAreas: npEffectiveAreas,
         challengeAreas: npSupportAreas,
         topPriorities: npPriorities,
+        prioritiesOther: npPrioritiesOther.trim() || null,
         trainingNeeds: [],
-        collaborationFeedback: `[Clients] ${npImpactfulChange1.trim()} [Agency Goals] ${npImpactfulChange2.trim()} [Values Rating: ${npValuesRating}]`,
+        collaborationFeedback: `[Clients] ${npImpactfulChange1.trim() || "N/A"} [Agency Goals] ${npImpactfulChange2.trim() || "N/A"} [Values Rating: ${npValuesRating}]`,
         additionalFeedback: npAdditionalFeedback.trim() || null,
       });
     }
@@ -1480,11 +1497,11 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label id="ext-safety-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}</label>
+            <label id="ext-safety-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.safetyLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <ScaleInput value={commSafetyRating} onChange={setCommSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} label={t.safetyLabel} />
           </div>
           <div>
-            <label id="ext-safety-improved-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.safetyImprovedLabel}</label>
+            <label id="ext-safety-improved-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.safetyImprovedLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <div className="flex gap-3" role="group" aria-labelledby="ext-safety-improved-label">
               {en.safetyImprovedOptions.map((opt, idx) => (
                 <button key={opt} type="button" role="radio" aria-checked={commSafetyImproved === opt} onClick={() => setCommSafetyImproved(opt)}
@@ -1497,11 +1514,11 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label id="ext-responsiveness-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.responsivenessLabel}</label>
+            <label id="ext-responsiveness-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.responsivenessLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <ScaleInput value={commResponsivenessRating} onChange={setCommResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} label={t.responsivenessLabel} />
           </div>
           <div>
-            <label id="ext-staffing-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingLabel}</label>
+            <label id="ext-staffing-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <div className="flex gap-3" role="group" aria-labelledby="ext-staffing-label">
               {en.staffingOptions.map((opt, idx) => (
                 <button key={opt} type="button" role="radio" aria-checked={commStaffingAdequacy === opt} onClick={() => setCommStaffingAdequacy(opt)}
@@ -1521,7 +1538,7 @@ function SurveyForm() {
       <>
         <div className="space-y-6">
           <div>
-            <label id="ext-comm-effectiveness-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.commEffectivenessLabel}</label>
+            <label id="ext-comm-effectiveness-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.commEffectivenessLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <CheckboxGroup options={en.commEffectivenessAreas} displayOptions={t.commEffectivenessAreas} selected={commEffectivenessAreas} onChange={setCommEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-comm-effectiveness-label" />
           </div>
         </div>
@@ -1532,11 +1549,11 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label id="ext-crime-problems-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}</label>
+            <label id="ext-crime-problems-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeProblemsLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <CheckboxGroup options={en.crimeProblems} displayOptions={t.crimeProblems} selected={commTopCrimeProblems} onChange={setCommTopCrimeProblems} maxSelections={3} label="crime problems" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-crime-problems-label" />
           </div>
           <div>
-            <label id="ext-comm-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.commPrioritiesLabel}</label>
+            <label id="ext-comm-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.commPrioritiesLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <CheckboxGroup options={en.commPriorityOptions} displayOptions={t.commPriorityOptions} selected={commTopPriorities} onChange={setCommTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-comm-priorities-label" />
           </div>
         </div>
@@ -1566,7 +1583,7 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label id="ext-biz-type-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.businessTypeLabel}</label>
+            <label id="ext-biz-type-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.businessTypeLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="ext-biz-type-label">
               {en.businessTypes.map((bt, idx) => (
                 <button key={bt} type="button" role="radio" aria-checked={bizBusinessType === bt} onClick={() => setBizBusinessType(bt)}
@@ -1579,7 +1596,7 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label id="ext-biz-neighborhood-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizNeighborhoodLabel}</label>
+            <label id="ext-biz-neighborhood-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizNeighborhoodLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="ext-biz-neighborhood-label">
               {en.neighborhoods.map((n, idx) => (
                 <button key={n} type="button" role="radio" aria-checked={bizNeighborhood === n} onClick={() => setBizNeighborhood(n)}
@@ -1592,7 +1609,7 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label id="ext-biz-size-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.businessSizeLabel}</label>
+            <label id="ext-biz-size-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.businessSizeLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <div className="flex gap-3" role="group" aria-labelledby="ext-biz-size-label">
               {en.businessSizes.map((sz, idx) => (
                 <button key={sz} type="button" role="radio" aria-checked={bizBusinessSize === sz} onClick={() => setBizBusinessSize(sz)}
@@ -1605,7 +1622,7 @@ function SurveyForm() {
             </div>
           </div>
           <div>
-            <label id="ext-biz-years-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsInBusinessLabel}</label>
+            <label id="ext-biz-years-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsInBusinessLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <div className="flex gap-3" role="group" aria-labelledby="ext-biz-years-label">
               {en.yearsOptions.map((yr, idx) => (
                 <button key={yr} type="button" role="radio" aria-checked={bizYearsInBusiness === yr} onClick={() => setBizYearsInBusiness(yr)}
@@ -1624,11 +1641,11 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label id="ext-biz-safety-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.bizSafetyLabel}</label>
+            <label id="ext-biz-safety-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.bizSafetyLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <ScaleInput value={bizSafetyRating} onChange={setBizSafetyRating} lowLabel={t.safetyLow} highLabel={t.safetyHigh} label={t.bizSafetyLabel} />
           </div>
           <div>
-            <label id="ext-biz-visibility-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.policeVisibilityLabel}</label>
+            <label id="ext-biz-visibility-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.policeVisibilityLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <ScaleInput value={bizPoliceVisibilityRating} onChange={setBizPoliceVisibilityRating} lowLabel={t.policeVisibilityLow} highLabel={t.policeVisibilityHigh} label={t.policeVisibilityLabel} />
           </div>
           <div>
@@ -1636,7 +1653,7 @@ function SurveyForm() {
             <Textarea id="ext-biz-crime-impact" placeholder={t.crimeImpactPlaceholder} value={bizCrimeImpact} onChange={(e) => setBizCrimeImpact(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-biz-crime-impact" />
           </div>
           <div>
-            <label id="ext-biz-crime-types-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeTypesLabel}</label>
+            <label id="ext-biz-crime-types-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.crimeTypesLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <CheckboxGroup options={en.bizCrimeTypes} displayOptions={t.bizCrimeTypes} selected={bizCrimeTypes} onChange={setBizCrimeTypes} maxSelections={4} label="crime types" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-biz-crime-types-label" />
           </div>
         </div>
@@ -1646,11 +1663,11 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label id="ext-biz-responsiveness-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.bizResponsivenessLabel}</label>
+            <label id="ext-biz-responsiveness-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.bizResponsivenessLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <ScaleInput value={bizResponsivenessRating} onChange={setBizResponsivenessRating} lowLabel={t.responsivenessLow} highLabel={t.responsivenessHigh} label={t.bizResponsivenessLabel} />
           </div>
           <div>
-            <label id="ext-biz-effectiveness-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizEffectivenessLabel}</label>
+            <label id="ext-biz-effectiveness-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizEffectivenessLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <CheckboxGroup options={en.bizEffectivenessAreas} displayOptions={t.bizEffectivenessAreas} selected={bizEffectivenessAreas} onChange={setBizEffectivenessAreas} maxSelections={4} label="effectiveness" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-biz-effectiveness-label" />
           </div>
         </div>
@@ -1661,7 +1678,7 @@ function SurveyForm() {
       <>
         <div className="space-y-8">
           <div>
-            <label id="ext-biz-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizPrioritiesLabel}</label>
+            <label id="ext-biz-priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.bizPrioritiesLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
             <CheckboxGroup options={en.bizPriorityOptions} displayOptions={t.bizPriorityOptions} selected={bizTopPriorities} onChange={setBizTopPriorities} maxSelections={5} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-biz-priorities-label" />
           </div>
           <div>
@@ -1693,18 +1710,6 @@ function SurveyForm() {
             <label className="block text-sm font-semibold text-slc-navy mb-3">{t.organizationNameLabel}</label>
             <Input value={partnerOrgName} onChange={(e) => setPartnerOrgName(e.target.value)} placeholder={t.organizationNameLabel} data-testid="input-cj-org-name" />
           </div>
-          <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.roleTitleLabel}>
-              {en.roleCategoryOptions.map((opt, idx) => (
-                <button key={opt} type="button" role="radio" aria-checked={partnerRoleCategory === opt} onClick={() => setPartnerRoleCategory(opt)} className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${partnerRoleCategory === opt ? "bg-slc-blue text-white border-slc-blue shadow-md" : "bg-white text-slate-700 border-slate-300 hover:border-slc-blue hover:bg-slc-blue/5"}`} data-testid={`radio-cj-role-${idx}`}>{t.roleCategoryOptions[idx]}</button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleDetailLabel}</label>
-            <Input value={partnerRoleDetail} onChange={(e) => setPartnerRoleDetail(e.target.value)} placeholder="" data-testid="input-cj-role-detail" />
-          </div>
         </div>
         <SectionNotes sectionId="cj-survey-about" sectionLabel="About You" />
       </>
@@ -1712,10 +1717,22 @@ function SurveyForm() {
     if (s === 1) return (
       <>
         <div className="space-y-8">
-          <RatingScale value={partnerRating1} onChange={setPartnerRating1} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.cjOverallLabel} />
-          <RatingScale value={partnerRating2} onChange={setPartnerRating2} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.cjCommunicationLabel} />
-          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.qualityScale} displayOptions={t.qualityScale} label={t.cjReportQualityLabel} />
-          <RatingScale value={partnerRating4} onChange={setPartnerRating4} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.cjMultiAgencyLabel} />
+          <div>
+            <label id="ext-cj-overall-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.cjOverallLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating1} onChange={setPartnerRating1} lowLabel={t.cjOverallLow} highLabel={t.cjOverallHigh} label={t.cjOverallLabel} />
+          </div>
+          <div>
+            <label id="ext-cj-comm-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.cjCommunicationLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating2} onChange={setPartnerRating2} lowLabel={t.cjCommunicationLow} highLabel={t.cjCommunicationHigh} label={t.cjCommunicationLabel} />
+          </div>
+          <div>
+            <label id="ext-cj-report-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.cjReportQualityLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating3} onChange={setPartnerRating3} lowLabel={t.cjReportQualityLow} highLabel={t.cjReportQualityHigh} label={t.cjReportQualityLabel} />
+          </div>
+          <div>
+            <label id="ext-cj-multi-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.cjMultiAgencyLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating4} onChange={setPartnerRating4} lowLabel={t.cjMultiAgencyLow} highLabel={t.cjMultiAgencyHigh} label={t.cjMultiAgencyLabel} />
+          </div>
         </div>
         <SectionNotes sectionId="cj-survey-partnership" sectionLabel="Partnership Quality" />
       </>
@@ -1741,6 +1758,10 @@ function SurveyForm() {
           <div>
             <label id="ext-cj-trends-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrendsLabel}</label>
             <CheckboxGroup options={en.cjTrends} displayOptions={t.cjTrends} selected={cjTrends} onChange={setCjTrends} maxSelections={3} label="trends" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-cj-trends-label" />
+          </div>
+          <div>
+            <label htmlFor="ext-cj-trends-other" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrendsOtherLabel}</label>
+            <Input id="ext-cj-trends-other" value={cjTrendsOther} onChange={(e) => setCjTrendsOther(e.target.value)} placeholder={t.cjTrendsOtherPlaceholder} data-testid="input-cj-trends-other" />
           </div>
           <div>
             <label id="ext-cj-training-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.cjTrainingLabel}</label>
@@ -1769,18 +1790,6 @@ function SurveyForm() {
             <label className="block text-sm font-semibold text-slc-navy mb-3">{t.organizationNameLabel}</label>
             <Input value={partnerOrgName} onChange={(e) => setPartnerOrgName(e.target.value)} placeholder={t.organizationNameLabel} data-testid="input-gov-org-name" />
           </div>
-          <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.roleTitleLabel}>
-              {en.roleCategoryOptions.map((opt, idx) => (
-                <button key={opt} type="button" role="radio" aria-checked={partnerRoleCategory === opt} onClick={() => setPartnerRoleCategory(opt)} className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${partnerRoleCategory === opt ? "bg-slc-blue text-white border-slc-blue shadow-md" : "bg-white text-slate-700 border-slate-300 hover:border-slc-blue hover:bg-slc-blue/5"}`} data-testid={`radio-gov-role-${idx}`}>{t.roleCategoryOptions[idx]}</button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleDetailLabel}</label>
-            <Input value={partnerRoleDetail} onChange={(e) => setPartnerRoleDetail(e.target.value)} placeholder="" data-testid="input-gov-role-detail" />
-          </div>
         </div>
         <SectionNotes sectionId="gov-survey-about" sectionLabel="About You" />
       </>
@@ -1788,10 +1797,22 @@ function SurveyForm() {
     if (s === 1) return (
       <>
         <div className="space-y-8">
-          <RatingScale value={partnerRating1} onChange={setPartnerRating1} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.govOverallLabel} />
-          <RatingScale value={partnerRating2} onChange={setPartnerRating2} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.govCommunicationLabel} />
-          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.qualityScale} displayOptions={t.qualityScale} label={t.govDataSharingLabel} />
-          <RatingScale value={partnerRating4} onChange={setPartnerRating4} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.govMultiDeptLabel} />
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.govOverallLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating1} onChange={setPartnerRating1} lowLabel={t.govOverallLow} highLabel={t.govOverallHigh} label={t.govOverallLabel} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.govCommunicationLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating2} onChange={setPartnerRating2} lowLabel={t.govCommunicationLow} highLabel={t.govCommunicationHigh} label={t.govCommunicationLabel} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.govDataSharingLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating3} onChange={setPartnerRating3} lowLabel={t.govDataSharingLow} highLabel={t.govDataSharingHigh} label={t.govDataSharingLabel} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.govMultiDeptLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating4} onChange={setPartnerRating4} lowLabel={t.govMultiDeptLow} highLabel={t.govMultiDeptHigh} label={t.govMultiDeptLabel} />
+          </div>
         </div>
         <SectionNotes sectionId="gov-survey-partnership" sectionLabel="Partnership Quality" />
       </>
@@ -1819,6 +1840,10 @@ function SurveyForm() {
             <CheckboxGroup options={en.govPriorities} displayOptions={t.govPriorities} selected={govPriorities} onChange={setGovPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-gov-priorities-label" />
           </div>
           <div>
+            <label htmlFor="ext-gov-priorities-other" className="block text-sm font-semibold text-slc-navy mb-3">{t.govPrioritiesOtherLabel}</label>
+            <Textarea id="ext-gov-priorities-other" placeholder={t.govPrioritiesOtherPlaceholder} value={govPrioritiesOther} onChange={(e) => setGovPrioritiesOther(e.target.value)} className="min-h-[80px] resize-none" data-testid="input-gov-priorities-other" />
+          </div>
+          <div>
             <label htmlFor="ext-gov-impactful-change" className="block text-sm font-semibold text-slc-navy mb-3">{t.govImpactfulChangeLabel}</label>
             <Textarea id="ext-gov-impactful-change" placeholder={t.govImpactfulChangePlaceholder} value={govImpactfulChange} onChange={(e) => setGovImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-gov-impactful-change" />
           </div>
@@ -1841,18 +1866,6 @@ function SurveyForm() {
             <label className="block text-sm font-semibold text-slc-navy mb-3">{t.organizationNameLabel}</label>
             <Input value={partnerOrgName} onChange={(e) => setPartnerOrgName(e.target.value)} placeholder={t.organizationNameLabel} data-testid="input-np-org-name" />
           </div>
-          <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.roleTitleLabel}>
-              {en.roleCategoryOptions.map((opt, idx) => (
-                <button key={opt} type="button" role="radio" aria-checked={partnerRoleCategory === opt} onClick={() => setPartnerRoleCategory(opt)} className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${partnerRoleCategory === opt ? "bg-slc-blue text-white border-slc-blue shadow-md" : "bg-white text-slate-700 border-slate-300 hover:border-slc-blue hover:bg-slc-blue/5"}`} data-testid={`radio-np-role-${idx}`}>{t.roleCategoryOptions[idx]}</button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleDetailLabel}</label>
-            <Input value={partnerRoleDetail} onChange={(e) => setPartnerRoleDetail(e.target.value)} placeholder="" data-testid="input-np-role-detail" />
-          </div>
         </div>
         <SectionNotes sectionId="np-survey-about" sectionLabel="About Your Organization" />
       </>
@@ -1860,10 +1873,22 @@ function SurveyForm() {
     if (s === 1) return (
       <>
         <div className="space-y-8">
-          <RatingScale value={partnerRating1} onChange={setPartnerRating1} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npOverallLabel} />
-          <RatingScale value={partnerRating2} onChange={setPartnerRating2} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npCommunicationLabel} />
-          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npResponsivenessLabel} />
-          <RatingScale value={partnerRating4} onChange={setPartnerRating4} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npCoordinationLabel} />
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.npOverallLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating1} onChange={setPartnerRating1} lowLabel={t.npOverallLow} highLabel={t.npOverallHigh} label={t.npOverallLabel} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.npCommunicationLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating2} onChange={setPartnerRating2} lowLabel={t.npCommunicationLow} highLabel={t.npCommunicationHigh} label={t.npCommunicationLabel} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.npResponsivenessLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating3} onChange={setPartnerRating3} lowLabel={t.npResponsivenessLow} highLabel={t.npResponsivenessHigh} label={t.npResponsivenessLabel} />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.npCoordinationLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={partnerRating4} onChange={setPartnerRating4} lowLabel={t.npCoordinationLow} highLabel={t.npCoordinationHigh} label={t.npCoordinationLabel} />
+          </div>
         </div>
         <SectionNotes sectionId="np-survey-partnership" sectionLabel="Partnership Quality" />
       </>
@@ -1891,15 +1916,20 @@ function SurveyForm() {
             <CheckboxGroup options={en.npPriorities} displayOptions={t.npPriorities} selected={npPriorities} onChange={setNpPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-np-priorities-label" />
           </div>
           <div>
-            <label htmlFor="ext-np-impactful-change-1" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel1}</label>
+            <label htmlFor="ext-np-priorities-other" className="block text-sm font-semibold text-slc-navy mb-3">{t.npPrioritiesOtherLabel}</label>
+            <Input id="ext-np-priorities-other" placeholder={t.npPrioritiesOtherPlaceholder} value={npPrioritiesOther} onChange={(e) => setNpPrioritiesOther(e.target.value)} data-testid="input-np-priorities-other" />
+          </div>
+          <div>
+            <label htmlFor="ext-np-impactful-change-1" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel1} <span className="text-slate-400 font-normal">(Optional)</span></label>
             <Textarea id="ext-np-impactful-change-1" placeholder={t.npImpactfulChangePlaceholder1} value={npImpactfulChange1} onChange={(e) => setNpImpactfulChange1(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change-1" />
           </div>
           <div>
-            <label htmlFor="ext-np-impactful-change-2" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel2}</label>
+            <label htmlFor="ext-np-impactful-change-2" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel2} <span className="text-slate-400 font-normal">(Optional)</span></label>
             <Textarea id="ext-np-impactful-change-2" placeholder={t.npImpactfulChangePlaceholder2} value={npImpactfulChange2} onChange={(e) => setNpImpactfulChange2(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change-2" />
           </div>
           <div>
-            <RatingScale value={npValuesRating} onChange={setNpValuesRating} options={en.npValuesScale} displayOptions={t.npValuesScale} label={t.npValuesLabel} />
+            <label className="block text-sm font-semibold text-slc-navy mb-4">{t.npValuesLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+            <ScaleInput value={npValuesRating} onChange={setNpValuesRating} lowLabel={t.npValuesLow} highLabel={t.npValuesHigh} label={t.npValuesLabel} />
           </div>
           <div>
             <label htmlFor="ext-np-additional" className="block text-sm font-semibold text-slc-navy mb-3">{t.npAdditionalLabel}</label>

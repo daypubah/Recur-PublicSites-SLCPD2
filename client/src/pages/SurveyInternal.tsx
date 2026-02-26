@@ -28,27 +28,23 @@ const translations = {
     surveySubtitle: "We need to hear from you. You are on the front lines every day — your insights, experience, and honest feedback are essential to building SLCPD's strategic plan. This is your chance to shape our department's future.",
     anonymous: "100% anonymous — speak freely, no names attached",
 
-    step1Title: "Your Role",
-    step1Subtitle: "Tell us your role type so we can tailor questions to your experience",
-    step2Title: "Morale & Culture",
-    step2Subtitle: "Help us understand how you're feeling about the department — and what's changed",
-    step3Title: "Operations & Reality",
-    step3Subtitle: "How well do policies, leadership, and tools support the work you do every day?",
-    step4Title: "Specialty Squads & Investments",
-    step4Subtitle: "How well are our specialized units performing, and where should we invest?",
-    step5Title: "Future of the Department",
-    step5Subtitle: "Help us think ahead — what ideas and innovations should we pursue?",
-    step6Title: "Hard Questions",
-    step6Subtitle: "These questions are meant to challenge assumptions. Be as honest as you can.",
-    step7Title: "Top Priorities",
-    step7Subtitle: "Choose the 5 priorities that would have the greatest impact on your job satisfaction and make you feel valued by the department.",
-    step8Title: "About You",
-    step8Subtitle: "A few last questions about your background (all responses remain anonymous)",
+    step1Title: "Morale & Culture",
+    step1Subtitle: "Help us understand how you're feeling about the department — and what's changed",
+    step2Title: "Operations & Reality",
+    step2Subtitle: "How well do policies, leadership, and tools support the work you do every day?",
+    step3Title: "Staffing & Resources",
+    step3Subtitle: "Help us understand personnel needs and resource gaps",
+    step4Title: "Future of the Department",
+    step4Subtitle: "Help us think ahead — what ideas and innovations should we pursue?",
+    step5Title: "Hard Questions",
+    step5Subtitle: "These questions are meant to challenge assumptions. Be as honest as you can.",
+    step6Title: "Top Priorities",
+    step6Subtitle: "Choose up to 5 priorities that would have the greatest impact on your job satisfaction and make you feel valued by the department.",
+    step7Title: "About You",
+    step7Subtitle: "A couple last questions (all responses remain anonymous)",
 
-    decisionHesitancyLabelSworn: "How has your decision-making changed over the last five years? Are there decisions you feel more confident about, and are there areas where you feel more hesitation?",
-    decisionHesitancyPlaceholderSworn: "Think about how the job has evolved — what's gotten better in terms of your confidence, and where do new barriers or uncertainties exist?",
-    decisionHesitancyLabelStaff: "How has your role and the decisions you make changed over the last five years? Are there areas where you feel more empowered, and areas where you face more obstacles?",
-    decisionHesitancyPlaceholderStaff: "Think about how your responsibilities have evolved — what's improved, and where do you feel limited or uncertain?",
+    decisionHesitancyLabel: "How has your decision-making changed over the last five years? Are there areas where you feel more confident, and areas where you face more hesitation?",
+    decisionHesitancyPlaceholder: "Think about how the job has evolved — what's gotten better in terms of your confidence, and where do new barriers or uncertainties exist?",
     workaroundsLabel: "If you could fix one operational challenge that the department currently works around, what would it be and why?",
     workaroundsPlaceholder: "Think about informal fixes, recurring frustrations, or known issues — what would you solve first if you had the chance?",
     policyGapsLabel: "If you could rewrite one department policy or procedure, which would it be and why?",
@@ -59,13 +55,11 @@ const translations = {
     futureCapabilitiesPlaceholder: "Colleagues have mentioned AI, drones, robotics, civilian specialists, and advanced training. What capabilities should we build — and what matters less going forward?",
     resourceReallocationLabel: "If resources stayed flat, where should the department reallocate time, attention, or effort to have the biggest impact?",
     resourceReallocationPlaceholder: "We can't do everything. Where should we focus, and what should we deprioritize?",
-    unrealisticExpectationsLabelSworn: "What expectations placed on officers today are no longer realistic for the future of policing?",
-    unrealisticExpectationsPlaceholderSworn: "Think about response times, caseloads, duties, public expectations, or mandates that may no longer make sense.",
-    unrealisticExpectationsLabelStaff: "What expectations placed on professional staff today are no longer realistic or sustainable?",
-    unrealisticExpectationsPlaceholderStaff: "Think about workload, administrative demands, process requirements, or expectations that may no longer make sense for your role.",
+    unrealisticExpectationsLabel: "What expectations are no longer realistic for the future of policing?",
+    unrealisticExpectationsPlaceholder: "Think about response times, caseloads, duties, public expectations, or mandates that may no longer make sense.",
     unproductiveActivitiesLabel: "What are we doing that looks productive but doesn't meaningfully improve outcomes?",
     unproductiveActivitiesPlaceholder: "Think about reports, meetings, processes, or activities that take time but don't create real results.",
-    uncomfortableConversationsLabel: "What uncomfortable conversations does this department need to have if it wants to be successful in five years?",
+    uncomfortableConversationsLabel: "What uncomfortable conversations does this department need to have if it wants to move us closer to our mission?",
     uncomfortableConversationsPlaceholder: "No wrong answers — what topics do we avoid that we shouldn't?",
 
     leadershipEffectivenessLabel: "How effective is leadership at addressing the operational issues you face?",
@@ -79,33 +73,9 @@ const translations = {
     toolsAdequacyHigh: "Very Adequate",
     operationsElaborateNote: "If you'd like to elaborate on your ratings above, use the questions below (optional):",
 
-    roleLabel: "What is your role type?",
+    roleLabel: "Are you sworn or professional staff? (Optional)",
     roleOptions: ["Sworn Officer", "Professional Staff"],
-    divisionLabel: "Which division are you assigned to?",
-    divisions: [
-      "Pioneer Division",
-      "Liberty Division",
-      "Central Division (Headquarters)",
-      "Airport Division",
-      "Community Impact Division",
-      "Support Division",
-      "Special Operations",
-      "Investigations Division",
-      "Training Division",
-      "Professional Standards / Internal Affairs",
-      "Community Intelligence / RTCC",
-      "Chief of Staff / Executive",
-      "Victim Advocates",
-      "PCRT",
-      "Quartermaster",
-      "Behavioral Services",
-      "Crime Lab / Evidence",
-      "Data & Research",
-      "Records",
-      "Finance",
-      "Other",
-    ],
-    yearsLabel: "How many years have you been with the department?",
+    yearsLabel: "How long have you been with the department?",
     yearsOptions: ["0–5 years", "6–10 years", "11–20 years", "21+ years"],
 
     moraleLabel: "How would you rate your current morale within the department?",
@@ -135,26 +105,12 @@ const translations = {
       "Safety & Emergency Response",
     ],
 
-    specialtyLabel: "Which areas would benefit from additional staffing or support? (Select up to 3)",
-    specialtyOtherLabel: "Other specialties or areas not listed above:",
-    specialtyOtherPlaceholder: "e.g., SIU, DEA Task Force, VCAT, HRC, Accident Investigators...",
-    specialtyOptions: [
-      "SWAT / Tactical",
-      "K9 Unit",
-      "Gang Unit",
-      "Traffic / DUI Enforcement",
-      "Bike Squad",
-      "Homeless Outreach Team",
-      "Victim Advocates",
-      "Community Policing / Liaison",
-      "Digital Forensics / Cyber",
-      "PCRT",
-      "Accident Investigation",
-    ],
-    civilianizationLabelSworn: "In your experience, are there tasks you regularly perform that don't require your sworn authority or specialized training? If so, what are they?",
-    civilianizationPlaceholderSworn: "Think about your daily duties — which ones could be handled by someone without sworn authority, freeing you to focus on the work only you can do?",
-    civilianizationLabelStaff: "Are there tasks you see sworn officers performing that you believe could be handled by professional staff? If so, what are they?",
-    civilianizationPlaceholderStaff: "Think about tasks you've observed that don't seem to require sworn authority — report taking, data entry, training support, administrative duties, or other work that could be reassigned.",
+    personnelAllocationLabel: "How can the department better manage personnel allocations? (Optional)",
+    personnelAllocationPlaceholder: "Think about how people are assigned across shifts, units, and functions — what would you change?",
+    additionalResourcesLabel: "Outside of your current unit, what additional resources or functions would help you do your job better? (Optional)",
+    additionalResourcesPlaceholder: "e.g., roles, department functions, personnel resources — including sworn/professional staff",
+    civilianizationLabel: "Are there tasks currently being performed that could be handled by different personnel (sworn or professional staff)? If so, what are they? (Optional)",
+    civilianizationPlaceholder: "Think about daily duties that could be reassigned to free people up for the work they're best trained to do.",
     systemCoordinationLabel: "How well does SLCPD coordinate with other parts of the system (courts, jail, re-entry services, outreach teams)?",
     systemCoordinationLow: "Very Poorly",
     systemCoordinationHigh: "Very Well",
@@ -195,6 +151,15 @@ const translations = {
       "Change management — time for changes to settle before adding more",
     ],
 
+    moraleCatchAll: "Is there anything else about morale or culture you'd like to share? (Optional)",
+    moraleCatchAllPlaceholder: "Share any additional thoughts...",
+    operationsCatchAll: "Any other thoughts on operations, policies, or tools? (Optional)",
+    operationsCatchAllPlaceholder: "Share any additional thoughts...",
+    staffingCatchAll: "Any other thoughts on staffing or resources? (Optional)",
+    staffingCatchAllPlaceholder: "Share any additional thoughts...",
+    hardQuestionsCatchAll: "Anything else you'd like leadership to hear? (Optional)",
+    hardQuestionsCatchAllPlaceholder: "Share any additional thoughts...",
+
     selectUpTo: "Select up to",
     chosen: "chosen",
 
@@ -224,27 +189,23 @@ const translations = {
     surveySubtitle: "Necesitamos escucharlo. Usted está en la primera línea todos los días — sus conocimientos, experiencia y comentarios honestos son esenciales para construir el plan estratégico de SLCPD. Esta es su oportunidad de dar forma al futuro de nuestro departamento.",
     anonymous: "100% anónimo — hable libremente, sin nombres adjuntos",
 
-    step1Title: "Su Rol",
-    step1Subtitle: "Indíquenos su tipo de rol para adaptar las preguntas a su experiencia",
-    step2Title: "Moral y Cultura",
-    step2Subtitle: "Ayúdenos a comprender cómo se siente acerca del departamento — y qué ha cambiado",
-    step3Title: "Operaciones y Realidad",
-    step3Subtitle: "¿Qué tan bien las políticas, el liderazgo y las herramientas apoyan el trabajo que realiza cada día?",
-    step4Title: "Escuadrones Especializados e Inversiones",
-    step4Subtitle: "¿Qué tan bien están funcionando nuestras unidades especializadas y dónde deberíamos invertir?",
-    step5Title: "Futuro del Departamento",
-    step5Subtitle: "Ayúdenos a pensar en el futuro — ¿qué ideas e innovaciones deberíamos buscar?",
-    step6Title: "Preguntas Difíciles",
-    step6Subtitle: "Estas preguntas están diseñadas para cuestionar suposiciones. Sea lo más honesto posible.",
-    step7Title: "Principales Prioridades",
-    step7Subtitle: "Elija las 5 prioridades que tendrían el mayor impacto en su satisfacción laboral y le harían sentir valorado por el departamento.",
-    step8Title: "Acerca de Usted",
-    step8Subtitle: "Algunas últimas preguntas sobre su experiencia (todas las respuestas permanecen anónimas)",
+    step1Title: "Moral y Cultura",
+    step1Subtitle: "Ayúdenos a comprender cómo se siente acerca del departamento — y qué ha cambiado",
+    step2Title: "Operaciones y Realidad",
+    step2Subtitle: "¿Qué tan bien las políticas, el liderazgo y las herramientas apoyan el trabajo que realiza cada día?",
+    step3Title: "Personal y Recursos",
+    step3Subtitle: "Ayúdenos a comprender las necesidades de personal y las brechas de recursos",
+    step4Title: "Futuro del Departamento",
+    step4Subtitle: "Ayúdenos a pensar en el futuro — ¿qué ideas e innovaciones deberíamos buscar?",
+    step5Title: "Preguntas Difíciles",
+    step5Subtitle: "Estas preguntas están diseñadas para cuestionar suposiciones. Sea lo más honesto posible.",
+    step6Title: "Principales Prioridades",
+    step6Subtitle: "Elija hasta 5 prioridades que tendrían el mayor impacto en su satisfacción laboral y le harían sentir valorado por el departamento.",
+    step7Title: "Acerca de Usted",
+    step7Subtitle: "Un par de últimas preguntas (todas las respuestas permanecen anónimas)",
 
-    decisionHesitancyLabelSworn: "¿Cómo ha cambiado su toma de decisiones en los últimos cinco años? ¿Hay decisiones en las que se siente más seguro y áreas donde siente más vacilación?",
-    decisionHesitancyPlaceholderSworn: "Piense en cómo ha evolucionado el trabajo — ¿qué ha mejorado en términos de su confianza, y dónde existen nuevas barreras o incertidumbres?",
-    decisionHesitancyLabelStaff: "¿Cómo ha cambiado su rol y las decisiones que toma en los últimos cinco años? ¿Hay áreas donde se siente más empoderado y áreas donde enfrenta más obstáculos?",
-    decisionHesitancyPlaceholderStaff: "Piense en cómo han evolucionado sus responsabilidades — ¿qué ha mejorado y dónde se siente limitado o incierto?",
+    decisionHesitancyLabel: "¿Cómo ha cambiado su toma de decisiones en los últimos cinco años? ¿Hay áreas donde se siente más seguro y áreas donde siente más vacilación?",
+    decisionHesitancyPlaceholder: "Piense en cómo ha evolucionado el trabajo — ¿qué ha mejorado en términos de su confianza, y dónde existen nuevas barreras o incertidumbres?",
     workaroundsLabel: "Si pudiera solucionar un desafío operativo que el departamento actualmente evita resolver, ¿cuál sería y por qué?",
     workaroundsPlaceholder: "Piense en soluciones informales, frustraciones recurrentes o problemas conocidos — ¿qué solucionaría primero si tuviera la oportunidad?",
     policyGapsLabel: "Si pudiera reescribir una política o procedimiento del departamento, ¿cuál sería y por qué?",
@@ -255,42 +216,16 @@ const translations = {
     futureCapabilitiesPlaceholder: "Los colegas han mencionado IA, drones, robótica, especialistas civiles y capacitación avanzada. ¿Qué capacidades deberíamos desarrollar — y qué importa menos en el futuro?",
     resourceReallocationLabel: "Si los recursos se mantuvieran igual, ¿dónde debería el departamento reasignar tiempo, atención o esfuerzo para tener el mayor impacto?",
     resourceReallocationPlaceholder: "No podemos hacer todo. ¿Dónde deberíamos enfocarnos y qué deberíamos despriorizar?",
-    unrealisticExpectationsLabelSworn: "¿Qué expectativas impuestas a los oficiales hoy ya no son realistas para el futuro de la policía?",
-    unrealisticExpectationsPlaceholderSworn: "Piense en tiempos de respuesta, cargas de casos, deberes, expectativas públicas o mandatos que ya no tienen sentido.",
-    unrealisticExpectationsLabelStaff: "¿Qué expectativas impuestas al personal profesional hoy ya no son realistas o sostenibles?",
-    unrealisticExpectationsPlaceholderStaff: "Piense en la carga de trabajo, demandas administrativas, requisitos de procesos o expectativas que ya no tienen sentido para su rol.",
+    unrealisticExpectationsLabel: "¿Qué expectativas ya no son realistas para el futuro de la policía?",
+    unrealisticExpectationsPlaceholder: "Piense en tiempos de respuesta, cargas de casos, deberes, expectativas públicas o mandatos que ya no tienen sentido.",
     unproductiveActivitiesLabel: "¿Qué estamos haciendo que parece productivo pero no mejora significativamente los resultados?",
     unproductiveActivitiesPlaceholder: "Piense en informes, reuniones, procesos o actividades que toman tiempo pero no crean resultados reales.",
-    uncomfortableConversationsLabel: "¿Qué conversaciones incómodas necesita tener este departamento si quiere tener éxito en cinco años?",
+    uncomfortableConversationsLabel: "¿Qué conversaciones incómodas necesita tener este departamento si quiere acercarnos más a nuestra misión?",
     uncomfortableConversationsPlaceholder: "No hay respuestas incorrectas — ¿qué temas evitamos que no deberíamos?",
 
-    roleLabel: "¿Cuál es su tipo de rol?",
+    roleLabel: "¿Es juramentado o personal profesional? (Opcional)",
     roleOptions: ["Oficial Juramentado", "Personal Profesional"],
-    divisionLabel: "¿A qué división está asignado?",
-    divisions: [
-      "División Pioneer",
-      "División Liberty",
-      "División Central (Sede)",
-      "División del Aeropuerto",
-      "División de Impacto Comunitario",
-      "División de Apoyo",
-      "Operaciones Especiales",
-      "División de Investigaciones",
-      "División de Capacitación",
-      "Estándares Profesionales / Asuntos Internos",
-      "Inteligencia Comunitaria / RTCC",
-      "Jefe de Personal / Ejecutivo",
-      "Defensores de Víctimas",
-      "PCRT",
-      "Intendencia",
-      "Servicios Conductuales",
-      "Laboratorio Criminal / Evidencia",
-      "Datos e Investigación",
-      "Registros",
-      "Finanzas",
-      "Otro",
-    ],
-    yearsLabel: "¿Cuántos años lleva en el departamento?",
+    yearsLabel: "¿Cuánto tiempo lleva en el departamento?",
     yearsOptions: ["0–5 años", "6–10 años", "11–20 años", "21+ años"],
 
     moraleLabel: "¿Cómo calificaría su moral actual dentro del departamento?",
@@ -331,26 +266,12 @@ const translations = {
       "Seguridad y Respuesta a Emergencias",
     ],
 
-    specialtyLabel: "¿Qué áreas se beneficiarían de personal o apoyo adicional? (Seleccione hasta 3)",
-    specialtyOtherLabel: "Otras especialidades o áreas no listadas arriba:",
-    specialtyOtherPlaceholder: "ej., SIU, Grupo de Trabajo DEA, VCAT, HRC, Investigadores de Accidentes...",
-    specialtyOptions: [
-      "SWAT / Táctico",
-      "Unidad K9",
-      "Unidad de Pandillas",
-      "Tráfico / Aplicación de DUI",
-      "Escuadrón de Bicicletas",
-      "Equipo de Alcance a Personas sin Hogar",
-      "Defensores de Víctimas",
-      "Policía Comunitaria / Enlace",
-      "Forensics Digital / Ciber",
-      "PCRT",
-      "Investigación de Accidentes",
-    ],
-    civilianizationLabelSworn: "En su experiencia, ¿hay tareas que realiza regularmente que no requieren su autoridad juramentada o capacitación especializada? Si es así, ¿cuáles son?",
-    civilianizationPlaceholderSworn: "Piense en sus deberes diarios — ¿cuáles podrían ser manejados por alguien sin autoridad juramentada, liberándolo para enfocarse en el trabajo que solo usted puede hacer?",
-    civilianizationLabelStaff: "¿Hay tareas que ve a los oficiales juramentados realizando que cree que podrían ser manejadas por personal profesional? Si es así, ¿cuáles son?",
-    civilianizationPlaceholderStaff: "Piense en tareas que ha observado que no parecen requerir autoridad juramentada — toma de reportes, entrada de datos, apoyo de capacitación, tareas administrativas u otro trabajo que podría reasignarse.",
+    personnelAllocationLabel: "¿Cómo puede el departamento administrar mejor las asignaciones de personal? (Opcional)",
+    personnelAllocationPlaceholder: "Piense en cómo se asignan las personas entre turnos, unidades y funciones — ¿qué cambiaría?",
+    additionalResourcesLabel: "Fuera de su unidad actual, ¿qué recursos o funciones adicionales le ayudarían a hacer mejor su trabajo? (Opcional)",
+    additionalResourcesPlaceholder: "ej., roles, funciones del departamento, recursos de personal — incluyendo personal juramentado/profesional",
+    civilianizationLabel: "¿Hay tareas que actualmente se realizan que podrían ser manejadas por diferente personal (juramentado o profesional)? Si es así, ¿cuáles son? (Opcional)",
+    civilianizationPlaceholder: "Piense en tareas diarias que podrían reasignarse para liberar a las personas para el trabajo para el que están mejor capacitadas.",
     systemCoordinationLabel: "¿Qué tan bien se coordina SLCPD con otras partes del sistema (tribunales, cárcel, servicios de reintegración, equipos de alcance comunitario)?",
     systemCoordinationLow: "Muy Mal",
     systemCoordinationHigh: "Muy Bien",
@@ -390,6 +311,15 @@ const translations = {
       "Toma de decisiones basada en datos y transparencia",
       "Gestión del cambio — tiempo para que los cambios se asienten antes de agregar más",
     ],
+
+    moraleCatchAll: "¿Hay algo más sobre la moral o la cultura que le gustaría compartir? (Opcional)",
+    moraleCatchAllPlaceholder: "Comparta cualquier pensamiento adicional...",
+    operationsCatchAll: "¿Algún otro pensamiento sobre operaciones, políticas o herramientas? (Opcional)",
+    operationsCatchAllPlaceholder: "Comparta cualquier pensamiento adicional...",
+    staffingCatchAll: "¿Algún otro pensamiento sobre personal o recursos? (Opcional)",
+    staffingCatchAllPlaceholder: "Comparta cualquier pensamiento adicional...",
+    hardQuestionsCatchAll: "¿Algo más que le gustaría que el liderazgo escuchara? (Opcional)",
+    hardQuestionsCatchAllPlaceholder: "Comparta cualquier pensamiento adicional...",
 
     selectUpTo: "Seleccione hasta",
     chosen: "elegidos",
@@ -720,7 +650,6 @@ function SurveyForm() {
   const [submitted, setSubmitted] = useState(false);
 
   const [roleType, setRoleType] = useState("");
-  const [division, setDivision] = useState("");
   const [yearsOfService, setYearsOfService] = useState("");
   const [moraleRating, setMoraleRating] = useState("");
   const [retention, setRetention] = useState("");
@@ -729,8 +658,8 @@ function SurveyForm() {
   const [workarounds, setWorkarounds] = useState("");
   const [policyGaps, setPolicyGaps] = useState("");
   const [trainingNeeds, setTrainingNeeds] = useState<string[]>([]);
-  const [specialtySquads, setSpecialtySquads] = useState<string[]>([]);
-  const [specialtyOther, setSpecialtyOther] = useState("");
+  const [personnelAllocation, setPersonnelAllocation] = useState("");
+  const [additionalResources, setAdditionalResources] = useState("");
   const [civilianization, setCivilianization] = useState("");
   const [systemCoordination, setSystemCoordination] = useState("");
   const [reverseCoordination, setReverseCoordination] = useState("");
@@ -747,8 +676,10 @@ function SurveyForm() {
   const [leadershipEffectiveness, setLeadershipEffectiveness] = useState("");
   const [policySupport, setPolicySupport] = useState("");
   const [toolsAdequacy, setToolsAdequacy] = useState("");
-
-  const isSworn = roleType === "Sworn Officer";
+  const [moraleCatchAll, setMoraleCatchAll] = useState("");
+  const [operationsCatchAll, setOperationsCatchAll] = useState("");
+  const [staffingCatchAll, setStaffingCatchAll] = useState("");
+  const [hardQuestionsCatchAll, setHardQuestionsCatchAll] = useState("");
 
   useEffect(() => {
     document.title = "Employee Strategic Survey 2026 — SLCPD";
@@ -767,58 +698,53 @@ function SurveyForm() {
     {
       title: t.step1Title,
       subtitle: t.step1Subtitle,
-      validate: () => roleType !== "",
+      validate: () => moraleRating !== "",
     },
     {
       title: t.step2Title,
       subtitle: t.step2Subtitle,
-      validate: () => moraleRating !== "" && retention.trim().length > 0,
+      validate: () => leadershipEffectiveness !== "" && policySupport !== "" && toolsAdequacy !== "" && trainingNeeds.length > 0,
     },
     {
       title: t.step3Title,
       subtitle: t.step3Subtitle,
-      validate: () => leadershipEffectiveness !== "" && policySupport !== "" && toolsAdequacy !== "" && trainingNeeds.length > 0,
+      validate: () => systemCoordination !== "" && reverseCoordination !== "" && diversifiedResponse !== "" && investmentsInPeople.length > 0,
     },
     {
       title: t.step4Title,
       subtitle: t.step4Subtitle,
-      validate: () => specialtySquads.length > 0 && investmentsInPeople.length > 0,
+      validate: () => true,
     },
     {
       title: t.step5Title,
       subtitle: t.step5Subtitle,
-      validate: () => fiveYearStruggles.trim().length > 0,
+      validate: () => true,
     },
     {
       title: t.step6Title,
       subtitle: t.step6Subtitle,
-      validate: () => true,
+      validate: () => topPriorities.length >= 1 && topPriorities.length <= 5,
     },
     {
       title: t.step7Title,
       subtitle: t.step7Subtitle,
-      validate: () => topPriorities.length === 5,
-    },
-    {
-      title: t.step8Title,
-      subtitle: t.step8Subtitle,
-      validate: () => division !== "" && yearsOfService !== "",
+      validate: () => yearsOfService !== "",
     },
   ];
 
   const handleSubmit = () => {
     mutation.mutate({
-      roleType,
-      division,
+      roleType: roleType || undefined,
+      division: "",
       yearsOfService,
       moraleRating,
-      retention,
+      retention: retention || undefined,
       decisionHesitancy: decisionHesitancy || undefined,
       improvement: improvement || undefined,
       workarounds: workarounds || undefined,
       policyGaps: policyGaps || undefined,
       trainingNeeds,
-      specialtySquadRating: [specialtySquads.join(", "), specialtyOther].filter(Boolean).join("; Other: "),
+      specialtySquadRating: [personnelAllocation, additionalResources].filter(Boolean).join(" | "),
       civilianization: civilianization || undefined,
       systemCoordination: systemCoordination || undefined,
       reverseCoordination: reverseCoordination || undefined,
@@ -834,6 +760,10 @@ function SurveyForm() {
       uncomfortableConversations: uncomfortableConversations || undefined,
       investmentsInPeople,
       topPriorities: priorityOther.trim() ? [...topPriorities, `Other: ${priorityOther.trim()}`] : topPriorities,
+      ...(moraleCatchAll ? { moraleCatchAll } : {}),
+      ...(operationsCatchAll ? { operationsCatchAll } : {}),
+      ...(staffingCatchAll ? { staffingCatchAll } : {}),
+      ...(hardQuestionsCatchAll ? { hardQuestionsCatchAll } : {}),
     });
   };
 
@@ -916,34 +846,6 @@ function SurveyForm() {
             <p className="text-xs text-slate-400 mb-8">All fields are required unless marked optional.</p>
 
             {step === 0 && (<>
-              <div className="space-y-6">
-                <div>
-                  <label id="role-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.roleLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
-                  <div className="flex gap-3" role="group" aria-labelledby="role-label">
-                    {en.roleOptions.map((role, idx) => (
-                      <button
-                        key={role}
-                        type="button"
-                        role="radio"
-                        aria-checked={roleType === role}
-                        onClick={() => setRoleType(role)}
-                        className={`flex-1 py-3 px-4 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
-                          roleType === role
-                            ? "bg-slc-blue text-white border-slc-blue"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
-                        }`}
-                        data-testid={`button-role-${role.replace(/\s+/g, "-").toLowerCase()}`}
-                      >
-                        {t.roleOptions[idx]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <SectionNotes sectionId="int-survey-about-you" sectionLabel="Your Role" />
-            </>)}
-
-            {step === 1 && (<>
               <div className="space-y-8">
                 <div>
                   <label id="morale-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.moraleLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
@@ -959,11 +861,11 @@ function SurveyForm() {
 
                 <div>
                   <label htmlFor="decision-hesitancy-input" className="block text-sm font-semibold text-slc-navy mb-3">
-                    {isSworn ? t.decisionHesitancyLabelSworn : t.decisionHesitancyLabelStaff}
+                    {t.decisionHesitancyLabel}
                   </label>
                   <Textarea
                     id="decision-hesitancy-input"
-                    placeholder={isSworn ? t.decisionHesitancyPlaceholderSworn : t.decisionHesitancyPlaceholderStaff}
+                    placeholder={t.decisionHesitancyPlaceholder}
                     value={decisionHesitancy}
                     onChange={(e) => setDecisionHesitancy(e.target.value)}
                     className="min-h-[120px] resize-none"
@@ -972,7 +874,7 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="retention-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.retentionLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+                  <label htmlFor="retention-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.retentionLabel}</label>
                   <Textarea
                     id="retention-input"
                     placeholder={t.retentionPlaceholder}
@@ -982,11 +884,23 @@ function SurveyForm() {
                     data-testid="input-retention"
                   />
                 </div>
+
+                <div>
+                  <label htmlFor="morale-catch-all" className="block text-sm font-semibold text-slc-navy mb-3">{t.moraleCatchAll}</label>
+                  <Textarea
+                    id="morale-catch-all"
+                    placeholder={t.moraleCatchAllPlaceholder}
+                    value={moraleCatchAll}
+                    onChange={(e) => setMoraleCatchAll(e.target.value)}
+                    className="min-h-[80px] resize-none"
+                    data-testid="input-morale-catch-all"
+                  />
+                </div>
               </div>
               <SectionNotes sectionId="int-survey-morale-culture" sectionLabel="Morale & Culture" />
             </>)}
 
-            {step === 2 && (<>
+            {step === 1 && (<>
               <div className="space-y-8">
                 <div>
                   <label id="leadership-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.leadershipEffectivenessLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
@@ -1080,45 +994,55 @@ function SurveyForm() {
                     chosenText={t.chosen}
                   />
                 </div>
+
+                <div>
+                  <label htmlFor="operations-catch-all" className="block text-sm font-semibold text-slc-navy mb-3">{t.operationsCatchAll}</label>
+                  <Textarea
+                    id="operations-catch-all"
+                    placeholder={t.operationsCatchAllPlaceholder}
+                    value={operationsCatchAll}
+                    onChange={(e) => setOperationsCatchAll(e.target.value)}
+                    className="min-h-[80px] resize-none"
+                    data-testid="input-operations-catch-all"
+                  />
+                </div>
               </div>
               <SectionNotes sectionId="int-survey-operations-reality" sectionLabel="Operations & Reality" />
             </>)}
 
-            {step === 3 && (<>
+            {step === 2 && (<>
               <div className="space-y-8">
                 <div>
-                  <label id="specialty-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.specialtyLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
-                  <CheckboxGroup
-                    options={en.specialtyOptions}
-                    displayOptions={t.specialtyOptions}
-                    selected={specialtySquads}
-                    onChange={setSpecialtySquads}
-                    maxSelections={3}
-                    label="specialty"
-                    groupId="specialty-label"
-                    selectUpToText={t.selectUpTo}
-                    chosenText={t.chosen}
+                  <label htmlFor="personnel-allocation-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.personnelAllocationLabel}</label>
+                  <Textarea
+                    id="personnel-allocation-input"
+                    placeholder={t.personnelAllocationPlaceholder}
+                    value={personnelAllocation}
+                    onChange={(e) => setPersonnelAllocation(e.target.value)}
+                    className="min-h-[100px] resize-none"
+                    data-testid="input-personnel-allocation"
                   />
-                  <div className="mt-3">
-                    <label htmlFor="specialty-other-input" className="block text-sm text-slate-600 mb-2">{t.specialtyOtherLabel}</label>
-                    <Textarea
-                      id="specialty-other-input"
-                      placeholder={t.specialtyOtherPlaceholder}
-                      value={specialtyOther}
-                      onChange={(e) => setSpecialtyOther(e.target.value)}
-                      className="min-h-[60px] resize-none"
-                      data-testid="input-specialty-other"
-                    />
-                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="additional-resources-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.additionalResourcesLabel}</label>
+                  <Textarea
+                    id="additional-resources-input"
+                    placeholder={t.additionalResourcesPlaceholder}
+                    value={additionalResources}
+                    onChange={(e) => setAdditionalResources(e.target.value)}
+                    className="min-h-[100px] resize-none"
+                    data-testid="input-additional-resources"
+                  />
                 </div>
 
                 <div>
                   <label htmlFor="civilianization-input" className="block text-sm font-semibold text-slc-navy mb-3">
-                    {isSworn ? t.civilianizationLabelSworn : t.civilianizationLabelStaff}
+                    {t.civilianizationLabel}
                   </label>
                   <Textarea
                     id="civilianization-input"
-                    placeholder={isSworn ? t.civilianizationPlaceholderSworn : t.civilianizationPlaceholderStaff}
+                    placeholder={t.civilianizationPlaceholder}
                     value={civilianization}
                     onChange={(e) => setCivilianization(e.target.value)}
                     className="min-h-[120px] resize-none"
@@ -1127,7 +1051,7 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label id="system-coordination-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.systemCoordinationLabel}</label>
+                  <label id="system-coordination-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.systemCoordinationLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <ScaleInput
                     value={systemCoordination}
                     onChange={setSystemCoordination}
@@ -1139,7 +1063,7 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label id="reverse-coordination-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.reverseCoordinationLabel}</label>
+                  <label id="reverse-coordination-label" className="block text-sm font-semibold text-slc-navy mb-4">{t.reverseCoordinationLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <ScaleInput
                     value={reverseCoordination}
                     onChange={setReverseCoordination}
@@ -1151,7 +1075,7 @@ function SurveyForm() {
                 </div>
 
                 <div>
-                  <label id="diversified-response-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.diversifiedResponseLabel}</label>
+                  <label id="diversified-response-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.diversifiedResponseLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <div className="flex flex-wrap gap-2" role="group" aria-labelledby="diversified-response-label">
                     {en.diversifiedResponseOptions.map((option: string, idx: number) => (
                       <button
@@ -1187,14 +1111,26 @@ function SurveyForm() {
                     chosenText={t.chosen}
                   />
                 </div>
+
+                <div>
+                  <label htmlFor="staffing-catch-all" className="block text-sm font-semibold text-slc-navy mb-3">{t.staffingCatchAll}</label>
+                  <Textarea
+                    id="staffing-catch-all"
+                    placeholder={t.staffingCatchAllPlaceholder}
+                    value={staffingCatchAll}
+                    onChange={(e) => setStaffingCatchAll(e.target.value)}
+                    className="min-h-[80px] resize-none"
+                    data-testid="input-staffing-catch-all"
+                  />
+                </div>
               </div>
-              <SectionNotes sectionId="int-survey-specialty-investments" sectionLabel="Specialty Squads & Investments" />
+              <SectionNotes sectionId="int-survey-staffing-resources" sectionLabel="Staffing & Resources" />
             </>)}
 
-            {step === 4 && (<>
+            {step === 3 && (<>
               <div className="space-y-8">
                 <div>
-                  <label htmlFor="five-year-struggles-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.fiveYearStrugglesLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
+                  <label htmlFor="five-year-struggles-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.fiveYearStrugglesLabel}</label>
                   <Textarea
                     id="five-year-struggles-input"
                     placeholder={t.fiveYearStrugglesPlaceholder}
@@ -1217,23 +1153,47 @@ function SurveyForm() {
                   />
                 </div>
 
+                <div>
+                  <label htmlFor="resource-reallocation-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.resourceReallocationLabel}</label>
+                  <Textarea
+                    id="resource-reallocation-input"
+                    placeholder={t.resourceReallocationPlaceholder}
+                    value={resourceReallocation}
+                    onChange={(e) => setResourceReallocation(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-resource-reallocation"
+                  />
+                </div>
+
               </div>
               <SectionNotes sectionId="int-survey-future" sectionLabel="Future of the Department" />
             </>)}
 
-            {step === 5 && (<>
+            {step === 4 && (<>
               <div className="space-y-8">
                 <div>
                   <label htmlFor="unrealistic-expectations-input" className="block text-sm font-semibold text-slc-navy mb-3">
-                    {isSworn ? t.unrealisticExpectationsLabelSworn : t.unrealisticExpectationsLabelStaff}
+                    {t.unrealisticExpectationsLabel}
                   </label>
                   <Textarea
                     id="unrealistic-expectations-input"
-                    placeholder={isSworn ? t.unrealisticExpectationsPlaceholderSworn : t.unrealisticExpectationsPlaceholderStaff}
+                    placeholder={t.unrealisticExpectationsPlaceholder}
                     value={unrealisticExpectations}
                     onChange={(e) => setUnrealisticExpectations(e.target.value)}
                     className="min-h-[120px] resize-none"
                     data-testid="input-unrealistic-expectations"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="unproductive-activities-input" className="block text-sm font-semibold text-slc-navy mb-3">{t.unproductiveActivitiesLabel}</label>
+                  <Textarea
+                    id="unproductive-activities-input"
+                    placeholder={t.unproductiveActivitiesPlaceholder}
+                    value={unproductiveActivities}
+                    onChange={(e) => setUnproductiveActivities(e.target.value)}
+                    className="min-h-[120px] resize-none"
+                    data-testid="input-unproductive-activities"
                   />
                 </div>
 
@@ -1248,15 +1208,27 @@ function SurveyForm() {
                     data-testid="input-uncomfortable-conversations"
                   />
                 </div>
+
+                <div>
+                  <label htmlFor="hard-questions-catch-all" className="block text-sm font-semibold text-slc-navy mb-3">{t.hardQuestionsCatchAll}</label>
+                  <Textarea
+                    id="hard-questions-catch-all"
+                    placeholder={t.hardQuestionsCatchAllPlaceholder}
+                    value={hardQuestionsCatchAll}
+                    onChange={(e) => setHardQuestionsCatchAll(e.target.value)}
+                    className="min-h-[80px] resize-none"
+                    data-testid="input-hard-questions-catch-all"
+                  />
+                </div>
               </div>
               <SectionNotes sectionId="int-survey-hard-questions" sectionLabel="Hard Questions" />
             </>)}
 
-            {step === 6 && (<>
+            {step === 5 && (<>
               <div className="space-y-6">
                 <div>
                   <label id="priorities-label" className="block text-sm font-semibold text-slc-navy mb-3">
-                    {t.step7Subtitle}<span className="text-red-500 ml-1" aria-hidden="true">*</span>
+                    {t.step6Subtitle}<span className="text-red-500 ml-1" aria-hidden="true">*</span>
                   </label>
                   <CheckboxGroup
                     options={en.priorityOptions}
@@ -1285,31 +1257,8 @@ function SurveyForm() {
               <SectionNotes sectionId="int-survey-top-priorities" sectionLabel="Top Priorities" />
             </>)}
 
-            {step === 7 && (<>
+            {step === 6 && (<>
               <div className="space-y-6">
-                <div>
-                  <label id="division-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.divisionLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
-                  <div className="grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="division-label">
-                    {en.divisions.map((div, idx) => (
-                      <button
-                        key={div}
-                        type="button"
-                        role="radio"
-                        aria-checked={division === div}
-                        onClick={() => setDivision(div)}
-                        className={`text-left px-4 py-3 rounded-lg border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
-                          division === div
-                            ? "bg-slc-blue/10 border-slc-blue text-slc-navy font-medium"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
-                        }`}
-                        data-testid={`button-division-${div.substring(0, 15).replace(/\s+/g, "-").toLowerCase()}`}
-                      >
-                        {t.divisions[idx]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
                 <div>
                   <label id="years-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.yearsLabel}<span className="text-red-500 ml-1" aria-hidden="true">*</span></label>
                   <div className="flex gap-3" role="group" aria-labelledby="years-label">
@@ -1328,6 +1277,29 @@ function SurveyForm() {
                         data-testid={`button-years-${yrs.replace(/\s+/g, "-").toLowerCase()}`}
                       >
                         {t.yearsOptions[idx]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label id="role-label" className="block text-sm font-semibold text-slc-navy mb-3">{t.roleLabel}</label>
+                  <div className="flex gap-3" role="group" aria-labelledby="role-label">
+                    {en.roleOptions.map((role, idx) => (
+                      <button
+                        key={role}
+                        type="button"
+                        role="radio"
+                        aria-checked={roleType === role}
+                        onClick={() => setRoleType(roleType === role ? "" : role)}
+                        className={`flex-1 py-3 px-4 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${
+                          roleType === role
+                            ? "bg-slc-blue text-white border-slc-blue"
+                            : "bg-white text-slate-700 border-slate-200 hover:border-slc-blue/50"
+                        }`}
+                        data-testid={`button-role-${role.replace(/\s+/g, "-").toLowerCase()}`}
+                      >
+                        {t.roleOptions[idx]}
                       </button>
                     ))}
                   </div>
