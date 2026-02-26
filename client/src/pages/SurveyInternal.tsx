@@ -87,13 +87,22 @@ const translations = {
       "Liberty Division",
       "Central Division (Headquarters)",
       "Airport Division",
+      "Community Impact Division",
+      "Support Division",
       "Special Operations",
-      "Investigations / Detective Bureau",
+      "Investigations Division",
       "Training Division",
       "Professional Standards / Internal Affairs",
-      "Administrative Services",
       "Community Intelligence / RTCC",
       "Chief of Staff / Executive",
+      "Victim Advocates",
+      "PCRT",
+      "Quartermaster",
+      "Behavioral Services",
+      "Crime Lab / Evidence",
+      "Data & Research",
+      "Records",
+      "Finance",
       "Other",
     ],
     yearsLabel: "How many years have you been with the department?",
@@ -120,10 +129,15 @@ const translations = {
       "Firearms & Tactical Training",
       "Wellness & Resilience",
       "AI & Emerging Technology",
-      "Peer Support & Officer Wellness",
+      "Peer Support",
+      "Role-Specific Training",
+      "Use of Equipment",
+      "Safety & Emergency Response",
     ],
 
-    specialtyLabel: "Which specialty areas do you feel are most essential to the department? (Select up to 3)",
+    specialtyLabel: "Which areas would benefit from additional staffing or support? (Select up to 3)",
+    specialtyOtherLabel: "Other specialties or areas not listed above:",
+    specialtyOtherPlaceholder: "e.g., SIU, DEA Task Force, VCAT, HRC, Accident Investigators...",
     specialtyOptions: [
       "SWAT / Tactical",
       "K9 Unit",
@@ -133,9 +147,9 @@ const translations = {
       "Homeless Outreach Team",
       "Victim Advocates",
       "Community Policing / Liaison",
-      "Park Rangers",
-      "Problem-Oriented Policing",
       "Digital Forensics / Cyber",
+      "PCRT",
+      "Accident Investigation",
     ],
     civilianizationLabelSworn: "In your experience, are there tasks you regularly perform that don't require your sworn authority or specialized training? If so, what are they?",
     civilianizationPlaceholderSworn: "Think about your daily duties — which ones could be handled by someone without sworn authority, freeing you to focus on the work only you can do?",
@@ -163,16 +177,18 @@ const translations = {
       "Peer support and mentorship programs",
     ],
 
+    priorityOtherLabel: "Other priorities not listed above:",
+    priorityOtherPlaceholder: "Share any other priorities important to you...",
     priorityOptions: [
-      "Staffing levels — so officers can take time off and avoid burnout",
+      "Staffing levels — so employees can take time off and avoid burnout",
       "Competitive pay, benefits, and retirement equity",
       "Career growth — promotions, specialization, and development opportunities",
       "Leadership that listens, trusts, and respects employees",
       "Technology and tools that make the job easier",
       "Training that keeps pace with the job's demands",
-      "Officer safety and wellness support",
+      "Employee safety and wellness support",
       "Community trust and positive engagement",
-      "Clear, practical policies that work in the field",
+      "Clear, practical policies that support daily work",
       "Major event preparedness (Temple, Olympics)",
       "Behavioral health response capabilities",
       "Data-driven decision making and transparency",
@@ -256,13 +272,22 @@ const translations = {
       "División Liberty",
       "División Central (Sede)",
       "División del Aeropuerto",
+      "División de Impacto Comunitario",
+      "División de Apoyo",
       "Operaciones Especiales",
-      "Investigaciones / Oficina de Detectives",
+      "División de Investigaciones",
       "División de Capacitación",
       "Estándares Profesionales / Asuntos Internos",
-      "Servicios Administrativos",
       "Inteligencia Comunitaria / RTCC",
       "Jefe de Personal / Ejecutivo",
+      "Defensores de Víctimas",
+      "PCRT",
+      "Intendencia",
+      "Servicios Conductuales",
+      "Laboratorio Criminal / Evidencia",
+      "Datos e Investigación",
+      "Registros",
+      "Finanzas",
       "Otro",
     ],
     yearsLabel: "¿Cuántos años lleva en el departamento?",
@@ -300,10 +325,15 @@ const translations = {
       "Capacitación en Armas de Fuego y Táctica",
       "Bienestar y Resiliencia",
       "IA y Tecnología Emergente",
-      "Apoyo entre Pares y Bienestar del Oficial",
+      "Apoyo entre Pares",
+      "Capacitación Específica del Rol",
+      "Uso de Equipo",
+      "Seguridad y Respuesta a Emergencias",
     ],
 
-    specialtyLabel: "¿Qué áreas especializadas considera más esenciales para el departamento? (Seleccione hasta 3)",
+    specialtyLabel: "¿Qué áreas se beneficiarían de personal o apoyo adicional? (Seleccione hasta 3)",
+    specialtyOtherLabel: "Otras especialidades o áreas no listadas arriba:",
+    specialtyOtherPlaceholder: "ej., SIU, Grupo de Trabajo DEA, VCAT, HRC, Investigadores de Accidentes...",
     specialtyOptions: [
       "SWAT / Táctico",
       "Unidad K9",
@@ -313,9 +343,9 @@ const translations = {
       "Equipo de Alcance a Personas sin Hogar",
       "Defensores de Víctimas",
       "Policía Comunitaria / Enlace",
-      "Guardaparques",
-      "Policía Orientada a Problemas",
       "Forensics Digital / Ciber",
+      "PCRT",
+      "Investigación de Accidentes",
     ],
     civilianizationLabelSworn: "En su experiencia, ¿hay tareas que realiza regularmente que no requieren su autoridad juramentada o capacitación especializada? Si es así, ¿cuáles son?",
     civilianizationPlaceholderSworn: "Piense en sus deberes diarios — ¿cuáles podrían ser manejados por alguien sin autoridad juramentada, liberándolo para enfocarse en el trabajo que solo usted puede hacer?",
@@ -343,16 +373,18 @@ const translations = {
       "Programas de apoyo entre pares y mentoría",
     ],
 
+    priorityOtherLabel: "Otras prioridades no listadas arriba:",
+    priorityOtherPlaceholder: "Comparta cualquier otra prioridad importante para usted...",
     priorityOptions: [
-      "Niveles de personal — para que los oficiales puedan descansar y evitar el agotamiento",
+      "Niveles de personal — para que los empleados puedan descansar y evitar el agotamiento",
       "Pago competitivo, beneficios y equidad en jubilación",
       "Crecimiento profesional — promociones, especialización y oportunidades de desarrollo",
       "Liderazgo que escucha, confía y respeta a los empleados",
       "Tecnología y herramientas que faciliten el trabajo",
       "Capacitación que esté al ritmo de las demandas del trabajo",
-      "Seguridad y bienestar de los oficiales",
+      "Seguridad y bienestar de los empleados",
       "Confianza comunitaria y participación positiva",
-      "Políticas claras y prácticas que funcionen en el campo",
+      "Políticas claras y prácticas que apoyen el trabajo diario",
       "Preparación para eventos importantes (Templo, Olimpiadas)",
       "Capacidades de respuesta de salud conductual",
       "Toma de decisiones basada en datos y transparencia",
@@ -698,6 +730,7 @@ function SurveyForm() {
   const [policyGaps, setPolicyGaps] = useState("");
   const [trainingNeeds, setTrainingNeeds] = useState<string[]>([]);
   const [specialtySquads, setSpecialtySquads] = useState<string[]>([]);
+  const [specialtyOther, setSpecialtyOther] = useState("");
   const [civilianization, setCivilianization] = useState("");
   const [systemCoordination, setSystemCoordination] = useState("");
   const [reverseCoordination, setReverseCoordination] = useState("");
@@ -710,6 +743,7 @@ function SurveyForm() {
   const [unproductiveActivities, setUnproductiveActivities] = useState("");
   const [uncomfortableConversations, setUncomfortableConversations] = useState("");
   const [topPriorities, setTopPriorities] = useState<string[]>([]);
+  const [priorityOther, setPriorityOther] = useState("");
   const [leadershipEffectiveness, setLeadershipEffectiveness] = useState("");
   const [policySupport, setPolicySupport] = useState("");
   const [toolsAdequacy, setToolsAdequacy] = useState("");
@@ -784,7 +818,7 @@ function SurveyForm() {
       workarounds: workarounds || undefined,
       policyGaps: policyGaps || undefined,
       trainingNeeds,
-      specialtySquadRating: specialtySquads.join(", "),
+      specialtySquadRating: [specialtySquads.join(", "), specialtyOther].filter(Boolean).join("; Other: "),
       civilianization: civilianization || undefined,
       systemCoordination: systemCoordination || undefined,
       reverseCoordination: reverseCoordination || undefined,
@@ -799,7 +833,7 @@ function SurveyForm() {
       unproductiveActivities: unproductiveActivities || undefined,
       uncomfortableConversations: uncomfortableConversations || undefined,
       investmentsInPeople,
-      topPriorities,
+      topPriorities: priorityOther.trim() ? [...topPriorities, `Other: ${priorityOther.trim()}`] : topPriorities,
     });
   };
 
@@ -1065,6 +1099,17 @@ function SurveyForm() {
                     selectUpToText={t.selectUpTo}
                     chosenText={t.chosen}
                   />
+                  <div className="mt-3">
+                    <label htmlFor="specialty-other-input" className="block text-sm text-slate-600 mb-2">{t.specialtyOtherLabel}</label>
+                    <Textarea
+                      id="specialty-other-input"
+                      placeholder={t.specialtyOtherPlaceholder}
+                      value={specialtyOther}
+                      onChange={(e) => setSpecialtyOther(e.target.value)}
+                      className="min-h-[60px] resize-none"
+                      data-testid="input-specialty-other"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -1224,6 +1269,17 @@ function SurveyForm() {
                     selectUpToText={t.selectUpTo}
                     chosenText={t.chosen}
                   />
+                  <div className="mt-3">
+                    <label htmlFor="priority-other-input" className="block text-sm text-slate-600 mb-2">{t.priorityOtherLabel}</label>
+                    <Textarea
+                      id="priority-other-input"
+                      placeholder={t.priorityOtherPlaceholder}
+                      value={priorityOther}
+                      onChange={(e) => setPriorityOther(e.target.value)}
+                      className="min-h-[60px] resize-none"
+                      data-testid="input-priority-other"
+                    />
+                  </div>
                 </div>
               </div>
               <SectionNotes sectionId="int-survey-top-priorities" sectionLabel="Top Priorities" />
