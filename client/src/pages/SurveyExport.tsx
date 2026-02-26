@@ -1,12 +1,8 @@
-import { useState } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Lock, Eye, EyeOff, Download, FileText } from "lucide-react";
-
-const STRATEGY_PASSWORD = "SLCPD2026";
+import { Download, FileText } from "lucide-react";
 
 function formatInternalSurvey(lang: "en" | "es"): string {
   const isEn = lang === "en";
@@ -859,68 +855,6 @@ function downloadTextFile(content: string, filename: string) {
 
 
 export default function SurveyExport() {
-  const [authenticated, setAuthenticated] = useState(false);
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState(false);
-
-  const handleLogin = () => {
-    if (password === STRATEGY_PASSWORD) {
-      setAuthenticated(true);
-      setError(false);
-    } else {
-      setError(true);
-    }
-  };
-
-  if (!authenticated) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-        <Navigation />
-        <div className="max-w-md mx-auto px-4 py-24">
-          <Card className="border-slate-200 shadow-lg">
-            <CardContent className="p-8">
-              <div className="text-center mb-8">
-                <div className="w-16 h-16 bg-slc-blue/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Lock className="w-8 h-8 text-slc-blue" />
-                </div>
-                <h1 className="text-2xl font-bold text-slc-navy mb-2">Survey Export</h1>
-                <p className="text-slate-500 text-sm">Enter the access code to download survey documents.</p>
-              </div>
-
-              <div className="space-y-4">
-                <div className="relative">
-                  <Input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Enter access code"
-                    value={password}
-                    onChange={(e) => { setPassword(e.target.value); setError(false); }}
-                    onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                    className="pr-10"
-                    data-testid="input-export-password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-                {error && <p className="text-red-500 text-sm">Incorrect access code. Please try again.</p>}
-                <Button onClick={handleLogin} className="w-full bg-slc-blue hover:bg-slc-navy" data-testid="button-export-login">
-                  Access
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
-
   const files = [
     { label: "Internal Survey — English", filename: "SLCPD_Internal_Survey_EN.txt", generator: () => formatInternalSurvey("en") },
     { label: "Internal Survey — Español", filename: "SLCPD_Internal_Survey_ES.txt", generator: () => formatInternalSurvey("es") },
