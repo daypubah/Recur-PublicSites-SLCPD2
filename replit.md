@@ -39,6 +39,7 @@ The frontend source lives in `client/src/`. The entry point is `client/src/main.
 | `/surveyInternal` | SurveyInternal | Password-protected employee strategic survey (bilingual EN/ES) |
 | `/surveyExternal` | SurveyExternal | Password-protected community citizen survey (bilingual EN/ES) |
 | `/surveyBusiness` | SurveyBusiness | Password-protected business community survey (bilingual EN/ES) |
+| `/survey-export` | SurveyExport | Password-protected download page for formatted survey text files (EN/ES) |
 
 **Brand Colors (Sego Lily Palette):** Navy (#005695), Blue (#009CD1), Gold (#F2A900), Dark Teal (#174A5D)
 
