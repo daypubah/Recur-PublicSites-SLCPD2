@@ -222,7 +222,9 @@ const translations = {
     cjStep4Subtitle: "Help us prioritize future focus areas and training opportunities",
 
     organizationNameLabel: "Organization name (optional)",
-    roleTitleLabel: "Your role/title (optional)",
+    roleTitleLabel: "Your role category",
+    roleCategoryOptions: ["Front-line worker", "Middle management", "Executive team", "Board member", "Other"],
+    roleTitleDetailLabel: "If you'd like to provide more detail about your role (optional):",
 
     cjOverallLabel: "Overall partnership effectiveness",
     cjCommunicationLabel: "Communication effectiveness",
@@ -352,17 +354,18 @@ const translations = {
     npStep4Title: "Strategic Priorities",
     npStep4Subtitle: "Help us prioritize police-community relations improvements",
 
-    npOverallLabel: "Overall collaboration effectiveness",
-    npCommunicationLabel: "Communication with community organizations",
-    npResponsivenessLabel: "Responsiveness to community needs",
-    npCoordinationLabel: "Coordination on shared populations",
+    npOverallLabel: "Overall collaborative efforts",
+    npCommunicationLabel: "Communication with your organization",
+    npResponsivenessLabel: "Responsiveness to meet community needs",
+    npCoordinationLabel: "Coordination for the clients/populations your agency serves",
 
     npSupportLabel: "Where could SLCPD better support communities? (Select all that apply)",
     npSupportAreas: [
       "Behavioral health crisis response",
       "Homelessness outreach coordination",
-      "Domestic violence victim support",
-      "Youth diversion programs",
+      "Domestic violence response / domestic violence solutions",
+      "Crime victim support",
+      "Youth intervention / youth prevention programs",
       "Immigrant/refugee community relations",
       "Re-entry support coordination",
       "Substance abuse intervention",
@@ -373,12 +376,13 @@ const translations = {
     npEffectiveAreas: [
       "Crisis intervention",
       "Community meetings/engagement",
-      "Victim advocacy",
+      "Providing support to victims",
       "Youth programs",
       "Neighborhood safety",
       "Transparency",
       "Training and professionalism",
       "Cultural awareness",
+      "Trauma-informed practices",
       "Responsiveness to vulnerable populations",
     ],
     npPrioritiesLabel: "What should be the top priorities for police-community relations? (Select top 3)",
@@ -386,17 +390,20 @@ const translations = {
       "De-escalation and crisis response",
       "Alternative response models (co-responder, etc.)",
       "Community-based prevention programs",
-      "Restorative justice approaches",
-      "Transparency and civilian oversight",
+      "Identifying new, innovative solutions to crime",
       "Officer training on cultural competency",
       "Mental health and substance abuse partnerships",
       "Youth engagement and mentorship",
       "Immigrant community trust building",
-      "Accountability and use-of-force policies",
+      "Transparency, accountability, and review of use-of-force events",
       "Victim services expansion",
     ],
-    npImpactfulChangeLabel: "What single change by SLCPD would most benefit community organizations?",
-    npImpactfulChangePlaceholder: "Describe the most impactful change for community organizations...",
+    npImpactfulChangeLabel1: "What single change by SLCPD would most benefit the clients you help?",
+    npImpactfulChangePlaceholder1: "Think about the people and communities your organization serves...",
+    npImpactfulChangeLabel2: "What change(s) would most help you achieve your agency's goals?",
+    npImpactfulChangePlaceholder2: "Think about what would make your organization's partnership with SLCPD more effective...",
+    npValuesLabel: "How well does the police department show empathy and respect while serving your agency and/or clients?",
+    npValuesScale: ["Very Poorly", "Poorly", "Neutral", "Well", "Very Well"],
     npAdditionalLabel: "Any additional feedback? (Optional)",
     npAdditionalPlaceholder: "Share any other thoughts for SLCPD leadership...",
 
@@ -618,7 +625,9 @@ const translations = {
     cjStep4Subtitle: "Ayúdenos a priorizar áreas de enfoque y oportunidades de capacitación futuras",
 
     organizationNameLabel: "Nombre de la organización (opcional)",
-    roleTitleLabel: "Su cargo/título (opcional)",
+    roleTitleLabel: "Su categoría de rol",
+    roleCategoryOptions: ["Trabajador de primera línea", "Gerencia intermedia", "Equipo ejecutivo", "Miembro de junta directiva", "Otro"],
+    roleTitleDetailLabel: "Si desea proporcionar más detalles sobre su rol (opcional):",
 
     cjOverallLabel: "Efectividad general de la asociación",
     cjCommunicationLabel: "Efectividad de la comunicación",
@@ -746,17 +755,18 @@ const translations = {
     npStep4Title: "Prioridades Estratégicas",
     npStep4Subtitle: "Ayúdenos a priorizar mejoras en las relaciones policía-comunidad",
 
-    npOverallLabel: "Efectividad general de colaboración",
-    npCommunicationLabel: "Comunicación con organizaciones comunitarias",
-    npResponsivenessLabel: "Capacidad de respuesta a las necesidades comunitarias",
-    npCoordinationLabel: "Coordinación en poblaciones compartidas",
+    npOverallLabel: "Esfuerzos colaborativos generales",
+    npCommunicationLabel: "Comunicación con su organización",
+    npResponsivenessLabel: "Capacidad de respuesta para satisfacer las necesidades comunitarias",
+    npCoordinationLabel: "Coordinación para los clientes/poblaciones que atiende su agencia",
 
     npSupportLabel: "¿Dónde podría SLCPD apoyar mejor a las comunidades? (Seleccione todas las que apliquen)",
     npSupportAreas: [
       "Respuesta a crisis de salud conductual",
       "Coordinación de alcance a personas sin hogar",
-      "Apoyo a víctimas de violencia doméstica",
-      "Programas de desvío juvenil",
+      "Respuesta a violencia doméstica / soluciones de violencia doméstica",
+      "Apoyo a víctimas del crimen",
+      "Programas de intervención / prevención juvenil",
       "Relaciones con comunidades inmigrantes/refugiadas",
       "Coordinación de apoyo para reintegración",
       "Intervención por abuso de sustancias",
@@ -767,12 +777,13 @@ const translations = {
     npEffectiveAreas: [
       "Intervención en crisis",
       "Reuniones/participación comunitaria",
-      "Defensa de víctimas",
+      "Brindar apoyo a las víctimas",
       "Programas juveniles",
       "Seguridad del vecindario",
       "Transparencia",
       "Capacitación y profesionalismo",
       "Conciencia cultural",
+      "Prácticas informadas por el trauma",
       "Capacidad de respuesta a poblaciones vulnerables",
     ],
     npPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades para las relaciones policía-comunidad? (Seleccione las 3 principales)",
@@ -780,17 +791,20 @@ const translations = {
       "Desescalamiento y respuesta a crisis",
       "Modelos de respuesta alternativa (co-respondedor, etc.)",
       "Programas de prevención basados en la comunidad",
-      "Enfoques de justicia restaurativa",
-      "Transparencia y supervisión civil",
+      "Identificar soluciones nuevas e innovadoras al crimen",
       "Capacitación de oficiales en competencia cultural",
       "Asociaciones de salud mental y abuso de sustancias",
       "Participación y mentoría juvenil",
       "Construcción de confianza con comunidades inmigrantes",
-      "Políticas de rendición de cuentas y uso de la fuerza",
+      "Transparencia, rendición de cuentas y revisión de eventos de uso de la fuerza",
       "Expansión de servicios a víctimas",
     ],
-    npImpactfulChangeLabel: "¿Qué cambio único de SLCPD beneficiaría más a las organizaciones comunitarias?",
-    npImpactfulChangePlaceholder: "Describa el cambio más impactante para las organizaciones comunitarias...",
+    npImpactfulChangeLabel1: "¿Qué cambio único de SLCPD beneficiaría más a los clientes que usted ayuda?",
+    npImpactfulChangePlaceholder1: "Piense en las personas y comunidades que su organización atiende...",
+    npImpactfulChangeLabel2: "¿Qué cambio(s) ayudarían más a lograr los objetivos de su agencia?",
+    npImpactfulChangePlaceholder2: "Piense en qué haría más efectiva la asociación de su organización con SLCPD...",
+    npValuesLabel: "¿Qué tan bien demuestra el departamento de policía empatía y respeto al servir a su agencia y/o clientes?",
+    npValuesScale: ["Muy Mal", "Mal", "Neutral", "Bien", "Muy Bien"],
     npAdditionalLabel: "¿Algún comentario adicional? (Opcional)",
     npAdditionalPlaceholder: "Comparta cualquier otro pensamiento para el liderazgo de SLCPD...",
 
@@ -1192,7 +1206,8 @@ function SurveyForm() {
   const [bizAdditionalFeedback, setBizAdditionalFeedback] = useState("");
 
   const [partnerOrgName, setPartnerOrgName] = useState("");
-  const [partnerRoleTitle, setPartnerRoleTitle] = useState("");
+  const [partnerRoleCategory, setPartnerRoleCategory] = useState("");
+  const [partnerRoleDetail, setPartnerRoleDetail] = useState("");
   const [partnerRating1, setPartnerRating1] = useState("");
   const [partnerRating2, setPartnerRating2] = useState("");
   const [partnerRating3, setPartnerRating3] = useState("");
@@ -1214,7 +1229,9 @@ function SurveyForm() {
   const [npSupportAreas, setNpSupportAreas] = useState<string[]>([]);
   const [npEffectiveAreas, setNpEffectiveAreas] = useState<string[]>([]);
   const [npPriorities, setNpPriorities] = useState<string[]>([]);
-  const [npImpactfulChange, setNpImpactfulChange] = useState("");
+  const [npImpactfulChange1, setNpImpactfulChange1] = useState("");
+  const [npImpactfulChange2, setNpImpactfulChange2] = useState("");
+  const [npValuesRating, setNpValuesRating] = useState("");
   const [npAdditionalFeedback, setNpAdditionalFeedback] = useState("");
 
   const surveyMutation = useMutation({
@@ -1257,7 +1274,7 @@ function SurveyForm() {
       { title: t.npStep1Title, subtitle: t.npStep1Subtitle, validate: () => true },
       { title: t.npStep2Title, subtitle: t.npStep2Subtitle, validate: () => partnerRating1 !== "" && partnerRating2 !== "" && partnerRating3 !== "" && partnerRating4 !== "" },
       { title: t.npStep3Title, subtitle: t.npStep3Subtitle, validate: () => npSupportAreas.length > 0 && npEffectiveAreas.length > 0 },
-      { title: t.npStep4Title, subtitle: t.npStep4Subtitle, validate: () => npPriorities.length > 0 && npImpactfulChange.trim().length > 0 },
+      { title: t.npStep4Title, subtitle: t.npStep4Subtitle, validate: () => npPriorities.length > 0 && npImpactfulChange1.trim().length > 0 && npImpactfulChange2.trim().length > 0 && npValuesRating !== "" },
     ],
   };
 
@@ -1297,11 +1314,12 @@ function SurveyForm() {
         additionalFeedback: bizAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "criminal_justice") {
+      const roleInfo = partnerRoleCategory ? `${partnerRoleCategory}${partnerRoleDetail.trim() ? ` - ${partnerRoleDetail.trim()}` : ""}` : partnerRoleDetail.trim() || null;
       surveyMutation.mutate({
         respondentType: "criminal_justice",
         partnerType: "Criminal Justice",
         organizationName: partnerOrgName.trim() || null,
-        roleTitle: partnerRoleTitle.trim() || null,
+        roleTitle: roleInfo,
         coordinationRating: partnerRating1,
         communicationRating: partnerRating2,
         reportQualityRating: partnerRating3,
@@ -1315,11 +1333,12 @@ function SurveyForm() {
         additionalFeedback: cjAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "government") {
+      const roleInfo = partnerRoleCategory ? `${partnerRoleCategory}${partnerRoleDetail.trim() ? ` - ${partnerRoleDetail.trim()}` : ""}` : partnerRoleDetail.trim() || null;
       surveyMutation.mutate({
         respondentType: "government",
         partnerType: "Government",
         organizationName: partnerOrgName.trim() || null,
-        roleTitle: partnerRoleTitle.trim() || null,
+        roleTitle: roleInfo,
         coordinationRating: partnerRating1,
         communicationRating: partnerRating2,
         reportQualityRating: partnerRating3,
@@ -1333,11 +1352,12 @@ function SurveyForm() {
         additionalFeedback: govAdditionalFeedback.trim() || null,
       });
     } else if (selectedRole === "nonprofit") {
+      const roleInfo = partnerRoleCategory ? `${partnerRoleCategory}${partnerRoleDetail.trim() ? ` - ${partnerRoleDetail.trim()}` : ""}` : partnerRoleDetail.trim() || null;
       surveyMutation.mutate({
         respondentType: "nonprofit",
         partnerType: "Nonprofit/Advocacy",
         organizationName: partnerOrgName.trim() || null,
-        roleTitle: partnerRoleTitle.trim() || null,
+        roleTitle: roleInfo,
         coordinationRating: partnerRating1,
         communicationRating: partnerRating2,
         reportQualityRating: partnerRating3,
@@ -1347,7 +1367,7 @@ function SurveyForm() {
         challengeAreas: npSupportAreas,
         topPriorities: npPriorities,
         trainingNeeds: [],
-        collaborationFeedback: npImpactfulChange.trim() || null,
+        collaborationFeedback: `[Clients] ${npImpactfulChange1.trim()} [Agency Goals] ${npImpactfulChange2.trim()} [Values Rating: ${npValuesRating}]`,
         additionalFeedback: npAdditionalFeedback.trim() || null,
       });
     }
@@ -1675,7 +1695,15 @@ function SurveyForm() {
           </div>
           <div>
             <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
-            <Input value={partnerRoleTitle} onChange={(e) => setPartnerRoleTitle(e.target.value)} placeholder={t.roleTitleLabel} data-testid="input-cj-role-title" />
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.roleTitleLabel}>
+              {en.roleCategoryOptions.map((opt, idx) => (
+                <button key={opt} type="button" role="radio" aria-checked={partnerRoleCategory === opt} onClick={() => setPartnerRoleCategory(opt)} className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${partnerRoleCategory === opt ? "bg-slc-blue text-white border-slc-blue shadow-md" : "bg-white text-slate-700 border-slate-300 hover:border-slc-blue hover:bg-slc-blue/5"}`} data-testid={`radio-cj-role-${idx}`}>{t.roleCategoryOptions[idx]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleDetailLabel}</label>
+            <Input value={partnerRoleDetail} onChange={(e) => setPartnerRoleDetail(e.target.value)} placeholder="" data-testid="input-cj-role-detail" />
           </div>
         </div>
         <SectionNotes sectionId="cj-survey-about" sectionLabel="About You" />
@@ -1743,7 +1771,15 @@ function SurveyForm() {
           </div>
           <div>
             <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
-            <Input value={partnerRoleTitle} onChange={(e) => setPartnerRoleTitle(e.target.value)} placeholder={t.roleTitleLabel} data-testid="input-gov-role-title" />
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.roleTitleLabel}>
+              {en.roleCategoryOptions.map((opt, idx) => (
+                <button key={opt} type="button" role="radio" aria-checked={partnerRoleCategory === opt} onClick={() => setPartnerRoleCategory(opt)} className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${partnerRoleCategory === opt ? "bg-slc-blue text-white border-slc-blue shadow-md" : "bg-white text-slate-700 border-slate-300 hover:border-slc-blue hover:bg-slc-blue/5"}`} data-testid={`radio-gov-role-${idx}`}>{t.roleCategoryOptions[idx]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleDetailLabel}</label>
+            <Input value={partnerRoleDetail} onChange={(e) => setPartnerRoleDetail(e.target.value)} placeholder="" data-testid="input-gov-role-detail" />
           </div>
         </div>
         <SectionNotes sectionId="gov-survey-about" sectionLabel="About You" />
@@ -1807,7 +1843,15 @@ function SurveyForm() {
           </div>
           <div>
             <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleLabel}</label>
-            <Input value={partnerRoleTitle} onChange={(e) => setPartnerRoleTitle(e.target.value)} placeholder={t.roleTitleLabel} data-testid="input-np-role-title" />
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.roleTitleLabel}>
+              {en.roleCategoryOptions.map((opt, idx) => (
+                <button key={opt} type="button" role="radio" aria-checked={partnerRoleCategory === opt} onClick={() => setPartnerRoleCategory(opt)} className={`px-4 py-2.5 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-slc-blue focus:ring-offset-2 ${partnerRoleCategory === opt ? "bg-slc-blue text-white border-slc-blue shadow-md" : "bg-white text-slate-700 border-slate-300 hover:border-slc-blue hover:bg-slc-blue/5"}`} data-testid={`radio-np-role-${idx}`}>{t.roleCategoryOptions[idx]}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slc-navy mb-3">{t.roleTitleDetailLabel}</label>
+            <Input value={partnerRoleDetail} onChange={(e) => setPartnerRoleDetail(e.target.value)} placeholder="" data-testid="input-np-role-detail" />
           </div>
         </div>
         <SectionNotes sectionId="np-survey-about" sectionLabel="About Your Organization" />
@@ -1818,7 +1862,7 @@ function SurveyForm() {
         <div className="space-y-8">
           <RatingScale value={partnerRating1} onChange={setPartnerRating1} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npOverallLabel} />
           <RatingScale value={partnerRating2} onChange={setPartnerRating2} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npCommunicationLabel} />
-          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.qualityScale} displayOptions={t.qualityScale} label={t.npResponsivenessLabel} />
+          <RatingScale value={partnerRating3} onChange={setPartnerRating3} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npResponsivenessLabel} />
           <RatingScale value={partnerRating4} onChange={setPartnerRating4} options={en.effectivenessScale} displayOptions={t.effectivenessScale} label={t.npCoordinationLabel} />
         </div>
         <SectionNotes sectionId="np-survey-partnership" sectionLabel="Partnership Quality" />
@@ -1847,8 +1891,15 @@ function SurveyForm() {
             <CheckboxGroup options={en.npPriorities} displayOptions={t.npPriorities} selected={npPriorities} onChange={setNpPriorities} maxSelections={3} label="priorities" selectUpToText={t.selectUpTo} chosenText={t.chosen} groupId="ext-np-priorities-label" />
           </div>
           <div>
-            <label htmlFor="ext-np-impactful-change" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel}</label>
-            <Textarea id="ext-np-impactful-change" placeholder={t.npImpactfulChangePlaceholder} value={npImpactfulChange} onChange={(e) => setNpImpactfulChange(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change" />
+            <label htmlFor="ext-np-impactful-change-1" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel1}</label>
+            <Textarea id="ext-np-impactful-change-1" placeholder={t.npImpactfulChangePlaceholder1} value={npImpactfulChange1} onChange={(e) => setNpImpactfulChange1(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change-1" />
+          </div>
+          <div>
+            <label htmlFor="ext-np-impactful-change-2" className="block text-sm font-semibold text-slc-navy mb-3">{t.npImpactfulChangeLabel2}</label>
+            <Textarea id="ext-np-impactful-change-2" placeholder={t.npImpactfulChangePlaceholder2} value={npImpactfulChange2} onChange={(e) => setNpImpactfulChange2(e.target.value)} className="min-h-[120px] resize-none" data-testid="input-np-impactful-change-2" />
+          </div>
+          <div>
+            <RatingScale value={npValuesRating} onChange={setNpValuesRating} options={en.npValuesScale} displayOptions={t.npValuesScale} label={t.npValuesLabel} />
           </div>
           <div>
             <label htmlFor="ext-np-additional" className="block text-sm font-semibold text-slc-navy mb-3">{t.npAdditionalLabel}</label>
