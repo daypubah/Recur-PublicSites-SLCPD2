@@ -70,8 +70,8 @@ const translations = {
     commEffectivenessLabel: "Where do you feel SLCPD is most effective? (Select up to 4)",
     crimeProblemsLabel: "What are the top crime problems in your community? (Select up to 3)",
     commPrioritiesLabel: "What should be SLCPD's top priorities going forward? (Select up to 5)",
-    betterPreparedLabel: "What public safety challenges do you think SLCPD should prioritize preparing for in the future?",
-    betterPreparedPlaceholder: "Think about emerging trends, underserved needs, or situations where the response could be stronger — property crime, mental health crises, youth engagement, visible patrol, or anything else that matters to you.",
+    betterPreparedLabel: "What public safety challenges do you think will be most important for SLCPD to address in the coming years?",
+    betterPreparedPlaceholder: "Think about emerging trends, growing concerns, or unmet needs in your community — property crime, mental health crises, youth engagement, traffic safety, homelessness, or anything else you see becoming more important.",
     additionalLabel: "Any additional feedback for the department? (Optional)",
     additionalPlaceholder: "Your neighbors have told us they want more visible officers, better crime prevention, and stronger community partnerships. What else should we know?",
 
@@ -229,8 +229,8 @@ const translations = {
     cjReportQualityLabel: "Report/investigation quality",
     cjMultiAgencyLabel: "Multi-agency coordination",
 
-    effectivenessScale: ["Very Effective", "Effective", "Neutral", "Ineffective", "Very Ineffective"],
-    qualityScale: ["Excellent", "Good", "Average", "Below Average", "Poor"],
+    effectivenessScale: ["Very Ineffective", "Ineffective", "Neutral", "Effective", "Very Effective"],
+    qualityScale: ["Poor", "Below Average", "Average", "Good", "Excellent"],
 
     cjCommGapsLabel: "Where do communication gaps most commonly occur? (Select all that apply)",
     cjCommGaps: [
@@ -468,8 +468,8 @@ const translations = {
     commEffectivenessLabel: "¿Dónde considera que SLCPD es más efectivo? (Seleccione hasta 4)",
     crimeProblemsLabel: "¿Cuáles son los principales problemas de crimen en su comunidad? (Seleccione hasta 3)",
     commPrioritiesLabel: "¿Cuáles deberían ser las principales prioridades de SLCPD en el futuro? (Seleccione hasta 5)",
-    betterPreparedLabel: "¿Qué desafíos de seguridad pública cree que SLCPD debería priorizar prepararse para el futuro?",
-    betterPreparedPlaceholder: "Piense en tendencias emergentes, necesidades desatendidas o situaciones donde la respuesta podría ser más fuerte — delitos contra la propiedad, crisis de salud mental, participación juvenil, patrullaje visible o cualquier otra cosa que le importe.",
+    betterPreparedLabel: "¿Qué desafíos de seguridad pública cree que serán más importantes para que SLCPD aborde en los próximos años?",
+    betterPreparedPlaceholder: "Piense en tendencias emergentes, preocupaciones crecientes o necesidades no satisfechas en su comunidad — delitos contra la propiedad, crisis de salud mental, participación juvenil, seguridad vial, personas sin hogar o cualquier otra cosa que vea que se vuelve más importante.",
     additionalLabel: "¿Algún comentario adicional para el departamento? (Opcional)",
     additionalPlaceholder: "Sus vecinos nos han dicho que quieren más oficiales visibles, mejor prevención del crimen y asociaciones comunitarias más fuertes. ¿Qué más deberíamos saber?",
 
@@ -625,8 +625,8 @@ const translations = {
     cjReportQualityLabel: "Calidad de reportes/investigaciones",
     cjMultiAgencyLabel: "Coordinación multi-agencia",
 
-    effectivenessScale: ["Muy Efectivo", "Efectivo", "Neutral", "Inefectivo", "Muy Inefectivo"],
-    qualityScale: ["Excelente", "Bueno", "Promedio", "Por Debajo del Promedio", "Deficiente"],
+    effectivenessScale: ["Muy Inefectivo", "Inefectivo", "Neutral", "Efectivo", "Muy Efectivo"],
+    qualityScale: ["Deficiente", "Por Debajo del Promedio", "Promedio", "Bueno", "Excelente"],
 
     cjCommGapsLabel: "¿Dónde ocurren más comúnmente las brechas de comunicación? (Seleccione todas las que apliquen)",
     cjCommGaps: [

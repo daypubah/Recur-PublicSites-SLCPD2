@@ -277,7 +277,14 @@ function StrategyContent() {
 
     addHeading("1. Purpose and Intent", 14);
     addBody("The Salt Lake City Police Department operates in a complex, rapidly changing environment. As Utah's Capital City police department, SLCPD must deliver day-to-day neighborhood safety while also managing large-scale events, demonstrations, major incidents, and heightened public scrutiny.");
-    addBody("This document establishes an Adaptive Public Safety Strategy designed to provide clear strategic direction, align people and resources around outcomes that matter, support frequent review and course correction, and maintain legitimacy through professionalism and accountability.");
+    addBody("This document establishes an Adaptive Public Safety Strategy designed to:");
+    addBullet("Provide clear strategic direction without locking into outdated assumptions");
+    addBullet("Align people, resources, and priorities around outcomes that matter");
+    addBullet("Support frequent review, learning, and course correction");
+    addBullet("Maintain legitimacy and consent through professionalism and accountability");
+    addBullet("Build institutional resilience to withstand leadership transitions and external pressures");
+    addBullet("Establish measurable benchmarks that connect daily work to strategic outcomes");
+    addBullet("Foster a culture of continuous improvement driven by data and employee input");
 
     addHeading("2. Enduring Foundation", 14);
     addBody("Mission: Protecting Utah's Capital City by serving with strength and purpose.");
@@ -510,6 +517,9 @@ function StrategyContent() {
                 { icon: Users, text: "Align people, resources, and priorities around outcomes that matter" },
                 { icon: TrendingUp, text: "Support frequent review, learning, and course correction" },
                 { icon: Shield, text: "Maintain legitimacy and consent through professionalism and accountability" },
+                { icon: Layers, text: "Build institutional resilience to withstand leadership transitions and external pressures" },
+                { icon: BarChart3, text: "Establish measurable benchmarks that connect daily work to strategic outcomes" },
+                { icon: Activity, text: "Foster a culture of continuous improvement driven by data and employee input" },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 p-4 bg-slate-50 rounded-lg border border-slate-100">
                   <item.icon className="w-5 h-5 text-slc-blue shrink-0 mt-0.5" />
