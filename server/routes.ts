@@ -181,7 +181,9 @@ export async function registerRoutes(
 
   app.get("/api/dashboard/strategic-analysis", async (req, res) => {
     try {
-      const dataContext = getAllDataAsContext();
+      const startDate = req.query.startDate as string | undefined;
+      const endDate = req.query.endDate as string | undefined;
+      const dataContext = getAllDataAsContext(startDate, endDate);
       const dataHash = createHash("md5").update(dataContext).digest("hex");
       const forceRefresh = req.query.refresh === "true";
 
@@ -211,7 +213,9 @@ export async function registerRoutes(
 
   app.get("/api/dashboard/insights", async (req, res) => {
     try {
-      const dataContext = getAllDataAsContext();
+      const startDate = req.query.startDate as string | undefined;
+      const endDate = req.query.endDate as string | undefined;
+      const dataContext = getAllDataAsContext(startDate, endDate);
       const dataHash = createHash("md5").update(dataContext).digest("hex");
       const forceRefresh = req.query.refresh === "true";
 

@@ -370,23 +370,23 @@ export function getCampingData(): CampingData {
   };
 }
 
-export function getAllDataAsContext(): string {
-  const summary = getSummaryStats();
-  const recentTrends = getWeeklyTrends(
-    new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
-  );
+export function getAllDataAsContext(startDate?: string, endDate?: string): string {
+  const summary = getSummaryStats(startDate, endDate);
+  const trends = getWeeklyTrends(startDate, endDate);
   const yearComparison = getYearOverYearComparison();
-  const drugTrends = getDrugTrends(
-    new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
-  );
-  const arrestTrends = getArrestTrends(
-    new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
-  );
+  const drugTrends = getDrugTrends(startDate, endDate);
+  const arrestTrends = getArrestTrends(startDate, endDate);
   const camping = getCampingData();
 
-  let context = `=== SLCPD DATA SUMMARY (${summary.dateRange.start} to ${summary.dateRange.end}) ===\n\n`;
+  const isFiltered = !!(startDate || endDate);
+  const dateLabel = isFiltered
+    ? `Filtered Data: ${summary.dateRange.start} to ${summary.dateRange.end}`
+    : `All Available Data: ${summary.dateRange.start} to ${summary.dateRange.end}`;
 
-  context += `--- Overall Totals (All Time) ---\n`;
+  let context = `=== SLCPD DATA ANALYSIS — ${dateLabel} ===\n`;
+  context += `NOTE: This analysis is based on ${isFiltered ? "a filtered subset of" : "ALL"} SLCPD data covering ${summary.dateRange.start} through ${summary.dateRange.end}. All numbers, trends, and recommendations below reflect ONLY this date range.\n\n`;
+
+  context += `--- Totals for Period (${summary.dateRange.start} to ${summary.dateRange.end}) ---\n`;
   context += `Calls for Service: ${summary.callsForService.toLocaleString()}\n`;
   context += `On View: ${summary.onView.toLocaleString()}\n`;
   context += `Property Crimes: ${summary.propertyCrimes.toLocaleString()}\n`;
@@ -407,8 +407,8 @@ export function getAllDataAsContext(): string {
       `Arrests=${y.totalArrests.toLocaleString()}, DrugSeizures=${y.totalDrugSeizures}\n`;
   }
 
-  context += `\n=== RECENT WEEKLY TRENDS (Last 90 Days) ===\n\n`;
-  const recentWeeks = recentTrends.slice(-12);
+  context += `\n=== WEEKLY TRENDS (${isFiltered ? "Filtered Period" : "Last 90 Days"}) ===\n\n`;
+  const recentWeeks = trends.slice(-12);
   for (const w of recentWeeks) {
     context += `Week of ${w.weekStart}: CFS=${w.callsForService}, OnView=${w.onView}, ` +
       `Property=${w.propertyCrimes}, Violent=${w.violentCrimes}, Guns=${w.gunsSeized}, StolenVeh=${w.stolenVehiclesRecovered}\n`;

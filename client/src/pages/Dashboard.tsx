@@ -1081,19 +1081,44 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/camping"],
   });
 
-  const { data: insights, isLoading: insightsLoading, refetch: refetchInsights } = useQuery<Insight[]>({
-    queryKey: ["/api/dashboard/insights"],
+  const [insightsRefreshKey, setInsightsRefreshKey] = useState(0);
+  const [insightsDateParams, setInsightsDateParams] = useState("");
+  const { data: insights, isLoading: insightsLoading } = useQuery<Insight[]>({
+    queryKey: ["/api/dashboard/insights", insightsRefreshKey, insightsDateParams],
+    queryFn: async () => {
+      let url = "/api/dashboard/insights";
+      if (insightsRefreshKey > 0) {
+        const params = new URLSearchParams();
+        params.set("refresh", "true");
+        if (dateRange.startDate) params.set("startDate", dateRange.startDate);
+        if (dateRange.endDate) params.set("endDate", dateRange.endDate);
+        url += `?${params.toString()}`;
+      }
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
     staleTime: 1000 * 60 * 10,
     retry: 1,
   });
+  const refetchInsights = () => {
+    setInsightsDateParams(queryParams);
+    setInsightsRefreshKey(k => k + 1);
+  };
 
   const [analysisRefreshKey, setAnalysisRefreshKey] = useState(0);
+  const [analysisDateParams, setAnalysisDateParams] = useState("");
   const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError } = useQuery<StrategicAnalysisData>({
-    queryKey: ["/api/dashboard/strategic-analysis", analysisRefreshKey],
+    queryKey: ["/api/dashboard/strategic-analysis", analysisRefreshKey, analysisDateParams],
     queryFn: async () => {
-      const url = analysisRefreshKey > 0
-        ? "/api/dashboard/strategic-analysis?refresh=true"
-        : "/api/dashboard/strategic-analysis";
+      let url = "/api/dashboard/strategic-analysis";
+      if (analysisRefreshKey > 0) {
+        const params = new URLSearchParams();
+        params.set("refresh", "true");
+        if (dateRange.startDate) params.set("startDate", dateRange.startDate);
+        if (dateRange.endDate) params.set("endDate", dateRange.endDate);
+        url += `?${params.toString()}`;
+      }
       const res = await fetch(url);
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
@@ -1101,7 +1126,10 @@ export default function Dashboard() {
     staleTime: Infinity,
     retry: 1,
   });
-  const refetchAnalysis = () => setAnalysisRefreshKey(k => k + 1);
+  const refetchAnalysis = () => {
+    setAnalysisDateParams(queryParams);
+    setAnalysisRefreshKey(k => k + 1);
+  };
 
   return (
     <div className="min-h-screen bg-slate-50">

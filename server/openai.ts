@@ -86,6 +86,10 @@ For each call to action, provide:
 
   Write this as a professional briefing document for the Chief of Police. Use specific data, avoid vague language, and make it actionable.
 
+IMPORTANT: The data provided includes a date range header. You MUST explicitly state the date range you are analyzing in:
+1. The "executiveSummary" — begin with "Based on SLCPD data from [start date] through [end date]..."
+2. Each call to action's "dataEvidence" — reference the specific date window the data comes from
+
 Also include a brief executive summary (3-4 sentences) at the top that frames the overall strategic picture.
 
 Return valid JSON with this structure:
@@ -120,7 +124,9 @@ export async function generateInsights(dataContext: string): Promise<string> {
 3. Positive developments (reductions, improvements)
 4. Actionable recommendations
 
-Format each insight as a JSON object with fields: "title" (short headline), "description" (2-3 sentences), "type" ("positive" | "negative" | "neutral" | "warning"), "metric" (key number if applicable).
+IMPORTANT: The data provided includes a date range header. Each insight's "description" must reference the specific date range the data covers (e.g., "From January 2025 through December 2025...").
+
+Format each insight as a JSON object with fields: "title" (short headline), "description" (2-3 sentences referencing the date range), "type" ("positive" | "negative" | "neutral" | "warning"), "metric" (key number if applicable).
 
 Return a JSON array of insights. Only return the JSON array, no other text.`,
       },
