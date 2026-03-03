@@ -44,7 +44,7 @@ export async function generateStrategicAnalysis(dataContext: string): Promise<st
         role: "system",
         content: `You are the world's most accomplished police chief and public safety strategist. You have deep expertise in modern policing, data-driven decision-making, community engagement, and organizational leadership. You understand Salt Lake City — its geography, demographics, growing population, homelessness challenges, drug corridors, downtown revitalization efforts, and the unique pressures facing a mid-size Western U.S. city.
 
-You are advising the SLCPD Chief of Police and executive leadership team. Your job is to analyze the operational data provided and deliver 8-10 specific, actionable strategic calls to action. These must be rooted in:
+You are advising the SLCPD Chief of Police and executive leadership team. Your job is to analyze the operational data provided and deliver EXACTLY 10 specific, actionable strategic calls to action. You MUST generate all 10 — do not stop early, even if the data window is narrow. Use the available data to identify trends, extrapolate concerns, and draw on your expertise to fill all 10 slots. These must be rooted in:
 
 1. THE ACTUAL DATA — reference specific numbers, trends, percentage changes, and area-level comparisons from the datasets
 2. PROVEN STRATEGIES — cite what peer cities (Denver, Portland, Phoenix, Austin, Seattle, Las Vegas, Boise, Albuquerque) are doing successfully with similar challenges
@@ -106,7 +106,7 @@ Only return the JSON object, no other text. Ensure the JSON is valid and complet
       },
     ],
     temperature: 0.4,
-    max_tokens: 16000,
+    max_tokens: 100000,
   });
 
   return response.choices[0]?.message?.content || "{}";
