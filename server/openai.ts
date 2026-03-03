@@ -58,10 +58,33 @@ For each call to action, provide:
 - "priorityRationale": 2-3 sentences explaining WHY this is classified at this urgency level — what makes it critical vs high vs moderate? What are the consequences of inaction?
 - "dataEvidence": 2-3 sentences citing specific data points from the provided datasets that justify this recommendation
 - "strategy": 2-3 sentences giving a high-level summary of the recommended strategy
-- "peerCityExamples": array of 2-3 objects, each with "city" (city name), "program" (the specific name of the program, initiative, or policy — e.g., "STAR Program", "Group Violence Intervention", "Right Track Initiative"), and "description" (2-3 sentences about what they did, the results they achieved, and why it's relevant to SLC). Do NOT include URLs — they will be generated automatically.
+- "peerCityExamples": array of 2-3 objects, each with "city" (city name), "program" (the specific name of the program, initiative, or policy — e.g., "STAR Program", "Group Violence Intervention", "Right Track Initiative"), and "description" (2-3 sentences about what they did, the results they achieved, and why it's relevant to SLC). Do NOT include URLs.
 - "implementation": 3-5 concrete, specific implementation steps
 - "successMetric": what measurable outcome to target (e.g., "Reduce transient problem calls in Pioneer by 30% within 6 months")
-- "detailedReport": a 3-5 paragraph detailed analysis (in markdown format) that serves as a mini briefing paper. Include: the full data picture and why this matters now, the strategic approach in detail, risks of inaction, resource considerations, and timeline expectations. Write this as if briefing the Chief of Police.
+- "detailedReport": A comprehensive, in-depth briefing paper in markdown format. This should be a REAL report — 800-1200 words minimum — structured with the following sections using markdown ## headers:
+
+  ## Background & Current Situation
+  Detailed analysis of the data driving this recommendation. Reference specific numbers, trends, week-over-week and year-over-year comparisons. Explain the full context of why this matters right now for Salt Lake City.
+
+  ## Strategic Approach
+  In-depth description of the recommended strategy. Explain the methodology, the theory behind why this works, and how it applies to SLC's unique context.
+
+  ## Peer City Evidence
+  For EACH peer city example, provide a detailed paragraph: what exactly they implemented, when they started, what the measurable outcomes were, what challenges they faced, and how SLC can adapt their approach. Cite the specific program names. Explain where this information comes from (e.g., "According to Denver's 2023 annual public safety report...", "Published results from Portland's Joint Office of Homeless Services show...", "Research by the Police Executive Research Forum found...").
+
+  ## Resource Requirements & Budget Considerations
+  What personnel, funding, technology, partnerships, and organizational changes are needed? Provide realistic cost/effort estimates where possible.
+
+  ## Risk Assessment
+  What are the risks of action? What are the risks of inaction? What could go wrong and how to mitigate it?
+
+  ## Implementation Timeline
+  A phased timeline with specific milestones — what happens in Month 1-3, Month 4-6, Month 7-12, and beyond.
+
+  ## How to Measure Success
+  Specific KPIs, data sources for tracking, reporting cadence, and what "good" looks like at 6 months and 12 months.
+
+  Write this as a professional briefing document for the Chief of Police. Use specific data, avoid vague language, and make it actionable.
 
 Also include a brief executive summary (3-4 sentences) at the top that frames the overall strategic picture.
 
@@ -79,7 +102,7 @@ Only return the JSON object, no other text. Ensure the JSON is valid and complet
       },
     ],
     temperature: 0.4,
-    max_tokens: 12000,
+    max_tokens: 16000,
   });
 
   return response.choices[0]?.message?.content || "{}";

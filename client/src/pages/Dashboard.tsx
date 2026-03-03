@@ -10,7 +10,7 @@ import {
   Send, BarChart3, TrendingUp, TrendingDown,
   AlertTriangle, CheckCircle, Info, Loader2, MessageSquare, RefreshCw,
   Shield, MapPin, Activity, Target, ChevronDown, ChevronUp, Lightbulb,
-  ExternalLink, FileText,
+  FileText,
 } from "lucide-react";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid,
@@ -321,24 +321,15 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                         <div>
                           <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Peer City Examples</h5>
                           <div className="space-y-2">
-                            {cta.peerCityExamples.map((peer, i) => {
-                              const searchQuery = encodeURIComponent(`${peer.city} police ${peer.program}`);
-                              const searchUrl = `https://www.google.com/search?q=${searchQuery}`;
-                              return (
-                                <div key={i} className="bg-slate-50 rounded-lg p-3 border border-slate-200">
-                                  <div className="flex items-center justify-between mb-1">
-                                    <div>
-                                      <span className="text-sm font-semibold text-slc-navy">{peer.city}</span>
-                                      {peer.program && <span className="text-xs text-slate-500 ml-2">— {peer.program}</span>}
-                                    </div>
-                                    <a href={searchUrl} target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:text-slc-navy text-xs flex items-center gap-1 hover:underline shrink-0" data-testid={`link-peer-${cta.number}-${i}`}>
-                                      Learn more <ExternalLink className="w-3 h-3" />
-                                    </a>
-                                  </div>
-                                  <p className="text-xs text-slate-600 leading-relaxed">{peer.description}</p>
+                            {cta.peerCityExamples.map((peer, i) => (
+                              <div key={i} className="bg-slate-50 rounded-lg p-3 border border-slate-200">
+                                <div className="mb-1">
+                                  <span className="text-sm font-semibold text-slc-navy">{peer.city}</span>
+                                  {peer.program && <span className="text-xs text-slc-blue ml-2 font-medium">— {peer.program}</span>}
                                 </div>
-                              );
-                            })}
+                                <p className="text-xs text-slate-600 leading-relaxed">{peer.description}</p>
+                              </div>
+                            ))}
                           </div>
                         </div>
                       )}
@@ -373,16 +364,46 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                           </button>
 
                           {isDetailOpen && (
-                            <div className="mt-3 bg-white border border-slate-200 rounded-lg p-5 shadow-inner">
-                              <div className="prose prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
-                                {cta.detailedReport.split('\n').map((line, i) => {
-                                  if (line.startsWith('### ')) return <h4 key={i} className="text-sm font-bold text-slc-navy mt-3 mb-1">{line.replace('### ', '')}</h4>;
-                                  if (line.startsWith('## ')) return <h3 key={i} className="text-base font-bold text-slc-navy mt-4 mb-1">{line.replace('## ', '')}</h3>;
-                                  if (line.startsWith('**') && line.endsWith('**')) return <p key={i} className="font-semibold text-slc-navy mt-2">{line.replace(/\*\*/g, '')}</p>;
-                                  if (line.startsWith('- ')) return <li key={i} className="ml-4 text-sm list-disc">{line.replace('- ', '')}</li>;
-                                  if (line.trim() === '') return <br key={i} />;
-                                  return <p key={i} className="text-sm mb-2">{line}</p>;
-                                })}
+                            <div className="mt-3 bg-white border border-slate-200 rounded-lg shadow-inner overflow-hidden">
+                              <div className="bg-slc-navy/5 border-b border-slate-200 px-6 py-3">
+                                <h3 className="text-sm font-bold text-slc-navy flex items-center gap-2">
+                                  <FileText className="w-4 h-4" />
+                                  Detailed Briefing: {cta.title}
+                                </h3>
+                              </div>
+                              <div className="px-6 py-5">
+                                <div className="max-w-none text-slate-700 leading-relaxed">
+                                  {cta.detailedReport.split('\n').map((line, i) => {
+                                    const trimmed = line.trim();
+                                    if (trimmed.startsWith('## ')) return (
+                                      <h3 key={i} className="text-base font-bold text-slc-navy mt-6 mb-2 pb-1 border-b border-slate-200 first:mt-0">{trimmed.replace('## ', '')}</h3>
+                                    );
+                                    if (trimmed.startsWith('### ')) return (
+                                      <h4 key={i} className="text-sm font-bold text-slc-navy mt-4 mb-1">{trimmed.replace('### ', '')}</h4>
+                                    );
+                                    if (trimmed.startsWith('- **')) {
+                                      const match = trimmed.match(/^- \*\*(.+?)\*\*:?\s*(.*)/);
+                                      if (match) return (
+                                        <div key={i} className="flex items-start gap-2 ml-2 mb-1.5">
+                                          <span className="text-slc-blue mt-1.5 shrink-0">•</span>
+                                          <p className="text-sm"><span className="font-semibold text-slc-navy">{match[1]}:</span> {match[2]}</p>
+                                        </div>
+                                      );
+                                    }
+                                    if (trimmed.startsWith('- ')) return (
+                                      <div key={i} className="flex items-start gap-2 ml-2 mb-1.5">
+                                        <span className="text-slc-blue mt-1.5 shrink-0">•</span>
+                                        <p className="text-sm">{trimmed.replace(/^- /, '')}</p>
+                                      </div>
+                                    );
+                                    if (trimmed.startsWith('**') && trimmed.endsWith('**')) return (
+                                      <p key={i} className="font-semibold text-slc-navy mt-3 mb-1">{trimmed.replace(/\*\*/g, '')}</p>
+                                    );
+                                    if (trimmed === '') return <div key={i} className="h-2" />;
+                                    const rendered = trimmed.replace(/\*\*(.+?)\*\*/g, '<strong class="text-slc-navy">$1</strong>');
+                                    return <p key={i} className="text-sm mb-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: rendered }} />;
+                                  })}
+                                </div>
                               </div>
                             </div>
                           )}
