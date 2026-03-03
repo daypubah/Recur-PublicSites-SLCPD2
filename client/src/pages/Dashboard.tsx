@@ -267,8 +267,9 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
           </Card>
 
           <div className="space-y-3">
-            {sortedCTAs.map((cta) => {
+            {sortedCTAs.map((cta, sortedIndex) => {
               const config = urgencyConfig[cta.urgency] || urgencyConfig.moderate;
+              const displayNumber = sortedIndex + 1;
               const isExpanded = expandedItems.has(cta.number);
               const isDetailOpen = detailItems.has(cta.number);
 
@@ -279,7 +280,7 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                     className="w-full text-left p-4 flex items-start gap-3 hover:bg-slate-50/50 transition-colors"
                   >
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${cta.urgency === 'critical' ? 'bg-red-600' : cta.urgency === 'high' ? 'bg-amber-500' : 'bg-slc-navy'}`}>
-                      <span className="text-white text-sm font-bold">{cta.number}</span>
+                      <span className="text-white text-sm font-bold">{displayNumber}</span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
