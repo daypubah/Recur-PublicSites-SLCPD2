@@ -1161,12 +1161,16 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/camping"],
   });
 
+  const insightsForceRefreshRef = useRef(false);
   const [insightsRefreshKey, setInsightsRefreshKey] = useState(0);
   const { data: insights, isLoading: insightsLoading } = useQuery<Insight[]>({
-    queryKey: ["/api/dashboard/insights", insightsRefreshKey],
+    queryKey: ["/api/dashboard/insights", dateRange.startDate, dateRange.endDate, insightsRefreshKey],
     queryFn: async () => {
       const params = new URLSearchParams();
-      if (insightsRefreshKey > 0) params.set("refresh", "true");
+      if (insightsForceRefreshRef.current) {
+        params.set("refresh", "true");
+        insightsForceRefreshRef.current = false;
+      }
       if (dateRange.startDate) params.set("startDate", dateRange.startDate);
       if (dateRange.endDate) params.set("endDate", dateRange.endDate);
       const qs = params.toString();
@@ -1177,19 +1181,24 @@ export default function Dashboard() {
       }
       return res.json();
     },
-    staleTime: 1000 * 60 * 10,
+    staleTime: Infinity,
     retry: 1,
   });
   const generateInsights = () => {
+    insightsForceRefreshRef.current = true;
     setInsightsRefreshKey(k => k + 1);
   };
 
+  const analysisForceRefreshRef = useRef(false);
   const [analysisRefreshKey, setAnalysisRefreshKey] = useState(0);
   const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError } = useQuery<StrategicAnalysisData>({
-    queryKey: ["/api/dashboard/strategic-analysis", analysisRefreshKey],
+    queryKey: ["/api/dashboard/strategic-analysis", dateRange.startDate, dateRange.endDate, analysisRefreshKey],
     queryFn: async () => {
       const params = new URLSearchParams();
-      if (analysisRefreshKey > 0) params.set("refresh", "true");
+      if (analysisForceRefreshRef.current) {
+        params.set("refresh", "true");
+        analysisForceRefreshRef.current = false;
+      }
       if (dateRange.startDate) params.set("startDate", dateRange.startDate);
       if (dateRange.endDate) params.set("endDate", dateRange.endDate);
       const qs = params.toString();
@@ -1204,6 +1213,7 @@ export default function Dashboard() {
     retry: 1,
   });
   const generateAnalysis = () => {
+    analysisForceRefreshRef.current = true;
     setAnalysisRefreshKey(k => k + 1);
   };
 
