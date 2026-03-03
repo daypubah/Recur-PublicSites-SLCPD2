@@ -1111,6 +1111,15 @@ export default function Dashboard() {
     return params.toString();
   }, [dateRange]);
 
+  const { data: allTimeSummary } = useQuery<SummaryStats>({
+    queryKey: ["/api/dashboard/summary", "all-time"],
+    queryFn: async () => {
+      const res = await fetch("/api/dashboard/summary");
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
+  });
+
   const { data: trends } = useQuery<WeeklyTrendPoint[]>({
     queryKey: ["/api/dashboard/trends", queryParams],
     queryFn: async () => {
@@ -1233,6 +1242,19 @@ export default function Dashboard() {
           onCustomStartChange={setCustomStart}
           onCustomEndChange={setCustomEnd}
         />
+
+        {allTimeSummary && (
+          <div className="flex items-center gap-2 mb-4 text-xs text-slate-500" data-testid="text-data-availability">
+            <Calendar className="w-3.5 h-3.5" />
+            <span>Available data: <strong className="text-slate-700">{allTimeSummary.dateRange.start} — {allTimeSummary.dateRange.end}</strong></span>
+            {summary && (summary.dateRange.start !== allTimeSummary.dateRange.start || summary.dateRange.end !== allTimeSummary.dateRange.end) && (
+              <span className="text-slate-400">|</span>
+            )}
+            {summary && (summary.dateRange.start !== allTimeSummary.dateRange.start || summary.dateRange.end !== allTimeSummary.dateRange.end) && (
+              <span>Currently viewing: <strong className="text-slc-blue">{summary.dateRange.start} — {summary.dateRange.end}</strong></span>
+            )}
+          </div>
+        )}
 
         {!insightsRequested && !insights && (
           <div className="mb-8">
