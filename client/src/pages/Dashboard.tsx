@@ -752,94 +752,29 @@ function ChatPanel() {
 }
 
 export default function Dashboard() {
-  const [authenticated, setAuthenticated] = useState(false);
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState(false);
-
   const { data: weeklyStats } = useQuery<WeeklyAreaData[]>({
     queryKey: ["/api/dashboard/weekly-stats"],
-    enabled: authenticated,
   });
 
   const { data: callsComparison } = useQuery<CallsComparison[]>({
     queryKey: ["/api/dashboard/calls-comparison"],
-    enabled: authenticated,
   });
 
   const { data: campingData } = useQuery<CampingData>({
     queryKey: ["/api/dashboard/camping"],
-    enabled: authenticated,
   });
 
   const { data: insights, isLoading: insightsLoading, refetch: refetchInsights } = useQuery<Insight[]>({
     queryKey: ["/api/dashboard/insights"],
-    enabled: authenticated,
     staleTime: 1000 * 60 * 5,
     retry: 1,
   });
 
   const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError, refetch: refetchAnalysis } = useQuery<StrategicAnalysisData>({
     queryKey: ["/api/dashboard/strategic-analysis"],
-    enabled: authenticated,
     staleTime: 1000 * 60 * 10,
     retry: 1,
   });
-
-  const handleLogin = () => {
-    if (password === DASHBOARD_PASSWORD) {
-      setAuthenticated(true);
-      setError(false);
-    } else {
-      setError(true);
-    }
-  };
-
-  if (!authenticated) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-        <Navigation />
-        <div className="max-w-md mx-auto px-4 py-24">
-          <Card className="border-slate-200 shadow-lg">
-            <CardContent className="p-8">
-              <div className="text-center mb-8">
-                <div className="w-16 h-16 bg-slc-navy/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Lock className="w-8 h-8 text-slc-navy" />
-                </div>
-                <h1 className="text-2xl font-bold text-slc-navy mb-2">Leadership Dashboard</h1>
-                <p className="text-slate-500 text-sm">Enter the access code to view data analytics.</p>
-              </div>
-              <div className="space-y-4">
-                <div className="relative">
-                  <Input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Enter access code"
-                    value={password}
-                    onChange={(e) => { setPassword(e.target.value); setError(false); }}
-                    onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                    className="pr-10"
-                    data-testid="input-dashboard-password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-                {error && <p className="text-red-500 text-sm">Incorrect access code.</p>}
-                <Button onClick={handleLogin} className="w-full bg-slc-navy hover:bg-slc-blue" data-testid="button-dashboard-login">
-                  Access Dashboard
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-slate-50">
