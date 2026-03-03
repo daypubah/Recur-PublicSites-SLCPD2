@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useState, useRef, useEffect, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -9,15 +9,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Send, BarChart3, TrendingUp, TrendingDown,
   AlertTriangle, CheckCircle, Info, Loader2, MessageSquare, RefreshCw,
-  Shield, MapPin, Activity, Target, ChevronDown, ChevronUp, Lightbulb,
-  FileText,
+  Shield, Activity, Target, ChevronDown, ChevronUp, Lightbulb,
+  FileText, Calendar, Filter, Syringe, UserCheck,
 } from "lucide-react";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid,
   Tooltip, Legend, ResponsiveContainer, AreaChart, Area,
 } from "recharts";
 import { apiRequest } from "@/lib/queryClient";
-
 
 interface Insight {
   title: string;
@@ -31,28 +30,60 @@ interface ChatMessage {
   content: string;
 }
 
-interface WeeklyAreaData {
-  area: string;
-  weeks: string[];
-  callsForService: number[];
-  onView: number[];
-  propertyOffenses: number[];
-  violentOffenses: number[];
-  gunsSeized: number[];
-  stolenVehiclesRecovered: number[];
+interface WeeklyTrendPoint {
+  weekStart: string;
+  callsForService: number;
+  onView: number;
+  propertyCrimes: number;
+  violentCrimes: number;
+  otherCrimes: number;
+  gunsSeized: number;
+  stolenVehiclesRecovered: number;
 }
 
-interface CallsComparison {
-  area: string;
-  dateRange: string;
-  yearlyData: { year: number; calls: number }[];
-  currentYear: number;
-  diffFromLastYear: number;
-  pctChangeFromLastYear: number;
-  diffFrom3YRAvg: number;
-  pctChangeFrom3YRAvg: number;
-  topCallTypes: { type: string; thisYear: number; lastYear: number; diff: number; pctChange: number }[];
-  topAddresses: { address: string; thisYear: number; lastYear: number; diff: number; pctChange: number }[];
+interface YearCategoryData {
+  year: number;
+  callsForService: number;
+  onView: number;
+  propertyCrimes: number;
+  violentCrimes: number;
+  otherCrimes: number;
+  gunsSeized: number;
+  stolenVehiclesRecovered: number;
+  totalArrests: number;
+  totalDrugSeizures: number;
+}
+
+interface DrugTrendPoint {
+  month: string;
+  cocaine: number;
+  fentanyl: number;
+  heroin: number;
+  methamphetamine: number;
+  opium: number;
+  other: number;
+}
+
+interface ArrestTrendPoint {
+  month: string;
+  arresteeCount: number;
+  jailBookings: number;
+  misdemeanorCitations: number;
+}
+
+interface SummaryStats {
+  callsForService: number;
+  onView: number;
+  propertyCrimes: number;
+  violentCrimes: number;
+  otherCrimes: number;
+  gunsSeized: number;
+  stolenVehiclesRecovered: number;
+  totalArrests: number;
+  jailBookings: number;
+  misdemeanorCitations: number;
+  drugSeizureCount: number;
+  dateRange: { start: string; end: string };
 }
 
 interface CampingData {
@@ -83,6 +114,51 @@ interface StrategicAnalysisData {
   executiveSummary: string;
   callsToAction: CallToAction[];
 }
+
+type DatePreset = "30d" | "90d" | "6m" | "ytd" | "1y" | "all" | "custom";
+
+function getDateRange(preset: DatePreset, customStart?: string, customEnd?: string): { startDate?: string; endDate?: string } {
+  if (preset === "all") return {};
+  if (preset === "custom") return { startDate: customStart, endDate: customEnd };
+
+  const now = new Date();
+  let start: Date;
+
+  switch (preset) {
+    case "30d":
+      start = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      break;
+    case "90d":
+      start = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+      break;
+    case "6m":
+      start = new Date(now.getTime() - 180 * 24 * 60 * 60 * 1000);
+      break;
+    case "ytd":
+      start = new Date(now.getFullYear(), 0, 1);
+      break;
+    case "1y":
+      start = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+      break;
+    default:
+      return {};
+  }
+
+  return {
+    startDate: start.toISOString().split("T")[0],
+    endDate: now.toISOString().split("T")[0],
+  };
+}
+
+const PRESET_LABELS: Record<DatePreset, string> = {
+  "30d": "Last 30 Days",
+  "90d": "Last 90 Days",
+  "6m": "Last 6 Months",
+  "ytd": "Year to Date",
+  "1y": "Last Year",
+  "all": "All Time",
+  "custom": "Custom Range",
+};
 
 function InsightCard({ insight }: { insight: Insight }) {
   const iconMap = {
@@ -128,6 +204,64 @@ function StatCard({ label, value, change, changeLabel }: { label: string; value:
             <span>{change > 0 ? "+" : ""}{change}% {changeLabel || "vs last year"}</span>
           </div>
         )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function FilterBar({ preset, onPresetChange, customStart, customEnd, onCustomStartChange, onCustomEndChange }: {
+  preset: DatePreset;
+  onPresetChange: (p: DatePreset) => void;
+  customStart: string;
+  customEnd: string;
+  onCustomStartChange: (v: string) => void;
+  onCustomEndChange: (v: string) => void;
+}) {
+  return (
+    <Card className="border-slate-200 mb-6">
+      <CardContent className="p-4">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
+            <Filter className="w-4 h-4" />
+            <span>Date Range:</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(Object.keys(PRESET_LABELS) as DatePreset[]).map((p) => (
+              <Button
+                key={p}
+                variant={preset === p ? "default" : "outline"}
+                size="sm"
+                onClick={() => onPresetChange(p)}
+                className={`text-xs h-8 ${preset === p ? "bg-slc-blue hover:bg-slc-navy" : ""}`}
+                data-testid={`filter-${p}`}
+              >
+                {PRESET_LABELS[p]}
+              </Button>
+            ))}
+          </div>
+          {preset === "custom" && (
+            <div className="flex items-center gap-2 ml-2">
+              <div className="flex items-center gap-1">
+                <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                <Input
+                  type="date"
+                  value={customStart}
+                  onChange={(e) => onCustomStartChange(e.target.value)}
+                  className="h-8 text-xs w-36"
+                  data-testid="input-custom-start"
+                />
+              </div>
+              <span className="text-slate-400 text-xs">to</span>
+              <Input
+                type="date"
+                value={customEnd}
+                onChange={(e) => onCustomEndChange(e.target.value)}
+                className="h-8 text-xs w-36"
+                data-testid="input-custom-end"
+              />
+            </div>
+          )}
+        </div>
       </CardContent>
     </Card>
   );
@@ -421,42 +555,51 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
   );
 }
 
-function OverviewTab({ weeklyStats, callsComparison, strategicAnalysis, analysisLoading, analysisError, onRefreshAnalysis }: { weeklyStats: WeeklyAreaData[]; callsComparison: CallsComparison[]; strategicAnalysis?: StrategicAnalysisData; analysisLoading: boolean; analysisError: boolean; onRefreshAnalysis: () => void }) {
-  const citywide = weeklyStats.find(s => s.area === "Citywide");
-  const citywideComp = callsComparison.find(c => c.area === "Citywide");
+function OverviewTab({ trends, summary, yearComparison, strategicAnalysis, analysisLoading, analysisError, onRefreshAnalysis }: {
+  trends: WeeklyTrendPoint[];
+  summary: SummaryStats;
+  yearComparison: YearCategoryData[];
+  strategicAnalysis?: StrategicAnalysisData;
+  analysisLoading: boolean;
+  analysisError: boolean;
+  onRefreshAnalysis: () => void;
+}) {
+  const recentTrends = trends.slice(-12);
 
-  if (!citywide || !citywideComp) return null;
-
-  const last8Weeks = citywide.weeks.slice(1, 9).map((week, i) => ({
-    week: week,
-    "Calls for Service": citywide.callsForService[i + 1],
-    "On View": citywide.onView[i + 1],
+  const cfsOnViewData = recentTrends.map(t => ({
+    week: t.weekStart,
+    "Calls for Service": t.callsForService,
+    "On View": t.onView,
   }));
 
-  const crimeByWeek = citywide.weeks.slice(1, 9).map((week, i) => ({
-    week,
-    "Property": citywide.propertyOffenses[i + 1],
-    "Violent": citywide.violentOffenses[i + 1],
+  const crimeData = recentTrends.map(t => ({
+    week: t.weekStart,
+    "Property": t.propertyCrimes,
+    "Violent": t.violentCrimes,
+    "Other": t.otherCrimes,
   }));
 
-  const areaComparison = callsComparison.map(c => ({
-    area: c.area,
-    "2026": c.currentYear,
-    "Change %": c.pctChangeFromLastYear,
+  const yearData = yearComparison.map(y => ({
+    year: y.year.toString(),
+    "Calls for Service": y.callsForService,
+    "Property Crimes": y.propertyCrimes,
+    "Violent Crimes": y.violentCrimes,
   }));
-
-  const totalCFS = citywide.callsForService.slice(1, 9).reduce((a, b) => a + b, 0);
-  const totalProperty = citywide.propertyOffenses.slice(1, 9).reduce((a, b) => a + b, 0);
-  const totalViolent = citywide.violentOffenses.slice(1, 9).reduce((a, b) => a + b, 0);
-  const totalGuns = citywide.gunsSeized.reduce((a, b) => a + b, 0);
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard label="Calls for Service" value={totalCFS.toLocaleString()} change={citywideComp.pctChangeFromLastYear} changeLabel="7-day vs LY" />
-        <StatCard label="Property Crimes" value={totalProperty.toLocaleString()} />
-        <StatCard label="Violent Crimes" value={totalViolent.toLocaleString()} />
-        <StatCard label="Guns Seized" value={totalGuns} />
+        <StatCard label="Calls for Service" value={summary.callsForService.toLocaleString()} />
+        <StatCard label="Property Crimes" value={summary.propertyCrimes.toLocaleString()} />
+        <StatCard label="Violent Crimes" value={summary.violentCrimes.toLocaleString()} />
+        <StatCard label="Guns Seized" value={summary.gunsSeized.toLocaleString()} />
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <StatCard label="On View" value={summary.onView.toLocaleString()} />
+        <StatCard label="Total Arrests" value={summary.totalArrests.toLocaleString()} />
+        <StatCard label="Stolen Vehicles" value={summary.stolenVehiclesRecovered.toLocaleString()} />
+        <StatCard label="Drug Seizures (g)" value={Math.round(summary.drugSeizureCount).toLocaleString()} />
       </div>
 
       <StrategicAnalysisSection analysis={strategicAnalysis} isLoading={analysisLoading} isError={analysisError} onRefresh={onRefreshAnalysis} />
@@ -465,14 +608,14 @@ function OverviewTab({ weeklyStats, callsComparison, strategicAnalysis, analysis
         <Card className="border-slate-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold text-slc-navy flex items-center gap-2">
-              <Activity className="w-4 h-4" /> Calls for Service & On View — 8 Week Trend
+              <Activity className="w-4 h-4" /> Calls for Service & On View — Weekly Trend
             </CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={280}>
-              <AreaChart data={last8Weeks}>
+              <AreaChart data={cfsOnViewData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="week" tick={{ fontSize: 11 }} />
+                <XAxis dataKey="week" tick={{ fontSize: 10 }} angle={-30} textAnchor="end" height={50} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
@@ -486,19 +629,20 @@ function OverviewTab({ weeklyStats, callsComparison, strategicAnalysis, analysis
         <Card className="border-slate-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold text-slc-navy flex items-center gap-2">
-              <Shield className="w-4 h-4" /> Index Crimes — 8 Week Trend
+              <Shield className="w-4 h-4" /> Index Crimes — Weekly Trend
             </CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={280}>
-              <BarChart data={crimeByWeek}>
+              <BarChart data={crimeData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="week" tick={{ fontSize: 11 }} />
+                <XAxis dataKey="week" tick={{ fontSize: 10 }} angle={-30} textAnchor="end" height={50} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Bar dataKey="Property" fill="#F2A900" radius={[3, 3, 0, 0]} />
                 <Bar dataKey="Violent" fill="#dc2626" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="Other" fill="#6366f1" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -508,17 +652,20 @@ function OverviewTab({ weeklyStats, callsComparison, strategicAnalysis, analysis
       <Card className="border-slate-200">
         <CardHeader className="pb-2">
           <CardTitle className="text-base font-semibold text-slc-navy flex items-center gap-2">
-            <MapPin className="w-4 h-4" /> 7-Day Calls by Area — Year-over-Year
+            <BarChart3 className="w-4 h-4" /> Year-over-Year Comparison
           </CardTitle>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={areaComparison} layout="vertical">
+            <BarChart data={yearData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis type="number" tick={{ fontSize: 11 }} />
-              <YAxis type="category" dataKey="area" width={120} tick={{ fontSize: 11 }} />
+              <XAxis dataKey="year" tick={{ fontSize: 11 }} />
+              <YAxis tick={{ fontSize: 11 }} />
               <Tooltip />
-              <Bar dataKey="2026" fill="#009CD1" radius={[0, 3, 3, 0]} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar dataKey="Calls for Service" fill="#009CD1" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="Property Crimes" fill="#F2A900" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="Violent Crimes" fill="#dc2626" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -527,157 +674,148 @@ function OverviewTab({ weeklyStats, callsComparison, strategicAnalysis, analysis
   );
 }
 
-function AreaDetailTab({ weeklyStats, callsComparison }: { weeklyStats: WeeklyAreaData[]; callsComparison: CallsComparison[] }) {
-  const [selectedArea, setSelectedArea] = useState("Citywide");
-  const areas = weeklyStats.map(s => s.area);
-  const areaData = weeklyStats.find(s => s.area === selectedArea);
-  const areaComp = callsComparison.find(c => c.area === selectedArea);
+function ArrestsTab({ arrestTrends }: { arrestTrends: ArrestTrendPoint[] }) {
+  const chartData = arrestTrends.map(a => ({
+    month: a.month,
+    "Arrestees": a.arresteeCount,
+    "Jail Bookings": a.jailBookings,
+    "Misd. Citations": a.misdemeanorCitations,
+  }));
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2">
-        {areas.map(area => (
-          <Button
-            key={area}
-            variant={selectedArea === area ? "default" : "outline"}
-            size="sm"
-            onClick={() => setSelectedArea(area)}
-            className={selectedArea === area ? "bg-slc-blue hover:bg-slc-navy" : ""}
-            data-testid={`button-area-${area.toLowerCase().replace(/\s/g, "-")}`}
-          >
-            {area}
-          </Button>
-        ))}
+      <div className="grid grid-cols-3 gap-4">
+        <StatCard label="Total Arrestees" value={arrestTrends.reduce((s, a) => s + a.arresteeCount, 0).toLocaleString()} />
+        <StatCard label="Jail Bookings" value={arrestTrends.reduce((s, a) => s + a.jailBookings, 0).toLocaleString()} />
+        <StatCard label="Misd. Citations" value={arrestTrends.reduce((s, a) => s + a.misdemeanorCitations, 0).toLocaleString()} />
       </div>
 
-      {areaData && (
-        <div className="grid lg:grid-cols-2 gap-6">
-          <Card className="border-slate-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base font-semibold text-slc-navy">
-                {selectedArea} — Weekly Calls for Service
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={260}>
-                <LineChart data={areaData.weeks.slice(1, 9).map((w, i) => ({
-                  week: w,
-                  CFS: areaData.callsForService[i + 1],
-                  OnView: areaData.onView[i + 1],
-                }))}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="week" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="CFS" stroke="#009CD1" strokeWidth={2} dot={{ r: 3 }} name="Calls for Service" />
-                  <Line type="monotone" dataKey="OnView" stroke="#005695" strokeWidth={2} dot={{ r: 3 }} name="On View" />
-                </LineChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
+      <Card className="border-slate-200">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base font-semibold text-slc-navy flex items-center gap-2">
+            <UserCheck className="w-4 h-4" /> Arrest Activity — Monthly Trend
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={320}>
+            <AreaChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="month" tick={{ fontSize: 10 }} angle={-30} textAnchor="end" height={60} />
+              <YAxis tick={{ fontSize: 11 }} />
+              <Tooltip />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Area type="monotone" dataKey="Arrestees" stroke="#005695" fill="#005695" fillOpacity={0.15} strokeWidth={2} />
+              <Area type="monotone" dataKey="Jail Bookings" stroke="#009CD1" fill="#009CD1" fillOpacity={0.1} strokeWidth={2} />
+              <Area type="monotone" dataKey="Misd. Citations" stroke="#F2A900" fill="#F2A900" fillOpacity={0.1} strokeWidth={2} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
 
-          <Card className="border-slate-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base font-semibold text-slc-navy">
-                {selectedArea} — Index Crimes
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={260}>
-                <BarChart data={areaData.weeks.slice(1, 9).map((w, i) => ({
-                  week: w,
-                  Property: areaData.propertyOffenses[i + 1],
-                  Violent: areaData.violentOffenses[i + 1],
-                }))}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="week" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="Property" fill="#F2A900" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey="Violent" fill="#dc2626" radius={[3, 3, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </div>
-      )}
+      <Card className="border-slate-200">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base font-semibold text-slc-navy">
+            Arrest Breakdown — Stacked Bars
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="month" tick={{ fontSize: 10 }} angle={-30} textAnchor="end" height={60} />
+              <YAxis tick={{ fontSize: 11 }} />
+              <Tooltip />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar dataKey="Jail Bookings" stackId="a" fill="#005695" />
+              <Bar dataKey="Misd. Citations" stackId="a" fill="#F2A900" />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
 
-      {areaComp && (
-        <>
-          <Card className="border-slate-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base font-semibold text-slc-navy">
-                {selectedArea} — Historical 7-Day Comparison
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={260}>
-                <BarChart data={areaComp.yearlyData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="year" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Bar dataKey="calls" fill="#009CD1" radius={[3, 3, 0, 0]} name="Calls for Service" />
-                </BarChart>
-              </ResponsiveContainer>
-              <div className="mt-3 flex gap-4 text-sm">
-                <span className={`font-medium ${areaComp.diffFromLastYear < 0 ? "text-green-600" : "text-red-600"}`}>
-                  {areaComp.diffFromLastYear > 0 ? "+" : ""}{areaComp.diffFromLastYear} vs last year ({areaComp.pctChangeFromLastYear}%)
-                </span>
-                <span className={`font-medium ${areaComp.diffFrom3YRAvg < 0 ? "text-green-600" : "text-red-600"}`}>
-                  {areaComp.diffFrom3YRAvg > 0 ? "+" : ""}{areaComp.diffFrom3YRAvg} vs 3yr avg ({areaComp.pctChangeFrom3YRAvg}%)
-                </span>
-              </div>
-            </CardContent>
-          </Card>
+function DrugsTab({ drugTrends }: { drugTrends: DrugTrendPoint[] }) {
+  const chartData = drugTrends.map(d => ({
+    month: d.month,
+    "Fentanyl": d.fentanyl,
+    "Methamphetamine": d.methamphetamine,
+    "Cocaine": d.cocaine,
+    "Heroin": d.heroin,
+    "Other": d.other,
+  }));
 
-          <div className="grid lg:grid-cols-2 gap-6">
-            <Card className="border-slate-200">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-semibold text-slc-navy">Top 5 Call Types (Last 7 Days)</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {areaComp.topCallTypes.map((ct, i) => (
-                    <div key={i} className="flex items-center justify-between text-sm py-1.5 border-b border-slate-100 last:border-0">
-                      <span className="text-slate-700 font-medium">{ct.type}</span>
-                      <div className="flex items-center gap-3">
-                        <span className="font-bold text-slc-navy">{ct.thisYear}</span>
-                        <span className={`text-xs font-medium px-1.5 py-0.5 rounded ${ct.diff < 0 ? "bg-green-100 text-green-700" : ct.diff > 0 ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-500"}`}>
-                          {ct.diff > 0 ? "+" : ""}{ct.diff}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+  const totals = drugTrends.reduce(
+    (acc, d) => ({
+      fentanyl: acc.fentanyl + d.fentanyl,
+      meth: acc.meth + d.methamphetamine,
+      cocaine: acc.cocaine + d.cocaine,
+      heroin: acc.heroin + d.heroin,
+      other: acc.other + d.other,
+    }),
+    { fentanyl: 0, meth: 0, cocaine: 0, heroin: 0, other: 0 }
+  );
 
-            <Card className="border-slate-200">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-semibold text-slc-navy">Top 5 Addresses (Last 7 Days)</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {areaComp.topAddresses.map((addr, i) => (
-                    <div key={i} className="flex items-center justify-between text-sm py-1.5 border-b border-slate-100 last:border-0">
-                      <span className="text-slate-700 font-medium truncate mr-2">{addr.address}</span>
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className="font-bold text-slc-navy">{addr.thisYear}</span>
-                        <span className={`text-xs font-medium px-1.5 py-0.5 rounded ${addr.diff < 0 ? "bg-green-100 text-green-700" : addr.diff > 0 ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-500"}`}>
-                          {addr.diff > 0 ? "+" : ""}{addr.diff}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </>
-      )}
+  const formatWeight = (g: number) => {
+    if (g >= 1000) return `${(g / 1000).toFixed(1)} kg`;
+    return `${g.toFixed(1)} g`;
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <StatCard label="Fentanyl" value={formatWeight(totals.fentanyl)} />
+        <StatCard label="Methamphetamine" value={formatWeight(totals.meth)} />
+        <StatCard label="Cocaine" value={formatWeight(totals.cocaine)} />
+        <StatCard label="Heroin" value={formatWeight(totals.heroin)} />
+        <StatCard label="Other Drugs" value={formatWeight(totals.other)} />
+      </div>
+
+      <Card className="border-slate-200">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base font-semibold text-slc-navy flex items-center gap-2">
+            <Syringe className="w-4 h-4" /> Drug Seizures by Type — Monthly Trend (grams)
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={350}>
+            <AreaChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="month" tick={{ fontSize: 10 }} angle={-30} textAnchor="end" height={60} />
+              <YAxis tick={{ fontSize: 11 }} />
+              <Tooltip />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Area type="monotone" dataKey="Fentanyl" stroke="#dc2626" fill="#dc2626" fillOpacity={0.15} strokeWidth={2} />
+              <Area type="monotone" dataKey="Methamphetamine" stroke="#F2A900" fill="#F2A900" fillOpacity={0.1} strokeWidth={2} />
+              <Area type="monotone" dataKey="Cocaine" stroke="#009CD1" fill="#009CD1" fillOpacity={0.1} strokeWidth={2} />
+              <Area type="monotone" dataKey="Heroin" stroke="#6366f1" fill="#6366f1" fillOpacity={0.1} strokeWidth={2} />
+              <Area type="monotone" dataKey="Other" stroke="#64748b" fill="#64748b" fillOpacity={0.05} strokeWidth={1} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      <Card className="border-slate-200">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base font-semibold text-slc-navy">
+            Fentanyl vs Methamphetamine — Comparison
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={280}>
+            <BarChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="month" tick={{ fontSize: 10 }} angle={-30} textAnchor="end" height={60} />
+              <YAxis tick={{ fontSize: 11 }} />
+              <Tooltip />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar dataKey="Fentanyl" fill="#dc2626" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="Methamphetamine" fill="#F2A900" radius={[3, 3, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
     </div>
   );
 }
@@ -798,11 +936,11 @@ function ChatPanel() {
   };
 
   const suggestedQuestions = [
-    "What are the biggest trends in the last 7 days?",
-    "Which area has the most concerning crime increases?",
+    "What are the biggest trends in the data?",
+    "How do drug seizures compare year over year?",
     "Tell me about the camping charge trends",
-    "Compare Pioneer and Central precincts",
     "What's driving the call volume changes?",
+    "Compare arrest trends across years",
   ];
 
   return (
@@ -886,12 +1024,57 @@ function ChatPanel() {
 }
 
 export default function Dashboard() {
-  const { data: weeklyStats } = useQuery<WeeklyAreaData[]>({
-    queryKey: ["/api/dashboard/weekly-stats"],
+  const [preset, setPreset] = useState<DatePreset>("90d");
+  const [customStart, setCustomStart] = useState("");
+  const [customEnd, setCustomEnd] = useState("");
+
+  const dateRange = useMemo(() => getDateRange(preset, customStart, customEnd), [preset, customStart, customEnd]);
+
+  const queryParams = useMemo(() => {
+    const params = new URLSearchParams();
+    if (dateRange.startDate) params.set("startDate", dateRange.startDate);
+    if (dateRange.endDate) params.set("endDate", dateRange.endDate);
+    return params.toString();
+  }, [dateRange]);
+
+  const { data: trends } = useQuery<WeeklyTrendPoint[]>({
+    queryKey: ["/api/dashboard/trends", queryParams],
+    queryFn: async () => {
+      const res = await fetch(`/api/dashboard/trends${queryParams ? `?${queryParams}` : ""}`);
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
   });
 
-  const { data: callsComparison } = useQuery<CallsComparison[]>({
-    queryKey: ["/api/dashboard/calls-comparison"],
+  const { data: summary } = useQuery<SummaryStats>({
+    queryKey: ["/api/dashboard/summary", queryParams],
+    queryFn: async () => {
+      const res = await fetch(`/api/dashboard/summary${queryParams ? `?${queryParams}` : ""}`);
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
+  });
+
+  const { data: yearComparison } = useQuery<YearCategoryData[]>({
+    queryKey: ["/api/dashboard/year-comparison"],
+  });
+
+  const { data: drugTrends } = useQuery<DrugTrendPoint[]>({
+    queryKey: ["/api/dashboard/drugs", queryParams],
+    queryFn: async () => {
+      const res = await fetch(`/api/dashboard/drugs${queryParams ? `?${queryParams}` : ""}`);
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
+  });
+
+  const { data: arrestTrends } = useQuery<ArrestTrendPoint[]>({
+    queryKey: ["/api/dashboard/arrests", queryParams],
+    queryFn: async () => {
+      const res = await fetch(`/api/dashboard/arrests${queryParams ? `?${queryParams}` : ""}`);
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
   });
 
   const { data: campingData } = useQuery<CampingData>({
@@ -900,7 +1083,7 @@ export default function Dashboard() {
 
   const { data: insights, isLoading: insightsLoading, refetch: refetchInsights } = useQuery<Insight[]>({
     queryKey: ["/api/dashboard/insights"],
-    staleTime: 1000 * 60 * 5,
+    staleTime: 1000 * 60 * 10,
     retry: 1,
   });
 
@@ -924,17 +1107,28 @@ export default function Dashboard() {
     <div className="min-h-screen bg-slate-50">
       <Navigation />
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="mb-8">
+        <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-slc-navy rounded-lg flex items-center justify-center">
               <BarChart3 className="w-5 h-5 text-white" />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-slc-navy" data-testid="text-dashboard-title">SLCPD Leadership Dashboard</h1>
-              <p className="text-sm text-slate-500">Data current as of March 1, 2026</p>
+              <p className="text-sm text-slate-500">
+                {summary ? `Data: ${summary.dateRange.start} — ${summary.dateRange.end}` : "Loading data..."}
+              </p>
             </div>
           </div>
         </div>
+
+        <FilterBar
+          preset={preset}
+          onPresetChange={setPreset}
+          customStart={customStart}
+          customEnd={customEnd}
+          onCustomStartChange={setCustomStart}
+          onCustomEndChange={setCustomEnd}
+        />
 
         {insights && insights.length > 0 && (
           <div className="mb-8">
@@ -966,20 +1160,31 @@ export default function Dashboard() {
             <Tabs defaultValue="overview" className="w-full">
               <TabsList className="mb-4 bg-white border border-slate-200">
                 <TabsTrigger value="overview" data-testid="tab-overview">Overview</TabsTrigger>
-                <TabsTrigger value="areas" data-testid="tab-areas">Area Detail</TabsTrigger>
-                <TabsTrigger value="camping" data-testid="tab-camping">Camping & Panhandling</TabsTrigger>
+                <TabsTrigger value="arrests" data-testid="tab-arrests">Arrests</TabsTrigger>
+                <TabsTrigger value="drugs" data-testid="tab-drugs">Drugs</TabsTrigger>
+                <TabsTrigger value="camping" data-testid="tab-camping">Camping</TabsTrigger>
               </TabsList>
 
               <TabsContent value="overview">
-                {weeklyStats && callsComparison && (
-                  <OverviewTab weeklyStats={weeklyStats} callsComparison={callsComparison} strategicAnalysis={strategicAnalysis} analysisLoading={analysisLoading} analysisError={analysisError} onRefreshAnalysis={() => refetchAnalysis()} />
+                {trends && summary && yearComparison && (
+                  <OverviewTab
+                    trends={trends}
+                    summary={summary}
+                    yearComparison={yearComparison}
+                    strategicAnalysis={strategicAnalysis}
+                    analysisLoading={analysisLoading}
+                    analysisError={analysisError}
+                    onRefreshAnalysis={() => refetchAnalysis()}
+                  />
                 )}
               </TabsContent>
 
-              <TabsContent value="areas">
-                {weeklyStats && callsComparison && (
-                  <AreaDetailTab weeklyStats={weeklyStats} callsComparison={callsComparison} />
-                )}
+              <TabsContent value="arrests">
+                {arrestTrends && <ArrestsTab arrestTrends={arrestTrends} />}
+              </TabsContent>
+
+              <TabsContent value="drugs">
+                {drugTrends && <DrugsTab drugTrends={drugTrends} />}
               </TabsContent>
 
               <TabsContent value="camping">

@@ -5,17 +5,19 @@ import { storage } from "./storage";
 import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insertStrategyNoteSchema, insertSurveyResponseSchema, insertExternalSurveySchema } from "@shared/schema";
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
-import { getWeeklyAreaStats, getCallsForServiceComparisons, getCampingData, getAllDataAsContext } from "./dashboardData";
+import { loadCsvData, getWeeklyTrends, getYearOverYearComparison, getDrugTrends, getArrestTrends, getSummaryStats, getCampingData, getAllDataAsContext } from "./dashboardData";
 import { chatWithData, generateInsights, generateStrategicAnalysis } from "./openai";
 
 let cachedStrategicAnalysis: { dataHash: string; result: any } | null = null;
+let cachedInsights: { dataHash: string; result: any } | null = null;
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
 
-  // News Articles
+  loadCsvData();
+
   app.get("/api/news", async (_req, res) => {
     const articles = await storage.getNewsArticles();
     res.json(articles);
@@ -42,7 +44,6 @@ export async function registerRoutes(
     }
   });
 
-  // Alerts
   app.get("/api/alerts", async (_req, res) => {
     const activeAlerts = await storage.getActiveAlerts();
     res.json(activeAlerts);
@@ -61,7 +62,6 @@ export async function registerRoutes(
     }
   });
 
-  // Contact Submissions
   app.post("/api/contact", async (req, res) => {
     try {
       const data = insertContactSchema.parse(req.body);
@@ -75,7 +75,6 @@ export async function registerRoutes(
     }
   });
 
-  // Strategy Notes
   app.get("/api/strategy-notes", async (req, res) => {
     const sectionId = req.query.sectionId as string | undefined;
     const notes = await storage.getStrategyNotes(sectionId);
@@ -112,7 +111,6 @@ export async function registerRoutes(
     res.json({ marked: results.length });
   });
 
-  // Survey Responses
   app.post("/api/survey", async (req, res) => {
     try {
       const data = insertSurveyResponseSchema.parse(req.body);
@@ -131,7 +129,6 @@ export async function registerRoutes(
     res.json(responses);
   });
 
-  // External Survey Responses
   app.post("/api/survey-external", async (req, res) => {
     try {
       const data = insertExternalSurveySchema.parse(req.body);
@@ -150,12 +147,32 @@ export async function registerRoutes(
     res.json(responses);
   });
 
-  app.get("/api/dashboard/weekly-stats", async (_req, res) => {
-    res.json(getWeeklyAreaStats());
+  app.get("/api/dashboard/trends", async (req, res) => {
+    const startDate = req.query.startDate as string | undefined;
+    const endDate = req.query.endDate as string | undefined;
+    res.json(getWeeklyTrends(startDate, endDate));
   });
 
-  app.get("/api/dashboard/calls-comparison", async (_req, res) => {
-    res.json(getCallsForServiceComparisons());
+  app.get("/api/dashboard/year-comparison", async (_req, res) => {
+    res.json(getYearOverYearComparison());
+  });
+
+  app.get("/api/dashboard/drugs", async (req, res) => {
+    const startDate = req.query.startDate as string | undefined;
+    const endDate = req.query.endDate as string | undefined;
+    res.json(getDrugTrends(startDate, endDate));
+  });
+
+  app.get("/api/dashboard/arrests", async (req, res) => {
+    const startDate = req.query.startDate as string | undefined;
+    const endDate = req.query.endDate as string | undefined;
+    res.json(getArrestTrends(startDate, endDate));
+  });
+
+  app.get("/api/dashboard/summary", async (req, res) => {
+    const startDate = req.query.startDate as string | undefined;
+    const endDate = req.query.endDate as string | undefined;
+    res.json(getSummaryStats(startDate, endDate));
   });
 
   app.get("/api/dashboard/camping", async (_req, res) => {
@@ -192,11 +209,20 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/api/dashboard/insights", async (_req, res) => {
+  app.get("/api/dashboard/insights", async (req, res) => {
     try {
       const dataContext = getAllDataAsContext();
+      const dataHash = createHash("md5").update(dataContext).digest("hex");
+      const forceRefresh = req.query.refresh === "true";
+
+      if (!forceRefresh && cachedInsights && cachedInsights.dataHash === dataHash) {
+        return res.json(cachedInsights.result);
+      }
+
       const insightsRaw = await generateInsights(dataContext);
-      const insights = JSON.parse(insightsRaw);
+      const cleaned = insightsRaw.replace(/^```json\s*/g, "").replace(/\s*```$/g, "").trim();
+      const insights = JSON.parse(cleaned);
+      cachedInsights = { dataHash, result: insights };
       res.json(insights);
     } catch (e: any) {
       console.error("Error generating insights:", e);

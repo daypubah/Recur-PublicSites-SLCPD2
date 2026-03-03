@@ -100,11 +100,14 @@ Key server files:
 | POST | `/api/strategy-notes` | Create strategy note |
 | PATCH | `/api/strategy-notes/:id/implement` | Mark a strategy note as implemented |
 | POST | `/api/strategy-notes/mark-all-implemented` | Mark all unimplemented notes as implemented |
-| GET | `/api/dashboard/weekly-stats` | Get weekly area statistics (parsed from PDF data) |
-| GET | `/api/dashboard/calls-comparison` | Get 7-day calls for service year-over-year comparison |
-| GET | `/api/dashboard/camping` | Get camping & panhandling charge data |
-| GET | `/api/dashboard/insights` | Generate AI insights from data (via OpenAI) |
-| GET | `/api/dashboard/strategic-analysis` | Generate in-depth strategic calls to action (via OpenAI) |
+| GET | `/api/dashboard/trends?startDate=&endDate=` | Weekly time series (CFS, OnView, crimes, guns, stolen vehicles) from CSV |
+| GET | `/api/dashboard/summary?startDate=&endDate=` | Summary stat totals for stat cards |
+| GET | `/api/dashboard/year-comparison` | Annual totals by category for year-over-year charts |
+| GET | `/api/dashboard/drugs?startDate=&endDate=` | Monthly drug seizure trends by type (weight in grams) |
+| GET | `/api/dashboard/arrests?startDate=&endDate=` | Monthly arrest trends (arrestees, jail bookings, misd. citations) |
+| GET | `/api/dashboard/camping` | Camping & panhandling charge data (hardcoded) |
+| GET | `/api/dashboard/insights` | AI insights from data (cached, via OpenAI) |
+| GET | `/api/dashboard/strategic-analysis` | Strategic calls to action (cached, via OpenAI) |
 | POST | `/api/dashboard/chat` | Send chat message to AI analyst (via OpenAI) |
 | GET | `/api/dashboard/chat/:sessionId` | Get chat history for a session |
 | DELETE | `/api/dashboard/chat/:sessionId` | Clear chat session history |
@@ -131,12 +134,18 @@ The `shared/` directory contains code used by both frontend and backend — prim
 The Leadership Dashboard (`/dashboard`) is a password-protected analytics section for police chiefs and leadership:
 
 Key server files:
-- `server/dashboardData.ts` — Parsed PDF data as structured TypeScript objects (weekly area stats, calls for service comparisons, camping/panhandling data). Data was manually extracted from uploaded PDF reports.
+- `server/dashboardData.ts` — CSV data parser that loads `attached_assets/Weekly_Report_Data_from_2022-Present_1772570218955.csv` at startup. Provides aggregation functions with date range filtering: `getWeeklyTrends()`, `getYearOverYearComparison()`, `getDrugTrends()`, `getArrestTrends()`, `getSummaryStats()`. Camping data remains hardcoded (not in CSV). `getAllDataAsContext()` generates text summary for AI prompts.
 - `server/openai.ts` — OpenAI client with functions for chat, insights, and strategic analysis generation
 
+Data source: CSV with ~30K rows, columns: category, type, unit, count, date, location. Categories: CAD (CFS/OnView), Index crimes (Property/Violent/Other), Guns, Stolen vehicles, Arrests (Arrestee count/Jail bookings/Misd citations), Drugs (Cocaine/Fentanyl/Heroin/Meth/Opium/Other). All Citywide, 2022-2026.
+
+Caching: Both AI insights and strategic analysis use MD5 hash of data context for in-memory caching. `?refresh=true` query param forces regeneration.
+
 Key features:
-- **Overview Tab**: Stat cards, strategic calls to action (AI-generated), 8-week trend charts, area comparison
-- **Area Detail Tab**: Per-area breakdown with call types, top addresses, year-over-year history
-- **Camping Tab**: YTD camping/panhandling charges by year, DSI month-over-month trends
+- **Filter Bar**: Date range presets (30d, 90d, 6m, YTD, 1y, All Time, Custom) that filter all charts/stats
+- **Overview Tab**: 8 stat cards, strategic calls to action (AI-generated), weekly CFS/OnView trends, index crimes trends, year-over-year comparison
+- **Arrests Tab**: Monthly arrest trends (arrestees, jail bookings, misd. citations) with area and stacked bar charts
+- **Drugs Tab**: Monthly drug seizure trends by type (grams), Fentanyl vs Meth comparison chart
+- **Camping Tab**: YTD camping/panhandling charges by year, DSI month-over-month trends (hardcoded)
 - **AI Chat Panel**: Interactive ChatGPT-powered chat panel for asking questions about the data
 - **Strategic Analysis**: 8-10 AI-generated calls to action with data evidence, peer city strategies, implementation steps, and success metrics
