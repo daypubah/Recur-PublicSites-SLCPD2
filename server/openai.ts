@@ -106,7 +106,7 @@ Only return the JSON object, no other text. Ensure the JSON is valid and complet
       },
     ],
     temperature: 0.4,
-    max_tokens: 100000,
+    max_tokens: 16384,
   });
 
   return response.choices[0]?.message?.content || "{}";
