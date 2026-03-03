@@ -10,6 +10,7 @@ import {
   Send, BarChart3, TrendingUp, TrendingDown,
   AlertTriangle, CheckCircle, Info, Loader2, MessageSquare, RefreshCw,
   Shield, MapPin, Activity, Target, ChevronDown, ChevronUp, Lightbulb,
+  ExternalLink, FileText,
 } from "lucide-react";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid,
@@ -59,14 +60,23 @@ interface CampingData {
   monthOverMonth: { month: string; camping: number; panhandling: number }[];
 }
 
+interface PeerCityExample {
+  city: string;
+  description: string;
+  url: string;
+}
+
 interface CallToAction {
   number: number;
   title: string;
   urgency: "critical" | "high" | "moderate";
+  priorityRationale: string;
   dataEvidence: string;
   strategy: string;
+  peerCityExamples: PeerCityExample[];
   implementation: string[];
   successMetric: string;
+  detailedReport: string;
 }
 
 interface StrategicAnalysisData {
@@ -123,12 +133,24 @@ function StatCard({ label, value, change, changeLabel }: { label: string; value:
   );
 }
 
+const urgencyOrder: Record<string, number> = { critical: 0, high: 1, moderate: 2 };
+
 function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: { analysis?: StrategicAnalysisData; isLoading: boolean; isError?: boolean; onRefresh: () => void }) {
   const [sectionOpen, setSectionOpen] = useState(false);
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
+  const [detailItems, setDetailItems] = useState<Set<number>>(new Set());
 
   const toggleItem = (num: number) => {
     setExpandedItems(prev => {
+      const next = new Set(prev);
+      if (next.has(num)) next.delete(num);
+      else next.add(num);
+      return next;
+    });
+  };
+
+  const toggleDetail = (num: number) => {
+    setDetailItems(prev => {
       const next = new Set(prev);
       if (next.has(num)) next.delete(num);
       else next.add(num);
@@ -142,7 +164,11 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
     }
   };
 
-  const collapseAll = () => setExpandedItems(new Set());
+  const collapseAll = () => { setExpandedItems(new Set()); setDetailItems(new Set()); };
+
+  const sortedCTAs = analysis?.callsToAction
+    ? [...analysis.callsToAction].sort((a, b) => (urgencyOrder[a.urgency] ?? 2) - (urgencyOrder[b.urgency] ?? 2))
+    : [];
 
   if (isLoading) {
     return (
@@ -241,9 +267,10 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
           </Card>
 
           <div className="space-y-3">
-            {analysis.callsToAction.map((cta) => {
+            {sortedCTAs.map((cta) => {
               const config = urgencyConfig[cta.urgency] || urgencyConfig.moderate;
               const isExpanded = expandedItems.has(cta.number);
+              const isDetailOpen = detailItems.has(cta.number);
 
               return (
                 <Card key={cta.number} className={`border ${config.border} transition-all`} data-testid={`cta-card-${cta.number}`}>
@@ -251,7 +278,7 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                     onClick={() => toggleItem(cta.number)}
                     className="w-full text-left p-4 flex items-start gap-3 hover:bg-slate-50/50 transition-colors"
                   >
-                    <div className="w-8 h-8 bg-slc-navy rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${cta.urgency === 'critical' ? 'bg-red-600' : cta.urgency === 'high' ? 'bg-amber-500' : 'bg-slc-navy'}`}>
                       <span className="text-white text-sm font-bold">{cta.number}</span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -262,7 +289,7 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                         </span>
                       </div>
                       {!isExpanded && (
-                        <p className="text-slate-500 text-xs mt-1 line-clamp-1">{cta.dataEvidence}</p>
+                        <p className="text-slate-500 text-xs mt-1 line-clamp-2">{cta.strategy}</p>
                       )}
                     </div>
                     <div className="shrink-0 mt-1">
@@ -272,15 +299,43 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
 
                   {isExpanded && (
                     <div className="px-4 pb-4 pt-0 ml-11 space-y-4">
+                      <div className={`${config.bg} rounded-lg p-3 border ${config.border}`}>
+                        <h5 className="text-xs font-bold uppercase tracking-wide mb-1 flex items-center gap-1.5" style={{color: 'inherit'}}>
+                          <AlertTriangle className="w-3.5 h-3.5" /> Why This Priority Level
+                        </h5>
+                        <p className={`text-sm leading-relaxed ${config.text}`}>{cta.priorityRationale}</p>
+                      </div>
+
                       <div>
                         <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Data Evidence</h5>
                         <p className="text-sm text-slate-700 leading-relaxed">{cta.dataEvidence}</p>
                       </div>
 
                       <div>
-                        <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Strategy & Peer City Examples</h5>
+                        <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Strategy</h5>
                         <p className="text-sm text-slate-700 leading-relaxed">{cta.strategy}</p>
                       </div>
+
+                      {cta.peerCityExamples && cta.peerCityExamples.length > 0 && (
+                        <div>
+                          <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Peer City Examples</h5>
+                          <div className="space-y-2">
+                            {cta.peerCityExamples.map((peer, i) => (
+                              <div key={i} className="bg-slate-50 rounded-lg p-3 border border-slate-200">
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm font-semibold text-slc-navy">{peer.city}</span>
+                                  {peer.url && (
+                                    <a href={peer.url} target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:text-slc-navy text-xs flex items-center gap-1 hover:underline" data-testid={`link-peer-${cta.number}-${i}`}>
+                                      Learn more <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                  )}
+                                </div>
+                                <p className="text-xs text-slate-600 leading-relaxed">{peer.description}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       <div>
                         <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Implementation Steps</h5>
@@ -298,6 +353,35 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                         <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Success Metric</h5>
                         <p className={`text-sm font-medium ${config.text}`}>{cta.successMetric}</p>
                       </div>
+
+                      {cta.detailedReport && (
+                        <div className="border-t border-slate-200 pt-3">
+                          <button
+                            onClick={(e) => { e.stopPropagation(); toggleDetail(cta.number); }}
+                            className="flex items-center gap-2 text-slc-blue hover:text-slc-navy transition-colors text-sm font-medium"
+                            data-testid={`button-detail-${cta.number}`}
+                          >
+                            <FileText className="w-4 h-4" />
+                            {isDetailOpen ? 'Hide Detailed Briefing' : 'View Detailed Briefing'}
+                            {isDetailOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                          </button>
+
+                          {isDetailOpen && (
+                            <div className="mt-3 bg-white border border-slate-200 rounded-lg p-5 shadow-inner">
+                              <div className="prose prose-sm max-w-none text-slate-700 leading-relaxed whitespace-pre-line">
+                                {cta.detailedReport.split('\n').map((line, i) => {
+                                  if (line.startsWith('### ')) return <h4 key={i} className="text-sm font-bold text-slc-navy mt-3 mb-1">{line.replace('### ', '')}</h4>;
+                                  if (line.startsWith('## ')) return <h3 key={i} className="text-base font-bold text-slc-navy mt-4 mb-1">{line.replace('## ', '')}</h3>;
+                                  if (line.startsWith('**') && line.endsWith('**')) return <p key={i} className="font-semibold text-slc-navy mt-2">{line.replace(/\*\*/g, '')}</p>;
+                                  if (line.startsWith('- ')) return <li key={i} className="ml-4 text-sm list-disc">{line.replace('- ', '')}</li>;
+                                  if (line.trim() === '') return <br key={i} />;
+                                  return <p key={i} className="text-sm mb-2">{line}</p>;
+                                })}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
                 </Card>
