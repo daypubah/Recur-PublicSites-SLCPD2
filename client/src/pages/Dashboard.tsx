@@ -976,7 +976,9 @@ function ChatPanel({ dateRange }: { dateRange: { startDate?: string; endDate?: s
   const sessionId = useRef(`session-${Date.now()}`);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length > 0) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }, [messages]);
 
   const sendMessage = async () => {
