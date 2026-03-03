@@ -153,3 +153,34 @@ export const insertExternalSurveySchema = createInsertSchema(externalSurveyRespo
 });
 export type InsertExternalSurvey = z.infer<typeof insertExternalSurveySchema>;
 export type ExternalSurveyResponse = typeof externalSurveyResponses.$inferSelect;
+
+export const dashboardDatasets = pgTable("dashboard_datasets", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  category: text("category").notNull(),
+  data: text("data").notNull(),
+  sourceFile: text("source_file"),
+  uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
+});
+
+export const insertDatasetSchema = createInsertSchema(dashboardDatasets).omit({
+  id: true,
+  uploadedAt: true,
+});
+export type InsertDataset = z.infer<typeof insertDatasetSchema>;
+export type DashboardDataset = typeof dashboardDatasets.$inferSelect;
+
+export const dashboardChatMessages = pgTable("dashboard_chat_messages", {
+  id: serial("id").primaryKey(),
+  sessionId: text("session_id").notNull(),
+  role: text("role").notNull(),
+  content: text("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertChatMessageSchema = createInsertSchema(dashboardChatMessages).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
+export type DashboardChatMessage = typeof dashboardChatMessages.$inferSelect;

@@ -4,6 +4,8 @@ import { storage } from "./storage";
 import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insertStrategyNoteSchema, insertSurveyResponseSchema, insertExternalSurveySchema } from "@shared/schema";
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
+import { getWeeklyAreaStats, getCallsForServiceComparisons, getCampingData, getAllDataAsContext } from "./dashboardData";
+import { chatWithData, generateInsights } from "./openai";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -143,6 +145,65 @@ export async function registerRoutes(
   app.get("/api/survey-external", async (_req, res) => {
     const responses = await storage.getExternalSurveyResponses();
     res.json(responses);
+  });
+
+  app.get("/api/dashboard/weekly-stats", async (_req, res) => {
+    res.json(getWeeklyAreaStats());
+  });
+
+  app.get("/api/dashboard/calls-comparison", async (_req, res) => {
+    res.json(getCallsForServiceComparisons());
+  });
+
+  app.get("/api/dashboard/camping", async (_req, res) => {
+    res.json(getCampingData());
+  });
+
+  app.get("/api/dashboard/insights", async (_req, res) => {
+    try {
+      const dataContext = getAllDataAsContext();
+      const insightsRaw = await generateInsights(dataContext);
+      const insights = JSON.parse(insightsRaw);
+      res.json(insights);
+    } catch (e: any) {
+      console.error("Error generating insights:", e);
+      res.status(500).json({ message: "Failed to generate insights", error: e.message });
+    }
+  });
+
+  app.post("/api/dashboard/chat", async (req, res) => {
+    try {
+      const { messages, sessionId } = req.body;
+      if (!messages || !Array.isArray(messages)) {
+        return res.status(400).json({ message: "messages array is required" });
+      }
+
+      const dataContext = getAllDataAsContext();
+      const response = await chatWithData(messages, dataContext);
+
+      if (sessionId) {
+        const userMsg = messages[messages.length - 1];
+        if (userMsg) {
+          await storage.createChatMessage({ sessionId, role: "user", content: userMsg.content });
+        }
+        await storage.createChatMessage({ sessionId, role: "assistant", content: response });
+      }
+
+      res.json({ response });
+    } catch (e: any) {
+      console.error("Error in chat:", e);
+      res.status(500).json({ message: "Failed to get AI response", error: e.message });
+    }
+  });
+
+  app.get("/api/dashboard/chat/:sessionId", async (req, res) => {
+    const messages = await storage.getChatMessages(req.params.sessionId);
+    res.json(messages);
+  });
+
+  app.delete("/api/dashboard/chat/:sessionId", async (req, res) => {
+    await storage.clearChatSession(req.params.sessionId);
+    res.json({ success: true });
   });
 
   return httpServer;

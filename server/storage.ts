@@ -5,6 +5,8 @@ import {
   type StrategyNote, type InsertStrategyNote, strategyNotes,
   type SurveyResponse, type InsertSurveyResponse, surveyResponses,
   type ExternalSurveyResponse, type InsertExternalSurvey, externalSurveyResponses,
+  type DashboardDataset, type InsertDataset, dashboardDatasets,
+  type DashboardChatMessage, type InsertChatMessage, dashboardChatMessages,
 } from "@shared/schema";
 import { db } from "./db";
 import { desc, eq } from "drizzle-orm";
@@ -29,6 +31,15 @@ export interface IStorage {
 
   createExternalSurveyResponse(response: InsertExternalSurvey): Promise<ExternalSurveyResponse>;
   getExternalSurveyResponses(): Promise<ExternalSurveyResponse[]>;
+
+  getDatasets(): Promise<DashboardDataset[]>;
+  getDataset(id: number): Promise<DashboardDataset | undefined>;
+  createDataset(dataset: InsertDataset): Promise<DashboardDataset>;
+  deleteDataset(id: number): Promise<boolean>;
+
+  getChatMessages(sessionId: string): Promise<DashboardChatMessage[]>;
+  createChatMessage(msg: InsertChatMessage): Promise<DashboardChatMessage>;
+  clearChatSession(sessionId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -100,6 +111,38 @@ export class DatabaseStorage implements IStorage {
 
   async getExternalSurveyResponses(): Promise<ExternalSurveyResponse[]> {
     return db.select().from(externalSurveyResponses).orderBy(desc(externalSurveyResponses.submittedAt));
+  }
+
+  async getDatasets(): Promise<DashboardDataset[]> {
+    return db.select().from(dashboardDatasets).orderBy(desc(dashboardDatasets.uploadedAt));
+  }
+
+  async getDataset(id: number): Promise<DashboardDataset | undefined> {
+    const [dataset] = await db.select().from(dashboardDatasets).where(eq(dashboardDatasets.id, id));
+    return dataset;
+  }
+
+  async createDataset(dataset: InsertDataset): Promise<DashboardDataset> {
+    const [created] = await db.insert(dashboardDatasets).values(dataset).returning();
+    return created;
+  }
+
+  async deleteDataset(id: number): Promise<boolean> {
+    const result = await db.delete(dashboardDatasets).where(eq(dashboardDatasets.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async getChatMessages(sessionId: string): Promise<DashboardChatMessage[]> {
+    return db.select().from(dashboardChatMessages).where(eq(dashboardChatMessages.sessionId, sessionId)).orderBy(dashboardChatMessages.createdAt);
+  }
+
+  async createChatMessage(msg: InsertChatMessage): Promise<DashboardChatMessage> {
+    const [created] = await db.insert(dashboardChatMessages).values(msg).returning();
+    return created;
+  }
+
+  async clearChatSession(sessionId: string): Promise<void> {
+    await db.delete(dashboardChatMessages).where(eq(dashboardChatMessages.sessionId, sessionId));
   }
 }
 
