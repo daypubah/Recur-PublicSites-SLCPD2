@@ -1,11 +1,14 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { createHash } from "crypto";
 import { storage } from "./storage";
 import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insertStrategyNoteSchema, insertSurveyResponseSchema, insertExternalSurveySchema } from "@shared/schema";
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
 import { getWeeklyAreaStats, getCallsForServiceComparisons, getCampingData, getAllDataAsContext } from "./dashboardData";
 import { chatWithData, generateInsights, generateStrategicAnalysis } from "./openai";
+
+let cachedStrategicAnalysis: { dataHash: string; result: any } | null = null;
 
 export async function registerRoutes(
   httpServer: Server,
@@ -159,9 +162,16 @@ export async function registerRoutes(
     res.json(getCampingData());
   });
 
-  app.get("/api/dashboard/strategic-analysis", async (_req, res) => {
+  app.get("/api/dashboard/strategic-analysis", async (req, res) => {
     try {
       const dataContext = getAllDataAsContext();
+      const dataHash = createHash("md5").update(dataContext).digest("hex");
+      const forceRefresh = req.query.refresh === "true";
+
+      if (!forceRefresh && cachedStrategicAnalysis && cachedStrategicAnalysis.dataHash === dataHash) {
+        return res.json(cachedStrategicAnalysis.result);
+      }
+
       const analysisRaw = await generateStrategicAnalysis(dataContext);
       const cleaned = analysisRaw.replace(/^```json\s*/g, "").replace(/\s*```$/g, "").trim();
       let analysis;
@@ -174,6 +184,7 @@ export async function registerRoutes(
       if (!analysis.callsToAction || !Array.isArray(analysis.callsToAction)) {
         return res.status(502).json({ message: "AI response missing required structure. Please try again." });
       }
+      cachedStrategicAnalysis = { dataHash, result: analysis };
       res.json(analysis);
     } catch (e: any) {
       console.error("Error generating strategic analysis:", e);

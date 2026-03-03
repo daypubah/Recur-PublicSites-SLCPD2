@@ -877,11 +877,21 @@ export default function Dashboard() {
     retry: 1,
   });
 
-  const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError, refetch: refetchAnalysis } = useQuery<StrategicAnalysisData>({
-    queryKey: ["/api/dashboard/strategic-analysis"],
-    staleTime: 1000 * 60 * 10,
+  const [analysisRefreshKey, setAnalysisRefreshKey] = useState(0);
+  const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError } = useQuery<StrategicAnalysisData>({
+    queryKey: ["/api/dashboard/strategic-analysis", analysisRefreshKey],
+    queryFn: async () => {
+      const url = analysisRefreshKey > 0
+        ? "/api/dashboard/strategic-analysis?refresh=true"
+        : "/api/dashboard/strategic-analysis";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
+    staleTime: Infinity,
     retry: 1,
   });
+  const refetchAnalysis = () => setAnalysisRefreshKey(k => k + 1);
 
   return (
     <div className="min-h-screen bg-slate-50">
