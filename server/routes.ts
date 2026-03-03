@@ -8,8 +8,6 @@ import { fromZodError } from "zod-validation-error";
 import { loadCsvData, getWeeklyTrends, getYearOverYearComparison, getDrugTrends, getArrestTrends, getSummaryStats, getCampingData, getAllDataAsContext } from "./dashboardData";
 import { chatWithData, generateInsights, generateStrategicAnalysis } from "./openai";
 
-let cachedStrategicAnalysis: { dataHash: string; result: any } | null = null;
-let cachedInsights: { dataHash: string; result: any } | null = null;
 
 export async function registerRoutes(
   httpServer: Server,
@@ -187,8 +185,12 @@ export async function registerRoutes(
       const dataHash = createHash("md5").update(dataContext).digest("hex");
       const forceRefresh = req.query.refresh === "true";
 
-      if (!forceRefresh && cachedStrategicAnalysis && cachedStrategicAnalysis.dataHash === dataHash) {
-        return res.json(cachedStrategicAnalysis.result);
+      const dbCached = await storage.getAiCache("strategic-analysis", dataHash);
+      if (!forceRefresh) {
+        if (dbCached) {
+          return res.json(JSON.parse(dbCached.result));
+        }
+        return res.status(404).json({ message: "No cached analysis available" });
       }
 
       const analysisRaw = await generateStrategicAnalysis(dataContext);
@@ -203,7 +205,7 @@ export async function registerRoutes(
       if (!analysis.callsToAction || !Array.isArray(analysis.callsToAction)) {
         return res.status(502).json({ message: "AI response missing required structure. Please try again." });
       }
-      cachedStrategicAnalysis = { dataHash, result: analysis };
+      await storage.setAiCache("strategic-analysis", dataHash, JSON.stringify(analysis));
       res.json(analysis);
     } catch (e: any) {
       console.error("Error generating strategic analysis:", e);
@@ -219,14 +221,18 @@ export async function registerRoutes(
       const dataHash = createHash("md5").update(dataContext).digest("hex");
       const forceRefresh = req.query.refresh === "true";
 
-      if (!forceRefresh && cachedInsights && cachedInsights.dataHash === dataHash) {
-        return res.json(cachedInsights.result);
+      const dbCachedInsights = await storage.getAiCache("insights", dataHash);
+      if (!forceRefresh) {
+        if (dbCachedInsights) {
+          return res.json(JSON.parse(dbCachedInsights.result));
+        }
+        return res.status(404).json({ message: "No cached insights available" });
       }
 
       const insightsRaw = await generateInsights(dataContext);
       const cleaned = insightsRaw.replace(/^```json\s*/g, "").replace(/\s*```$/g, "").trim();
       const insights = JSON.parse(cleaned);
-      cachedInsights = { dataHash, result: insights };
+      await storage.setAiCache("insights", dataHash, JSON.stringify(insights));
       res.json(insights);
     } catch (e: any) {
       console.error("Error generating insights:", e);

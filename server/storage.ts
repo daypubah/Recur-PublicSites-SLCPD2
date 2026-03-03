@@ -7,9 +7,10 @@ import {
   type ExternalSurveyResponse, type InsertExternalSurvey, externalSurveyResponses,
   type DashboardDataset, type InsertDataset, dashboardDatasets,
   type DashboardChatMessage, type InsertChatMessage, dashboardChatMessages,
+  type DashboardAiCache, dashboardAiCache,
 } from "@shared/schema";
 import { db } from "./db";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, and } from "drizzle-orm";
 
 export interface IStorage {
   getNewsArticles(): Promise<NewsArticle[]>;
@@ -40,6 +41,9 @@ export interface IStorage {
   getChatMessages(sessionId: string): Promise<DashboardChatMessage[]>;
   createChatMessage(msg: InsertChatMessage): Promise<DashboardChatMessage>;
   clearChatSession(sessionId: string): Promise<void>;
+
+  getAiCache(cacheType: string, dataHash: string): Promise<DashboardAiCache | undefined>;
+  setAiCache(cacheType: string, dataHash: string, result: string): Promise<DashboardAiCache>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -143,6 +147,23 @@ export class DatabaseStorage implements IStorage {
 
   async clearChatSession(sessionId: string): Promise<void> {
     await db.delete(dashboardChatMessages).where(eq(dashboardChatMessages.sessionId, sessionId));
+  }
+
+  async getAiCache(cacheType: string, dataHash: string): Promise<DashboardAiCache | undefined> {
+    const [cached] = await db.select().from(dashboardAiCache)
+      .where(and(eq(dashboardAiCache.cacheType, cacheType), eq(dashboardAiCache.dataHash, dataHash)))
+      .orderBy(desc(dashboardAiCache.createdAt))
+      .limit(1);
+    return cached;
+  }
+
+  async setAiCache(cacheType: string, dataHash: string, result: string): Promise<DashboardAiCache> {
+    await db.delete(dashboardAiCache)
+      .where(and(eq(dashboardAiCache.cacheType, cacheType), eq(dashboardAiCache.dataHash, dataHash)));
+    const [created] = await db.insert(dashboardAiCache)
+      .values({ cacheType, dataHash, result })
+      .returning();
+    return created;
   }
 }
 

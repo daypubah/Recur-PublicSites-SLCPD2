@@ -1166,7 +1166,6 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/camping"],
   });
 
-  const [insightsRequested, setInsightsRequested] = useState(false);
   const [insightsRefreshKey, setInsightsRefreshKey] = useState(0);
   const { data: insights, isLoading: insightsLoading } = useQuery<Insight[]>({
     queryKey: ["/api/dashboard/insights", insightsRefreshKey],
@@ -1177,22 +1176,19 @@ export default function Dashboard() {
       if (dateRange.endDate) params.set("endDate", dateRange.endDate);
       const qs = params.toString();
       const res = await fetch(`/api/dashboard/insights${qs ? `?${qs}` : ""}`);
-      if (!res.ok) throw new Error("Failed to fetch");
+      if (!res.ok) {
+        if (res.status === 404) return null;
+        throw new Error("Failed to fetch");
+      }
       return res.json();
     },
-    enabled: insightsRequested,
     staleTime: 1000 * 60 * 10,
     retry: 1,
   });
   const generateInsights = () => {
-    if (!insightsRequested) {
-      setInsightsRequested(true);
-    } else {
-      setInsightsRefreshKey(k => k + 1);
-    }
+    setInsightsRefreshKey(k => k + 1);
   };
 
-  const [analysisRequested, setAnalysisRequested] = useState(false);
   const [analysisRefreshKey, setAnalysisRefreshKey] = useState(0);
   const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError } = useQuery<StrategicAnalysisData>({
     queryKey: ["/api/dashboard/strategic-analysis", analysisRefreshKey],
@@ -1203,19 +1199,17 @@ export default function Dashboard() {
       if (dateRange.endDate) params.set("endDate", dateRange.endDate);
       const qs = params.toString();
       const res = await fetch(`/api/dashboard/strategic-analysis${qs ? `?${qs}` : ""}`);
-      if (!res.ok) throw new Error("Failed to fetch");
+      if (!res.ok) {
+        if (res.status === 404) return null;
+        throw new Error("Failed to fetch");
+      }
       return res.json();
     },
-    enabled: analysisRequested,
     staleTime: Infinity,
     retry: 1,
   });
   const generateAnalysis = () => {
-    if (!analysisRequested) {
-      setAnalysisRequested(true);
-    } else {
-      setAnalysisRefreshKey(k => k + 1);
-    }
+    setAnalysisRefreshKey(k => k + 1);
   };
 
   return (
@@ -1258,7 +1252,7 @@ export default function Dashboard() {
           </div>
         )}
 
-        {!insightsRequested && !insights && (
+        {!insights && !insightsLoading && (
           <div className="mb-8">
             <Card className="border-slate-200 bg-gradient-to-r from-slate-50 to-blue-50/30">
               <CardContent className="p-6 flex items-center justify-between">

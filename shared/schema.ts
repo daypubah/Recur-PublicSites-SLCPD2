@@ -170,6 +170,16 @@ export const insertDatasetSchema = createInsertSchema(dashboardDatasets).omit({
 export type InsertDataset = z.infer<typeof insertDatasetSchema>;
 export type DashboardDataset = typeof dashboardDatasets.$inferSelect;
 
+export const dashboardAiCache = pgTable("dashboard_ai_cache", {
+  id: serial("id").primaryKey(),
+  cacheType: text("cache_type").notNull(),
+  dataHash: text("data_hash").notNull(),
+  result: text("result").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type DashboardAiCache = typeof dashboardAiCache.$inferSelect;
+
 export const dashboardChatMessages = pgTable("dashboard_chat_messages", {
   id: serial("id").primaryKey(),
   sessionId: text("session_id").notNull(),
