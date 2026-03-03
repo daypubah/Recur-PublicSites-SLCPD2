@@ -230,8 +230,20 @@ export async function registerRoutes(
       }
 
       const insightsRaw = await generateInsights(dataContext);
-      const cleaned = insightsRaw.replace(/^```json\s*/g, "").replace(/\s*```$/g, "").trim();
-      const insights = JSON.parse(cleaned);
+      let cleaned = insightsRaw.replace(/^```json\s*/g, "").replace(/\s*```$/g, "").trim();
+      cleaned = cleaned.replace(/,\s*([}\]])/g, "$1");
+      let parsed;
+      try {
+        parsed = JSON.parse(cleaned);
+      } catch {
+        const arrayMatch = cleaned.match(/\[[\s\S]*\]/);
+        if (arrayMatch) {
+          parsed = JSON.parse(arrayMatch[0].replace(/,\s*([}\]])/g, "$1"));
+        } else {
+          throw new Error("AI returned invalid JSON for insights");
+        }
+      }
+      const insights = Array.isArray(parsed) ? parsed : (parsed.insights || parsed);
       await storage.setAiCache("insights", dataHash, JSON.stringify(insights));
       res.json(insights);
     } catch (e: any) {

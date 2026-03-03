@@ -105,6 +105,7 @@ Only return the JSON object, no other text. Ensure the JSON is valid and complet
         content: `Analyze this SLCPD operational data and generate a comprehensive strategic analysis with exactly 7 calls to action:\n\n${dataContext}`,
       },
     ],
+    response_format: { type: "json_object" },
     temperature: 0.4,
     max_tokens: 16384,
   });
@@ -128,15 +129,16 @@ IMPORTANT: The data provided includes a date range header. Each insight's "descr
 
 Format each insight as a JSON object with fields: "title" (short headline), "description" (2-3 sentences referencing the date range), "type" ("positive" | "negative" | "neutral" | "warning"), "metric" (key number if applicable).
 
-Return a JSON array of insights. Only return the JSON array, no other text.`,
+Return a JSON object with a single key "insights" containing the array. Example: {"insights": [...]}. Only return valid JSON, no other text.`,
       },
       {
         role: "user",
         content: `Analyze this SLCPD data and generate insights:\n\n${dataContext}`,
       },
     ],
+    response_format: { type: "json_object" },
     temperature: 0.3,
-    max_tokens: 2000,
+    max_tokens: 4096,
   });
 
   return response.choices[0]?.message?.content || "[]";
