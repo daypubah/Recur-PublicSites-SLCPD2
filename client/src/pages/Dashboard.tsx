@@ -62,8 +62,8 @@ interface CampingData {
 
 interface PeerCityExample {
   city: string;
+  program: string;
   description: string;
-  url: string;
 }
 
 interface CallToAction {
@@ -321,19 +321,24 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                         <div>
                           <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Peer City Examples</h5>
                           <div className="space-y-2">
-                            {cta.peerCityExamples.map((peer, i) => (
-                              <div key={i} className="bg-slate-50 rounded-lg p-3 border border-slate-200">
-                                <div className="flex items-center justify-between mb-1">
-                                  <span className="text-sm font-semibold text-slc-navy">{peer.city}</span>
-                                  {peer.url && (
-                                    <a href={peer.url} target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:text-slc-navy text-xs flex items-center gap-1 hover:underline" data-testid={`link-peer-${cta.number}-${i}`}>
+                            {cta.peerCityExamples.map((peer, i) => {
+                              const searchQuery = encodeURIComponent(`${peer.city} police ${peer.program}`);
+                              const searchUrl = `https://www.google.com/search?q=${searchQuery}`;
+                              return (
+                                <div key={i} className="bg-slate-50 rounded-lg p-3 border border-slate-200">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <div>
+                                      <span className="text-sm font-semibold text-slc-navy">{peer.city}</span>
+                                      {peer.program && <span className="text-xs text-slate-500 ml-2">— {peer.program}</span>}
+                                    </div>
+                                    <a href={searchUrl} target="_blank" rel="noopener noreferrer" className="text-slc-blue hover:text-slc-navy text-xs flex items-center gap-1 hover:underline shrink-0" data-testid={`link-peer-${cta.number}-${i}`}>
                                       Learn more <ExternalLink className="w-3 h-3" />
                                     </a>
-                                  )}
+                                  </div>
+                                  <p className="text-xs text-slate-600 leading-relaxed">{peer.description}</p>
                                 </div>
-                                <p className="text-xs text-slate-600 leading-relaxed">{peer.description}</p>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         </div>
                       )}

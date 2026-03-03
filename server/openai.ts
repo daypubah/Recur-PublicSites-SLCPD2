@@ -58,7 +58,7 @@ For each call to action, provide:
 - "priorityRationale": 2-3 sentences explaining WHY this is classified at this urgency level — what makes it critical vs high vs moderate? What are the consequences of inaction?
 - "dataEvidence": 2-3 sentences citing specific data points from the provided datasets that justify this recommendation
 - "strategy": 2-3 sentences giving a high-level summary of the recommended strategy
-- "peerCityExamples": array of 2-3 objects, each with "city" (city name), "description" (2-3 sentences about what they did, the results they achieved, and why it's relevant to SLC), and "url" (a real, working URL to a news article, government page, or research report about this program — use well-known sources like city government websites, Police Executive Research Forum, IACP, DOJ, major news outlets, or university research centers)
+- "peerCityExamples": array of 2-3 objects, each with "city" (city name), "program" (the specific name of the program, initiative, or policy — e.g., "STAR Program", "Group Violence Intervention", "Right Track Initiative"), and "description" (2-3 sentences about what they did, the results they achieved, and why it's relevant to SLC). Do NOT include URLs — they will be generated automatically.
 - "implementation": 3-5 concrete, specific implementation steps
 - "successMetric": what measurable outcome to target (e.g., "Reduce transient problem calls in Pioneer by 30% within 6 months")
 - "detailedReport": a 3-5 paragraph detailed analysis (in markdown format) that serves as a mini briefing paper. Include: the full data picture and why this matters now, the strategic approach in detail, risks of inaction, resource considerations, and timeline expectations. Write this as if briefing the Chief of Police.
@@ -68,10 +68,8 @@ Also include a brief executive summary (3-4 sentences) at the top that frames th
 Return valid JSON with this structure:
 {
   "executiveSummary": "...",
-  "callsToAction": [{ "number": 1, "title": "...", "urgency": "...", "priorityRationale": "...", "dataEvidence": "...", "strategy": "...", "peerCityExamples": [{"city": "...", "description": "...", "url": "..."}], "implementation": ["...", "..."], "successMetric": "...", "detailedReport": "..." }]
+  "callsToAction": [{ "number": 1, "title": "...", "urgency": "...", "priorityRationale": "...", "dataEvidence": "...", "strategy": "...", "peerCityExamples": [{"city": "...", "program": "...", "description": "..."}], "implementation": ["...", "..."], "successMetric": "...", "detailedReport": "..." }]
 }
-
-IMPORTANT: For peerCityExamples URLs, only use real, publicly accessible URLs from official city government websites, major news organizations (e.g., denverpost.com, azcentral.com, seattletimes.com, ksl.com), research institutions (e.g., policeforum.org, theiacp.org, nij.ojp.gov, bja.ojp.gov), or well-known publications. Do NOT make up URLs.
 
 Only return the JSON object, no other text. Ensure the JSON is valid and complete.`,
       },
