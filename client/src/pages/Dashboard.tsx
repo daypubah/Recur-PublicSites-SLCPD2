@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Lock, Eye, EyeOff, Send, BarChart3, TrendingUp, TrendingDown,
+  Send, BarChart3, TrendingUp, TrendingDown,
   AlertTriangle, CheckCircle, Info, Loader2, MessageSquare, RefreshCw,
   Shield, MapPin, Activity, Target, ChevronDown, ChevronUp, Lightbulb,
 } from "lucide-react";
@@ -17,7 +17,6 @@ import {
 } from "recharts";
 import { apiRequest } from "@/lib/queryClient";
 
-const DASHBOARD_PASSWORD = "SLCPD2026";
 
 interface Insight {
   title: string;
@@ -125,6 +124,7 @@ function StatCard({ label, value, change, changeLabel }: { label: string; value:
 }
 
 function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: { analysis?: StrategicAnalysisData; isLoading: boolean; isError?: boolean; onRefresh: () => void }) {
+  const [sectionOpen, setSectionOpen] = useState(false);
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
 
   const toggleItem = (num: number) => {
@@ -186,103 +186,126 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
   };
 
   return (
-    <div className="space-y-4" data-testid="strategic-analysis-section">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-slc-navy rounded-lg flex items-center justify-center">
-            <Target className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <h2 className="text-lg font-bold text-slc-navy">Strategic Calls to Action</h2>
-            <p className="text-xs text-slate-500">AI-powered analysis based on current operational data</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={expandedItems.size > 0 ? collapseAll : expandAll} data-testid="button-toggle-all-actions">
-            {expandedItems.size > 0 ? <><ChevronUp className="w-3 h-3 mr-1" /> Collapse</> : <><ChevronDown className="w-3 h-3 mr-1" /> Expand All</>}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={onRefresh} data-testid="button-refresh-analysis">
-            <RefreshCw className="w-3 h-3 mr-1" /> Refresh
-          </Button>
-        </div>
-      </div>
-
-      <Card className="border-slc-navy/20 bg-gradient-to-r from-slc-navy to-[#174A5D]">
-        <CardContent className="p-5">
-          <div className="flex items-start gap-3">
-            <Lightbulb className="w-5 h-5 text-slc-gold mt-0.5 shrink-0" />
-            <div>
-              <h3 className="text-sm font-semibold text-slc-gold mb-1">Executive Summary</h3>
-              <p className="text-white/90 text-sm leading-relaxed">{analysis.executiveSummary}</p>
+    <div data-testid="strategic-analysis-section">
+      <button
+        onClick={() => setSectionOpen(!sectionOpen)}
+        className="w-full group"
+        data-testid="button-toggle-strategic-section"
+      >
+        <Card className={`border-slc-navy/20 bg-gradient-to-r from-slc-navy to-[#174A5D] transition-all ${sectionOpen ? 'rounded-b-none' : 'hover:shadow-lg'}`}>
+          <CardContent className="p-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+                  <Target className="w-5 h-5 text-slc-gold" />
+                </div>
+                <div className="text-left">
+                  <h2 className="text-lg font-bold text-white">Strategic Calls to Action</h2>
+                  <p className="text-white/60 text-xs">AI-powered analysis with {analysis.callsToAction.length} recommendations based on current data</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-white/50 text-xs hidden sm:block">{sectionOpen ? 'Click to collapse' : 'Click to expand'}</span>
+                <div className="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                  {sectionOpen ? <ChevronUp className="w-5 h-5 text-white" /> : <ChevronDown className="w-5 h-5 text-white" />}
+                </div>
+              </div>
             </div>
+          </CardContent>
+        </Card>
+      </button>
+
+      {sectionOpen && (
+        <div className="border border-t-0 border-slc-navy/20 rounded-b-xl bg-white p-4 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="sm" onClick={expandedItems.size > 0 ? collapseAll : expandAll} data-testid="button-toggle-all-actions">
+                {expandedItems.size > 0 ? <><ChevronUp className="w-3 h-3 mr-1" /> Collapse All</> : <><ChevronDown className="w-3 h-3 mr-1" /> Expand All</>}
+              </Button>
+            </div>
+            <Button variant="ghost" size="sm" onClick={onRefresh} data-testid="button-refresh-analysis">
+              <RefreshCw className="w-3 h-3 mr-1" /> Refresh
+            </Button>
           </div>
-        </CardContent>
-      </Card>
 
-      <div className="space-y-3">
-        {analysis.callsToAction.map((cta) => {
-          const config = urgencyConfig[cta.urgency] || urgencyConfig.moderate;
-          const isExpanded = expandedItems.has(cta.number);
-
-          return (
-            <Card key={cta.number} className={`border ${config.border} transition-all`} data-testid={`cta-card-${cta.number}`}>
-              <button
-                onClick={() => toggleItem(cta.number)}
-                className="w-full text-left p-4 flex items-start gap-3 hover:bg-slate-50/50 transition-colors"
-              >
-                <div className="w-8 h-8 bg-slc-navy rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="text-white text-sm font-bold">{cta.number}</span>
+          <Card className="border-slc-navy/10 bg-gradient-to-r from-slate-50 to-blue-50/50">
+            <CardContent className="p-4">
+              <div className="flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-slc-gold mt-0.5 shrink-0" />
+                <div>
+                  <h3 className="text-sm font-semibold text-slc-navy mb-1">Executive Summary</h3>
+                  <p className="text-slate-700 text-sm leading-relaxed">{analysis.executiveSummary}</p>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="font-bold text-slc-navy text-sm">{cta.title}</h4>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${config.badge}`}>
-                      {config.label}
-                    </span>
-                  </div>
-                  {!isExpanded && (
-                    <p className="text-slate-500 text-xs mt-1 line-clamp-1">{cta.dataEvidence}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="space-y-3">
+            {analysis.callsToAction.map((cta) => {
+              const config = urgencyConfig[cta.urgency] || urgencyConfig.moderate;
+              const isExpanded = expandedItems.has(cta.number);
+
+              return (
+                <Card key={cta.number} className={`border ${config.border} transition-all`} data-testid={`cta-card-${cta.number}`}>
+                  <button
+                    onClick={() => toggleItem(cta.number)}
+                    className="w-full text-left p-4 flex items-start gap-3 hover:bg-slate-50/50 transition-colors"
+                  >
+                    <div className="w-8 h-8 bg-slc-navy rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="text-white text-sm font-bold">{cta.number}</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4 className="font-bold text-slc-navy text-sm">{cta.title}</h4>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${config.badge}`}>
+                          {config.label}
+                        </span>
+                      </div>
+                      {!isExpanded && (
+                        <p className="text-slate-500 text-xs mt-1 line-clamp-1">{cta.dataEvidence}</p>
+                      )}
+                    </div>
+                    <div className="shrink-0 mt-1">
+                      {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                    </div>
+                  </button>
+
+                  {isExpanded && (
+                    <div className="px-4 pb-4 pt-0 ml-11 space-y-4">
+                      <div>
+                        <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Data Evidence</h5>
+                        <p className="text-sm text-slate-700 leading-relaxed">{cta.dataEvidence}</p>
+                      </div>
+
+                      <div>
+                        <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Strategy & Peer City Examples</h5>
+                        <p className="text-sm text-slate-700 leading-relaxed">{cta.strategy}</p>
+                      </div>
+
+                      <div>
+                        <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Implementation Steps</h5>
+                        <ul className="space-y-1.5">
+                          {cta.implementation.map((step, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
+                              <CheckCircle className="w-4 h-4 text-slc-blue shrink-0 mt-0.5" />
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className={`${config.bg} rounded-lg p-3`}>
+                        <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Success Metric</h5>
+                        <p className={`text-sm font-medium ${config.text}`}>{cta.successMetric}</p>
+                      </div>
+                    </div>
                   )}
-                </div>
-                <div className="shrink-0 mt-1">
-                  {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-                </div>
-              </button>
-
-              {isExpanded && (
-                <div className="px-4 pb-4 pt-0 ml-11 space-y-4">
-                  <div>
-                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Data Evidence</h5>
-                    <p className="text-sm text-slate-700 leading-relaxed">{cta.dataEvidence}</p>
-                  </div>
-
-                  <div>
-                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Strategy & Peer City Examples</h5>
-                    <p className="text-sm text-slate-700 leading-relaxed">{cta.strategy}</p>
-                  </div>
-
-                  <div>
-                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Implementation Steps</h5>
-                    <ul className="space-y-1.5">
-                      {cta.implementation.map((step, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
-                          <CheckCircle className="w-4 h-4 text-slc-blue shrink-0 mt-0.5" />
-                          <span>{step}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className={`${config.bg} rounded-lg p-3`}>
-                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Success Metric</h5>
-                    <p className={`text-sm font-medium ${config.text}`}>{cta.successMetric}</p>
-                  </div>
-                </div>
-              )}
-            </Card>
-          );
-        })}
-      </div>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
