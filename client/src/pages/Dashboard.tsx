@@ -182,11 +182,6 @@ function InsightCard({ insight }: { insight: Insight }) {
           <div className="flex-1">
             <h4 className="font-semibold text-slate-900 text-sm">{insight.title}</h4>
             <p className="text-slate-600 text-sm mt-1">{insight.description}</p>
-            {insight.metric && (
-              <span className="inline-block mt-2 text-xs font-bold bg-white/60 px-2 py-1 rounded">
-                {typeof insight.metric === "object" ? JSON.stringify(insight.metric) : String(insight.metric)}
-              </span>
-            )}
           </div>
         </div>
       </CardContent>
