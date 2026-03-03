@@ -236,12 +236,12 @@ export async function registerRoutes(
 
   app.post("/api/dashboard/chat", async (req, res) => {
     try {
-      const { messages, sessionId } = req.body;
+      const { messages, sessionId, startDate, endDate } = req.body;
       if (!messages || !Array.isArray(messages)) {
         return res.status(400).json({ message: "messages array is required" });
       }
 
-      const dataContext = getAllDataAsContext();
+      const dataContext = getAllDataAsContext(startDate, endDate);
       const response = await chatWithData(messages, dataContext);
 
       if (sessionId) {

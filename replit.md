@@ -139,13 +139,20 @@ Key server files:
 
 Data source: CSV with ~30K rows, columns: category, type, unit, count, date, location. Categories: CAD (CFS/OnView), Index crimes (Property/Violent/Other), Guns, Stolen vehicles, Arrests (Arrestee count/Jail bookings/Misd citations), Drugs (Cocaine/Fentanyl/Heroin/Meth/Opium/Other). All Citywide, 2022-2026.
 
-Caching: Both AI insights and strategic analysis use MD5 hash of data context for in-memory caching. `?refresh=true` query param forces regeneration.
+Caching: Both AI insights and strategic analysis use MD5 hash of data context for in-memory caching. `?refresh=true` query param forces regeneration. Cache keys include the date range, so different filter windows get separate caches.
+
+AI Filter Awareness: AI insights, strategic analysis, and the AI chat panel all respect the dashboard's date filter. By default they analyze all data. When the user clicks "Generate" or "Refresh" after changing the filter, the AI regenerates using only the filtered date range. The AI output explicitly states what date range it analyzed.
+
+On-Demand AI Generation: AI insights and strategic analysis do NOT auto-load. Instead, a "Generate" button is shown. The user clicks to trigger AI generation, keeping the dashboard fast on initial load. Once generated, a "Refresh" button regenerates with the current filter.
+
+Export: Strategic analysis can be downloaded as a markdown (.md) file via the "Download Report" button. The export includes the executive summary, all calls to action with data evidence, peer city examples, implementation steps, success metrics, and detailed reports.
 
 Key features:
-- **Filter Bar**: Date range presets (30d, 90d, 6m, YTD, 1y, All Time, Custom) that filter all charts/stats
-- **Overview Tab**: 8 stat cards, strategic calls to action (AI-generated), weekly CFS/OnView trends, index crimes trends, year-over-year comparison
+- **Filter Bar**: Date range presets (30d, 90d, 6m, YTD, 1y, All Time, Custom) that filter all charts, stats, and AI analysis
+- **Overview Tab**: 8 stat cards, strategic calls to action (AI-generated, on-demand), weekly CFS/OnView trends, index crimes trends, year-over-year comparison
 - **Arrests Tab**: Monthly arrest trends (arrestees, jail bookings, misd. citations) with area and stacked bar charts
 - **Drugs Tab**: Monthly drug seizure trends by type (grams), Fentanyl vs Meth comparison chart
-- **Camping Tab**: YTD camping/panhandling charges by year, DSI month-over-month trends (hardcoded)
-- **AI Chat Panel**: Interactive ChatGPT-powered chat panel for asking questions about the data
-- **Strategic Analysis**: 8-10 AI-generated calls to action with data evidence, peer city strategies, implementation steps, and success metrics
+- **Camping Tab**: YTD camping/panhandling charges by year, DSI month-over-month trends (**hardcoded** — data manually provided by SLCPD leadership from internal DSI enforcement records, not from the CSV; see comment in `server/dashboardData.ts` `getCampingData()`)
+- **AI Chat Panel**: Interactive ChatGPT-powered chat panel for asking questions about the data (filter-aware)
+- **AI Insights**: 4-6 AI-generated data insights (on-demand, filter-aware)
+- **Strategic Analysis**: 8-10 AI-generated calls to action with data evidence, peer city strategies, implementation steps, success metrics, and downloadable reports (on-demand, filter-aware)

@@ -340,6 +340,10 @@ export function getSummaryStats(startDate?: string, endDate?: string): SummarySt
   };
 }
 
+// Camping & panhandling charge data is NOT from the CSV.
+// This data was manually provided by SLCPD leadership from internal records (DSI enforcement stats).
+// It includes YTD comparisons (2018-2026) and month-over-month trends (Apr 2025 - Mar 2026).
+// To update, edit the values below directly or add to the CSV under a new category.
 export function getCampingData(): CampingData {
   return {
     ytdByYear: [

@@ -269,6 +269,51 @@ function FilterBar({ preset, onPresetChange, customStart, customEnd, onCustomSta
 
 const urgencyOrder: Record<string, number> = { critical: 0, high: 1, moderate: 2 };
 
+function exportAnalysisAsMarkdown(analysis: StrategicAnalysisData) {
+  const urgencyOrder: Record<string, number> = { critical: 0, high: 1, moderate: 2 };
+  const sorted = [...analysis.callsToAction].sort((a, b) => (urgencyOrder[a.urgency] ?? 2) - (urgencyOrder[b.urgency] ?? 2));
+
+  let md = `# SLCPD Strategic Calls to Action\n\n`;
+  md += `**Generated:** ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}\n\n`;
+  md += `## Executive Summary\n\n${analysis.executiveSummary}\n\n`;
+  md += `---\n\n`;
+
+  sorted.forEach((cta, i) => {
+    md += `## ${i + 1}. ${cta.title}\n\n`;
+    md += `**Urgency:** ${cta.urgency.toUpperCase()}\n\n`;
+    md += `**Priority Rationale:** ${cta.priorityRationale}\n\n`;
+    md += `**Data Evidence:** ${cta.dataEvidence}\n\n`;
+    md += `**Strategy:** ${cta.strategy}\n\n`;
+    if (cta.peerCityExamples?.length) {
+      md += `### Peer City Examples\n\n`;
+      cta.peerCityExamples.forEach(ex => {
+        md += `- **${ex.city} — ${ex.program}:** ${ex.description}\n`;
+      });
+      md += `\n`;
+    }
+    if (cta.implementation?.length) {
+      md += `### Implementation Steps\n\n`;
+      cta.implementation.forEach((step, j) => {
+        md += `${j + 1}. ${step}\n`;
+      });
+      md += `\n`;
+    }
+    md += `**Success Metric:** ${cta.successMetric}\n\n`;
+    if (cta.detailedReport) {
+      md += `### Detailed Report\n\n${cta.detailedReport}\n\n`;
+    }
+    md += `---\n\n`;
+  });
+
+  const blob = new Blob([md], { type: "text/markdown" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `SLCPD_Strategic_Analysis_${new Date().toISOString().split("T")[0]}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: { analysis?: StrategicAnalysisData; isLoading: boolean; isError?: boolean; onRefresh: () => void }) {
   const [sectionOpen, setSectionOpen] = useState(false);
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
@@ -337,7 +382,27 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
     );
   }
 
-  if (!analysis || !analysis.callsToAction?.length) return null;
+  if (!analysis || !analysis.callsToAction?.length) {
+    if (!isLoading && !isError) {
+      return (
+        <Card className="border-slc-navy/20 bg-gradient-to-r from-slc-navy to-[#174A5D]">
+          <CardContent className="p-6 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Target className="w-5 h-5 text-slc-gold" />
+              <div>
+                <p className="font-medium text-white">Strategic Calls to Action</p>
+                <p className="text-sm text-white/60">Generate AI-powered strategic recommendations based on current data</p>
+              </div>
+            </div>
+            <Button onClick={onRefresh} className="bg-slc-gold text-slc-navy hover:bg-yellow-400 font-semibold" data-testid="button-generate-analysis">
+              <Target className="w-4 h-4 mr-2" /> Generate Analysis
+            </Button>
+          </CardContent>
+        </Card>
+      );
+    }
+    return null;
+  }
 
   const urgencyConfig = {
     critical: { bg: "bg-red-100", text: "text-red-800", border: "border-red-300", badge: "bg-red-600 text-white", label: "CRITICAL" },
@@ -383,9 +448,14 @@ function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: {
                 {expandedItems.size > 0 ? <><ChevronUp className="w-3 h-3 mr-1" /> Collapse All</> : <><ChevronDown className="w-3 h-3 mr-1" /> Expand All</>}
               </Button>
             </div>
-            <Button variant="ghost" size="sm" onClick={onRefresh} data-testid="button-refresh-analysis">
-              <RefreshCw className="w-3 h-3 mr-1" /> Refresh
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="sm" onClick={() => exportAnalysisAsMarkdown(analysis)} data-testid="button-download-analysis">
+                <FileText className="w-3 h-3 mr-1" /> Download Report
+              </Button>
+              <Button variant="ghost" size="sm" onClick={onRefresh} data-testid="button-refresh-analysis">
+                <RefreshCw className="w-3 h-3 mr-1" /> Refresh
+              </Button>
+            </div>
           </div>
 
           <Card className="border-slc-navy/10 bg-gradient-to-r from-slate-50 to-blue-50/50">
@@ -896,7 +966,7 @@ function CampingTab({ campingData }: { campingData: CampingData }) {
   );
 }
 
-function ChatPanel() {
+function ChatPanel({ dateRange }: { dateRange: { startDate?: string; endDate?: string } }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -920,6 +990,8 @@ function ChatPanel() {
       const res = await apiRequest("POST", "/api/dashboard/chat", {
         messages: newMessages.map(m => ({ role: m.role, content: m.content })),
         sessionId: sessionId.current,
+        startDate: dateRange.startDate,
+        endDate: dateRange.endDate,
       });
       const data = await res.json();
       setMessages(prev => [...prev, { role: "assistant", content: data.response }]);
@@ -1081,54 +1153,56 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/camping"],
   });
 
+  const [insightsRequested, setInsightsRequested] = useState(false);
   const [insightsRefreshKey, setInsightsRefreshKey] = useState(0);
-  const [insightsDateParams, setInsightsDateParams] = useState("");
   const { data: insights, isLoading: insightsLoading } = useQuery<Insight[]>({
-    queryKey: ["/api/dashboard/insights", insightsRefreshKey, insightsDateParams],
+    queryKey: ["/api/dashboard/insights", insightsRefreshKey],
     queryFn: async () => {
-      let url = "/api/dashboard/insights";
-      if (insightsRefreshKey > 0) {
-        const params = new URLSearchParams();
-        params.set("refresh", "true");
-        if (dateRange.startDate) params.set("startDate", dateRange.startDate);
-        if (dateRange.endDate) params.set("endDate", dateRange.endDate);
-        url += `?${params.toString()}`;
-      }
-      const res = await fetch(url);
+      const params = new URLSearchParams();
+      if (insightsRefreshKey > 0) params.set("refresh", "true");
+      if (dateRange.startDate) params.set("startDate", dateRange.startDate);
+      if (dateRange.endDate) params.set("endDate", dateRange.endDate);
+      const qs = params.toString();
+      const res = await fetch(`/api/dashboard/insights${qs ? `?${qs}` : ""}`);
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: insightsRequested,
     staleTime: 1000 * 60 * 10,
     retry: 1,
   });
-  const refetchInsights = () => {
-    setInsightsDateParams(queryParams);
-    setInsightsRefreshKey(k => k + 1);
+  const generateInsights = () => {
+    if (!insightsRequested) {
+      setInsightsRequested(true);
+    } else {
+      setInsightsRefreshKey(k => k + 1);
+    }
   };
 
+  const [analysisRequested, setAnalysisRequested] = useState(false);
   const [analysisRefreshKey, setAnalysisRefreshKey] = useState(0);
-  const [analysisDateParams, setAnalysisDateParams] = useState("");
   const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError } = useQuery<StrategicAnalysisData>({
-    queryKey: ["/api/dashboard/strategic-analysis", analysisRefreshKey, analysisDateParams],
+    queryKey: ["/api/dashboard/strategic-analysis", analysisRefreshKey],
     queryFn: async () => {
-      let url = "/api/dashboard/strategic-analysis";
-      if (analysisRefreshKey > 0) {
-        const params = new URLSearchParams();
-        params.set("refresh", "true");
-        if (dateRange.startDate) params.set("startDate", dateRange.startDate);
-        if (dateRange.endDate) params.set("endDate", dateRange.endDate);
-        url += `?${params.toString()}`;
-      }
-      const res = await fetch(url);
+      const params = new URLSearchParams();
+      if (analysisRefreshKey > 0) params.set("refresh", "true");
+      if (dateRange.startDate) params.set("startDate", dateRange.startDate);
+      if (dateRange.endDate) params.set("endDate", dateRange.endDate);
+      const qs = params.toString();
+      const res = await fetch(`/api/dashboard/strategic-analysis${qs ? `?${qs}` : ""}`);
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: analysisRequested,
     staleTime: Infinity,
     retry: 1,
   });
-  const refetchAnalysis = () => {
-    setAnalysisDateParams(queryParams);
-    setAnalysisRefreshKey(k => k + 1);
+  const generateAnalysis = () => {
+    if (!analysisRequested) {
+      setAnalysisRequested(true);
+    } else {
+      setAnalysisRefreshKey(k => k + 1);
+    }
   };
 
   return (
@@ -1158,13 +1232,32 @@ export default function Dashboard() {
           onCustomEndChange={setCustomEnd}
         />
 
+        {!insightsRequested && !insights && (
+          <div className="mb-8">
+            <Card className="border-slate-200 bg-gradient-to-r from-slate-50 to-blue-50/30">
+              <CardContent className="p-6 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <TrendingUp className="w-5 h-5 text-slc-blue" />
+                  <div>
+                    <p className="font-medium text-slc-navy">AI-Generated Insights</p>
+                    <p className="text-sm text-slate-500">Generate data-driven insights using AI analysis of your current data</p>
+                  </div>
+                </div>
+                <Button onClick={generateInsights} className="bg-slc-blue hover:bg-slc-navy" data-testid="button-generate-insights">
+                  <Lightbulb className="w-4 h-4 mr-2" /> Generate Insights
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
         {insights && insights.length > 0 && (
           <div className="mb-8">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-lg font-semibold text-slc-navy flex items-center gap-2">
                 <TrendingUp className="w-5 h-5" /> AI-Generated Insights
               </h2>
-              <Button variant="ghost" size="sm" onClick={() => refetchInsights()} data-testid="button-refresh-insights">
+              <Button variant="ghost" size="sm" onClick={generateInsights} data-testid="button-refresh-insights">
                 <RefreshCw className="w-3 h-3 mr-1" /> Refresh
               </Button>
             </div>
@@ -1202,7 +1295,7 @@ export default function Dashboard() {
                     strategicAnalysis={strategicAnalysis}
                     analysisLoading={analysisLoading}
                     analysisError={analysisError}
-                    onRefreshAnalysis={() => refetchAnalysis()}
+                    onRefreshAnalysis={generateAnalysis}
                   />
                 )}
               </TabsContent>
@@ -1222,7 +1315,7 @@ export default function Dashboard() {
           </div>
 
           <div className="lg:sticky lg:top-4 lg:self-start">
-            <ChatPanel />
+            <ChatPanel dateRange={dateRange} />
           </div>
         </div>
       </div>
