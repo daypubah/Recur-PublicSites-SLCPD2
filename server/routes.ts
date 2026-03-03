@@ -5,7 +5,7 @@ import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insert
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
 import { getWeeklyAreaStats, getCallsForServiceComparisons, getCampingData, getAllDataAsContext } from "./dashboardData";
-import { chatWithData, generateInsights } from "./openai";
+import { chatWithData, generateInsights, generateStrategicAnalysis } from "./openai";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -157,6 +157,28 @@ export async function registerRoutes(
 
   app.get("/api/dashboard/camping", async (_req, res) => {
     res.json(getCampingData());
+  });
+
+  app.get("/api/dashboard/strategic-analysis", async (_req, res) => {
+    try {
+      const dataContext = getAllDataAsContext();
+      const analysisRaw = await generateStrategicAnalysis(dataContext);
+      const cleaned = analysisRaw.replace(/^```json\s*/g, "").replace(/\s*```$/g, "").trim();
+      let analysis;
+      try {
+        analysis = JSON.parse(cleaned);
+      } catch {
+        console.error("Failed to parse strategic analysis JSON:", cleaned.substring(0, 200));
+        return res.status(502).json({ message: "AI returned invalid format. Please try again." });
+      }
+      if (!analysis.callsToAction || !Array.isArray(analysis.callsToAction)) {
+        return res.status(502).json({ message: "AI response missing required structure. Please try again." });
+      }
+      res.json(analysis);
+    } catch (e: any) {
+      console.error("Error generating strategic analysis:", e);
+      res.status(500).json({ message: "Failed to generate strategic analysis", error: e.message });
+    }
   });
 
   app.get("/api/dashboard/insights", async (_req, res) => {

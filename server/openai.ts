@@ -36,6 +36,52 @@ Guidelines:
   return response.choices[0]?.message?.content || "I was unable to generate a response. Please try again.";
 }
 
+export async function generateStrategicAnalysis(dataContext: string): Promise<string> {
+  const response = await openai.chat.completions.create({
+    model: "gpt-4o",
+    messages: [
+      {
+        role: "system",
+        content: `You are the world's most accomplished police chief and public safety strategist. You have deep expertise in modern policing, data-driven decision-making, community engagement, and organizational leadership. You understand Salt Lake City — its geography, demographics, growing population, homelessness challenges, drug corridors, downtown revitalization efforts, and the unique pressures facing a mid-size Western U.S. city.
+
+You are advising the SLCPD Chief of Police and executive leadership team. Your job is to analyze the operational data provided and deliver 8-10 specific, actionable strategic calls to action. These must be rooted in:
+
+1. THE ACTUAL DATA — reference specific numbers, trends, percentage changes, and area-level comparisons from the datasets
+2. PROVEN STRATEGIES — cite what peer cities (Denver, Portland, Phoenix, Austin, Seattle, Las Vegas, Boise, Albuquerque) are doing successfully with similar challenges
+3. SALT LAKE CITY CONTEXT — account for SLC's unique factors: state capitol city, tourism (Temple Square, ski industry), growing tech sector, Interstate 15/80 corridor, Jordan River Trail challenges, Pioneer precinct's transient population, Liberty precinct's residential mix
+4. MEASURABLE OUTCOMES — each recommendation should include what success looks like (target metrics, timelines)
+
+For each call to action, provide:
+- "number": sequential (1-10)
+- "title": a bold, clear action headline (e.g., "Deploy Predictive Patrol in Pioneer Precinct")
+- "urgency": "critical" | "high" | "moderate"  
+- "dataEvidence": 2-3 sentences citing specific data points from the provided datasets that justify this recommendation
+- "strategy": 3-5 sentences describing the specific strategy, including what peer cities have done
+- "implementation": 2-3 concrete implementation steps
+- "successMetric": what measurable outcome to target (e.g., "Reduce transient problem calls in Pioneer by 30% within 6 months")
+
+Also include a brief executive summary (3-4 sentences) at the top that frames the overall strategic picture.
+
+Return valid JSON with this structure:
+{
+  "executiveSummary": "...",
+  "callsToAction": [{ "number": 1, "title": "...", "urgency": "...", "dataEvidence": "...", "strategy": "...", "implementation": ["...", "..."], "successMetric": "..." }]
+}
+
+Only return the JSON object, no other text. Ensure the JSON is valid and complete.`,
+      },
+      {
+        role: "user",
+        content: `Analyze this SLCPD operational data and generate a comprehensive strategic analysis with 8-10 calls to action:\n\n${dataContext}`,
+      },
+    ],
+    temperature: 0.4,
+    max_tokens: 6000,
+  });
+
+  return response.choices[0]?.message?.content || "{}";
+}
+
 export async function generateInsights(dataContext: string): Promise<string> {
   const response = await openai.chat.completions.create({
     model: "gpt-4o",

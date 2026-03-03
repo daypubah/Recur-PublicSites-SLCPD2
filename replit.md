@@ -39,7 +39,8 @@ The frontend source lives in `client/src/`. The entry point is `client/src/main.
 | `/surveyInternal` | SurveyInternal | Password-protected employee strategic survey (bilingual EN/ES) |
 | `/surveyExternal` | SurveyExternal | Password-protected community citizen survey (bilingual EN/ES) |
 | `/surveyBusiness` | SurveyBusiness | Password-protected business community survey (bilingual EN/ES) |
-| `/survey-export` | SurveyExport | Password-protected download page for formatted survey text files (EN/ES) |
+| `/survey-export` | SurveyExport | Open (no password) download page for formatted survey text files (EN/ES) |
+| `/dashboard` | Dashboard | Password-protected leadership data analytics dashboard with charts, AI insights, strategic analysis, and ChatGPT-powered chat |
 
 **Brand Colors (Sego Lily Palette):** Navy (#005695), Blue (#009CD1), Gold (#F2A900), Dark Teal (#174A5D)
 
@@ -77,6 +78,8 @@ Key server files:
 4. `strategy_notes` — id, sectionId, authorName, content, createdAt, implemented, implementedAt
 5. `survey_responses` — id, roleType, division, yearsOfService, moraleRating, retention, improvement, trainingNeeds[], specialtySquadRating, civilianization, systemCoordination, reverseCoordination, diversifiedResponse, leadershipEffectiveness, policySupport, toolsAdequacy, decisionHesitancy, workarounds, policyGaps, fiveYearStruggles, futureCapabilities, resourceReallocation, unrealisticExpectations, unproductiveActivities, uncomfortableConversations, investmentsInPeople[], topPriorities[], submittedAt
 6. `external_survey_responses` — id, respondentType, neighborhood, safetyRating, safetyImproved, responsivenessRating, staffingAdequacy, effectivenessAreas[], topCrimeProblems[], topPriorities[], betterPrepared, additionalFeedback, businessType, businessSize, yearsInBusiness, crimeImpact, crimeTypes[], policeVisibilityRating, additionalNeeds, partnerType, organizationName, roleTitle, coordinationRating, communicationRating, reportQualityRating, multiAgencyRating, communicationGaps[], challengeAreas[], trainingNeeds[], collaborationFeedback, submittedAt
+7. `dashboard_datasets` — id, name, category, data (JSON string), sourceFile, uploadedAt
+8. `dashboard_chat_messages` — id, sessionId, role, content, createdAt
 
 ### API Endpoints
 
@@ -97,6 +100,14 @@ Key server files:
 | POST | `/api/strategy-notes` | Create strategy note |
 | PATCH | `/api/strategy-notes/:id/implement` | Mark a strategy note as implemented |
 | POST | `/api/strategy-notes/mark-all-implemented` | Mark all unimplemented notes as implemented |
+| GET | `/api/dashboard/weekly-stats` | Get weekly area statistics (parsed from PDF data) |
+| GET | `/api/dashboard/calls-comparison` | Get 7-day calls for service year-over-year comparison |
+| GET | `/api/dashboard/camping` | Get camping & panhandling charge data |
+| GET | `/api/dashboard/insights` | Generate AI insights from data (via OpenAI) |
+| GET | `/api/dashboard/strategic-analysis` | Generate in-depth strategic calls to action (via OpenAI) |
+| POST | `/api/dashboard/chat` | Send chat message to AI analyst (via OpenAI) |
+| GET | `/api/dashboard/chat/:sessionId` | Get chat history for a session |
+| DELETE | `/api/dashboard/chat/:sessionId` | Clear chat session history |
 
 ### Shared Code
 
@@ -111,4 +122,21 @@ The `shared/` directory contains code used by both frontend and backend — prim
 
 - **PostgreSQL** — Primary database, connected via `DATABASE_URL` environment variable. Uses `pg` (node-postgres) driver with `connect-pg-simple` for session storage capability.
 - **Google Fonts** — Open Sans and Lora loaded via CDN in `client/index.html`
+- **OpenAI** — GPT-4o for dashboard AI insights, strategic analysis, and interactive chat. Connected via `OPENAI_API_KEY` environment variable. SDK: `openai` npm package.
+- **Recharts** — React charting library used for dashboard data visualizations (bar, line, area charts)
 - **Replit Plugins** — `@replit/vite-plugin-runtime-error-modal`, `@replit/vite-plugin-cartographer`, and `@replit/vite-plugin-dev-banner` for development experience on Replit (conditionally loaded)
+
+### Dashboard Architecture
+
+The Leadership Dashboard (`/dashboard`) is a password-protected analytics section for police chiefs and leadership:
+
+Key server files:
+- `server/dashboardData.ts` — Parsed PDF data as structured TypeScript objects (weekly area stats, calls for service comparisons, camping/panhandling data). Data was manually extracted from uploaded PDF reports.
+- `server/openai.ts` — OpenAI client with functions for chat, insights, and strategic analysis generation
+
+Key features:
+- **Overview Tab**: Stat cards, strategic calls to action (AI-generated), 8-week trend charts, area comparison
+- **Area Detail Tab**: Per-area breakdown with call types, top addresses, year-over-year history
+- **Camping Tab**: YTD camping/panhandling charges by year, DSI month-over-month trends
+- **AI Chat Panel**: Interactive ChatGPT-powered chat panel for asking questions about the data
+- **Strategic Analysis**: 8-10 AI-generated calls to action with data evidence, peer city strategies, implementation steps, and success metrics

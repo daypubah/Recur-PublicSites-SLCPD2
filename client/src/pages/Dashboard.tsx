@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Lock, Eye, EyeOff, Send, BarChart3, TrendingUp, TrendingDown,
   AlertTriangle, CheckCircle, Info, Loader2, MessageSquare, RefreshCw,
-  Shield, MapPin, Activity,
+  Shield, MapPin, Activity, Target, ChevronDown, ChevronUp, Lightbulb,
 } from "lucide-react";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid,
@@ -58,6 +58,21 @@ interface CallsComparison {
 interface CampingData {
   ytdByYear: { year: number; camping: number; panhandling: number }[];
   monthOverMonth: { month: string; camping: number; panhandling: number }[];
+}
+
+interface CallToAction {
+  number: number;
+  title: string;
+  urgency: "critical" | "high" | "moderate";
+  dataEvidence: string;
+  strategy: string;
+  implementation: string[];
+  successMetric: string;
+}
+
+interface StrategicAnalysisData {
+  executiveSummary: string;
+  callsToAction: CallToAction[];
 }
 
 function InsightCard({ insight }: { insight: Insight }) {
@@ -109,7 +124,170 @@ function StatCard({ label, value, change, changeLabel }: { label: string; value:
   );
 }
 
-function OverviewTab({ weeklyStats, callsComparison }: { weeklyStats: WeeklyAreaData[]; callsComparison: CallsComparison[] }) {
+function StrategicAnalysisSection({ analysis, isLoading, isError, onRefresh }: { analysis?: StrategicAnalysisData; isLoading: boolean; isError?: boolean; onRefresh: () => void }) {
+  const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
+
+  const toggleItem = (num: number) => {
+    setExpandedItems(prev => {
+      const next = new Set(prev);
+      if (next.has(num)) next.delete(num);
+      else next.add(num);
+      return next;
+    });
+  };
+
+  const expandAll = () => {
+    if (analysis) {
+      setExpandedItems(new Set(analysis.callsToAction.map(c => c.number)));
+    }
+  };
+
+  const collapseAll = () => setExpandedItems(new Set());
+
+  if (isLoading) {
+    return (
+      <Card className="border-slc-navy/20 bg-gradient-to-br from-slate-50 to-blue-50/30">
+        <CardContent className="p-8 flex flex-col items-center justify-center gap-3 text-slate-500">
+          <Loader2 className="w-8 h-8 animate-spin text-slc-blue" />
+          <div className="text-center">
+            <p className="font-medium">Generating Strategic Analysis...</p>
+            <p className="text-sm text-slate-400 mt-1">Analyzing data, reviewing peer city strategies, and building recommendations</p>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Card className="border-red-200 bg-red-50">
+        <CardContent className="p-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <AlertTriangle className="w-5 h-5 text-red-500" />
+            <div>
+              <p className="font-medium text-red-800">Unable to generate strategic analysis</p>
+              <p className="text-sm text-red-600">The AI service may be temporarily unavailable. Please try again.</p>
+            </div>
+          </div>
+          <Button variant="outline" size="sm" onClick={onRefresh} className="border-red-300 text-red-700 hover:bg-red-100">
+            <RefreshCw className="w-3 h-3 mr-1" /> Retry
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!analysis || !analysis.callsToAction?.length) return null;
+
+  const urgencyConfig = {
+    critical: { bg: "bg-red-100", text: "text-red-800", border: "border-red-300", badge: "bg-red-600 text-white", label: "CRITICAL" },
+    high: { bg: "bg-amber-50", text: "text-amber-800", border: "border-amber-300", badge: "bg-amber-500 text-white", label: "HIGH" },
+    moderate: { bg: "bg-blue-50", text: "text-blue-800", border: "border-blue-300", badge: "bg-blue-500 text-white", label: "MODERATE" },
+  };
+
+  return (
+    <div className="space-y-4" data-testid="strategic-analysis-section">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-slc-navy rounded-lg flex items-center justify-center">
+            <Target className="w-4 h-4 text-white" />
+          </div>
+          <div>
+            <h2 className="text-lg font-bold text-slc-navy">Strategic Calls to Action</h2>
+            <p className="text-xs text-slate-500">AI-powered analysis based on current operational data</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="sm" onClick={expandedItems.size > 0 ? collapseAll : expandAll} data-testid="button-toggle-all-actions">
+            {expandedItems.size > 0 ? <><ChevronUp className="w-3 h-3 mr-1" /> Collapse</> : <><ChevronDown className="w-3 h-3 mr-1" /> Expand All</>}
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onRefresh} data-testid="button-refresh-analysis">
+            <RefreshCw className="w-3 h-3 mr-1" /> Refresh
+          </Button>
+        </div>
+      </div>
+
+      <Card className="border-slc-navy/20 bg-gradient-to-r from-slc-navy to-[#174A5D]">
+        <CardContent className="p-5">
+          <div className="flex items-start gap-3">
+            <Lightbulb className="w-5 h-5 text-slc-gold mt-0.5 shrink-0" />
+            <div>
+              <h3 className="text-sm font-semibold text-slc-gold mb-1">Executive Summary</h3>
+              <p className="text-white/90 text-sm leading-relaxed">{analysis.executiveSummary}</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="space-y-3">
+        {analysis.callsToAction.map((cta) => {
+          const config = urgencyConfig[cta.urgency] || urgencyConfig.moderate;
+          const isExpanded = expandedItems.has(cta.number);
+
+          return (
+            <Card key={cta.number} className={`border ${config.border} transition-all`} data-testid={`cta-card-${cta.number}`}>
+              <button
+                onClick={() => toggleItem(cta.number)}
+                className="w-full text-left p-4 flex items-start gap-3 hover:bg-slate-50/50 transition-colors"
+              >
+                <div className="w-8 h-8 bg-slc-navy rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="text-white text-sm font-bold">{cta.number}</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h4 className="font-bold text-slc-navy text-sm">{cta.title}</h4>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${config.badge}`}>
+                      {config.label}
+                    </span>
+                  </div>
+                  {!isExpanded && (
+                    <p className="text-slate-500 text-xs mt-1 line-clamp-1">{cta.dataEvidence}</p>
+                  )}
+                </div>
+                <div className="shrink-0 mt-1">
+                  {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                </div>
+              </button>
+
+              {isExpanded && (
+                <div className="px-4 pb-4 pt-0 ml-11 space-y-4">
+                  <div>
+                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Data Evidence</h5>
+                    <p className="text-sm text-slate-700 leading-relaxed">{cta.dataEvidence}</p>
+                  </div>
+
+                  <div>
+                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Strategy & Peer City Examples</h5>
+                    <p className="text-sm text-slate-700 leading-relaxed">{cta.strategy}</p>
+                  </div>
+
+                  <div>
+                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Implementation Steps</h5>
+                    <ul className="space-y-1.5">
+                      {cta.implementation.map((step, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
+                          <CheckCircle className="w-4 h-4 text-slc-blue shrink-0 mt-0.5" />
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className={`${config.bg} rounded-lg p-3`}>
+                    <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Success Metric</h5>
+                    <p className={`text-sm font-medium ${config.text}`}>{cta.successMetric}</p>
+                  </div>
+                </div>
+              )}
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function OverviewTab({ weeklyStats, callsComparison, strategicAnalysis, analysisLoading, analysisError, onRefreshAnalysis }: { weeklyStats: WeeklyAreaData[]; callsComparison: CallsComparison[]; strategicAnalysis?: StrategicAnalysisData; analysisLoading: boolean; analysisError: boolean; onRefreshAnalysis: () => void }) {
   const citywide = weeklyStats.find(s => s.area === "Citywide");
   const citywideComp = callsComparison.find(c => c.area === "Citywide");
 
@@ -146,6 +324,8 @@ function OverviewTab({ weeklyStats, callsComparison }: { weeklyStats: WeeklyArea
         <StatCard label="Violent Crimes" value={totalViolent.toLocaleString()} />
         <StatCard label="Guns Seized" value={totalGuns} />
       </div>
+
+      <StrategicAnalysisSection analysis={strategicAnalysis} isLoading={analysisLoading} isError={analysisError} onRefresh={onRefreshAnalysis} />
 
       <div className="grid lg:grid-cols-2 gap-6">
         <Card className="border-slate-200">
@@ -599,6 +779,13 @@ export default function Dashboard() {
     retry: 1,
   });
 
+  const { data: strategicAnalysis, isLoading: analysisLoading, isError: analysisError, refetch: refetchAnalysis } = useQuery<StrategicAnalysisData>({
+    queryKey: ["/api/dashboard/strategic-analysis"],
+    enabled: authenticated,
+    staleTime: 1000 * 60 * 10,
+    retry: 1,
+  });
+
   const handleLogin = () => {
     if (password === DASHBOARD_PASSWORD) {
       setAuthenticated(true);
@@ -706,7 +893,7 @@ export default function Dashboard() {
 
               <TabsContent value="overview">
                 {weeklyStats && callsComparison && (
-                  <OverviewTab weeklyStats={weeklyStats} callsComparison={callsComparison} />
+                  <OverviewTab weeklyStats={weeklyStats} callsComparison={callsComparison} strategicAnalysis={strategicAnalysis} analysisLoading={analysisLoading} analysisError={analysisError} onRefreshAnalysis={() => refetchAnalysis()} />
                 )}
               </TabsContent>
 
