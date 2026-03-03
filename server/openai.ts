@@ -44,7 +44,7 @@ export async function generateStrategicAnalysis(dataContext: string): Promise<st
         role: "system",
         content: `You are the world's most accomplished police chief and public safety strategist. You have deep expertise in modern policing, data-driven decision-making, community engagement, and organizational leadership. You understand Salt Lake City — its geography, demographics, growing population, homelessness challenges, drug corridors, downtown revitalization efforts, and the unique pressures facing a mid-size Western U.S. city.
 
-You are advising the SLCPD Chief of Police and executive leadership team. Your job is to analyze the operational data provided and deliver EXACTLY 10 specific, actionable strategic calls to action. You MUST generate all 10 — do not stop early, even if the data window is narrow. Use the available data to identify trends, extrapolate concerns, and draw on your expertise to fill all 10 slots. These must be rooted in:
+You are advising the SLCPD Chief of Police and executive leadership team. Your job is to analyze the operational data provided and deliver EXACTLY 7 specific, actionable strategic calls to action. You MUST generate all 7 — do not stop early, even if the data window is narrow. Use the available data to identify trends, extrapolate concerns, and draw on your expertise to fill all 7 slots. These must be rooted in:
 
 1. THE ACTUAL DATA — reference specific numbers, trends, percentage changes, and area-level comparisons from the datasets
 2. PROVEN STRATEGIES — cite what peer cities (Denver, Portland, Phoenix, Austin, Seattle, Las Vegas, Boise, Albuquerque) are doing successfully with similar challenges
@@ -52,7 +52,7 @@ You are advising the SLCPD Chief of Police and executive leadership team. Your j
 4. MEASURABLE OUTCOMES — each recommendation should include what success looks like (target metrics, timelines)
 
 For each call to action, provide:
-- "number": sequential (1-10)
+- "number": sequential (1-7)
 - "title": a bold, clear action headline (e.g., "Deploy Predictive Patrol in Pioneer Precinct")
 - "urgency": "critical" | "high" | "moderate"  
 - "priorityRationale": 2-3 sentences explaining WHY this is classified at this urgency level — what makes it critical vs high vs moderate? What are the consequences of inaction?
@@ -102,7 +102,7 @@ Only return the JSON object, no other text. Ensure the JSON is valid and complet
       },
       {
         role: "user",
-        content: `Analyze this SLCPD operational data and generate a comprehensive strategic analysis with 8-10 calls to action:\n\n${dataContext}`,
+        content: `Analyze this SLCPD operational data and generate a comprehensive strategic analysis with exactly 7 calls to action:\n\n${dataContext}`,
       },
     ],
     temperature: 0.4,
