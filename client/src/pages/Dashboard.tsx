@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid,
-  Tooltip, Legend, ResponsiveContainer, AreaChart, Area,
+  Tooltip, Legend, ResponsiveContainer, AreaChart, Area, Cell,
 } from "recharts";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -89,6 +89,10 @@ interface SummaryStats {
 interface CampingData {
   ytdByYear: { year: number; camping: number; panhandling: number }[];
   monthOverMonth: { month: string; camping: number; panhandling: number }[];
+  byLocation: { area: string; camping: number; panhandling: number }[];
+  bySeverity: { severity: string; count: number }[];
+  totalCamping: number;
+  totalPanhandling: number;
 }
 
 interface PeerCityExample {
@@ -888,13 +892,41 @@ function DrugsTab({ drugTrends }: { drugTrends: DrugTrendPoint[] }) {
 }
 
 function CampingTab({ campingData }: { campingData: CampingData }) {
+  const COLORS = ["#005695", "#009CD1", "#174A5D", "#F2A900", "#6B7280", "#059669"];
   return (
     <div className="space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card className="border-slate-200">
+          <CardContent className="p-4">
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wider" data-testid="text-total-camping-label">Total Camping Charges</p>
+            <p className="text-2xl font-bold text-slc-navy" data-testid="text-total-camping">{campingData.totalCamping.toLocaleString()}</p>
+          </CardContent>
+        </Card>
+        <Card className="border-slate-200">
+          <CardContent className="p-4">
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wider" data-testid="text-total-panhandling-label">Total Panhandling</p>
+            <p className="text-2xl font-bold text-[#F2A900]" data-testid="text-total-panhandling">{campingData.totalPanhandling.toLocaleString()}</p>
+          </CardContent>
+        </Card>
+        <Card className="border-slate-200">
+          <CardContent className="p-4">
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Charges</p>
+            <p className="text-2xl font-bold text-slate-800">{(campingData.totalCamping + campingData.totalPanhandling).toLocaleString()}</p>
+          </CardContent>
+        </Card>
+        <Card className="border-slate-200">
+          <CardContent className="p-4">
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Location Areas</p>
+            <p className="text-2xl font-bold text-slate-800">{campingData.byLocation.length}</p>
+          </CardContent>
+        </Card>
+      </div>
+
       <div className="grid lg:grid-cols-2 gap-6">
         <Card className="border-slate-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold text-slc-navy">
-              Camping Charges — YTD by Year (through March 1)
+              Camping Charges by Year
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -913,7 +945,7 @@ function CampingTab({ campingData }: { campingData: CampingData }) {
         <Card className="border-slate-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-base font-semibold text-slc-navy">
-              Panhandling Charges — YTD by Year
+              Panhandling Charges by Year
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -933,7 +965,7 @@ function CampingTab({ campingData }: { campingData: CampingData }) {
       <Card className="border-slate-200">
         <CardHeader className="pb-2">
           <CardTitle className="text-base font-semibold text-slc-navy">
-            DSI Camping Charges — Month over Month
+            Monthly Camping & Panhandling Trends
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -951,10 +983,56 @@ function CampingTab({ campingData }: { campingData: CampingData }) {
         </CardContent>
       </Card>
 
+      <div className="grid lg:grid-cols-2 gap-6">
+        <Card className="border-slate-200">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base font-semibold text-slc-navy">
+              Charges by Location Area
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={campingData.byLocation} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis type="number" tick={{ fontSize: 11 }} />
+                <YAxis dataKey="area" type="category" tick={{ fontSize: 10 }} width={160} />
+                <Tooltip />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <Bar dataKey="camping" fill="#005695" radius={[0, 3, 3, 0]} name="Camping" stackId="a" />
+                <Bar dataKey="panhandling" fill="#F2A900" radius={[0, 3, 3, 0]} name="Panhandling" stackId="a" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        <Card className="border-slate-200">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base font-semibold text-slc-navy">
+              Charges by Severity
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={campingData.bySeverity}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="severity" tick={{ fontSize: 10 }} angle={-20} textAnchor="end" height={60} />
+                <YAxis tick={{ fontSize: 11 }} />
+                <Tooltip />
+                <Bar dataKey="count" name="Charges" radius={[3, 3, 0, 0]}>
+                  {campingData.bySeverity.map((_, i) => (
+                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
+
       <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
         <p className="text-xs text-slate-500">
-          <strong>Notes:</strong> All years are year to date (through March 01). Does not include data currently in process.
-          All figures do not include warrants or warnings. All charges may be via jail booking arrest or misdemeanor citation.
+          <strong>Notes:</strong> Data sourced from SLCPD camping/panhandling charge records (2022-present).
+          Does not include data currently in process. All figures do not include warrants or warnings.
           Camping data includes charges for Utah statutes: 11.12.080, 14.28.060, 15.08.080, 17.08.070, or 10.36.080.
           Panhandling data includes charges for Utah statute 41.6A.1009.
         </p>
@@ -1158,7 +1236,16 @@ export default function Dashboard() {
   });
 
   const { data: campingData } = useQuery<CampingData>({
-    queryKey: ["/api/dashboard/camping"],
+    queryKey: ["/api/dashboard/camping", dateRange.startDate, dateRange.endDate],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (dateRange.startDate) params.set("startDate", dateRange.startDate);
+      if (dateRange.endDate) params.set("endDate", dateRange.endDate);
+      const qs = params.toString();
+      const res = await fetch(`/api/dashboard/camping${qs ? `?${qs}` : ""}`);
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
   });
 
   const insightsForceRefreshRef = useRef(false);

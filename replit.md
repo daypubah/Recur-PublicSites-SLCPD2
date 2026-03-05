@@ -105,7 +105,7 @@ Key server files:
 | GET | `/api/dashboard/year-comparison` | Annual totals by category for year-over-year charts |
 | GET | `/api/dashboard/drugs?startDate=&endDate=` | Monthly drug seizure trends by type (weight in grams) |
 | GET | `/api/dashboard/arrests?startDate=&endDate=` | Monthly arrest trends (arrestees, jail bookings, misd. citations) |
-| GET | `/api/dashboard/camping` | Camping & panhandling charge data (hardcoded) |
+| GET | `/api/dashboard/camping?startDate=&endDate=` | Camping & panhandling charge data from CSV (with date filtering, location areas, severity breakdown) |
 | GET | `/api/dashboard/insights` | AI insights from data (cached, via OpenAI) |
 | GET | `/api/dashboard/strategic-analysis` | Strategic calls to action (cached, via OpenAI) |
 | POST | `/api/dashboard/chat` | Send chat message to AI analyst (via OpenAI) |
@@ -134,12 +134,12 @@ The `shared/` directory contains code used by both frontend and backend — prim
 The Leadership Dashboard (`/dashboard`) is a password-protected analytics section for police chiefs and leadership:
 
 Key server files:
-- `server/dashboardData.ts` — CSV data parser that loads `attached_assets/Weekly_Report_Data_from_2022-Present_1772570218955.csv` at startup. Provides aggregation functions with date range filtering: `getWeeklyTrends()`, `getYearOverYearComparison()`, `getDrugTrends()`, `getArrestTrends()`, `getSummaryStats()`. Camping data remains hardcoded (not in CSV). `getAllDataAsContext()` generates text summary for AI prompts.
+- `server/dashboardData.ts` — CSV data parser that loads two CSV files at startup: (1) `attached_assets/Weekly_Report_Data_from_2022-Present_1772570218955.csv` (~30K rows of operational data) and (2) `attached_assets/Camping_Data_from_2022-March3_2026_1772742297908.csv` (~4,600 camping/panhandling charge records). Provides aggregation functions with date range filtering: `getWeeklyTrends()`, `getYearOverYearComparison()`, `getDrugTrends()`, `getArrestTrends()`, `getSummaryStats()`, `getCampingData()`. `getAllDataAsContext()` generates text summary for AI prompts.
 - `server/openai.ts` — OpenAI client with functions for chat, insights, and strategic analysis generation
 
 Data source: CSV with ~30K rows, columns: category, type, unit, count, date, location. Categories: CAD (CFS/OnView), Index crimes (Property/Violent/Other), Guns, Stolen vehicles, Arrests (Arrestee count/Jail bookings/Misd citations), Drugs (Cocaine/Fentanyl/Heroin/Meth/Opium/Other). All Citywide, 2022-2026.
 
-Caching: Both AI insights and strategic analysis use MD5 hash of data context for in-memory caching. `?refresh=true` query param forces regeneration. Cache keys include the date range, so different filter windows get separate caches.
+Caching: Both AI insights and strategic analysis are cached in the PostgreSQL `dashboard_ai_cache` table, keyed by MD5 hash of data context. `?refresh=true` query param forces regeneration via OpenAI. Cache keys include the date range, so different filter windows get separate caches. Cached results persist across server restarts and are shared across all users — once generated, any user viewing the same date range gets instant results without triggering OpenAI.
 
 AI Filter Awareness: AI insights, strategic analysis, and the AI chat panel all respect the dashboard's date filter. By default they analyze all data. When the user clicks "Generate" or "Refresh" after changing the filter, the AI regenerates using only the filtered date range. The AI output explicitly states what date range it analyzed.
 
@@ -152,7 +152,7 @@ Key features:
 - **Overview Tab**: 8 stat cards, strategic calls to action (AI-generated, on-demand), weekly CFS/OnView trends, index crimes trends, year-over-year comparison
 - **Arrests Tab**: Monthly arrest trends (arrestees, jail bookings, misd. citations) with area and stacked bar charts
 - **Drugs Tab**: Monthly drug seizure trends by type (grams), Fentanyl vs Meth comparison chart
-- **Camping Tab**: YTD camping/panhandling charges by year, DSI month-over-month trends (**hardcoded** — data manually provided by SLCPD leadership from internal DSI enforcement records, not from the CSV; see comment in `server/dashboardData.ts` `getCampingData()`)
+- **Camping Tab**: Camping & panhandling charge data from CSV (`Camping_Data_from_2022-March3_2026_1772742297908.csv`). Includes: stat cards (totals), charges by year, monthly trends, charges by location area (Downtown Safety Corridor, DSC Expansion, JRT Block, HRC Squad Limits, Other), charges by severity level. All charts respect date range filter.
 - **AI Chat Panel**: Interactive ChatGPT-powered chat panel for asking questions about the data (filter-aware)
 - **AI Insights**: 4-6 AI-generated data insights (on-demand, filter-aware)
-- **Strategic Analysis**: 8-10 AI-generated calls to action with data evidence, peer city strategies, implementation steps, success metrics, and downloadable reports (on-demand, filter-aware)
+- **Strategic Analysis**: 7 AI-generated calls to action with data evidence, peer city strategies, implementation steps, success metrics, and downloadable reports (on-demand, filter-aware)

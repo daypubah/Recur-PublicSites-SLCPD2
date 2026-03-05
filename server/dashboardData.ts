@@ -70,7 +70,21 @@ export interface SummaryStats {
 export interface CampingData {
   ytdByYear: { year: number; camping: number; panhandling: number }[];
   monthOverMonth: { month: string; camping: number; panhandling: number }[];
+  byLocation: { area: string; camping: number; panhandling: number }[];
+  bySeverity: { severity: string; count: number }[];
+  totalCamping: number;
+  totalPanhandling: number;
 }
+
+interface CampingCsvRow {
+  offenseDate: Date;
+  chargeType: string;
+  location: string;
+  severity: string;
+  area: string;
+}
+
+let campingCsvData: CampingCsvRow[] = [];
 
 let csvData: CsvRow[] = [];
 
@@ -134,6 +148,56 @@ export function loadCsvData(): void {
   }
   csvData = rows;
   console.log(`Loaded ${csvData.length} CSV records (${new Set(csvData.map(r => r.category)).size} categories)`);
+
+  loadCampingCsvData();
+}
+
+function loadCampingCsvData(): void {
+  const csvPath = path.join(process.cwd(), "attached_assets", "Camping_Data_from_2022-March3_2026_1772742297908.csv");
+  if (!fs.existsSync(csvPath)) {
+    console.error("Camping CSV file not found:", csvPath);
+    return;
+  }
+  const raw = fs.readFileSync(csvPath, "utf-8");
+  const lines = raw.split("\n").filter(l => l.trim().length > 0);
+  if (lines.length < 2) return;
+
+  const rows: CampingCsvRow[] = [];
+  for (let i = 1; i < lines.length; i++) {
+    const fields = parseCsvLine(lines[i]);
+    if (fields.length < 14) continue;
+    const dateStr = fields[1];
+    if (!dateStr || dateStr === "offense_date") continue;
+    const parts = dateStr.split("-");
+    if (parts.length !== 3) continue;
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10);
+    const day = parseInt(parts[2], 10);
+    if (isNaN(year) || isNaN(month) || isNaN(day)) continue;
+    const offenseDate = new Date(year, month - 1, day);
+    const chargeType = fields[13]?.trim() || "Unknown";
+    if (chargeType !== "Camping" && chargeType !== "Panhandling") continue;
+    const severity = fields[6]?.trim() || "Unknown";
+    const area = fields[12]?.trim() || "Other";
+    const location = fields[10]?.trim() || "";
+    rows.push({ offenseDate, chargeType, location, severity, area });
+  }
+  campingCsvData = rows;
+  console.log(`Loaded ${campingCsvData.length} camping/panhandling records`);
+}
+
+function filterCampingByDateRange(rows: CampingCsvRow[], startDate?: string, endDate?: string): CampingCsvRow[] {
+  let filtered = rows;
+  if (startDate) {
+    const start = new Date(startDate);
+    filtered = filtered.filter(r => r.offenseDate >= start);
+  }
+  if (endDate) {
+    const end = new Date(endDate);
+    end.setHours(23, 59, 59, 999);
+    filtered = filtered.filter(r => r.offenseDate <= end);
+  }
+  return filtered;
 }
 
 function filterByDateRange(rows: CsvRow[], startDate?: string, endDate?: string): CsvRow[] {
@@ -340,38 +404,67 @@ export function getSummaryStats(startDate?: string, endDate?: string): SummarySt
   };
 }
 
-// Camping & panhandling charge data is NOT from the CSV.
-// This data was manually provided by SLCPD leadership from internal records (DSI enforcement stats).
-// It includes YTD comparisons (2018-2026) and month-over-month trends (Apr 2025 - Mar 2026).
-// To update, edit the values below directly or add to the CSV under a new category.
-export function getCampingData(): CampingData {
-  return {
-    ytdByYear: [
-      { year: 2018, camping: 11, panhandling: 11 },
-      { year: 2019, camping: 8, panhandling: 3 },
-      { year: 2020, camping: 11, panhandling: 8 },
-      { year: 2021, camping: 3, panhandling: 1 },
-      { year: 2022, camping: 4, panhandling: 1 },
-      { year: 2023, camping: 4, panhandling: 2 },
-      { year: 2024, camping: 168, panhandling: 4 },
-      { year: 2025, camping: 44, panhandling: 6 },
-      { year: 2026, camping: 410, panhandling: 21 },
-    ],
-    monthOverMonth: [
-      { month: "Apr 2025", camping: 38, panhandling: 1 },
-      { month: "May 2025", camping: 23, panhandling: 1 },
-      { month: "Jun 2025", camping: 16, panhandling: 1 },
-      { month: "Jul 2025", camping: 23, panhandling: 2 },
-      { month: "Aug 2025", camping: 45, panhandling: 0 },
-      { month: "Sep 2025", camping: 52, panhandling: 1 },
-      { month: "Oct 2025", camping: 65, panhandling: 1 },
-      { month: "Nov 2025", camping: 99, panhandling: 0 },
-      { month: "Dec 2025", camping: 84, panhandling: 0 },
-      { month: "Jan 2026", camping: 81, panhandling: 0 },
-      { month: "Feb 2026", camping: 102, panhandling: 6 },
-      { month: "Mar 2026", camping: 0, panhandling: 0 },
-    ],
-  };
+export function getCampingData(startDate?: string, endDate?: string): CampingData {
+  const filtered = filterCampingByDateRange(campingCsvData, startDate, endDate);
+
+  const yearMap = new Map<number, { camping: number; panhandling: number }>();
+  const monthMap = new Map<string, { camping: number; panhandling: number }>();
+  const areaMap = new Map<string, { camping: number; panhandling: number }>();
+  const severityMap = new Map<string, number>();
+
+  let totalCamping = 0;
+  let totalPanhandling = 0;
+
+  for (const row of filtered) {
+    const year = row.offenseDate.getFullYear();
+    if (!yearMap.has(year)) yearMap.set(year, { camping: 0, panhandling: 0 });
+    const yEntry = yearMap.get(year)!;
+
+    const monthKey = `${row.offenseDate.toLocaleString("en-US", { month: "short" })} ${row.offenseDate.getFullYear()}`;
+    if (!monthMap.has(monthKey)) monthMap.set(monthKey, { camping: 0, panhandling: 0 });
+    const mEntry = monthMap.get(monthKey)!;
+
+    const areaLabel = row.area === "NULL" || row.area === "" ? "Other/Unspecified" : row.area;
+    if (!areaMap.has(areaLabel)) areaMap.set(areaLabel, { camping: 0, panhandling: 0 });
+    const aEntry = areaMap.get(areaLabel)!;
+
+    const sevLabel = row.severity === "NULL" || row.severity === "" ? "Unknown" : row.severity;
+    severityMap.set(sevLabel, (severityMap.get(sevLabel) || 0) + 1);
+
+    if (row.chargeType === "Camping") {
+      yEntry.camping++;
+      mEntry.camping++;
+      aEntry.camping++;
+      totalCamping++;
+    } else {
+      yEntry.panhandling++;
+      mEntry.panhandling++;
+      aEntry.panhandling++;
+      totalPanhandling++;
+    }
+  }
+
+  const years = Array.from(yearMap.keys()).sort((a, b) => a - b);
+  const ytdByYear = years.map(y => ({ year: y, ...yearMap.get(y)! }));
+
+  const allMonthDates = filtered.map(r => new Date(r.offenseDate.getFullYear(), r.offenseDate.getMonth(), 1)).sort((a, b) => a.getTime() - b.getTime());
+  const uniqueMonthKeys: string[] = [];
+  const seen = new Set<string>();
+  for (const d of allMonthDates) {
+    const key = `${d.toLocaleString("en-US", { month: "short" })} ${d.getFullYear()}`;
+    if (!seen.has(key)) { seen.add(key); uniqueMonthKeys.push(key); }
+  }
+  const monthOverMonth = uniqueMonthKeys.map(m => ({ month: m, ...monthMap.get(m)! }));
+
+  const byLocation = Array.from(areaMap.entries())
+    .map(([area, counts]) => ({ area, ...counts }))
+    .sort((a, b) => (b.camping + b.panhandling) - (a.camping + a.panhandling));
+
+  const bySeverity = Array.from(severityMap.entries())
+    .map(([severity, count]) => ({ severity, count }))
+    .sort((a, b) => b.count - a.count);
+
+  return { ytdByYear, monthOverMonth, byLocation, bySeverity, totalCamping, totalPanhandling };
 }
 
 export function getAllDataAsContext(startDate?: string, endDate?: string): string {
@@ -380,7 +473,7 @@ export function getAllDataAsContext(startDate?: string, endDate?: string): strin
   const yearComparison = getYearOverYearComparison();
   const drugTrends = getDrugTrends(startDate, endDate);
   const arrestTrends = getArrestTrends(startDate, endDate);
-  const camping = getCampingData();
+  const camping = getCampingData(startDate, endDate);
 
   const isFiltered = !!(startDate || endDate);
   const dateLabel = isFiltered
@@ -430,13 +523,19 @@ export function getAllDataAsContext(startDate?: string, endDate?: string): strin
   }
 
   context += "\n=== CAMPING & PANHANDLING CHARGES ===\n\n";
-  context += "YTD Comparisons (through March 1):\n";
+  context += `Total Camping Charges: ${camping.totalCamping.toLocaleString()}\n`;
+  context += `Total Panhandling Charges: ${camping.totalPanhandling.toLocaleString()}\n\n`;
+  context += "By Year:\n";
   for (const y of camping.ytdByYear) {
     context += `  ${y.year}: Camping=${y.camping}, Panhandling=${y.panhandling}\n`;
   }
-  context += "\nDSI Month-over-Month:\n";
+  context += "\nMonthly Trends:\n";
   for (const m of camping.monthOverMonth) {
     context += `  ${m.month}: Camping=${m.camping}, Panhandling=${m.panhandling}\n`;
+  }
+  context += "\nBy Location Area:\n";
+  for (const l of camping.byLocation) {
+    context += `  ${l.area}: Camping=${l.camping}, Panhandling=${l.panhandling}\n`;
   }
 
   return context;

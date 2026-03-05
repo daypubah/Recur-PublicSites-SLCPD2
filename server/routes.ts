@@ -173,8 +173,10 @@ export async function registerRoutes(
     res.json(getSummaryStats(startDate, endDate));
   });
 
-  app.get("/api/dashboard/camping", async (_req, res) => {
-    res.json(getCampingData());
+  app.get("/api/dashboard/camping", async (req, res) => {
+    const startDate = req.query.startDate as string | undefined;
+    const endDate = req.query.endDate as string | undefined;
+    res.json(getCampingData(startDate, endDate));
   });
 
   app.get("/api/dashboard/strategic-analysis", async (req, res) => {
