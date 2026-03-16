@@ -11,6 +11,7 @@ import {
 import {
   Users, Shield, Clock, RotateCcw,
   Plus, Minus, AlertTriangle, Eye, EyeOff, Download,
+  Lightbulb, ChevronDown, ChevronRight, Zap, Check, ArrowRightLeft,
 } from "lucide-react";
 
 type Division = "Central" | "Pioneer" | "Liberty";
@@ -122,6 +123,239 @@ function formatHour(h: number): string {
   if (h < 12) return `${h} AM`;
   if (h === 12) return "12 PM";
   return `${h - 12} PM`;
+}
+
+interface Recommendation {
+  id: string;
+  title: string;
+  description: string;
+  impact: string;
+  severity: "high" | "medium" | "low";
+  apply: (shifts: Shift[]) => Shift[];
+}
+
+function generateRecommendations(shifts: Shift[], staffing: number[][], stats: ReturnType<typeof getGridStats>): Recommendation[] {
+  const recs: Recommendation[] = [];
+  const enabledShifts = shifts.filter(s => s.enabled);
+
+  const dayTotals = Array.from({ length: 7 }, (_, d) =>
+    staffing.reduce((sum, row) => sum + row[d], 0)
+  );
+  const maxDayTotal = Math.max(...dayTotals);
+  const minDayTotal = Math.min(...dayTotals);
+  const minDayIdx = dayTotals.indexOf(minDayTotal);
+  const maxDayIdx = dayTotals.indexOf(maxDayTotal);
+
+  if (maxDayTotal > 0 && (maxDayTotal - minDayTotal) / maxDayTotal > 0.2) {
+    const weakDay = DAY_FULL[minDayIdx];
+    const strongDay = DAY_FULL[maxDayIdx];
+    const shiftsOnStrongDay = enabledShifts.filter(s => s.days[maxDayIdx]);
+    const shiftsNotOnWeakDay = shiftsOnStrongDay.filter(s => !s.days[minDayIdx]);
+    if (shiftsNotOnWeakDay.length > 0) {
+      const candidate = shiftsNotOnWeakDay.reduce((best, s) => s.officers > best.officers ? s : best, shiftsNotOnWeakDay[0]);
+      recs.push({
+        id: `balance-day-${candidate.id}`,
+        title: `Add ${weakDay} coverage to Shift ${candidate.name} (${candidate.division})`,
+        description: `${weakDay} has the lowest total coverage (${minDayTotal} officer-hours) while ${strongDay} is the highest (${maxDayTotal}). Adding ${weakDay} to Shift ${candidate.name} would add ${candidate.officers} officers for ${candidate.duration} hours on that day.`,
+        impact: `+${candidate.officers} officers on ${weakDay}`,
+        severity: "high",
+        apply: (prev) => prev.map(s => {
+          if (s.id !== candidate.id) return s;
+          const newDays = [...s.days];
+          newDays[minDayIdx] = true;
+          return { ...s, days: newDays };
+        }),
+      });
+    }
+  }
+
+  const hourlyAvg = Array.from({ length: 24 }, (_, h) =>
+    staffing[h].reduce((a, b) => a + b, 0) / 7
+  );
+  const overallAvg = hourlyAvg.reduce((a, b) => a + b, 0) / 24;
+
+  const gapHours: number[] = [];
+  for (let h = 0; h < 24; h++) {
+    if (hourlyAvg[h] < overallAvg * 0.6) gapHours.push(h);
+  }
+
+  if (gapHours.length > 0) {
+    const gapStart = gapHours[0];
+    const gapEnd = gapHours[gapHours.length - 1];
+    const avgInGap = gapHours.reduce((sum, h) => sum + hourlyAvg[h], 0) / gapHours.length;
+
+    const disabledShifts = shifts.filter(s => !s.enabled);
+    if (disabledShifts.length > 0) {
+      const best = disabledShifts.reduce((b, s) => s.officers > b.officers ? s : b, disabledShifts[0]);
+      recs.push({
+        id: `enable-disabled-${best.id}`,
+        title: `Re-enable Shift ${best.name} (${best.division}, ${best.officers} officers)`,
+        description: `There is a coverage gap from ${formatHour(gapStart)} to ${formatHour(gapEnd)} averaging only ${Math.round(avgInGap)} officers. Re-enabling disabled Shift ${best.name} would help fill gaps.`,
+        impact: `+${best.officers} officers during covered hours`,
+        severity: "high",
+        apply: (prev) => prev.map(s => s.id === best.id ? { ...s, enabled: true } : s),
+      });
+    }
+
+    const shiftsNotCoveringGap = enabledShifts.filter(s => {
+      const coveredHours = new Set<number>();
+      for (let h = 0; h < s.duration; h++) coveredHours.add((s.startHour + h) % 24);
+      return !gapHours.some(gh => coveredHours.has(gh));
+    });
+
+    if (shiftsNotCoveringGap.length > 0) {
+      const candidate = shiftsNotCoveringGap.reduce((b, s) => s.officers > b.officers ? s : b, shiftsNotCoveringGap[0]);
+      recs.push({
+        id: `shift-start-${candidate.id}`,
+        title: `Move Shift ${candidate.name} start to ${formatHour(gapStart)} to cover gap`,
+        description: `Shift ${candidate.name} (${candidate.division}, ${candidate.watch}) currently starts at ${formatHour(candidate.startHour)} and misses the low-coverage window from ${formatHour(gapStart)}-${formatHour(gapEnd)}. Moving the start time could improve coverage during the weakest period.`,
+        impact: `Covers gap at ${formatHour(gapStart)}-${formatHour(gapEnd)}`,
+        severity: "medium",
+        apply: (prev) => prev.map(s => s.id === candidate.id ? { ...s, startHour: gapStart } : s),
+      });
+    }
+  }
+
+  const peakHours: number[] = [];
+  for (let h = 0; h < 24; h++) {
+    if (hourlyAvg[h] > overallAvg * 1.5) peakHours.push(h);
+  }
+
+  if (peakHours.length >= 2 && gapHours.length >= 1) {
+    const peakStart = peakHours[0];
+    const peakAvg = peakHours.reduce((sum, h) => sum + hourlyAvg[h], 0) / peakHours.length;
+    const surplus = Math.round(peakAvg - overallAvg);
+
+    const shiftsInPeak = enabledShifts.filter(s => {
+      for (let h = 0; h < s.duration; h++) {
+        if (peakHours.includes((s.startHour + h) % 24)) return true;
+      }
+      return false;
+    });
+    const ten_hr_peak = shiftsInPeak.filter(s => s.duration === 10);
+
+    if (ten_hr_peak.length > 0 && surplus > 5) {
+      const candidate = ten_hr_peak.reduce((b, s) => s.officers > b.officers ? s : b, ten_hr_peak[0]);
+      recs.push({
+        id: `stagger-${candidate.id}`,
+        title: `Stagger Shift ${candidate.name} start by 2 hours to reduce peak overlap`,
+        description: `Hours ${formatHour(peakHours[0])}-${formatHour(peakHours[peakHours.length - 1])} have ~${Math.round(peakAvg)} officers (${surplus} above average). Staggering Shift ${candidate.name} by 2 hours would spread coverage more evenly and reduce excessive overlap during transition periods.`,
+        impact: `Reduces peak overlap by ~${candidate.officers} officers`,
+        severity: "medium",
+        apply: (prev) => prev.map(s => s.id === candidate.id ? { ...s, startHour: (s.startHour + 2) % 24 } : s),
+      });
+    }
+  }
+
+  for (const div of ["Central", "Pioneer", "Liberty"] as Division[]) {
+    const divShifts = enabledShifts.filter(s => s.division === div);
+    const divStaffing = computeStaffing(shifts, div);
+    const divHourlyAvg = Array.from({ length: 24 }, (_, h) =>
+      divStaffing[h].reduce((a, b) => a + b, 0) / 7
+    );
+    const divMin = Math.min(...divHourlyAvg);
+    const divMax = Math.max(...divHourlyAvg);
+
+    if (divMax > 0 && divMin < divMax * 0.3 && divMin < 5) {
+      const minHour = divHourlyAvg.indexOf(divMin);
+      recs.push({
+        id: `div-gap-${div}`,
+        title: `${div} Division: Critical gap at ${formatHour(minHour)} (${Math.round(divMin)} officers avg)`,
+        description: `${div} drops to only ~${Math.round(divMin)} officers at ${formatHour(minHour)} while peaking at ~${Math.round(divMax)}. Consider extending a 10-hour shift to 13 hours or adding an officer to a shift covering this window.`,
+        impact: `Address ${div} coverage gap`,
+        severity: divMin < 3 ? "high" : "medium",
+        apply: (prev) => {
+          const divTenHr = prev.filter(s => s.division === div && s.duration === 10 && s.enabled);
+          if (divTenHr.length === 0) return prev;
+          let bestCandidate = divTenHr[0];
+          let bestOverlap = -1;
+          for (const s of divTenHr) {
+            const end = (s.startHour + s.duration) % 24;
+            const dist = (minHour - end + 24) % 24;
+            if (dist < 4 && dist > bestOverlap) {
+              bestOverlap = dist;
+              bestCandidate = s;
+            }
+          }
+          if (bestOverlap >= 0) {
+            return prev.map(s => s.id === bestCandidate.id ? { ...s, duration: 13 } : s);
+          }
+          const closest = divTenHr.reduce((b, s) => {
+            const d = Math.abs(((s.startHour + s.duration / 2 + 12) % 24) - ((minHour + 12) % 24));
+            const bd = Math.abs(((b.startHour + b.duration / 2 + 12) % 24) - ((minHour + 12) % 24));
+            return d < bd ? s : b;
+          }, divTenHr[0]);
+          return prev.map(s => s.id === closest.id ? { ...s, duration: 13 } : s);
+        },
+      });
+    }
+  }
+
+  const centralCount = enabledShifts.filter(s => s.division === "Central").reduce((sum, s) => sum + s.officers, 0);
+  const pioneerCount = enabledShifts.filter(s => s.division === "Pioneer").reduce((sum, s) => sum + s.officers, 0);
+  const libertyCount = enabledShifts.filter(s => s.division === "Liberty").reduce((sum, s) => sum + s.officers, 0);
+  const divCounts = [
+    { div: "Central" as Division, count: centralCount },
+    { div: "Pioneer" as Division, count: pioneerCount },
+    { div: "Liberty" as Division, count: libertyCount },
+  ];
+  const maxDiv = divCounts.reduce((b, d) => d.count > b.count ? d : b, divCounts[0]);
+  const minDiv = divCounts.reduce((b, d) => d.count < b.count ? d : b, divCounts[0]);
+
+  if (maxDiv.count > 0 && (maxDiv.count - minDiv.count) > 5) {
+    const largestShiftInMax = enabledShifts
+      .filter(s => s.division === maxDiv.div)
+      .reduce((b, s) => s.officers > b.officers ? s : b, enabledShifts.filter(s => s.division === maxDiv.div)[0]);
+    if (largestShiftInMax) {
+      recs.push({
+        id: `rebalance-div`,
+        title: `Rebalance: Move 1 officer from ${maxDiv.div} to ${minDiv.div}`,
+        description: `${maxDiv.div} has ${maxDiv.count} officers while ${minDiv.div} has only ${minDiv.count} (difference of ${maxDiv.count - minDiv.count}). Consider transferring 1 officer from Shift ${largestShiftInMax.name} (${maxDiv.div}) to a ${minDiv.div} shift.`,
+        impact: `More even division balance`,
+        severity: "low",
+        apply: (prev) => {
+          const updated = prev.map(s => {
+            if (s.id === largestShiftInMax.id) return { ...s, officers: s.officers - 1 };
+            return s;
+          });
+          const smallestInMin = enabledShifts
+            .filter(s => s.division === minDiv.div)
+            .reduce((b, s) => s.officers < b.officers ? s : b, enabledShifts.filter(s => s.division === minDiv.div)[0]);
+          if (smallestInMin) {
+            return updated.map(s => s.id === smallestInMin.id ? { ...s, officers: s.officers + 1 } : s);
+          }
+          return updated;
+        },
+      });
+    }
+  }
+
+  const thirteenHrShifts = enabledShifts.filter(s => s.duration === 13);
+  if (thirteenHrShifts.length > 0) {
+    for (const s13 of thirteenHrShifts) {
+      const workDays = s13.days.filter(Boolean).length;
+      if (workDays > 4) {
+        recs.push({
+          id: `reduce-days-${s13.id}`,
+          title: `Reduce work days for 13hr Shift ${s13.name} (${s13.division})`,
+          description: `Shift ${s13.name} works ${workDays} days at 13 hours each (${workDays * 13} hours/week). This is very high and may cause fatigue. Consider reducing to 3-4 days.`,
+          impact: `Reduce overtime / fatigue risk`,
+          severity: "medium",
+          apply: (prev) => prev.map(s => {
+            if (s.id !== s13.id) return s;
+            const newDays = [...s.days];
+            let activeDays = newDays.reduce((count, d) => count + (d ? 1 : 0), 0);
+            for (let i = 6; i >= 0 && activeDays > 4; i--) {
+              if (newDays[i]) { newDays[i] = false; activeDays--; }
+            }
+            return { ...s, days: newDays };
+          }),
+        });
+      }
+    }
+  }
+
+  return recs;
 }
 
 function exportAnalysis(shifts: Shift[], staffing: number[][], stats: ReturnType<typeof getGridStats>, without13: number[][], stats13: ReturnType<typeof getGridStats>) {
@@ -264,6 +498,18 @@ export default function ShiftAnalysis() {
 
   const thirteenAnyEnabled = shifts.some(s => s.duration === 13 && s.enabled);
 
+  const [recsOpen, setRecsOpen] = useState(false);
+  const [appliedRecs, setAppliedRecs] = useState<Set<string>>(new Set());
+
+  const recommendations = useMemo(() =>
+    generateRecommendations(shifts, staffing, stats),
+  [shifts, staffing, stats]);
+
+  const applyRecommendation = useCallback((rec: Recommendation) => {
+    setShifts(prev => rec.apply(prev));
+    setAppliedRecs(prev => new Set(prev).add(rec.id));
+  }, []);
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Navigation />
@@ -380,6 +626,103 @@ export default function ShiftAnalysis() {
             </CardContent>
           </Card>
         </div>
+
+        <Card className={`mb-6 transition-colors ${recsOpen ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200'}`}>
+          <button
+            onClick={() => { setRecsOpen(!recsOpen); setAppliedRecs(new Set()); }}
+            className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-amber-50/50 rounded-t-lg transition-colors"
+            data-testid="button-toggle-recs"
+          >
+            <div className="flex items-center gap-2">
+              <Lightbulb className="w-5 h-5 text-amber-600" />
+              <span className="font-semibold text-slc-navy text-sm">Efficiency Recommendations</span>
+              {recommendations.length > 0 && (
+                <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">
+                  {recommendations.length} suggestion{recommendations.length !== 1 ? 's' : ''}
+                </span>
+              )}
+              {recommendations.length === 0 && (
+                <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
+                  No issues found
+                </span>
+              )}
+            </div>
+            {recsOpen ? <ChevronDown className="w-4 h-4 text-slate-500" /> : <ChevronRight className="w-4 h-4 text-slate-500" />}
+          </button>
+
+          {recsOpen && (
+            <CardContent className="pt-0 pb-4 px-4">
+              {recommendations.length === 0 ? (
+                <div className="flex items-center gap-2 text-green-700 text-sm py-2">
+                  <Check className="w-4 h-4" />
+                  <span>Current configuration looks well-balanced. No immediate improvements identified.</span>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <p className="text-xs text-slate-500">
+                    Based on your current shift configuration, here are suggested changes to improve coverage balance.
+                    Click "Apply" to make a change — you'll see the heatmap and charts update instantly.
+                  </p>
+                  {recommendations.map(rec => {
+                    const isApplied = appliedRecs.has(rec.id);
+                    return (
+                      <div
+                        key={rec.id}
+                        className={`rounded-lg border p-3 transition-all ${
+                          isApplied
+                            ? 'border-green-200 bg-green-50'
+                            : rec.severity === 'high'
+                              ? 'border-red-200 bg-red-50/50'
+                              : rec.severity === 'medium'
+                                ? 'border-amber-200 bg-amber-50/50'
+                                : 'border-slate-200 bg-white'
+                        }`}
+                        data-testid={`rec-${rec.id}`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded ${
+                                rec.severity === 'high' ? 'bg-red-100 text-red-700' :
+                                rec.severity === 'medium' ? 'bg-amber-100 text-amber-700' :
+                                'bg-slate-100 text-slate-600'
+                              }`}>
+                                {rec.severity}
+                              </span>
+                              <h4 className="font-semibold text-sm text-slate-800">{rec.title}</h4>
+                            </div>
+                            <p className="text-xs text-slate-600 leading-relaxed">{rec.description}</p>
+                            <p className="text-xs font-medium text-emerald-700 mt-1 flex items-center gap-1">
+                              <Zap className="w-3 h-3" /> {rec.impact}
+                            </p>
+                          </div>
+                          <Button
+                            size="sm"
+                            variant={isApplied ? "outline" : "default"}
+                            className={`shrink-0 gap-1 text-xs ${
+                              isApplied
+                                ? 'border-green-300 text-green-700 bg-green-50 cursor-default'
+                                : 'bg-slc-navy hover:bg-slc-navy/90'
+                            }`}
+                            onClick={() => !isApplied && applyRecommendation(rec)}
+                            disabled={isApplied}
+                            data-testid={`button-apply-${rec.id}`}
+                          >
+                            {isApplied ? (
+                              <><Check className="w-3 h-3" /> Applied</>
+                            ) : (
+                              <><ArrowRightLeft className="w-3 h-3" /> Apply</>
+                            )}
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </CardContent>
+          )}
+        </Card>
 
         <Card className="border-slate-200 mb-6">
           <CardHeader className="pb-2">
