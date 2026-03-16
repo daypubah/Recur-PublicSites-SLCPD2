@@ -41,6 +41,7 @@ The frontend source lives in `client/src/`. The entry point is `client/src/main.
 | `/surveyBusiness` | SurveyBusiness | Password-protected business community survey (bilingual EN/ES) |
 | `/survey-export` | SurveyExport | Open (no password) download page for formatted survey text files (EN/ES) |
 | `/dashboard` | Dashboard | Password-protected leadership data analytics dashboard with charts, AI insights, strategic analysis, and ChatGPT-powered chat |
+| `/shift-analysis` | ShiftAnalysis | Interactive 13-hour shift planning tool — configure shifts per division, see real-time staffing heatmap |
 
 **Brand Colors (Sego Lily Palette):** Navy (#005695), Blue (#009CD1), Gold (#F2A900), Dark Teal (#174A5D)
 

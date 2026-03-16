@@ -31,6 +31,7 @@ const aboutItems = [
   { label: "Newsroom", href: "/news" },
   { label: "Internal Affairs", href: "/internal-affairs" },
   { label: "Contact", href: "/contact" },
+  { label: "Shift Analysis", href: "/shift-analysis" },
 ];
 
 export function Navigation() {
