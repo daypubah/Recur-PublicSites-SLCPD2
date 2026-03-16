@@ -3,92 +3,117 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
   AreaChart, Area,
 } from "recharts";
 import {
-  Users, Shield, Clock, RotateCcw,
+  Users, Shield, Clock, RotateCcw, Trash2,
   Plus, Minus, AlertTriangle, Eye, EyeOff, Download,
-  Lightbulb, ChevronDown, ChevronRight, Zap, Check, ArrowRightLeft,
+  Lightbulb, ChevronDown, ChevronRight, Zap, Check, ArrowRightLeft, UserCheck, Copy,
 } from "lucide-react";
 
 type Division = "Central" | "Pioneer" | "Liberty";
 type Watch = "Days" | "Afters" | "Graves";
 
-interface Shift {
+interface Squad {
   id: string;
-  name: string;
+  label: string;
   division: Division;
   watch: Watch;
-  officers: number;
+  sergeantId: string;
+  officerCount: number;
+  shiftDuration: number;
   startHour: number;
-  duration: number;
-  days: boolean[];
+  workDays: boolean[];
   enabled: boolean;
 }
 
+interface DivisionPool {
+  totalOfficers: number;
+  totalSergeants: number;
+}
+
+const DIVISIONS: Division[] = ["Central", "Pioneer", "Liberty"];
 const DAY_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const DAY_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
 const WATCH_COLORS: Record<Watch, string> = {
   Days: "bg-sky-100 text-sky-800",
   Afters: "bg-violet-100 text-violet-800",
   Graves: "bg-slate-700 text-white",
 };
-
 const DIV_COLORS: Record<Division, string> = {
   Central: "#005695",
   Pioneer: "#009CD1",
   Liberty: "#F2A900",
 };
+const LUNCH_HOURS = 1.5;
+const IDEAL_MIN = 6;
+const IDEAL_MAX = 7;
+const MAX_WEEKLY_HOURS = 40;
 
-const DEFAULT_SHIFTS: Shift[] = [
-  { id: "A", name: "A", division: "Central", watch: "Days", officers: 8, startHour: 6, duration: 10, days: [true, false, false, false, false, true, true], enabled: true },
-  { id: "B", name: "B", division: "Central", watch: "Days", officers: 7, startHour: 6, duration: 10, days: [false, true, true, false, false, false, true], enabled: true },
-  { id: "C", name: "C", division: "Central", watch: "Days", officers: 7, startHour: 6, duration: 13, days: [false, true, true, true, true, false, false], enabled: true },
-  { id: "FP", name: "FP", division: "Central", watch: "Days", officers: 4, startHour: 6, duration: 10, days: [true, false, false, false, false, true, true], enabled: true },
-  { id: "D", name: "D", division: "Central", watch: "Afters", officers: 8, startHour: 14, duration: 10, days: [false, false, false, false, true, true, true], enabled: true },
-  { id: "E", name: "E", division: "Central", watch: "Afters", officers: 7, startHour: 14, duration: 10, days: [true, true, false, false, false, false, true], enabled: true },
-  { id: "F", name: "F", division: "Central", watch: "Afters", officers: 7, startHour: 13, duration: 13, days: [true, true, true, true, false, false, false], enabled: true },
-  { id: "G", name: "G", division: "Central", watch: "Graves", officers: 7, startHour: 22, duration: 10, days: [true, false, false, false, false, true, true], enabled: true },
-  { id: "H", name: "H", division: "Central", watch: "Graves", officers: 7, startHour: 22, duration: 10, days: [false, false, true, true, true, false, false], enabled: true },
-  { id: "I", name: "I", division: "Central", watch: "Graves", officers: 7, startHour: 19, duration: 13, days: [false, true, true, true, false, false, true], enabled: true },
+const DEFAULT_POOLS: Record<Division, DivisionPool> = {
+  Central: { totalOfficers: 59, totalSergeants: 10 },
+  Pioneer: { totalOfficers: 56, totalSergeants: 9 },
+  Liberty: { totalOfficers: 58, totalSergeants: 9 },
+};
 
-  { id: "J", name: "J", division: "Pioneer", watch: "Days", officers: 7, startHour: 6, duration: 10, days: [true, false, false, false, false, true, true], enabled: true },
-  { id: "K", name: "K", division: "Pioneer", watch: "Days", officers: 9, startHour: 6, duration: 10, days: [false, true, true, true, false, false, false], enabled: true },
-  { id: "L", name: "L", division: "Pioneer", watch: "Days", officers: 7, startHour: 6, duration: 13, days: [true, false, false, false, true, true, true], enabled: true },
-  { id: "M", name: "M", division: "Pioneer", watch: "Afters", officers: 7, startHour: 14, duration: 10, days: [false, false, false, false, true, true, true], enabled: true },
-  { id: "N", name: "N", division: "Pioneer", watch: "Afters", officers: 7, startHour: 14, duration: 10, days: [true, true, true, false, false, false, false], enabled: true },
-  { id: "O", name: "O", division: "Pioneer", watch: "Afters", officers: 7, startHour: 13, duration: 13, days: [true, true, true, true, false, false, false], enabled: true },
-  { id: "P", name: "P", division: "Pioneer", watch: "Graves", officers: 7, startHour: 22, duration: 10, days: [false, true, true, true, false, false, false], enabled: true },
-  { id: "Q", name: "Q", division: "Pioneer", watch: "Graves", officers: 7, startHour: 22, duration: 10, days: [true, true, false, false, false, false, true], enabled: true },
-  { id: "R", name: "R", division: "Pioneer", watch: "Graves", officers: 7, startHour: 19, duration: 13, days: [false, false, false, true, true, true, true], enabled: true },
+const DEFAULT_SQUADS: Squad[] = [
+  { id: "C-D1", label: "A", division: "Central", watch: "Days", sergeantId: "Sgt-A", officerCount: 7, shiftDuration: 10, startHour: 6, workDays: [true, true, false, false, false, true, true], enabled: true },
+  { id: "C-D2", label: "B", division: "Central", watch: "Days", sergeantId: "Sgt-B", officerCount: 6, shiftDuration: 10, startHour: 6, workDays: [false, true, true, true, false, false, true], enabled: true },
+  { id: "C-D3", label: "C", division: "Central", watch: "Days", sergeantId: "Sgt-C", officerCount: 6, shiftDuration: 13, startHour: 6, workDays: [false, true, true, true, false, false, false], enabled: true },
+  { id: "C-FP", label: "FP", division: "Central", watch: "Days", sergeantId: "Sgt-FP", officerCount: 3, shiftDuration: 10, startHour: 6, workDays: [true, false, false, false, true, true, true], enabled: true },
+  { id: "C-A1", label: "D", division: "Central", watch: "Afters", sergeantId: "Sgt-D", officerCount: 7, shiftDuration: 10, startHour: 14, workDays: [false, false, false, true, true, true, true], enabled: true },
+  { id: "C-A2", label: "E", division: "Central", watch: "Afters", sergeantId: "Sgt-E", officerCount: 6, shiftDuration: 10, startHour: 14, workDays: [true, true, false, false, false, true, true], enabled: true },
+  { id: "C-A3", label: "F", division: "Central", watch: "Afters", sergeantId: "Sgt-F", officerCount: 6, shiftDuration: 13, startHour: 13, workDays: [true, true, true, false, false, false, false], enabled: true },
+  { id: "C-G1", label: "G", division: "Central", watch: "Graves", sergeantId: "Sgt-G", officerCount: 6, shiftDuration: 10, startHour: 22, workDays: [true, false, false, false, true, true, true], enabled: true },
+  { id: "C-G2", label: "H", division: "Central", watch: "Graves", sergeantId: "Sgt-H", officerCount: 6, shiftDuration: 10, startHour: 22, workDays: [false, true, true, true, true, false, false], enabled: true },
+  { id: "C-G3", label: "I", division: "Central", watch: "Graves", sergeantId: "Sgt-I", officerCount: 6, shiftDuration: 13, startHour: 19, workDays: [false, true, true, false, false, false, true], enabled: true },
 
-  { id: "S", name: "S", division: "Liberty", watch: "Days", officers: 9, startHour: 6, duration: 10, days: [false, false, false, true, true, true, false], enabled: true },
-  { id: "T", name: "T", division: "Liberty", watch: "Days", officers: 7, startHour: 6, duration: 10, days: [true, true, false, false, false, false, true], enabled: true },
-  { id: "U", name: "U", division: "Liberty", watch: "Days", officers: 7, startHour: 6, duration: 13, days: [true, true, true, false, false, false, true], enabled: true },
-  { id: "V", name: "V", division: "Liberty", watch: "Afters", officers: 9, startHour: 14, duration: 10, days: [false, false, false, true, true, true, false], enabled: true },
-  { id: "W", name: "W", division: "Liberty", watch: "Afters", officers: 7, startHour: 14, duration: 10, days: [true, true, true, false, false, false, false], enabled: true },
-  { id: "X", name: "X", division: "Liberty", watch: "Afters", officers: 7, startHour: 13, duration: 13, days: [true, true, true, false, false, false, true], enabled: true },
-  { id: "Y", name: "Y", division: "Liberty", watch: "Graves", officers: 7, startHour: 22, duration: 10, days: [false, true, true, true, false, false, false], enabled: true },
-  { id: "Z", name: "Z", division: "Liberty", watch: "Graves", officers: 7, startHour: 22, duration: 10, days: [true, false, false, false, false, true, true], enabled: true },
-  { id: "#", name: "#", division: "Liberty", watch: "Graves", officers: 7, startHour: 19, duration: 13, days: [false, false, false, true, true, true, true], enabled: true },
+  { id: "P-D1", label: "J", division: "Pioneer", watch: "Days", sergeantId: "Sgt-J", officerCount: 6, shiftDuration: 10, startHour: 6, workDays: [true, false, false, false, true, true, true], enabled: true },
+  { id: "P-D2", label: "K", division: "Pioneer", watch: "Days", sergeantId: "Sgt-K", officerCount: 8, shiftDuration: 10, startHour: 6, workDays: [false, true, true, true, true, false, false], enabled: true },
+  { id: "P-D3", label: "L", division: "Pioneer", watch: "Days", sergeantId: "Sgt-L", officerCount: 6, shiftDuration: 13, startHour: 6, workDays: [false, false, false, true, true, true, false], enabled: true },
+  { id: "P-A1", label: "M", division: "Pioneer", watch: "Afters", sergeantId: "Sgt-M", officerCount: 6, shiftDuration: 10, startHour: 14, workDays: [false, false, false, true, true, true, true], enabled: true },
+  { id: "P-A2", label: "N", division: "Pioneer", watch: "Afters", sergeantId: "Sgt-N", officerCount: 6, shiftDuration: 10, startHour: 14, workDays: [true, true, true, true, false, false, false], enabled: true },
+  { id: "P-A3", label: "O", division: "Pioneer", watch: "Afters", sergeantId: "Sgt-O", officerCount: 6, shiftDuration: 13, startHour: 13, workDays: [true, true, true, false, false, false, false], enabled: true },
+  { id: "P-G1", label: "P", division: "Pioneer", watch: "Graves", sergeantId: "Sgt-P", officerCount: 6, shiftDuration: 10, startHour: 22, workDays: [false, true, true, true, true, false, false], enabled: true },
+  { id: "P-G2", label: "Q", division: "Pioneer", watch: "Graves", sergeantId: "Sgt-Q", officerCount: 6, shiftDuration: 10, startHour: 22, workDays: [true, true, false, false, false, true, true], enabled: true },
+  { id: "P-G3", label: "R", division: "Pioneer", watch: "Graves", sergeantId: "Sgt-R", officerCount: 6, shiftDuration: 13, startHour: 19, workDays: [false, false, false, true, true, true, false], enabled: true },
+
+  { id: "L-D1", label: "S", division: "Liberty", watch: "Days", sergeantId: "Sgt-S", officerCount: 8, shiftDuration: 10, startHour: 6, workDays: [false, false, false, true, true, true, true], enabled: true },
+  { id: "L-D2", label: "T", division: "Liberty", watch: "Days", sergeantId: "Sgt-T", officerCount: 6, shiftDuration: 10, startHour: 6, workDays: [true, true, true, false, false, false, true], enabled: true },
+  { id: "L-D3", label: "U", division: "Liberty", watch: "Days", sergeantId: "Sgt-U", officerCount: 6, shiftDuration: 13, startHour: 6, workDays: [true, true, true, false, false, false, false], enabled: true },
+  { id: "L-A1", label: "V", division: "Liberty", watch: "Afters", sergeantId: "Sgt-V", officerCount: 8, shiftDuration: 10, startHour: 14, workDays: [false, false, false, true, true, true, true], enabled: true },
+  { id: "L-A2", label: "W", division: "Liberty", watch: "Afters", sergeantId: "Sgt-W", officerCount: 6, shiftDuration: 10, startHour: 14, workDays: [true, true, true, true, false, false, false], enabled: true },
+  { id: "L-A3", label: "X", division: "Liberty", watch: "Afters", sergeantId: "Sgt-X", officerCount: 6, shiftDuration: 13, startHour: 13, workDays: [true, true, false, false, false, false, true], enabled: true },
+  { id: "L-G1", label: "Y", division: "Liberty", watch: "Graves", sergeantId: "Sgt-Y", officerCount: 6, shiftDuration: 10, startHour: 22, workDays: [false, true, true, true, true, false, false], enabled: true },
+  { id: "L-G2", label: "Z", division: "Liberty", watch: "Graves", sergeantId: "Sgt-Z", officerCount: 6, shiftDuration: 10, startHour: 22, workDays: [true, false, false, false, true, true, true], enabled: true },
+  { id: "L-G3", label: "#", division: "Liberty", watch: "Graves", sergeantId: "Sgt-#", officerCount: 6, shiftDuration: 13, startHour: 19, workDays: [false, false, false, true, true, true, false], enabled: true },
 ];
 
-function computeStaffing(shifts: Shift[], divisionFilter?: Division): number[][] {
+function squadSize(s: Squad): number { return s.officerCount + 1; }
+
+function effectiveSize(s: Squad): number {
+  const total = squadSize(s);
+  return s.shiftDuration >= 12 ? total * (s.shiftDuration - LUNCH_HOURS) / s.shiftDuration : total;
+}
+
+function weeklyHours(s: Squad): number {
+  return s.workDays.filter(Boolean).length * s.shiftDuration;
+}
+
+function computeStaffing(squads: Squad[], divisionFilter?: Division, effective = true): number[][] {
   const grid = Array.from({ length: 24 }, () => Array(7).fill(0));
-  for (const shift of shifts) {
-    if (!shift.enabled) continue;
-    if (divisionFilter && shift.division !== divisionFilter) continue;
+  for (const sq of squads) {
+    if (!sq.enabled) continue;
+    if (divisionFilter && sq.division !== divisionFilter) continue;
+    const personnel = effective ? effectiveSize(sq) : squadSize(sq);
     for (let dayIdx = 0; dayIdx < 7; dayIdx++) {
-      if (!shift.days[dayIdx]) continue;
-      for (let h = 0; h < shift.duration; h++) {
-        const hour = (shift.startHour + h) % 24;
-        const dayOffset = Math.floor((shift.startHour + h) / 24);
-        const actualDay = (dayIdx + dayOffset) % 7;
-        grid[hour][actualDay] += shift.officers;
+      if (!sq.workDays[dayIdx]) continue;
+      for (let h = 0; h < sq.shiftDuration; h++) {
+        const hour = (sq.startHour + h) % 24;
+        const dayOffset = Math.floor((sq.startHour + h) / 24);
+        grid[hour][(dayIdx + dayOffset) % 7] += personnel;
       }
     }
   }
@@ -96,261 +121,137 @@ function computeStaffing(shifts: Shift[], divisionFilter?: Division): number[][]
 }
 
 function getGridStats(grid: number[][]) {
-  let min = Infinity, max = 0, total = 0, count = 0;
-  for (let h = 0; h < 24; h++) {
-    for (let d = 0; d < 7; d++) {
-      const v = grid[h][d];
-      if (v < min) min = v;
-      if (v > max) max = v;
-      total += v;
-      count++;
-    }
+  let min = Infinity, max = 0, total = 0;
+  for (let h = 0; h < 24; h++) for (let d = 0; d < 7; d++) {
+    const v = grid[h][d]; if (v < min) min = v; if (v > max) max = v; total += v;
   }
-  return { min: min === Infinity ? 0 : min, max, avg: count > 0 ? total / count : 0 };
+  return { min: min === Infinity ? 0 : min, max, avg: total / 168 };
 }
 
 function getHeatColor(value: number, max: number): string {
   if (value === 0 || max === 0) return "#f8fafc";
   const ratio = value / max;
-  const r = 255;
-  const g = Math.round(255 - ratio * 190);
-  const b = Math.round(255 - ratio * 190);
-  return `rgb(${r}, ${g}, ${b})`;
+  return `rgb(255, ${Math.round(255 - ratio * 190)}, ${Math.round(255 - ratio * 190)})`;
 }
 
 function formatHour(h: number): string {
-  if (h === 0) return "12 AM";
-  if (h < 12) return `${h} AM`;
-  if (h === 12) return "12 PM";
-  return `${h - 12} PM`;
+  if (h === 0) return "12 AM"; if (h < 12) return `${h} AM`; if (h === 12) return "12 PM"; return `${h - 12} PM`;
+}
+
+interface Constraint {
+  id: string;
+  type: "error" | "warning";
+  message: string;
+  squadId?: string;
+}
+
+function checkConstraints(squads: Squad[], pools: Record<Division, DivisionPool>): Constraint[] {
+  const c: Constraint[] = [];
+  for (const sq of squads.filter(s => s.enabled)) {
+    if (sq.officerCount < IDEAL_MIN)
+      c.push({ id: `low-${sq.id}`, type: "warning", message: `Squad ${sq.label} (${sq.division} ${sq.watch}): ${sq.officerCount} officers is below the ideal ${IDEAL_MIN}-${IDEAL_MAX} per sergeant`, squadId: sq.id });
+    if (sq.officerCount > IDEAL_MAX)
+      c.push({ id: `high-${sq.id}`, type: "warning", message: `Squad ${sq.label} (${sq.division} ${sq.watch}): ${sq.officerCount} officers exceeds the ideal ${IDEAL_MAX} per sergeant`, squadId: sq.id });
+    const wh = weeklyHours(sq);
+    if (wh > MAX_WEEKLY_HOURS)
+      c.push({ id: `hrs-${sq.id}`, type: "error", message: `Squad ${sq.label} (${sq.division}): ${wh} hrs/week exceeds ${MAX_WEEKLY_HOURS}-hour limit (${sq.workDays.filter(Boolean).length} days × ${sq.shiftDuration}hr)`, squadId: sq.id });
+    if (!sq.sergeantId.trim())
+      c.push({ id: `sgt-${sq.id}`, type: "warning", message: `Squad ${sq.label} (${sq.division}): No sergeant ID assigned`, squadId: sq.id });
+  }
+  for (const div of DIVISIONS) {
+    const divSq = squads.filter(s => s.division === div && s.enabled);
+    const usedOff = divSq.reduce((s, q) => s + q.officerCount, 0);
+    const usedSgt = divSq.length;
+    const pool = pools[div];
+    if (usedOff > pool.totalOfficers)
+      c.push({ id: `pool-o-${div}`, type: "error", message: `${div}: ${usedOff} officers assigned but only ${pool.totalOfficers} available (${usedOff - pool.totalOfficers} over)` });
+    if (usedSgt > pool.totalSergeants)
+      c.push({ id: `pool-s-${div}`, type: "error", message: `${div}: ${usedSgt} squads need ${usedSgt} sergeants but only ${pool.totalSergeants} available` });
+  }
+  return c;
 }
 
 interface Recommendation {
-  id: string;
-  title: string;
-  description: string;
-  impact: string;
-  severity: "high" | "medium" | "low";
-  apply: (shifts: Shift[]) => Shift[];
+  id: string; title: string; description: string; impact: string; severity: "high" | "medium" | "low";
+  apply: (squads: Squad[]) => Squad[];
 }
 
-function generateRecommendations(shifts: Shift[], staffing: number[][], stats: ReturnType<typeof getGridStats>): Recommendation[] {
+function generateRecommendations(squads: Squad[], staffing: number[][], pools: Record<Division, DivisionPool>): Recommendation[] {
   const recs: Recommendation[] = [];
-  const enabledShifts = shifts.filter(s => s.enabled);
+  const enabled = squads.filter(s => s.enabled);
 
-  const dayTotals = Array.from({ length: 7 }, (_, d) =>
-    staffing.reduce((sum, row) => sum + row[d], 0)
-  );
-  const maxDayTotal = Math.max(...dayTotals);
-  const minDayTotal = Math.min(...dayTotals);
-  const minDayIdx = dayTotals.indexOf(minDayTotal);
-  const maxDayIdx = dayTotals.indexOf(maxDayTotal);
+  const oversized = enabled.filter(s => s.officerCount > IDEAL_MAX);
+  for (const sq of oversized) {
+    const excess = sq.officerCount - IDEAL_MAX;
+    recs.push({
+      id: `split-${sq.id}`, severity: "high",
+      title: `Split Squad ${sq.label} (${sq.division}) — ${sq.officerCount} officers exceeds ideal`,
+      description: `Squad ${sq.label} has ${sq.officerCount} officers per sergeant. Reduce to ${IDEAL_MAX} and reassign ${excess} officer(s) to a smaller squad or create a new squad for better supervision ratios.`,
+      impact: `Reduce to ${IDEAL_MAX} officers (ideal ratio)`,
+      apply: prev => prev.map(s => s.id === sq.id ? { ...s, officerCount: IDEAL_MAX } : s),
+    });
+  }
 
-  if (maxDayTotal > 0 && (maxDayTotal - minDayTotal) / maxDayTotal > 0.2) {
-    const weakDay = DAY_FULL[minDayIdx];
-    const strongDay = DAY_FULL[maxDayIdx];
-    const shiftsOnStrongDay = enabledShifts.filter(s => s.days[maxDayIdx]);
-    const shiftsNotOnWeakDay = shiftsOnStrongDay.filter(s => !s.days[minDayIdx]);
-    if (shiftsNotOnWeakDay.length > 0) {
-      const candidate = shiftsNotOnWeakDay.reduce((best, s) => s.officers > best.officers ? s : best, shiftsNotOnWeakDay[0]);
+  for (const sq of enabled) {
+    const wh = weeklyHours(sq);
+    if (wh > MAX_WEEKLY_HOURS) {
+      const idealDays = Math.floor(MAX_WEEKLY_HOURS / sq.shiftDuration);
       recs.push({
-        id: `balance-day-${candidate.id}`,
-        title: `Add ${weakDay} coverage to Shift ${candidate.name} (${candidate.division})`,
-        description: `${weakDay} has the lowest total coverage (${minDayTotal} officer-hours) while ${strongDay} is the highest (${maxDayTotal}). Adding ${weakDay} to Shift ${candidate.name} would add ${candidate.officers} officers for ${candidate.duration} hours on that day.`,
-        impact: `+${candidate.officers} officers on ${weakDay}`,
-        severity: "high",
-        apply: (prev) => prev.map(s => {
-          if (s.id !== candidate.id) return s;
-          const newDays = [...s.days];
-          newDays[minDayIdx] = true;
-          return { ...s, days: newDays };
+        id: `hours-${sq.id}`, severity: "high",
+        title: `Squad ${sq.label} (${sq.division}): Reduce to ${idealDays} work days`,
+        description: `Currently ${sq.workDays.filter(Boolean).length} days × ${sq.shiftDuration}hr = ${wh} hrs/week, exceeding the ${MAX_WEEKLY_HOURS}-hour limit. Reducing to ${idealDays} days = ${idealDays * sq.shiftDuration} hrs.`,
+        impact: `${wh}hr → ${idealDays * sq.shiftDuration}hr/week`,
+        apply: prev => prev.map(s => {
+          if (s.id !== sq.id) return s;
+          const newDays = [...s.workDays];
+          let active = newDays.filter(Boolean).length;
+          for (let i = 6; i >= 0 && active > idealDays; i--) { if (newDays[i]) { newDays[i] = false; active--; } }
+          return { ...s, workDays: newDays };
         }),
       });
     }
   }
 
-  const hourlyAvg = Array.from({ length: 24 }, (_, h) =>
-    staffing[h].reduce((a, b) => a + b, 0) / 7
-  );
+  const dayTotals = Array.from({ length: 7 }, (_, d) => staffing.reduce((sum, row) => sum + row[d], 0));
+  const maxDT = Math.max(...dayTotals), minDT = Math.min(...dayTotals);
+  const minDI = dayTotals.indexOf(minDT), maxDI = dayTotals.indexOf(maxDT);
+  if (maxDT > 0 && (maxDT - minDT) / maxDT > 0.15) {
+    const candidates = enabled.filter(s => s.workDays[maxDI] && !s.workDays[minDI]);
+    if (candidates.length > 0) {
+      const c = candidates.reduce((b, s) => squadSize(s) > squadSize(b) ? s : b, candidates[0]);
+      recs.push({
+        id: `balance-${c.id}`, severity: "medium",
+        title: `Add ${DAY_FULL[minDI]} to Squad ${c.label} (${c.division})`,
+        description: `${DAY_FULL[minDI]} has the lowest coverage (${Math.round(minDT)} officer-hours) vs ${DAY_FULL[maxDI]} (${Math.round(maxDT)}). Adding ${DAY_FULL[minDI]} to Squad ${c.label} would help balance — check this doesn't exceed 40 hrs/week.`,
+        impact: `+${squadSize(c)} on ${DAY_FULL[minDI]}`,
+        apply: prev => prev.map(s => { if (s.id !== c.id) return s; const nd = [...s.workDays]; nd[minDI] = true; return { ...s, workDays: nd }; }),
+      });
+    }
+  }
+
+  const hourlyAvg = Array.from({ length: 24 }, (_, h) => staffing[h].reduce((a, b) => a + b, 0) / 7);
   const overallAvg = hourlyAvg.reduce((a, b) => a + b, 0) / 24;
-
-  const gapHours: number[] = [];
-  for (let h = 0; h < 24; h++) {
-    if (hourlyAvg[h] < overallAvg * 0.6) gapHours.push(h);
-  }
-
+  const gapHours = hourlyAvg.map((v, h) => ({ h, v })).filter(x => x.v < overallAvg * 0.55);
   if (gapHours.length > 0) {
-    const gapStart = gapHours[0];
-    const gapEnd = gapHours[gapHours.length - 1];
-    const avgInGap = gapHours.reduce((sum, h) => sum + hourlyAvg[h], 0) / gapHours.length;
-
-    const disabledShifts = shifts.filter(s => !s.enabled);
-    if (disabledShifts.length > 0) {
-      const best = disabledShifts.reduce((b, s) => s.officers > b.officers ? s : b, disabledShifts[0]);
-      recs.push({
-        id: `enable-disabled-${best.id}`,
-        title: `Re-enable Shift ${best.name} (${best.division}, ${best.officers} officers)`,
-        description: `There is a coverage gap from ${formatHour(gapStart)} to ${formatHour(gapEnd)} averaging only ${Math.round(avgInGap)} officers. Re-enabling disabled Shift ${best.name} would help fill gaps.`,
-        impact: `+${best.officers} officers during covered hours`,
-        severity: "high",
-        apply: (prev) => prev.map(s => s.id === best.id ? { ...s, enabled: true } : s),
-      });
-    }
-
-    const shiftsNotCoveringGap = enabledShifts.filter(s => {
-      const coveredHours = new Set<number>();
-      for (let h = 0; h < s.duration; h++) coveredHours.add((s.startHour + h) % 24);
-      return !gapHours.some(gh => coveredHours.has(gh));
-    });
-
-    if (shiftsNotCoveringGap.length > 0) {
-      const candidate = shiftsNotCoveringGap.reduce((b, s) => s.officers > b.officers ? s : b, shiftsNotCoveringGap[0]);
-      recs.push({
-        id: `shift-start-${candidate.id}`,
-        title: `Move Shift ${candidate.name} start to ${formatHour(gapStart)} to cover gap`,
-        description: `Shift ${candidate.name} (${candidate.division}, ${candidate.watch}) currently starts at ${formatHour(candidate.startHour)} and misses the low-coverage window from ${formatHour(gapStart)}-${formatHour(gapEnd)}. Moving the start time could improve coverage during the weakest period.`,
-        impact: `Covers gap at ${formatHour(gapStart)}-${formatHour(gapEnd)}`,
-        severity: "medium",
-        apply: (prev) => prev.map(s => s.id === candidate.id ? { ...s, startHour: gapStart } : s),
-      });
-    }
-  }
-
-  const peakHours: number[] = [];
-  for (let h = 0; h < 24; h++) {
-    if (hourlyAvg[h] > overallAvg * 1.5) peakHours.push(h);
-  }
-
-  if (peakHours.length >= 2 && gapHours.length >= 1) {
-    const peakStart = peakHours[0];
-    const peakAvg = peakHours.reduce((sum, h) => sum + hourlyAvg[h], 0) / peakHours.length;
-    const surplus = Math.round(peakAvg - overallAvg);
-
-    const shiftsInPeak = enabledShifts.filter(s => {
-      for (let h = 0; h < s.duration; h++) {
-        if (peakHours.includes((s.startHour + h) % 24)) return true;
-      }
-      return false;
-    });
-    const ten_hr_peak = shiftsInPeak.filter(s => s.duration === 10);
-
-    if (ten_hr_peak.length > 0 && surplus > 5) {
-      const candidate = ten_hr_peak.reduce((b, s) => s.officers > b.officers ? s : b, ten_hr_peak[0]);
-      recs.push({
-        id: `stagger-${candidate.id}`,
-        title: `Stagger Shift ${candidate.name} start by 2 hours to reduce peak overlap`,
-        description: `Hours ${formatHour(peakHours[0])}-${formatHour(peakHours[peakHours.length - 1])} have ~${Math.round(peakAvg)} officers (${surplus} above average). Staggering Shift ${candidate.name} by 2 hours would spread coverage more evenly and reduce excessive overlap during transition periods.`,
-        impact: `Reduces peak overlap by ~${candidate.officers} officers`,
-        severity: "medium",
-        apply: (prev) => prev.map(s => s.id === candidate.id ? { ...s, startHour: (s.startHour + 2) % 24 } : s),
-      });
-    }
-  }
-
-  for (const div of ["Central", "Pioneer", "Liberty"] as Division[]) {
-    const divShifts = enabledShifts.filter(s => s.division === div);
-    const divStaffing = computeStaffing(shifts, div);
-    const divHourlyAvg = Array.from({ length: 24 }, (_, h) =>
-      divStaffing[h].reduce((a, b) => a + b, 0) / 7
-    );
-    const divMin = Math.min(...divHourlyAvg);
-    const divMax = Math.max(...divHourlyAvg);
-
-    if (divMax > 0 && divMin < divMax * 0.3 && divMin < 5) {
-      const minHour = divHourlyAvg.indexOf(divMin);
-      recs.push({
-        id: `div-gap-${div}`,
-        title: `${div} Division: Critical gap at ${formatHour(minHour)} (${Math.round(divMin)} officers avg)`,
-        description: `${div} drops to only ~${Math.round(divMin)} officers at ${formatHour(minHour)} while peaking at ~${Math.round(divMax)}. Consider extending a 10-hour shift to 13 hours or adding an officer to a shift covering this window.`,
-        impact: `Address ${div} coverage gap`,
-        severity: divMin < 3 ? "high" : "medium",
-        apply: (prev) => {
-          const divTenHr = prev.filter(s => s.division === div && s.duration === 10 && s.enabled);
-          if (divTenHr.length === 0) return prev;
-          let bestCandidate = divTenHr[0];
-          let bestOverlap = -1;
-          for (const s of divTenHr) {
-            const end = (s.startHour + s.duration) % 24;
-            const dist = (minHour - end + 24) % 24;
-            if (dist < 4 && dist > bestOverlap) {
-              bestOverlap = dist;
-              bestCandidate = s;
-            }
-          }
-          if (bestOverlap >= 0) {
-            return prev.map(s => s.id === bestCandidate.id ? { ...s, duration: 13 } : s);
-          }
-          const closest = divTenHr.reduce((b, s) => {
-            const d = Math.abs(((s.startHour + s.duration / 2 + 12) % 24) - ((minHour + 12) % 24));
-            const bd = Math.abs(((b.startHour + b.duration / 2 + 12) % 24) - ((minHour + 12) % 24));
-            return d < bd ? s : b;
-          }, divTenHr[0]);
-          return prev.map(s => s.id === closest.id ? { ...s, duration: 13 } : s);
-        },
-      });
-    }
-  }
-
-  const centralCount = enabledShifts.filter(s => s.division === "Central").reduce((sum, s) => sum + s.officers, 0);
-  const pioneerCount = enabledShifts.filter(s => s.division === "Pioneer").reduce((sum, s) => sum + s.officers, 0);
-  const libertyCount = enabledShifts.filter(s => s.division === "Liberty").reduce((sum, s) => sum + s.officers, 0);
-  const divCounts = [
-    { div: "Central" as Division, count: centralCount },
-    { div: "Pioneer" as Division, count: pioneerCount },
-    { div: "Liberty" as Division, count: libertyCount },
-  ];
-  const maxDiv = divCounts.reduce((b, d) => d.count > b.count ? d : b, divCounts[0]);
-  const minDiv = divCounts.reduce((b, d) => d.count < b.count ? d : b, divCounts[0]);
-
-  if (maxDiv.count > 0 && (maxDiv.count - minDiv.count) > 5) {
-    const largestShiftInMax = enabledShifts
-      .filter(s => s.division === maxDiv.div)
-      .reduce((b, s) => s.officers > b.officers ? s : b, enabledShifts.filter(s => s.division === maxDiv.div)[0]);
-    if (largestShiftInMax) {
-      recs.push({
-        id: `rebalance-div`,
-        title: `Rebalance: Move 1 officer from ${maxDiv.div} to ${minDiv.div}`,
-        description: `${maxDiv.div} has ${maxDiv.count} officers while ${minDiv.div} has only ${minDiv.count} (difference of ${maxDiv.count - minDiv.count}). Consider transferring 1 officer from Shift ${largestShiftInMax.name} (${maxDiv.div}) to a ${minDiv.div} shift.`,
-        impact: `More even division balance`,
-        severity: "low",
-        apply: (prev) => {
-          const updated = prev.map(s => {
-            if (s.id === largestShiftInMax.id) return { ...s, officers: s.officers - 1 };
-            return s;
+    const gh = gapHours[0];
+    for (const div of DIVISIONS) {
+      const divSq = enabled.filter(s => s.division === div);
+      const divStaffing = computeStaffing(squads, div);
+      const divHourly = Array.from({ length: 24 }, (_, h) => divStaffing[h].reduce((a, b) => a + b, 0) / 7);
+      const divMin = Math.min(...divHourly);
+      if (divMin < 4) {
+        const minH = divHourly.indexOf(divMin);
+        const tenHr = divSq.filter(s => s.shiftDuration <= 10);
+        if (tenHr.length > 0) {
+          const best = tenHr[0];
+          recs.push({
+            id: `extend-${best.id}`, severity: "medium",
+            title: `Extend Squad ${best.label} (${div}) to 13-hour shift`,
+            description: `${div} drops to ~${Math.round(divMin)} effective officers at ${formatHour(minH)}. Converting Squad ${best.label} from ${best.shiftDuration}hr to 13hr adds 3 hours of coverage (11.5 effective after lunch).`,
+            impact: `+3hrs coverage for ${div}`,
+            apply: prev => prev.map(s => s.id === best.id ? { ...s, shiftDuration: 13, workDays: s.workDays.map((d, i) => { const active = s.workDays.filter(Boolean).length; return active <= 3 ? d : (i < 3 ? d : false); }) } : s),
           });
-          const smallestInMin = enabledShifts
-            .filter(s => s.division === minDiv.div)
-            .reduce((b, s) => s.officers < b.officers ? s : b, enabledShifts.filter(s => s.division === minDiv.div)[0]);
-          if (smallestInMin) {
-            return updated.map(s => s.id === smallestInMin.id ? { ...s, officers: s.officers + 1 } : s);
-          }
-          return updated;
-        },
-      });
-    }
-  }
-
-  const thirteenHrShifts = enabledShifts.filter(s => s.duration === 13);
-  if (thirteenHrShifts.length > 0) {
-    for (const s13 of thirteenHrShifts) {
-      const workDays = s13.days.filter(Boolean).length;
-      if (workDays > 4) {
-        recs.push({
-          id: `reduce-days-${s13.id}`,
-          title: `Reduce work days for 13hr Shift ${s13.name} (${s13.division})`,
-          description: `Shift ${s13.name} works ${workDays} days at 13 hours each (${workDays * 13} hours/week). This is very high and may cause fatigue. Consider reducing to 3-4 days.`,
-          impact: `Reduce overtime / fatigue risk`,
-          severity: "medium",
-          apply: (prev) => prev.map(s => {
-            if (s.id !== s13.id) return s;
-            const newDays = [...s.days];
-            let activeDays = newDays.reduce((count, d) => count + (d ? 1 : 0), 0);
-            for (let i = 6; i >= 0 && activeDays > 4; i--) {
-              if (newDays[i]) { newDays[i] = false; activeDays--; }
-            }
-            return { ...s, days: newDays };
-          }),
-        });
+        }
       }
     }
   }
@@ -358,361 +259,453 @@ function generateRecommendations(shifts: Shift[], staffing: number[][], stats: R
   return recs;
 }
 
-function exportAnalysis(shifts: Shift[], staffing: number[][], stats: ReturnType<typeof getGridStats>, without13: number[][], stats13: ReturnType<typeof getGridStats>) {
+function exportReport(squads: Squad[], staffing: number[][], stats: ReturnType<typeof getGridStats>, pools: Record<Division, DivisionPool>) {
   const lines: string[] = [];
-  lines.push("# SLCPD 13-Hour Shift Analysis Report");
-  lines.push(`Generated: ${new Date().toLocaleString()}`);
-  lines.push("");
-
-  const totalOfficers = shifts.filter(s => s.enabled).reduce((sum, s) => sum + s.officers, 0);
-  const on13 = shifts.filter(s => s.enabled && s.duration === 13).reduce((sum, s) => sum + s.officers, 0);
-  lines.push("## Summary");
-  lines.push(`- Total Officers: ${totalOfficers}`);
-  lines.push(`- Officers on 13-Hour Shifts: ${on13} (${Math.round(on13/totalOfficers*100)}%)`);
-  lines.push(`- Peak Staffing: ${stats.max} officers`);
-  lines.push(`- Minimum Staffing: ${stats.min} officers`);
-  lines.push(`- Average Staffing: ${Math.round(stats.avg)} officers`);
-  lines.push("");
-
-  lines.push("## 13-Hour Shift Impact");
-  lines.push(`- Without 13-Hour Shifts → Min: ${stats13.min}, Max: ${stats13.max}, Avg: ${Math.round(stats13.avg)}`);
-  lines.push(`- Coverage Improvement from 13-Hour Shifts: +${Math.round(stats.avg - stats13.avg)} avg officers/hour`);
-  lines.push("");
-
-  lines.push("## Staffing Heatmap (Officers on Duty)");
-  lines.push("");
-  const header = "| Hour | " + DAY_FULL.map(d => d.substring(0, 3)).join(" | ") + " |";
-  lines.push(header);
-  lines.push("|------|" + DAY_FULL.map(() => "---").join("|") + "|");
-  for (let h = 0; h < 24; h++) {
-    lines.push(`| ${h.toString().padStart(2, '0')}:00 | ${staffing[h].join(" | ")} |`);
+  lines.push("# SLCPD Shift Analysis Report");
+  lines.push(`Generated: ${new Date().toLocaleString()}\n`);
+  lines.push("## Division Resources");
+  for (const div of DIVISIONS) {
+    const p = pools[div]; const sq = squads.filter(s => s.division === div && s.enabled);
+    lines.push(`- **${div}**: ${p.totalOfficers} officers, ${p.totalSergeants} sergeants → ${sq.length} squads, ${sq.reduce((s, q) => s + q.officerCount, 0)} officers assigned`);
   }
-  lines.push("");
-
-  lines.push("## Shift Configurations");
-  for (const div of ["Central", "Pioneer", "Liberty"] as Division[]) {
-    lines.push(`\n### ${div} Division`);
-    const divShifts = shifts.filter(s => s.division === div);
-    for (const s of divShifts) {
-      const days = s.days.map((d, i) => d ? DAY_LABELS[i] : null).filter(Boolean).join("/");
-      const endHour = (s.startHour + s.duration) % 24;
-      lines.push(`- **${s.name}** (${s.watch}): ${s.officers} officers, ${s.duration}hr, ${formatHour(s.startHour)}-${formatHour(endHour)}, ${days} ${!s.enabled ? '[DISABLED]' : ''}`);
+  lines.push(`\n## Coverage Summary`);
+  lines.push(`- Peak: ${Math.round(stats.max)} effective officers`);
+  lines.push(`- Minimum: ${Math.round(stats.min)} effective officers`);
+  lines.push(`- Average: ${Math.round(stats.avg)} effective officers`);
+  lines.push(`- *Effective = headcount minus staggered 1.5hr lunch for 12/13hr shifts*\n`);
+  lines.push("## Staffing Heatmap (Effective Officers)");
+  lines.push("| Hour | " + DAY_FULL.map(d => d.substring(0, 3)).join(" | ") + " |");
+  lines.push("|------|" + DAY_FULL.map(() => "----").join("|") + "|");
+  for (let h = 0; h < 24; h++) lines.push(`| ${formatHour(h).padEnd(5)} | ${staffing[h].map(v => Math.round(v).toString().padStart(3)).join(" | ")} |`);
+  lines.push("\n## Squad Details");
+  for (const div of DIVISIONS) {
+    lines.push(`\n### ${div}`);
+    for (const sq of squads.filter(s => s.division === div)) {
+      const days = sq.workDays.map((d, i) => d ? DAY_LABELS[i] : null).filter(Boolean).join("/");
+      const end = (sq.startHour + sq.shiftDuration) % 24;
+      const lunch = sq.shiftDuration >= 12 ? ` (1.5hr lunch → ${(sq.shiftDuration - 1.5).toFixed(1)}hr effective)` : "";
+      lines.push(`- **${sq.label}** [${sq.id}] ${sq.watch}: Sgt ${sq.sergeantId} + ${sq.officerCount} officers, ${sq.shiftDuration}hr${lunch}, ${formatHour(sq.startHour)}-${formatHour(end)}, ${days}, ${weeklyHours(sq)}hr/wk ${!sq.enabled ? '[DISABLED]' : ''}`);
     }
   }
-
   const blob = new Blob([lines.join("\n")], { type: "text/markdown" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `SLCPD_Shift_Analysis_${new Date().toISOString().split('T')[0]}.md`;
-  a.click();
-  URL.revokeObjectURL(url);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `SLCPD_Shift_Analysis_${new Date().toISOString().split('T')[0]}.md`; a.click();
 }
 
 export default function ShiftAnalysis() {
-  const [shifts, setShifts] = useState<Shift[]>(() => DEFAULT_SHIFTS.map(s => ({ ...s, days: [...s.days] })));
+  const [squads, setSquads] = useState<Squad[]>(() => DEFAULT_SQUADS.map(s => ({ ...s, workDays: [...s.workDays] })));
+  const [pools, setPools] = useState<Record<Division, DivisionPool>>(() => ({ ...DEFAULT_POOLS }));
   const [divisionFilter, setDivisionFilter] = useState<"all" | Division>("all");
   const [showThirteenOnly, setShowThirteenOnly] = useState(false);
+  const [nextId, setNextId] = useState(1);
+  const [recsOpen, setRecsOpen] = useState(false);
+  const [appliedRecs, setAppliedRecs] = useState<Set<string>>(new Set());
 
   const filter = divisionFilter === "all" ? undefined : divisionFilter;
 
-  const staffing = useMemo(() => computeStaffing(shifts, filter), [shifts, filter]);
+  const staffing = useMemo(() => computeStaffing(squads, filter), [squads, filter]);
   const stats = useMemo(() => getGridStats(staffing), [staffing]);
 
-  const without13Staffing = useMemo(() => {
-    const modified = shifts.map(s => s.duration === 13 ? { ...s, enabled: false } : s);
-    return computeStaffing(modified, filter);
-  }, [shifts, filter]);
-  const without13Stats = useMemo(() => getGridStats(without13Staffing), [without13Staffing]);
+  const without13 = useMemo(() => {
+    const mod = squads.map(s => s.shiftDuration >= 12 ? { ...s, enabled: false } : s);
+    return computeStaffing(mod, filter);
+  }, [squads, filter]);
+  const without13Stats = useMemo(() => getGridStats(without13), [without13]);
+
+  const constraints = useMemo(() => checkConstraints(squads, pools), [squads, pools]);
+  const errors = constraints.filter(c => c.type === "error");
+  const warnings = constraints.filter(c => c.type === "warning");
+
+  const recommendations = useMemo(() => generateRecommendations(squads, staffing, pools), [squads, staffing, pools]);
+
+  const divSummaries = useMemo(() => {
+    return DIVISIONS.map(div => {
+      const divSq = squads.filter(s => s.division === div && s.enabled);
+      const usedOff = divSq.reduce((s, q) => s + q.officerCount, 0);
+      const usedSgt = divSq.length;
+      const pool = pools[div];
+      return { div, usedOff, usedSgt, pool, unassignedOff: pool.totalOfficers - usedOff, unassignedSgt: pool.totalSergeants - usedSgt };
+    });
+  }, [squads, pools]);
 
   const totalOfficers = useMemo(() =>
-    shifts.filter(s => s.enabled && (!filter || s.division === filter)).reduce((sum, s) => sum + s.officers, 0),
-  [shifts, filter]);
+    squads.filter(s => s.enabled && (!filter || s.division === filter)).reduce((sum, s) => sum + squadSize(s), 0),
+  [squads, filter]);
 
-  const thirteenHourCount = useMemo(() =>
-    shifts.filter(s => s.duration === 13 && s.enabled && (!filter || s.division === filter)).reduce((sum, s) => sum + s.officers, 0),
-  [shifts, filter]);
+  const thirteenCount = useMemo(() =>
+    squads.filter(s => s.shiftDuration >= 12 && s.enabled && (!filter || s.division === filter)).reduce((sum, s) => sum + squadSize(s), 0),
+  [squads, filter]);
 
-  const updateShift = useCallback((id: string, updates: Partial<Shift>) => {
-    setShifts(prev => prev.map(s => s.id === id ? { ...s, ...updates } : s));
-  }, []);
+  const displaySquads = useMemo(() => {
+    let f = squads.slice();
+    if (filter) f = f.filter(s => s.division === filter);
+    if (showThirteenOnly) f = f.filter(s => s.shiftDuration >= 12);
+    return f;
+  }, [squads, filter, showThirteenOnly]);
 
-  const toggleAllThirteen = useCallback(() => {
-    setShifts(prev => {
-      const anyEnabled = prev.some(s => s.duration === 13 && s.enabled);
-      return prev.map(s => s.duration === 13 ? { ...s, enabled: !anyEnabled } : s);
-    });
-  }, []);
+  const hourlyChart = useMemo(() =>
+    Array.from({ length: 24 }, (_, h) => ({
+      hour: h.toString().padStart(2, '0'),
+      current: Math.round(staffing[h].reduce((a, b) => a + b, 0) / 7 * 10) / 10,
+      without13: Math.round(without13[h].reduce((a, b) => a + b, 0) / 7 * 10) / 10,
+    })),
+  [staffing, without13]);
 
-  const resetToDefaults = useCallback(() => {
-    setShifts(DEFAULT_SHIFTS.map(s => ({ ...s, days: [...s.days] })));
-  }, []);
-
-  const displayShifts = useMemo(() => {
-    let filtered = shifts;
-    if (filter) filtered = filtered.filter(s => s.division === filter);
-    if (showThirteenOnly) filtered = filtered.filter(s => s.duration === 13);
-    return filtered;
-  }, [shifts, filter, showThirteenOnly]);
-
-  const hourlyChartData = useMemo(() =>
-    Array.from({ length: 24 }, (_, h) => {
-      const vals = staffing[h];
-      const avg = vals.reduce((a, b) => a + b, 0) / 7;
-      const w13vals = without13Staffing[h];
-      const w13avg = w13vals.reduce((a, b) => a + b, 0) / 7;
-      return {
-        hour: `${h.toString().padStart(2, '0')}`,
-        current: Math.round(avg * 10) / 10,
-        without13: Math.round(w13avg * 10) / 10,
-        bonus: Math.round((avg - w13avg) * 10) / 10,
-      };
-    }),
-  [staffing, without13Staffing]);
-
-  const perDivisionChart = useMemo(() => {
+  const perDivChart = useMemo(() => {
     if (filter) return null;
-    return Array.from({ length: 24 }, (_, h) => {
-      const central = computeStaffing(shifts, "Central")[h].reduce((a, b) => a + b, 0) / 7;
-      const pioneer = computeStaffing(shifts, "Pioneer")[h].reduce((a, b) => a + b, 0) / 7;
-      const liberty = computeStaffing(shifts, "Liberty")[h].reduce((a, b) => a + b, 0) / 7;
-      return {
-        hour: `${h.toString().padStart(2, '0')}`,
-        Central: Math.round(central * 10) / 10,
-        Pioneer: Math.round(pioneer * 10) / 10,
-        Liberty: Math.round(liberty * 10) / 10,
-      };
-    });
-  }, [shifts, filter]);
+    return Array.from({ length: 24 }, (_, h) => ({
+      hour: h.toString().padStart(2, '0'),
+      Central: Math.round(computeStaffing(squads, "Central")[h].reduce((a, b) => a + b, 0) / 7 * 10) / 10,
+      Pioneer: Math.round(computeStaffing(squads, "Pioneer")[h].reduce((a, b) => a + b, 0) / 7 * 10) / 10,
+      Liberty: Math.round(computeStaffing(squads, "Liberty")[h].reduce((a, b) => a + b, 0) / 7 * 10) / 10,
+    }));
+  }, [squads, filter]);
 
-  const minStaffingSlots = useMemo(() => {
+  const minSlots = useMemo(() => {
     const slots: { hour: number; day: number; value: number }[] = [];
-    for (let h = 0; h < 24; h++) {
-      for (let d = 0; d < 7; d++) {
-        slots.push({ hour: h, day: d, value: staffing[h][d] });
-      }
-    }
+    for (let h = 0; h < 24; h++) for (let d = 0; d < 7; d++) slots.push({ hour: h, day: d, value: staffing[h][d] });
     slots.sort((a, b) => a.value - b.value);
     return slots.slice(0, 5);
   }, [staffing]);
 
-  const thirteenAnyEnabled = shifts.some(s => s.duration === 13 && s.enabled);
+  const updateSquad = useCallback((id: string, u: Partial<Squad>) => {
+    setSquads(prev => prev.map(s => s.id === id ? { ...s, ...u } : s));
+  }, []);
 
-  const [recsOpen, setRecsOpen] = useState(false);
-  const [appliedRecs, setAppliedRecs] = useState<Set<string>>(new Set());
+  const addSquad = useCallback((div: Division) => {
+    const n = nextId;
+    setNextId(n + 1);
+    setSquads(prev => [...prev, {
+      id: `${div[0]}-new${n}`, label: `New-${n}`, division: div, watch: "Days",
+      sergeantId: "", officerCount: 6, shiftDuration: 10, startHour: 6,
+      workDays: [false, true, true, true, true, false, false], enabled: true,
+    }]);
+  }, [nextId]);
 
-  const recommendations = useMemo(() =>
-    generateRecommendations(shifts, staffing, stats),
-  [shifts, staffing, stats]);
+  const removeSquad = useCallback((id: string) => {
+    setSquads(prev => prev.filter(s => s.id !== id));
+  }, []);
 
-  const applyRecommendation = useCallback((rec: Recommendation) => {
-    setShifts(prev => rec.apply(prev));
+  const duplicateSquad = useCallback((sq: Squad) => {
+    const n = nextId;
+    setNextId(n + 1);
+    setSquads(prev => [...prev, { ...sq, id: `${sq.division[0]}-dup${n}`, label: `${sq.label}-copy`, sergeantId: "", workDays: [...sq.workDays] }]);
+  }, [nextId]);
+
+  const resetAll = useCallback(() => {
+    setSquads(DEFAULT_SQUADS.map(s => ({ ...s, workDays: [...s.workDays] })));
+    setPools({ ...DEFAULT_POOLS });
+    setAppliedRecs(new Set());
+  }, []);
+
+  const toggleAll13 = useCallback(() => {
+    setSquads(prev => {
+      const any13 = prev.some(s => s.shiftDuration >= 12 && s.enabled);
+      return prev.map(s => s.shiftDuration >= 12 ? { ...s, enabled: !any13 } : s);
+    });
+  }, []);
+
+  const applyRec = useCallback((rec: Recommendation) => {
+    setSquads(prev => rec.apply(prev));
     setAppliedRecs(prev => new Set(prev).add(rec.id));
   }, []);
+
+  const any13Enabled = squads.some(s => s.shiftDuration >= 12 && s.enabled);
 
   return (
     <div className="min-h-screen bg-slate-50">
       <Navigation />
-
       <div className="max-w-[1400px] mx-auto px-4 py-8">
+
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-slc-navy flex items-center gap-2" data-testid="text-shift-title">
-            <Shield className="w-6 h-6" /> 13-Hour Shift Analysis
+            <Shield className="w-6 h-6" /> Shift Analysis & Squad Builder
           </h1>
           <p className="text-slate-600 mt-1 max-w-3xl">
-            Interactive planning tool for analyzing shift configurations across Central, Pioneer, and Liberty divisions.
-            Adjust officer counts, shift durations, start times, and work days below to see real-time effects on citywide staffing coverage.
+            Configure squads across Central, Pioneer, and Liberty divisions. Each squad has 1 sergeant supervising officers (ideal: {IDEAL_MIN}-{IDEAL_MAX}).
+            All schedules target a {MAX_WEEKLY_HOURS}-hour work week. Shifts of 12+ hours include a mandatory {LUNCH_HOURS}-hour lunch (coverage is adjusted automatically).
           </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          {divSummaries.map(({ div, usedOff, usedSgt, pool, unassignedOff, unassignedSgt }) => (
+            <Card key={div} className={`border-2 ${unassignedOff < 0 || unassignedSgt < 0 ? 'border-red-300 bg-red-50' : 'border-slate-200'}`}>
+              <CardContent className="p-4">
+                <h3 className="font-semibold text-slc-navy text-sm mb-2 flex items-center gap-1.5">
+                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: DIV_COLORS[div] }} />
+                  {div} Division
+                </h3>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                  <div>
+                    <label className="text-slate-500">Total Officers</label>
+                    <input type="number" min={0} value={pool.totalOfficers}
+                      onChange={e => setPools(p => ({ ...p, [div]: { ...p[div], totalOfficers: parseInt(e.target.value) || 0 } }))}
+                      className="w-full border border-slate-300 rounded px-2 py-1 font-semibold text-sm" data-testid={`input-officers-${div}`} />
+                  </div>
+                  <div>
+                    <label className="text-slate-500">Total Sergeants</label>
+                    <input type="number" min={0} value={pool.totalSergeants}
+                      onChange={e => setPools(p => ({ ...p, [div]: { ...p[div], totalSergeants: parseInt(e.target.value) || 0 } }))}
+                      className="w-full border border-slate-300 rounded px-2 py-1 font-semibold text-sm" data-testid={`input-sergeants-${div}`} />
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <span className="text-slate-600">Assigned:</span>
+                    <span className="font-bold">{usedOff}</span>
+                    <span className={`text-[10px] px-1 rounded ${unassignedOff < 0 ? 'bg-red-200 text-red-800' : unassignedOff > 0 ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}`}>
+                      {unassignedOff < 0 ? `${Math.abs(unassignedOff)} over` : unassignedOff > 0 ? `${unassignedOff} free` : 'exact'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <span className="text-slate-600">Sgts used:</span>
+                    <span className="font-bold">{usedSgt}</span>
+                    <span className={`text-[10px] px-1 rounded ${unassignedSgt < 0 ? 'bg-red-200 text-red-800' : unassignedSgt > 0 ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}`}>
+                      {unassignedSgt < 0 ? `${Math.abs(unassignedSgt)} over` : unassignedSgt > 0 ? `${unassignedSgt} free` : 'exact'}
+                    </span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <div className="flex gap-1 bg-white border border-slate-200 rounded-lg p-1">
-            {(["all", "Central", "Pioneer", "Liberty"] as const).map(div => (
-              <Button
-                key={div}
-                size="sm"
-                variant={divisionFilter === div ? "default" : "ghost"}
-                className={divisionFilter === div ? "bg-slc-navy hover:bg-slc-navy/90" : ""}
-                onClick={() => setDivisionFilter(div)}
-                data-testid={`button-filter-${div.toLowerCase()}`}
-              >
-                {div === "all" ? "All Divisions" : div}
+            {(["all", ...DIVISIONS] as const).map(d => (
+              <Button key={d} size="sm" variant={divisionFilter === d ? "default" : "ghost"}
+                className={divisionFilter === d ? "bg-slc-navy hover:bg-slc-navy/90" : ""}
+                onClick={() => setDivisionFilter(d)} data-testid={`button-filter-${d.toString().toLowerCase()}`}>
+                {d === "all" ? "All Divisions" : d}
               </Button>
             ))}
           </div>
-
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={toggleAllThirteen}
-            className={`gap-1.5 ${!thirteenAnyEnabled ? 'border-red-300 bg-red-50 text-red-700' : ''}`}
-            data-testid="button-toggle-13hr"
-          >
-            {thirteenAnyEnabled ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-            {thirteenAnyEnabled ? "Disable All 13-Hour" : "Enable All 13-Hour"}
+          <Button size="sm" variant="outline" onClick={toggleAll13}
+            className={`gap-1.5 ${!any13Enabled ? 'border-red-300 bg-red-50 text-red-700' : ''}`} data-testid="button-toggle-13hr">
+            {any13Enabled ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            {any13Enabled ? "Disable 12/13hr" : "Enable 12/13hr"}
           </Button>
-
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setShowThirteenOnly(!showThirteenOnly)}
-            className={showThirteenOnly ? "bg-amber-50 border-amber-300" : ""}
-            data-testid="button-show-13-only"
-          >
-            {showThirteenOnly ? "Show All Shifts" : "Show 13hr Only"}
+          <Button size="sm" variant="outline" onClick={() => setShowThirteenOnly(!showThirteenOnly)}
+            className={showThirteenOnly ? "bg-amber-50 border-amber-300" : ""} data-testid="button-show-13-only">
+            {showThirteenOnly ? "Show All" : "12/13hr Only"}
           </Button>
-
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={resetToDefaults}
-            className="gap-1.5"
-            data-testid="button-reset"
-          >
+          <Button size="sm" variant="outline" onClick={resetAll} className="gap-1.5" data-testid="button-reset">
             <RotateCcw className="w-3 h-3" /> Reset
           </Button>
-
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => exportAnalysis(shifts, staffing, stats, without13Staffing, without13Stats)}
-            className="gap-1.5"
-            data-testid="button-export"
-          >
-            <Download className="w-3 h-3" /> Export Report
+          <Button size="sm" variant="outline" onClick={() => exportReport(squads, staffing, stats, pools)} className="gap-1.5" data-testid="button-export">
+            <Download className="w-3 h-3" /> Export
           </Button>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
-          <Card className="border-slate-200">
-            <CardContent className="p-3">
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Total Officers</p>
-              <p className="text-xl font-bold text-slc-navy" data-testid="text-total-officers">{totalOfficers}</p>
-            </CardContent>
-          </Card>
-          <Card className="border-slate-200">
-            <CardContent className="p-3">
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">On 13-Hour</p>
-              <p className="text-xl font-bold text-amber-600" data-testid="text-13hr-officers">
-                {thirteenHourCount}
-                <span className="text-xs font-normal text-slate-500 ml-1">({totalOfficers > 0 ? Math.round(thirteenHourCount / totalOfficers * 100) : 0}%)</span>
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="border-slate-200">
-            <CardContent className="p-3">
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Peak Staffing</p>
-              <p className="text-xl font-bold text-green-700" data-testid="text-peak-staffing">{stats.max}</p>
-            </CardContent>
-          </Card>
-          <Card className="border-slate-200">
-            <CardContent className="p-3">
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Min Staffing</p>
-              <p className="text-xl font-bold text-red-700" data-testid="text-min-staffing">{stats.min}</p>
-            </CardContent>
-          </Card>
-          <Card className="border-slate-200">
-            <CardContent className="p-3">
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Avg Staffing</p>
-              <p className="text-xl font-bold text-slate-700" data-testid="text-avg-staffing">{Math.round(stats.avg)}</p>
-            </CardContent>
-          </Card>
-          <Card className="border-slate-200">
-            <CardContent className="p-3">
-              <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">13hr Bonus Avg</p>
-              <p className="text-xl font-bold text-emerald-600" data-testid="text-13hr-bonus">
-                +{Math.round(stats.avg - without13Stats.avg)}
-              </p>
-            </CardContent>
-          </Card>
+          <Card><CardContent className="p-3">
+            <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Total Personnel</p>
+            <p className="text-xl font-bold text-slc-navy" data-testid="text-total">{totalOfficers}</p>
+          </CardContent></Card>
+          <Card><CardContent className="p-3">
+            <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">On 12/13hr</p>
+            <p className="text-xl font-bold text-amber-600" data-testid="text-13hr">{thirteenCount}
+              <span className="text-xs font-normal text-slate-500 ml-1">({totalOfficers > 0 ? Math.round(thirteenCount / totalOfficers * 100) : 0}%)</span>
+            </p>
+          </CardContent></Card>
+          <Card><CardContent className="p-3">
+            <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Peak (eff.)</p>
+            <p className="text-xl font-bold text-green-700" data-testid="text-peak">{Math.round(stats.max)}</p>
+          </CardContent></Card>
+          <Card><CardContent className="p-3">
+            <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Min (eff.)</p>
+            <p className="text-xl font-bold text-red-700" data-testid="text-min">{Math.round(stats.min)}</p>
+          </CardContent></Card>
+          <Card><CardContent className="p-3">
+            <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Avg (eff.)</p>
+            <p className="text-xl font-bold text-slate-700" data-testid="text-avg">{Math.round(stats.avg)}</p>
+          </CardContent></Card>
+          <Card><CardContent className="p-3">
+            <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">12/13hr Bonus</p>
+            <p className="text-xl font-bold text-emerald-600" data-testid="text-bonus">+{Math.round(stats.avg - without13Stats.avg)}</p>
+          </CardContent></Card>
         </div>
 
+        {constraints.length > 0 && (
+          <Card className={`mb-6 ${errors.length > 0 ? 'border-red-300 bg-red-50' : 'border-amber-300 bg-amber-50'}`}>
+            <CardContent className="p-4">
+              <div className="flex items-start gap-2">
+                <AlertTriangle className={`w-5 h-5 mt-0.5 shrink-0 ${errors.length > 0 ? 'text-red-600' : 'text-amber-600'}`} />
+                <div className="space-y-1">
+                  <p className="font-semibold text-sm">{errors.length > 0 ? 'Constraint Violations' : 'Warnings'}</p>
+                  {errors.map(c => <p key={c.id} className="text-xs text-red-700">&#x2716; {c.message}</p>)}
+                  {warnings.map(c => <p key={c.id} className="text-xs text-amber-700">&#x26A0; {c.message}</p>)}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        <Card className="border-slate-200 mb-6">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold text-slc-navy flex items-center gap-2">
+                <UserCheck className="w-4 h-4" /> Squad Configuration
+                <span className="text-xs font-normal text-slate-500">— 1 sergeant + officers per squad; crew works together on same days</span>
+              </CardTitle>
+              <div className="flex gap-1">
+                {(filter ? [filter] : DIVISIONS).map(div => (
+                  <Button key={div} size="sm" variant="outline" className="gap-1 text-xs h-7"
+                    onClick={() => addSquad(div)} data-testid={`button-add-${div.toLowerCase()}`}>
+                    <Plus className="w-3 h-3" /> {div}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200">
+                    <th className="px-2 py-2 text-left font-medium text-slate-600 w-14">Squad</th>
+                    {!filter && <th className="px-2 py-2 text-left font-medium text-slate-600 w-16">Div</th>}
+                    <th className="px-2 py-2 text-left font-medium text-slate-600 w-16">Watch</th>
+                    <th className="px-2 py-2 text-left font-medium text-slate-600 w-20">Sgt ID</th>
+                    <th className="px-2 py-2 text-center font-medium text-slate-600 w-20">Officers</th>
+                    <th className="px-2 py-2 text-center font-medium text-slate-600 w-12">Total</th>
+                    <th className="px-2 py-2 text-center font-medium text-slate-600 w-14">Hrs</th>
+                    <th className="px-2 py-2 text-center font-medium text-slate-600 w-16">Start</th>
+                    {DAY_LABELS.map(d => <th key={d} className="px-0 py-2 text-center font-medium text-slate-600 w-7">{d}</th>)}
+                    <th className="px-2 py-2 text-center font-medium text-slate-600 w-14">Hrs/Wk</th>
+                    <th className="px-1 py-2 text-center font-medium text-slate-600 w-16"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {displaySquads.map((sq, idx) => {
+                    const prev = idx > 0 ? displaySquads[idx - 1] : null;
+                    const divider = prev && (prev.division !== sq.division || prev.watch !== sq.watch);
+                    const wh = weeklyHours(sq);
+                    const overHrs = wh > MAX_WEEKLY_HOURS;
+                    const overSize = sq.officerCount > IDEAL_MAX;
+                    const underSize = sq.officerCount < IDEAL_MIN;
+
+                    return (
+                      <Fragment key={sq.id}>
+                        {divider && <tr><td colSpan={20} className="h-px bg-slate-300" /></tr>}
+                        <tr className={`border-b border-slate-100 transition-opacity
+                          ${!sq.enabled ? 'opacity-30' : ''}
+                          ${sq.shiftDuration >= 12 ? 'bg-amber-50/60' : ''}
+                          ${overHrs ? 'bg-red-50/60' : ''}`}>
+                          <td className="px-2 py-1">
+                            <input value={sq.label} onChange={e => updateSquad(sq.id, { label: e.target.value })}
+                              className="w-12 font-mono font-bold text-slc-navy border-b border-transparent hover:border-slate-300 focus:border-slc-navy outline-none bg-transparent text-sm"
+                              data-testid={`input-label-${sq.id}`} />
+                          </td>
+                          {!filter && <td className="px-2 py-1 text-xs text-slate-600">{sq.division}</td>}
+                          <td className="px-2 py-1">
+                            <select value={sq.watch} onChange={e => updateSquad(sq.id, { watch: e.target.value as Watch })}
+                              className={`text-[10px] px-1 py-0.5 rounded-full font-medium border-0 cursor-pointer ${WATCH_COLORS[sq.watch]}`}
+                              data-testid={`select-watch-${sq.id}`}>
+                              <option value="Days">Days</option>
+                              <option value="Afters">Afters</option>
+                              <option value="Graves">Graves</option>
+                            </select>
+                          </td>
+                          <td className="px-2 py-1">
+                            <input value={sq.sergeantId} onChange={e => updateSquad(sq.id, { sergeantId: e.target.value })}
+                              placeholder="Badge #" className="w-16 text-xs border-b border-transparent hover:border-slate-300 focus:border-slc-navy outline-none bg-transparent"
+                              data-testid={`input-sgt-${sq.id}`} />
+                          </td>
+                          <td className="px-2 py-1">
+                            <div className="flex items-center justify-center gap-0.5">
+                              <button className="w-5 h-5 rounded bg-slate-200 hover:bg-slate-300 flex items-center justify-center"
+                                onClick={() => updateSquad(sq.id, { officerCount: Math.max(0, sq.officerCount - 1) })} data-testid={`btn-dec-${sq.id}`}>
+                                <Minus className="w-3 h-3" />
+                              </button>
+                              <span className={`w-6 text-center font-bold text-sm ${overSize ? 'text-red-600' : underSize ? 'text-amber-600' : 'text-slate-800'}`}>{sq.officerCount}</span>
+                              <button className="w-5 h-5 rounded bg-slate-200 hover:bg-slate-300 flex items-center justify-center"
+                                onClick={() => updateSquad(sq.id, { officerCount: sq.officerCount + 1 })} data-testid={`btn-inc-${sq.id}`}>
+                                <Plus className="w-3 h-3" />
+                              </button>
+                            </div>
+                          </td>
+                          <td className="px-2 py-1 text-center text-xs font-semibold text-slate-500">{squadSize(sq)}</td>
+                          <td className="px-2 py-1 text-center">
+                            <select value={sq.shiftDuration} onChange={e => updateSquad(sq.id, { shiftDuration: parseInt(e.target.value) })}
+                              className={`text-xs px-1 py-0.5 rounded border cursor-pointer ${sq.shiftDuration >= 12 ? 'border-amber-400 bg-amber-100 font-bold text-amber-800' : 'border-slate-300'}`}
+                              data-testid={`select-dur-${sq.id}`}>
+                              <option value={8}>8</option><option value={10}>10</option><option value={12}>12</option><option value={13}>13</option>
+                            </select>
+                          </td>
+                          <td className="px-2 py-1 text-center">
+                            <select value={sq.startHour} onChange={e => updateSquad(sq.id, { startHour: parseInt(e.target.value) })}
+                              className="text-xs px-1 py-0.5 rounded border border-slate-300 cursor-pointer" data-testid={`select-start-${sq.id}`}>
+                              {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{formatHour(h)}</option>)}
+                            </select>
+                          </td>
+                          {DAY_LABELS.map((_, di) => (
+                            <td key={di} className="px-0 py-1 text-center">
+                              <input type="checkbox" checked={sq.workDays[di]}
+                                onChange={() => { const nd = [...sq.workDays]; nd[di] = !nd[di]; updateSquad(sq.id, { workDays: nd }); }}
+                                className="w-3.5 h-3.5 accent-slc-navy cursor-pointer" data-testid={`chk-${sq.id}-${di}`} />
+                            </td>
+                          ))}
+                          <td className={`px-2 py-1 text-center text-xs font-semibold ${overHrs ? 'text-red-600' : 'text-slate-600'}`}>
+                            {wh}{overHrs && '!'}
+                          </td>
+                          <td className="px-1 py-1">
+                            <div className="flex items-center gap-0.5">
+                              <input type="checkbox" checked={sq.enabled} onChange={() => updateSquad(sq.id, { enabled: !sq.enabled })}
+                                className="w-3 h-3 accent-green-600 cursor-pointer" data-testid={`chk-on-${sq.id}`} />
+                              <button onClick={() => duplicateSquad(sq)} className="w-5 h-5 rounded hover:bg-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-600"
+                                title="Duplicate" data-testid={`btn-dup-${sq.id}`}><Copy className="w-3 h-3" /></button>
+                              <button onClick={() => removeSquad(sq.id)} className="w-5 h-5 rounded hover:bg-red-100 flex items-center justify-center text-slate-400 hover:text-red-600"
+                                title="Remove" data-testid={`btn-del-${sq.id}`}><Trash2 className="w-3 h-3" /></button>
+                            </div>
+                          </td>
+                        </tr>
+                      </Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+
         <Card className={`mb-6 transition-colors ${recsOpen ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200'}`}>
-          <button
-            onClick={() => { setRecsOpen(!recsOpen); setAppliedRecs(new Set()); }}
-            className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-amber-50/50 rounded-t-lg transition-colors"
-            data-testid="button-toggle-recs"
-          >
+          <button onClick={() => { setRecsOpen(!recsOpen); setAppliedRecs(new Set()); }}
+            className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-amber-50/50 rounded-t-lg transition-colors" data-testid="button-toggle-recs">
             <div className="flex items-center gap-2">
               <Lightbulb className="w-5 h-5 text-amber-600" />
               <span className="font-semibold text-slc-navy text-sm">Efficiency Recommendations</span>
-              {recommendations.length > 0 && (
-                <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">
-                  {recommendations.length} suggestion{recommendations.length !== 1 ? 's' : ''}
-                </span>
-              )}
-              {recommendations.length === 0 && (
-                <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
-                  No issues found
-                </span>
-              )}
+              {recommendations.length > 0
+                ? <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">{recommendations.length}</span>
+                : <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">No issues</span>}
             </div>
             {recsOpen ? <ChevronDown className="w-4 h-4 text-slate-500" /> : <ChevronRight className="w-4 h-4 text-slate-500" />}
           </button>
-
           {recsOpen && (
             <CardContent className="pt-0 pb-4 px-4">
               {recommendations.length === 0 ? (
                 <div className="flex items-center gap-2 text-green-700 text-sm py-2">
-                  <Check className="w-4 h-4" />
-                  <span>Current configuration looks well-balanced. No immediate improvements identified.</span>
+                  <Check className="w-4 h-4" /> Current configuration looks well-balanced.
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <p className="text-xs text-slate-500">
-                    Based on your current shift configuration, here are suggested changes to improve coverage balance.
-                    Click "Apply" to make a change — you'll see the heatmap and charts update instantly.
-                  </p>
+                  <p className="text-xs text-slate-500">Suggestions based on your configuration. Click "Apply" to make a change instantly.</p>
                   {recommendations.map(rec => {
-                    const isApplied = appliedRecs.has(rec.id);
+                    const done = appliedRecs.has(rec.id);
                     return (
-                      <div
-                        key={rec.id}
-                        className={`rounded-lg border p-3 transition-all ${
-                          isApplied
-                            ? 'border-green-200 bg-green-50'
-                            : rec.severity === 'high'
-                              ? 'border-red-200 bg-red-50/50'
-                              : rec.severity === 'medium'
-                                ? 'border-amber-200 bg-amber-50/50'
-                                : 'border-slate-200 bg-white'
-                        }`}
-                        data-testid={`rec-${rec.id}`}
-                      >
+                      <div key={rec.id} className={`rounded-lg border p-3 ${done ? 'border-green-200 bg-green-50' : rec.severity === 'high' ? 'border-red-200 bg-red-50/50' : rec.severity === 'medium' ? 'border-amber-200 bg-amber-50/50' : 'border-slate-200 bg-white'}`}
+                        data-testid={`rec-${rec.id}`}>
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded ${
-                                rec.severity === 'high' ? 'bg-red-100 text-red-700' :
-                                rec.severity === 'medium' ? 'bg-amber-100 text-amber-700' :
-                                'bg-slate-100 text-slate-600'
-                              }`}>
-                                {rec.severity}
-                              </span>
+                              <span className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded ${rec.severity === 'high' ? 'bg-red-100 text-red-700' : rec.severity === 'medium' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'}`}>{rec.severity}</span>
                               <h4 className="font-semibold text-sm text-slate-800">{rec.title}</h4>
                             </div>
-                            <p className="text-xs text-slate-600 leading-relaxed">{rec.description}</p>
-                            <p className="text-xs font-medium text-emerald-700 mt-1 flex items-center gap-1">
-                              <Zap className="w-3 h-3" /> {rec.impact}
-                            </p>
+                            <p className="text-xs text-slate-600">{rec.description}</p>
+                            <p className="text-xs font-medium text-emerald-700 mt-1 flex items-center gap-1"><Zap className="w-3 h-3" /> {rec.impact}</p>
                           </div>
-                          <Button
-                            size="sm"
-                            variant={isApplied ? "outline" : "default"}
-                            className={`shrink-0 gap-1 text-xs ${
-                              isApplied
-                                ? 'border-green-300 text-green-700 bg-green-50 cursor-default'
-                                : 'bg-slc-navy hover:bg-slc-navy/90'
-                            }`}
-                            onClick={() => !isApplied && applyRecommendation(rec)}
-                            disabled={isApplied}
-                            data-testid={`button-apply-${rec.id}`}
-                          >
-                            {isApplied ? (
-                              <><Check className="w-3 h-3" /> Applied</>
-                            ) : (
-                              <><ArrowRightLeft className="w-3 h-3" /> Apply</>
-                            )}
+                          <Button size="sm" disabled={done} onClick={() => !done && applyRec(rec)}
+                            className={`shrink-0 gap-1 text-xs ${done ? 'border-green-300 text-green-700 bg-green-50' : 'bg-slc-navy hover:bg-slc-navy/90'}`}
+                            variant={done ? "outline" : "default"} data-testid={`btn-apply-${rec.id}`}>
+                            {done ? <><Check className="w-3 h-3" /> Applied</> : <><ArrowRightLeft className="w-3 h-3" /> Apply</>}
                           </Button>
                         </div>
                       </div>
@@ -727,131 +720,9 @@ export default function ShiftAnalysis() {
         <Card className="border-slate-200 mb-6">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-semibold text-slc-navy flex items-center gap-2">
-              <Clock className="w-4 h-4" /> Shift Configuration
+              <Users className="w-4 h-4" /> Effective Staffing Heatmap
               <span className="text-xs font-normal text-slate-500">
-                — adjust officers, duration, start times, and work days; changes update coverage instantly
-              </span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200">
-                    <th className="px-3 py-2 text-left font-medium text-slate-600 w-12">Shift</th>
-                    {!filter && <th className="px-3 py-2 text-left font-medium text-slate-600">Division</th>}
-                    <th className="px-3 py-2 text-left font-medium text-slate-600">Watch</th>
-                    <th className="px-3 py-2 text-center font-medium text-slate-600">Officers</th>
-                    <th className="px-3 py-2 text-center font-medium text-slate-600">Hrs</th>
-                    <th className="px-3 py-2 text-center font-medium text-slate-600">Start</th>
-                    {DAY_LABELS.map(d => (
-                      <th key={d} className="px-0.5 py-2 text-center font-medium text-slate-600 w-8">{d}</th>
-                    ))}
-                    <th className="px-2 py-2 text-center font-medium text-slate-600 w-10">On</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {displayShifts.map((shift, idx) => {
-                    const prev = idx > 0 ? displayShifts[idx - 1] : null;
-                    const showDivider = prev && (prev.division !== shift.division || prev.watch !== shift.watch);
-
-                    return (
-                      <Fragment key={shift.id}>
-                        {showDivider && (
-                          <tr><td colSpan={20} className="h-px bg-slate-300" /></tr>
-                        )}
-                        <tr className={`border-b border-slate-100 transition-opacity ${!shift.enabled ? 'opacity-30' : ''} ${shift.duration === 13 ? 'bg-amber-50/60' : ''}`}>
-                          <td className="px-3 py-1 font-mono font-bold text-slc-navy">{shift.name}</td>
-                          {!filter && <td className="px-3 py-1 text-xs text-slate-600">{shift.division}</td>}
-                          <td className="px-3 py-1">
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${WATCH_COLORS[shift.watch]}`}>
-                              {shift.watch}
-                            </span>
-                          </td>
-                          <td className="px-3 py-1">
-                            <div className="flex items-center justify-center gap-0.5">
-                              <button
-                                className="w-5 h-5 rounded bg-slate-200 hover:bg-slate-300 flex items-center justify-center"
-                                onClick={() => updateShift(shift.id, { officers: Math.max(0, shift.officers - 1) })}
-                                data-testid={`button-decrease-${shift.id}`}
-                              >
-                                <Minus className="w-3 h-3" />
-                              </button>
-                              <span className="w-6 text-center font-bold text-sm">{shift.officers}</span>
-                              <button
-                                className="w-5 h-5 rounded bg-slate-200 hover:bg-slate-300 flex items-center justify-center"
-                                onClick={() => updateShift(shift.id, { officers: shift.officers + 1 })}
-                                data-testid={`button-increase-${shift.id}`}
-                              >
-                                <Plus className="w-3 h-3" />
-                              </button>
-                            </div>
-                          </td>
-                          <td className="px-2 py-1 text-center">
-                            <select
-                              value={shift.duration}
-                              onChange={(e) => updateShift(shift.id, { duration: parseInt(e.target.value) })}
-                              className={`text-xs px-1 py-0.5 rounded border cursor-pointer ${shift.duration === 13 ? 'border-amber-400 bg-amber-100 font-bold text-amber-800' : 'border-slate-300'}`}
-                              data-testid={`select-duration-${shift.id}`}
-                            >
-                              <option value={8}>8</option>
-                              <option value={10}>10</option>
-                              <option value={12}>12</option>
-                              <option value={13}>13</option>
-                            </select>
-                          </td>
-                          <td className="px-2 py-1 text-center">
-                            <select
-                              value={shift.startHour}
-                              onChange={(e) => updateShift(shift.id, { startHour: parseInt(e.target.value) })}
-                              className="text-xs px-1 py-0.5 rounded border border-slate-300 cursor-pointer"
-                              data-testid={`select-start-${shift.id}`}
-                            >
-                              {Array.from({ length: 24 }, (_, h) => (
-                                <option key={h} value={h}>{formatHour(h)}</option>
-                              ))}
-                            </select>
-                          </td>
-                          {DAY_LABELS.map((_, dayIdx) => (
-                            <td key={dayIdx} className="px-0 py-1 text-center">
-                              <input
-                                type="checkbox"
-                                checked={shift.days[dayIdx]}
-                                onChange={() => {
-                                  const newDays = [...shift.days];
-                                  newDays[dayIdx] = !newDays[dayIdx];
-                                  updateShift(shift.id, { days: newDays });
-                                }}
-                                className="w-3.5 h-3.5 accent-slc-navy cursor-pointer"
-                                data-testid={`checkbox-day-${shift.id}-${dayIdx}`}
-                              />
-                            </td>
-                          ))}
-                          <td className="px-2 py-1 text-center">
-                            <input
-                              type="checkbox"
-                              checked={shift.enabled}
-                              onChange={() => updateShift(shift.id, { enabled: !shift.enabled })}
-                              className="w-3.5 h-3.5 accent-green-600 cursor-pointer"
-                              data-testid={`checkbox-enabled-${shift.id}`}
-                            />
-                          </td>
-                        </tr>
-                      </Fragment>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-slate-200 mb-6">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-slc-navy flex items-center gap-2">
-              <Users className="w-4 h-4" /> Staffing Coverage Heatmap
-              <span className="text-xs font-normal text-slate-500">
-                — officers on duty by hour and day of week {filter ? `(${filter} only)` : '(all divisions)'}
+                — officers available for service (after {LUNCH_HOURS}hr lunch deduction on 12/13hr shifts)
               </span>
             </CardTitle>
           </CardHeader>
@@ -861,55 +732,34 @@ export default function ShiftAnalysis() {
                 <thead>
                   <tr>
                     <th className="px-2 py-1.5 text-left font-medium text-slate-600 border-b border-slate-200 w-20">Hour</th>
-                    {DAY_FULL.map((d, i) => (
-                      <th key={i} className="px-2 py-1.5 text-center font-medium text-slate-600 border-b border-slate-200 min-w-[70px]">
-                        {d.substring(0, 3)}
-                      </th>
-                    ))}
+                    {DAY_FULL.map((d, i) => <th key={i} className="px-2 py-1.5 text-center font-medium text-slate-600 border-b border-slate-200 min-w-[70px]">{d.substring(0, 3)}</th>)}
                     <th className="px-2 py-1.5 text-center font-medium text-slate-600 border-b border-slate-200 min-w-[50px]">Avg</th>
                   </tr>
                 </thead>
                 <tbody>
                   {Array.from({ length: 24 }, (_, h) => {
-                    const rowValues = staffing[h];
-                    const rowAvg = rowValues.reduce((a, b) => a + b, 0) / 7;
+                    const row = staffing[h];
+                    const avg = row.reduce((a, b) => a + b, 0) / 7;
                     return (
                       <tr key={h}>
-                        <td className="px-2 py-1 font-mono text-xs text-slate-600 border-r border-slate-200 whitespace-nowrap">
-                          {formatHour(h)}
-                        </td>
-                        {rowValues.map((val, d) => (
-                          <td
-                            key={d}
-                            className="px-2 py-1 text-center font-bold text-xs border border-slate-100"
-                            style={{
-                              backgroundColor: getHeatColor(val, stats.max),
-                              color: val > stats.max * 0.65 ? '#fff' : '#1e293b',
-                            }}
-                            data-testid={`cell-staffing-${h}-${d}`}
-                          >
-                            {val}
+                        <td className="px-2 py-1 font-mono text-xs text-slate-600 border-r border-slate-200 whitespace-nowrap">{formatHour(h)}</td>
+                        {row.map((val, d) => (
+                          <td key={d} className="px-2 py-1 text-center font-bold text-xs border border-slate-100"
+                            style={{ backgroundColor: getHeatColor(val, stats.max), color: val > stats.max * 0.65 ? '#fff' : '#1e293b' }}
+                            data-testid={`cell-${h}-${d}`}>
+                            {Math.round(val)}
                           </td>
                         ))}
-                        <td className="px-2 py-1 text-center text-xs font-semibold text-slate-700 bg-slate-50 border-l border-slate-200">
-                          {Math.round(rowAvg)}
-                        </td>
+                        <td className="px-2 py-1 text-center text-xs font-semibold text-slate-700 bg-slate-50 border-l border-slate-200">{Math.round(avg)}</td>
                       </tr>
                     );
                   })}
                   <tr className="border-t-2 border-slate-300 bg-slate-50">
                     <td className="px-2 py-1.5 font-semibold text-xs text-slate-700">Daily Avg</td>
-                    {Array.from({ length: 7 }, (_, d) => {
-                      const dayAvg = staffing.reduce((sum, row) => sum + row[d], 0) / 24;
-                      return (
-                        <td key={d} className="px-2 py-1.5 text-center font-bold text-xs text-slate-700">
-                          {Math.round(dayAvg)}
-                        </td>
-                      );
-                    })}
-                    <td className="px-2 py-1.5 text-center font-bold text-xs text-slc-navy">
-                      {Math.round(stats.avg)}
-                    </td>
+                    {Array.from({ length: 7 }, (_, d) => (
+                      <td key={d} className="px-2 py-1.5 text-center font-bold text-xs text-slate-700">{Math.round(staffing.reduce((s, r) => s + r[d], 0) / 24)}</td>
+                    ))}
+                    <td className="px-2 py-1.5 text-center font-bold text-xs text-slc-navy">{Math.round(stats.avg)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -917,7 +767,7 @@ export default function ShiftAnalysis() {
           </CardContent>
         </Card>
 
-        {minStaffingSlots.length > 0 && minStaffingSlots[0].value < stats.avg * 0.7 && (
+        {minSlots.length > 0 && minSlots[0].value < stats.avg * 0.7 && (
           <Card className="border-red-200 bg-red-50 mb-6">
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
@@ -925,11 +775,7 @@ export default function ShiftAnalysis() {
                 <div>
                   <p className="font-semibold text-red-800 text-sm">Lowest Staffing Windows</p>
                   <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-1">
-                    {minStaffingSlots.map((slot, i) => (
-                      <p key={i} className="text-sm text-red-700">
-                        {DAY_FULL[slot.day]} {formatHour(slot.hour)} — <strong>{slot.value} officers</strong>
-                      </p>
-                    ))}
+                    {minSlots.map((s, i) => <p key={i} className="text-sm text-red-700">{DAY_FULL[s.day]} {formatHour(s.hour)} — <strong>{Math.round(s.value)} effective officers</strong></p>)}
                   </div>
                 </div>
               </div>
@@ -939,46 +785,29 @@ export default function ShiftAnalysis() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           <Card className="border-slate-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold text-slc-navy">
-                Average Hourly Staffing — With vs Without 13-Hour Shifts
-              </CardTitle>
-            </CardHeader>
+            <CardHeader className="pb-2"><CardTitle className="text-sm font-semibold text-slc-navy">Avg Hourly — With vs Without 12/13hr Shifts</CardTitle></CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
-                <AreaChart data={hourlyChartData}>
+                <AreaChart data={hourlyChart}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="hour" tick={{ fontSize: 10 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip
-                    formatter={(value: number, name: string) => [
-                      `${value} officers`,
-                      name === "current" ? "With 13hr" : name === "without13" ? "Without 13hr" : "13hr Bonus"
-                    ]}
-                  />
-                  <Legend formatter={(value) => value === "current" ? "With 13hr" : value === "without13" ? "Without 13hr" : "13hr Bonus"} />
+                  <XAxis dataKey="hour" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 11 }} />
+                  <Tooltip formatter={(v: number, n: string) => [`${v} eff. officers`, n === "current" ? "With 12/13hr" : "Without 12/13hr"]} />
+                  <Legend formatter={v => v === "current" ? "With 12/13hr" : "Without 12/13hr"} />
                   <Area type="monotone" dataKey="current" stroke="#005695" fill="#005695" fillOpacity={0.2} strokeWidth={2} />
                   <Area type="monotone" dataKey="without13" stroke="#dc2626" fill="#dc2626" fillOpacity={0.1} strokeWidth={2} strokeDasharray="5 5" />
                 </AreaChart>
               </ResponsiveContainer>
             </CardContent>
           </Card>
-
-          {perDivisionChart ? (
+          {perDivChart ? (
             <Card className="border-slate-200">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-semibold text-slc-navy">
-                  Average Hourly Staffing by Division
-                </CardTitle>
-              </CardHeader>
+              <CardHeader className="pb-2"><CardTitle className="text-sm font-semibold text-slc-navy">Avg Hourly by Division</CardTitle></CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={perDivisionChart}>
+                  <BarChart data={perDivChart}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="hour" tick={{ fontSize: 10 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip />
-                    <Legend />
+                    <XAxis dataKey="hour" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 11 }} />
+                    <Tooltip /><Legend />
                     <Bar dataKey="Central" stackId="a" fill={DIV_COLORS.Central} />
                     <Bar dataKey="Pioneer" stackId="a" fill={DIV_COLORS.Pioneer} />
                     <Bar dataKey="Liberty" stackId="a" fill={DIV_COLORS.Liberty} />
@@ -988,18 +817,13 @@ export default function ShiftAnalysis() {
             </Card>
           ) : (
             <Card className="border-slate-200">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-semibold text-slc-navy">
-                  {filter} Division — Hourly Coverage
-                </CardTitle>
-              </CardHeader>
+              <CardHeader className="pb-2"><CardTitle className="text-sm font-semibold text-slc-navy">{filter} — Hourly Coverage</CardTitle></CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={hourlyChartData}>
+                  <BarChart data={hourlyChart}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="hour" tick={{ fontSize: 10 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip formatter={(value: number) => [`${value} officers`]} />
+                    <XAxis dataKey="hour" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 11 }} />
+                    <Tooltip formatter={(v: number) => [`${v} eff. officers`]} />
                     <Bar dataKey="current" fill={filter ? DIV_COLORS[filter] : "#005695"} radius={[2, 2, 0, 0]} name="Officers" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -1010,37 +834,17 @@ export default function ShiftAnalysis() {
 
         <Card className="border-blue-200 bg-blue-50 mb-6">
           <CardContent className="p-4">
-            <h3 className="font-semibold text-slc-navy text-sm mb-2">13-Hour Shift Impact Summary</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div>
-                <p className="text-slate-600 font-medium">Coverage Improvement</p>
-                <p className="text-slate-800">
-                  The 13-hour shifts add an average of <strong className="text-emerald-700">+{Math.round(stats.avg - without13Stats.avg)} officers/hour</strong> across
-                  all hours compared to running only 10-hour shifts.
-                </p>
-              </div>
-              <div>
-                <p className="text-slate-600 font-medium">Minimum Staffing Change</p>
-                <p className="text-slate-800">
-                  Minimum staffing {stats.min > without13Stats.min ? 'improves' : 'stays at'}{' '}
-                  <strong className={stats.min > without13Stats.min ? 'text-emerald-700' : 'text-slate-700'}>
-                    {without13Stats.min} → {stats.min} officers
-                  </strong>
-                  {' '}with 13-hour shifts enabled.
-                </p>
-              </div>
-              <div>
-                <p className="text-slate-600 font-medium">Peak Overlap</p>
-                <p className="text-slate-800">
-                  Peak staffing reaches <strong>{stats.max} officers</strong> (vs {without13Stats.max} without 13hr),
-                  providing <strong className="text-emerald-700">+{stats.max - without13Stats.max}</strong> additional officers during peak hours.
-                </p>
-              </div>
+            <h3 className="font-semibold text-slc-navy text-sm mb-2">Configuration Rules</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-700">
+              <div className="flex items-start gap-2"><Check className="w-3.5 h-3.5 text-slc-navy mt-0.5 shrink-0" /><span>Each squad has <strong>1 sergeant + {IDEAL_MIN}-{IDEAL_MAX} officers</strong> (ideal supervision ratio)</span></div>
+              <div className="flex items-start gap-2"><Check className="w-3.5 h-3.5 text-slc-navy mt-0.5 shrink-0" /><span>Entire crew works the <strong>same days</strong> with their sergeant</span></div>
+              <div className="flex items-start gap-2"><Check className="w-3.5 h-3.5 text-slc-navy mt-0.5 shrink-0" /><span><strong>{MAX_WEEKLY_HOURS}-hour work week</strong> max (10hr×4d = 40hr, 13hr×3d = 39hr)</span></div>
+              <div className="flex items-start gap-2"><Check className="w-3.5 h-3.5 text-slc-navy mt-0.5 shrink-0" /><span>12/13hr shifts include <strong>{LUNCH_HOURS}hr lunch</strong> (staggered, reduces effective coverage)</span></div>
             </div>
           </CardContent>
         </Card>
-      </div>
 
+      </div>
       <Footer />
     </div>
   );
