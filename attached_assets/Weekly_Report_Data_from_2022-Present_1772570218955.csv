@@ -30168,3 +30168,66 @@ Arrests,Misdemeanor citations,summons number,49,10/13/2025,Citywide,21:56.8
 Arrests,Misdemeanor citations,summons number,49,12/23/2025,Citywide,21:56.8
 Arrests,Misdemeanor citations,summons number,51,11/04/2025,Citywide,21:56.8
 Arrests,Misdemeanor citations,summons number,53,10/28/2025,Citywide,21:56.8
+CAD,Call For Service,incidents,380,03/04/2026,Citywide,21:56.8
+CAD,Call For Service,incidents,380,03/05/2026,Citywide,21:56.8
+CAD,Call For Service,incidents,380,03/06/2026,Citywide,21:56.8
+CAD,Call For Service,incidents,379,03/07/2026,Citywide,21:56.8
+CAD,Call For Service,incidents,342,03/08/2026,Citywide,21:56.8
+CAD,Call For Service,incidents,342,03/09/2026,Citywide,21:56.8
+CAD,Call For Service,incidents,341,03/10/2026,Citywide,21:56.8
+CAD,OnView,incidents,242,03/04/2026,Citywide,21:56.8
+CAD,OnView,incidents,242,03/05/2026,Citywide,21:56.8
+CAD,OnView,incidents,242,03/06/2026,Citywide,21:56.8
+CAD,OnView,incidents,241,03/07/2026,Citywide,21:56.8
+CAD,OnView,incidents,313,03/08/2026,Citywide,21:56.8
+CAD,OnView,incidents,313,03/09/2026,Citywide,21:56.8
+CAD,OnView,incidents,313,03/10/2026,Citywide,21:56.8
+Index crimes,Property,offenses,25,03/04/2026,Citywide,21:56.8
+Index crimes,Property,offenses,25,03/05/2026,Citywide,21:56.8
+Index crimes,Property,offenses,25,03/06/2026,Citywide,21:56.8
+Index crimes,Property,offenses,24,03/07/2026,Citywide,21:56.8
+Index crimes,Property,offenses,11,03/08/2026,Citywide,21:56.8
+Index crimes,Property,offenses,11,03/09/2026,Citywide,21:56.8
+Index crimes,Property,offenses,12,03/10/2026,Citywide,21:56.8
+Index crimes,Violent,offenses,5,03/04/2026,Citywide,21:56.8
+Index crimes,Violent,offenses,5,03/05/2026,Citywide,21:56.8
+Index crimes,Violent,offenses,5,03/06/2026,Citywide,21:56.8
+Index crimes,Violent,offenses,4,03/07/2026,Citywide,21:56.8
+Index crimes,Violent,offenses,3,03/08/2026,Citywide,21:56.8
+Index crimes,Violent,offenses,3,03/09/2026,Citywide,21:56.8
+Index crimes,Violent,offenses,2,03/10/2026,Citywide,21:56.8
+Guns,Guns seized,guns,1,03/04/2026,Citywide,21:56.8
+Guns,Guns seized,guns,1,03/05/2026,Citywide,21:56.8
+Guns,Guns seized,guns,1,03/06/2026,Citywide,21:56.8
+Guns,Guns seized,guns,2,03/07/2026,Citywide,21:56.8
+Guns,Guns seized,guns,1,03/08/2026,Citywide,21:56.8
+Guns,Guns seized,guns,1,03/09/2026,Citywide,21:56.8
+Guns,Guns seized,guns,0,03/10/2026,Citywide,21:56.8
+Stolen vehicles,Recovered stolen vehicle,cases,1,03/04/2026,Citywide,21:56.8
+Stolen vehicles,Recovered stolen vehicle,cases,1,03/05/2026,Citywide,21:56.8
+Stolen vehicles,Recovered stolen vehicle,cases,1,03/06/2026,Citywide,21:56.8
+Stolen vehicles,Recovered stolen vehicle,cases,0,03/07/2026,Citywide,21:56.8
+Stolen vehicles,Recovered stolen vehicle,cases,1,03/08/2026,Citywide,21:56.8
+Stolen vehicles,Recovered stolen vehicle,cases,0,03/09/2026,Citywide,21:56.8
+Stolen vehicles,Recovered stolen vehicle,cases,0,03/10/2026,Citywide,21:56.8
+Drugs,Cocaine,Powder - Gram,3,03/05/2026,Citywide,21:56.8
+Drugs,Cocaine,Powder - Gram,2,03/06/2026,Citywide,21:56.8
+Drugs,Cocaine,Powder - Gram,4,03/08/2026,Citywide,21:56.8
+Drugs,Cocaine,Powder - Gram,3,03/09/2026,Citywide,21:56.8
+Drugs,Fentanyl,Pill/Tablet - Dosage Units/Items,200,03/04/2026,Citywide,21:56.8
+Drugs,Fentanyl,Pill/Tablet - Dosage Units/Items,213,03/06/2026,Citywide,21:56.8
+Drugs,Fentanyl,Pill/Tablet - Dosage Units/Items,1,03/09/2026,Citywide,21:56.8
+Drugs,Fentanyl,Powder - Gram,4,03/05/2026,Citywide,21:56.8
+Drugs,Fentanyl,Powder - Gram,3,03/06/2026,Citywide,21:56.8
+Drugs,Methamphetamine,Crystal - Gram,30,03/04/2026,Citywide,21:56.8
+Drugs,Methamphetamine,Crystal - Gram,31,03/06/2026,Citywide,21:56.8
+Drugs,Methamphetamine,Crystal - Gram,8,03/08/2026,Citywide,21:56.8
+Drugs,Methamphetamine,Crystal - Gram,7,03/10/2026,Citywide,21:56.8
+Drugs,Methamphetamine,Rock - Gram,2,03/08/2026,Citywide,21:56.8
+Drugs,Methamphetamine,Rock - Gram,2,03/10/2026,Citywide,21:56.8
+Drugs,Opium,Pill/Tablet - Dosage Units/Items,2,03/05/2026,Citywide,21:56.8
+Drugs,Opium,Pill/Tablet - Dosage Units/Items,2,03/06/2026,Citywide,21:56.8
+Drugs,Opium,Pill/Tablet - Dosage Units/Items,3,03/08/2026,Citywide,21:56.8
+Drugs,Opium,Pill/Tablet - Dosage Units/Items,2,03/09/2026,Citywide,21:56.8
+Drugs,Opium,Powder - Gram,1,03/04/2026,Citywide,21:56.8
+Drugs,Heroin,Powder - Gram,1,03/05/2026,Citywide,21:56.8

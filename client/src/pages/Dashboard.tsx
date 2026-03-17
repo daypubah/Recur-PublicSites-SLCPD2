@@ -10,7 +10,7 @@ import {
   Send, BarChart3, TrendingUp, TrendingDown,
   AlertTriangle, CheckCircle, Info, Loader2, MessageSquare, RefreshCw,
   Shield, Activity, Target, ChevronDown, ChevronUp, Lightbulb,
-  FileText, Calendar, Filter, Syringe, UserCheck,
+  FileText, Calendar, Filter, Syringe, UserCheck, Lock, Eye, EyeOff,
 } from "lucide-react";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid,
@@ -1172,7 +1172,72 @@ function ChatPanel({ dateRange }: { dateRange: { startDate?: string; endDate?: s
   );
 }
 
+const DASHBOARD_PASSWORD = "SLCPD2026";
+
+function DashboardPasswordGate({ onUnlock }: { onUnlock: () => void }) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === DASHBOARD_PASSWORD) {
+      onUnlock();
+    } else {
+      setError(true);
+      setTimeout(() => setError(false), 2000);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col font-sans bg-slate-50">
+      <Navigation />
+      <div className="flex-1 flex items-center justify-center px-4">
+        <div className="max-w-md w-full text-center">
+          <div className="w-20 h-20 bg-slc-navy rounded-2xl flex items-center justify-center mx-auto mb-8">
+            <Lock className="w-10 h-10 text-white" />
+          </div>
+          <h1 className="text-3xl font-serif font-bold text-slc-navy mb-3" data-testid="text-dashboard-locked">
+            Leadership Dashboard
+          </h1>
+          <p className="text-slate-500 mb-8">
+            This dashboard contains SLCPD operational data and analytics. Enter the access code to continue.
+          </p>
+          <form onSubmit={handleSubmit} className="flex gap-3">
+            <div className="relative grow">
+              <Input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter access code"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className={`h-12 text-lg pr-12 ${error ? "border-red-400 ring-2 ring-red-100" : ""}`}
+                data-testid="input-dashboard-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                data-testid="button-toggle-dashboard-password"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
+            <Button type="submit" className="h-12 px-8 bg-slc-navy hover:bg-slc-navy/90 text-white font-bold" data-testid="button-dashboard-unlock">
+              Access
+            </Button>
+          </form>
+          {error && (
+            <p className="text-red-500 text-sm mt-3 font-medium" data-testid="text-dashboard-password-error">Incorrect access code. Please try again.</p>
+          )}
+        </div>
+      </div>
+      <Footer />
+    </div>
+  );
+}
+
 export default function Dashboard() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [preset, setPreset] = useState<DatePreset>("90d");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
@@ -1193,6 +1258,7 @@ export default function Dashboard() {
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: isAuthenticated,
   });
 
   const { data: trends } = useQuery<WeeklyTrendPoint[]>({
@@ -1202,6 +1268,7 @@ export default function Dashboard() {
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: isAuthenticated,
   });
 
   const { data: summary } = useQuery<SummaryStats>({
@@ -1211,10 +1278,12 @@ export default function Dashboard() {
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: isAuthenticated,
   });
 
   const { data: yearComparison } = useQuery<YearCategoryData[]>({
     queryKey: ["/api/dashboard/year-comparison"],
+    enabled: isAuthenticated,
   });
 
   const { data: drugTrends } = useQuery<DrugTrendPoint[]>({
@@ -1224,6 +1293,7 @@ export default function Dashboard() {
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: isAuthenticated,
   });
 
   const { data: arrestTrends } = useQuery<ArrestTrendPoint[]>({
@@ -1233,6 +1303,7 @@ export default function Dashboard() {
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: isAuthenticated,
   });
 
   const { data: campingData } = useQuery<CampingData>({
@@ -1246,6 +1317,7 @@ export default function Dashboard() {
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
     },
+    enabled: isAuthenticated,
   });
 
   const insightsForceRefreshRef = useRef(false);
@@ -1303,6 +1375,10 @@ export default function Dashboard() {
     analysisForceRefreshRef.current = true;
     setAnalysisRefreshKey(k => k + 1);
   };
+
+  if (!isAuthenticated) {
+    return <DashboardPasswordGate onUnlock={() => setIsAuthenticated(true)} />;
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
