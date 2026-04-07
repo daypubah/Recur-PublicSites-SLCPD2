@@ -6,6 +6,7 @@ import { insertNewsArticleSchema, insertAlertSchema, insertContactSchema, insert
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
 import { loadCsvData, getWeeklyTrends, getYearOverYearComparison, getDrugTrends, getArrestTrends, getSummaryStats, getCampingData, getAllDataAsContext } from "./dashboardData";
+import { loadSurveyData } from "./surveyAnalysis";
 import { chatWithData, generateInsights, generateStrategicAnalysis } from "./openai";
 
 
@@ -143,6 +144,16 @@ export async function registerRoutes(
   app.get("/api/survey-external", async (_req, res) => {
     const responses = await storage.getExternalSurveyResponses();
     res.json(responses);
+  });
+
+  app.get("/api/survey-results/summary", async (_req, res) => {
+    try {
+      const summary = loadSurveyData();
+      res.json(summary);
+    } catch (err) {
+      console.error("Failed to load survey results:", err);
+      res.status(500).json({ error: "Failed to load survey results" });
+    }
   });
 
   app.get("/api/dashboard/trends", async (req, res) => {

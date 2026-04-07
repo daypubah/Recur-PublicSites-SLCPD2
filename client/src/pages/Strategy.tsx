@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -185,6 +185,391 @@ function SectionNotes({ sectionId, sectionLabel }: { sectionId: string; sectionL
   );
 }
 
+interface MultiSelectTally { label: string; count: number; percent: number; }
+interface RatingDistribution { value: number; count: number; }
+interface RatingSummary { avg: number; n: number; scale: string; distribution: RatingDistribution[]; }
+interface SurveyData {
+  internal: {
+    totalResponses: number;
+    roles: Record<string, number>;
+    tenure: Record<string, number>;
+    ratings: Record<string, RatingSummary> & { diversifiedResponse?: Record<string, number> };
+    priorities: MultiSelectTally[];
+    investments: MultiSelectTally[];
+    trainingNeeds: MultiSelectTally[];
+    openEndedCounts: { question: string; responseCount: number }[];
+  };
+  external: {
+    totalResponses: number;
+    respondentTypes: Record<string, number>;
+    community: { totalResponses: number; safetyRating: RatingSummary; safetyImproved: Record<string, number>; responsiveness: RatingSummary; staffingAdequacy: Record<string, number>; effectivenessAreas: MultiSelectTally[]; crimeProblems: MultiSelectTally[]; priorities: MultiSelectTally[]; };
+    business: { totalResponses: number; safetyRating: RatingSummary; visibilityRating: RatingSummary; crimeTypes: MultiSelectTally[]; priorities: MultiSelectTally[]; };
+    criminalJustice: { totalResponses: number; partnershipEffectiveness: RatingSummary; communicationEffectiveness: RatingSummary; reportQuality: RatingSummary; multiAgencyCoordination: RatingSummary; communicationGaps: MultiSelectTally[]; };
+    government: { totalResponses: number; coordinationEffectiveness: RatingSummary; communication: RatingSummary; dataSharingQuality: RatingSummary; multiDeptCoordination: RatingSummary; coordinationGaps: MultiSelectTally[]; strategicPriorities: MultiSelectTally[]; };
+    nonprofit: { totalResponses: number; collaborativeEfforts: RatingSummary; communication: RatingSummary; responsiveness: RatingSummary; coordination: RatingSummary; empathyRespect: RatingSummary; supportAreas: MultiSelectTally[]; priorities: MultiSelectTally[]; };
+  };
+  included: string[];
+  excluded: string[];
+}
+
+function HBarChart({ items, maxItems = 10, color = "bg-slc-blue" }: { items: MultiSelectTally[]; maxItems?: number; color?: string }) {
+  const display = items.slice(0, maxItems);
+  const maxPercent = display.length > 0 ? Math.max(...display.map(i => i.percent)) : 100;
+  return (
+    <div className="space-y-2">
+      {display.map((item, i) => (
+        <div key={i} className="flex items-center gap-3">
+          <div className="w-[45%] text-right text-xs text-slate-600 leading-tight" data-testid={`text-bar-label-${i}`}>{item.label}</div>
+          <div className="flex-1 flex items-center gap-2">
+            <div className="flex-1 bg-slate-100 rounded-full h-5 overflow-hidden">
+              <div className={`${color} h-full rounded-full transition-all`} style={{ width: `${(item.percent / maxPercent) * 100}%` }} />
+            </div>
+            <span className="text-xs font-semibold text-slate-700 w-10 text-right" data-testid={`text-bar-value-${i}`}>{item.percent}%</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function RatingCard({ label, rating, icon }: { label: string; rating: RatingSummary; icon?: React.ReactNode }) {
+  const colorClass = rating.avg >= 7 ? "text-green-600" : rating.avg >= 5 ? "text-amber-600" : "text-red-600";
+  const bgClass = rating.avg >= 7 ? "bg-green-50 border-green-200" : rating.avg >= 5 ? "bg-amber-50 border-amber-200" : "bg-red-50 border-red-200";
+  return (
+    <div className={`rounded-lg border p-4 ${bgClass}`} data-testid={`card-rating-${label.toLowerCase().replace(/\s+/g, '-')}`}>
+      <div className="flex items-center gap-2 mb-1">
+        {icon}
+        <span className="text-xs font-medium text-slate-500 uppercase tracking-wide">{label}</span>
+      </div>
+      <div className={`text-2xl font-bold ${colorClass}`}>{rating.avg.toFixed(1)}<span className="text-sm font-normal text-slate-400">/{rating.scale.split('-')[1]}</span></div>
+      <div className="text-xs text-slate-400">{rating.n} responses</div>
+    </div>
+  );
+}
+
+function CategoricalBreakdown({ data, label }: { data: Record<string, number>; label: string }) {
+  const total = Object.values(data).reduce((a, b) => a + b, 0);
+  const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
+  return (
+    <div>
+      <div className="text-xs font-semibold text-slate-500 uppercase mb-2">{label}</div>
+      <div className="space-y-1.5">
+        {entries.map(([key, val], i) => (
+          <div key={i} className="flex items-center justify-between text-sm">
+            <span className="text-slate-600">{key}</span>
+            <span className="font-medium text-slate-800">{val} <span className="text-slate-400">({Math.round(val / total * 100)}%)</span></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SurveyResultsSection() {
+  const { data: survey, isLoading, isError } = useQuery<SurveyData>({
+    queryKey: ["/api/survey-results/summary"],
+  });
+  const [showDocumentation, setShowDocumentation] = useState(false);
+  const [activeExternalTab, setActiveExternalTab] = useState<"community" | "business" | "criminal-justice" | "government" | "nonprofit">("community");
+
+  if (isLoading) {
+    return (
+      <section id="survey-results" className="scroll-mt-24">
+        <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
+          <div className="animate-pulse text-slate-400">Loading survey results...</div>
+        </div>
+      </section>
+    );
+  }
+
+  if (isError || !survey) {
+    return (
+      <section id="survey-results" className="scroll-mt-24">
+        <div className="bg-red-50 border border-red-200 rounded-xl p-8 text-center">
+          <p className="text-red-600 font-medium">Failed to load survey results.</p>
+          <p className="text-sm text-red-400 mt-1">Survey data files may be missing or corrupted.</p>
+        </div>
+      </section>
+    );
+  }
+
+  const { internal, external } = survey;
+
+  return (
+    <section id="survey-results" className="scroll-mt-24">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="w-10 h-10 bg-slc-gold rounded-lg flex items-center justify-center">
+          <BarChart3 className="w-5 h-5 text-slc-navy" />
+        </div>
+        <div>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy" data-testid="text-survey-results-title">Survey Results & Analysis</h2>
+          <p className="text-sm text-slate-500">{internal.totalResponses} internal + {external.totalResponses} external responses (April 2026)</p>
+        </div>
+      </div>
+
+      <div className="space-y-8">
+        <div className="bg-gradient-to-r from-slc-navy to-[#174A5D] rounded-xl p-6 text-white">
+          <h3 className="text-lg font-bold mb-4">Internal Employee Survey — {internal.totalResponses} Responses</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            {Object.entries(internal.roles).map(([role, count]) => (
+              <div key={role} className="bg-white/10 rounded-lg p-3">
+                <div className="text-xl font-bold">{count}</div>
+                <div className="text-xs text-white/70">{role}</div>
+              </div>
+            ))}
+            {Object.entries(internal.tenure).sort((a, b) => {
+              const order = ["0-5 years", "6-10 years", "11-20 years", "21+ years"];
+              return order.indexOf(a[0]) - order.indexOf(b[0]);
+            }).map(([t, count]) => (
+              <div key={t} className="bg-white/10 rounded-lg p-3">
+                <div className="text-xl font-bold">{count}</div>
+                <div className="text-xs text-white/70">{t}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-serif font-bold text-slc-navy mb-4 flex items-center gap-2">
+            <Users className="w-5 h-5" /> Pillar: Our People — Employee Ratings
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+            <RatingCard label="Morale" rating={internal.ratings.morale} icon={<Heart className="w-4 h-4 text-red-400" />} />
+            <RatingCard label="Leadership" rating={internal.ratings.leadershipEffectiveness} icon={<Shield className="w-4 h-4 text-blue-400" />} />
+            <RatingCard label="Policy Support" rating={internal.ratings.policySupport} icon={<FileCheck className="w-4 h-4 text-green-400" />} />
+            <RatingCard label="Tools & Tech" rating={internal.ratings.toolsAdequacy} icon={<Zap className="w-4 h-4 text-amber-400" />} />
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <RatingCard label="System Coordination" rating={internal.ratings.systemCoordination} icon={<HandshakeIcon className="w-4 h-4 text-indigo-400" />} />
+            <RatingCard label="Reverse Coordination" rating={internal.ratings.reverseCoordination} icon={<Radio className="w-4 h-4 text-orange-400" />} />
+          </div>
+          <div className="rounded-lg border bg-slate-50 border-slate-200 p-4 mt-3">
+            <CategoricalBreakdown data={(internal.ratings as any).diversifiedResponse || {}} label="Diversified Response Teams Effectiveness" />
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-serif font-bold text-slc-navy mb-4 flex items-center gap-2">
+            <Target className="w-5 h-5" /> Top Priorities for Job Satisfaction
+          </h3>
+          <p className="text-sm text-slate-500 mb-4">Employees selected up to 5 priorities — percentage shows share of all {internal.totalResponses} respondents</p>
+          <HBarChart items={internal.priorities} maxItems={14} color="bg-slc-navy" />
+        </div>
+
+        <div>
+          <h3 className="text-lg font-serif font-bold text-slc-navy mb-4 flex items-center gap-2">
+            <Heart className="w-5 h-5" /> Top Investments in People
+          </h3>
+          <p className="text-sm text-slate-500 mb-4">Employees selected their top 3 investments the department could make</p>
+          <HBarChart items={internal.investments} maxItems={10} color="bg-slc-blue" />
+        </div>
+
+        <div>
+          <h3 className="text-lg font-serif font-bold text-slc-navy mb-4 flex items-center gap-2">
+            <GraduationCap className="w-5 h-5" /> Pillar: Our Future — Training Needs
+          </h3>
+          <p className="text-sm text-slate-500 mb-4">Self-reported training priorities</p>
+          <HBarChart items={internal.trainingNeeds} maxItems={15} color="bg-[#174A5D]" />
+        </div>
+
+        <div className="border-t-2 border-slc-gold pt-8">
+          <div className="bg-gradient-to-r from-slc-blue to-slc-navy rounded-xl p-6 text-white mb-6">
+            <h3 className="text-lg font-bold mb-4">External Community Survey — {external.totalResponses} Responses</h3>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-center">
+              {Object.entries(external.respondentTypes).map(([type, count]) => {
+                const shortLabel = type.includes("Community") ? "Community" : type.includes("Business") ? "Business" : type.includes("Criminal") ? "Criminal Justice" : type.includes("Government") ? "Government" : "Nonprofit";
+                return (
+                  <div key={type} className="bg-white/10 rounded-lg p-3">
+                    <div className="text-xl font-bold">{count}</div>
+                    <div className="text-xs text-white/70">{shortLabel}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2 mb-6">
+            {([
+              ["community", "Community", external.community.totalResponses],
+              ["business", "Business", external.business.totalResponses],
+              ["criminal-justice", "Criminal Justice", external.criminalJustice.totalResponses],
+              ["government", "Government", external.government.totalResponses],
+              ["nonprofit", "Nonprofit", external.nonprofit.totalResponses],
+            ] as const).map(([key, label, count]) => (
+              <button
+                key={key}
+                onClick={() => setActiveExternalTab(key)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  activeExternalTab === key
+                    ? "bg-slc-navy text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+                data-testid={`button-tab-${key}`}
+              >
+                {label} ({count})
+              </button>
+            ))}
+          </div>
+
+          {activeExternalTab === "community" && (
+            <div className="space-y-6">
+              <h4 className="text-lg font-serif font-bold text-slc-navy flex items-center gap-2">
+                <Users className="w-5 h-5" /> Community Residents ({external.community.totalResponses} responses)
+              </h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <RatingCard label="Safety" rating={external.community.safetyRating} icon={<Shield className="w-4 h-4 text-blue-400" />} />
+                <RatingCard label="Responsiveness" rating={external.community.responsiveness} icon={<Zap className="w-4 h-4 text-amber-400" />} />
+                <div className="rounded-lg border bg-slate-50 border-slate-200 p-4 col-span-2">
+                  <CategoricalBreakdown data={external.community.safetyImproved} label="Has safety improved in 6 months?" />
+                </div>
+              </div>
+              <div className="rounded-lg border bg-slate-50 border-slate-200 p-4">
+                <CategoricalBreakdown data={external.community.staffingAdequacy} label="Is SLCPD staffing adequate?" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Top Crime Problems</h5>
+                <HBarChart items={external.community.crimeProblems} color="bg-red-500" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Where SLCPD Is Most Effective</h5>
+                <HBarChart items={external.community.effectivenessAreas} color="bg-green-500" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Community Priorities for SLCPD</h5>
+                <HBarChart items={external.community.priorities} maxItems={14} color="bg-slc-blue" />
+              </div>
+            </div>
+          )}
+
+          {activeExternalTab === "business" && (
+            <div className="space-y-6">
+              <h4 className="text-lg font-serif font-bold text-slc-navy flex items-center gap-2">
+                <Landmark className="w-5 h-5" /> Business Community ({external.business.totalResponses} responses)
+              </h4>
+              <div className="grid grid-cols-2 gap-3">
+                <RatingCard label="Safety at Business" rating={external.business.safetyRating} icon={<Shield className="w-4 h-4 text-blue-400" />} />
+                <RatingCard label="Police Visibility" rating={external.business.visibilityRating} icon={<Eye className="w-4 h-4 text-amber-400" />} />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Crime Types Affecting Businesses</h5>
+                <HBarChart items={external.business.crimeTypes} color="bg-red-500" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Business Community Priorities</h5>
+                <HBarChart items={external.business.priorities} maxItems={14} color="bg-slc-blue" />
+              </div>
+            </div>
+          )}
+
+          {activeExternalTab === "criminal-justice" && (
+            <div className="space-y-6">
+              <h4 className="text-lg font-serif font-bold text-slc-navy flex items-center gap-2">
+                <HandshakeIcon className="w-5 h-5" /> Criminal Justice Partners ({external.criminalJustice.totalResponses} responses)
+              </h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <RatingCard label="Partnership" rating={external.criminalJustice.partnershipEffectiveness} icon={<HandshakeIcon className="w-4 h-4 text-blue-400" />} />
+                <RatingCard label="Communication" rating={external.criminalJustice.communicationEffectiveness} icon={<MessageSquare className="w-4 h-4 text-green-400" />} />
+                <RatingCard label="Report Quality" rating={external.criminalJustice.reportQuality} icon={<FileCheck className="w-4 h-4 text-amber-400" />} />
+                <RatingCard label="Multi-Agency" rating={external.criminalJustice.multiAgencyCoordination} icon={<Layers className="w-4 h-4 text-indigo-400" />} />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Communication Gaps</h5>
+                <HBarChart items={external.criminalJustice.communicationGaps} color="bg-amber-500" />
+              </div>
+            </div>
+          )}
+
+          {activeExternalTab === "government" && (
+            <div className="space-y-6">
+              <h4 className="text-lg font-serif font-bold text-slc-navy flex items-center gap-2">
+                <Landmark className="w-5 h-5" /> Government Partners ({external.government.totalResponses} responses)
+              </h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <RatingCard label="Coordination" rating={external.government.coordinationEffectiveness} icon={<Layers className="w-4 h-4 text-blue-400" />} />
+                <RatingCard label="Communication" rating={external.government.communication} icon={<MessageSquare className="w-4 h-4 text-green-400" />} />
+                <RatingCard label="Data Sharing" rating={external.government.dataSharingQuality} icon={<BarChart3 className="w-4 h-4 text-amber-400" />} />
+                <RatingCard label="Multi-Dept" rating={external.government.multiDeptCoordination} icon={<HandshakeIcon className="w-4 h-4 text-indigo-400" />} />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Coordination Gaps</h5>
+                <HBarChart items={external.government.coordinationGaps} color="bg-amber-500" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Strategic Priorities (Next 3-5 Years)</h5>
+                <HBarChart items={external.government.strategicPriorities} color="bg-slc-navy" />
+              </div>
+            </div>
+          )}
+
+          {activeExternalTab === "nonprofit" && (
+            <div className="space-y-6">
+              <h4 className="text-lg font-serif font-bold text-slc-navy flex items-center gap-2">
+                <Heart className="w-5 h-5" /> Nonprofit/Advocacy Organizations ({external.nonprofit.totalResponses} responses)
+              </h4>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <RatingCard label="Collaboration" rating={external.nonprofit.collaborativeEfforts} icon={<HandshakeIcon className="w-4 h-4 text-blue-400" />} />
+                <RatingCard label="Communication" rating={external.nonprofit.communication} icon={<MessageSquare className="w-4 h-4 text-green-400" />} />
+                <RatingCard label="Responsiveness" rating={external.nonprofit.responsiveness} icon={<Zap className="w-4 h-4 text-amber-400" />} />
+                <RatingCard label="Coordination" rating={external.nonprofit.coordination} icon={<Layers className="w-4 h-4 text-indigo-400" />} />
+                <RatingCard label="Empathy & Respect" rating={external.nonprofit.empathyRespect} icon={<Heart className="w-4 h-4 text-red-400" />} />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Where SLCPD Could Better Support Communities</h5>
+                <HBarChart items={external.nonprofit.supportAreas} color="bg-slc-blue" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-slc-navy mb-3">Top Priorities for Police-Community Relations</h5>
+                <HBarChart items={external.nonprofit.priorities} color="bg-slc-navy" />
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="border-t border-slate-200 pt-6">
+          <button
+            onClick={() => setShowDocumentation(!showDocumentation)}
+            className="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slc-navy transition-colors"
+            data-testid="button-toggle-documentation"
+          >
+            {showDocumentation ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            Data Documentation — What's Included & Excluded
+          </button>
+          {showDocumentation && (
+            <div className="mt-4 grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 className="text-sm font-bold text-green-700 mb-3 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4" /> Included in Analysis
+                </h4>
+                <ul className="space-y-1.5">
+                  {survey.included.map((item, i) => (
+                    <li key={i} className="text-xs text-slate-600 flex items-start gap-1.5">
+                      <span className="text-green-500 mt-0.5">•</span> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-500 mb-3 flex items-center gap-1.5">
+                  <AlertTriangleIcon className="w-4 h-4" /> Excluded from Analysis
+                </h4>
+                <ul className="space-y-1.5">
+                  {survey.excluded.map((item, i) => (
+                    <li key={i} className="text-xs text-slate-500 flex items-start gap-1.5">
+                      <span className="text-slate-400 mt-0.5">•</span> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <SectionNotes sectionId="survey-results" sectionLabel="Survey Results" />
+    </section>
+  );
+}
+
 function StrategyContent() {
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -205,6 +590,7 @@ function StrategyContent() {
     { id: "next-steps", label: "Suggested Next Steps" },
     { id: "staffing-ecosystem", label: "Workforce Staffing Ecosystem" },
     { id: "city-plan", label: "City Public Safety Plan Alignment" },
+    { id: "survey-results", label: "Survey Results & Analysis" },
   ];
 
   const scrollTo = (id: string) => {
@@ -1378,6 +1764,8 @@ function StrategyContent() {
 
             <SectionNotes sectionId="city-plan" sectionLabel="City Public Safety Plan Alignment" />
           </section>
+
+          <SurveyResultsSection />
 
           <section className="scroll-mt-24 mt-12">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-8">
