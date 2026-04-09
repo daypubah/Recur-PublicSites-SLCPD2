@@ -19,7 +19,7 @@ Preferred communication style: Simple, everyday language.
 -   **UI Components**: shadcn/ui (new-york style) built on Radix UI primitives.
 -   **Fonts**: Open Sans (body) and Lora (headings) from Google Fonts, per Salt Lake City Abridged Style Guide Winter 2025.
 -   **Custom Colors**: Official Sego Lily palette (`slc-blue`, `slc-navy`, `slc-gold`) defined in Tailwind theme.
--   **Key Pages**: Home, About, Services, Community, Transparency, Crime Statistics, Contact, Careers, Newsroom, Internal Affairs, and several password-protected pages including Strategy, various Surveys, Dashboard, and Shift Analysis.
+-   **Key Pages**: Home, About, Services, Community, Transparency, Crime Statistics, Contact, Careers, Newsroom, Internal Affairs, and several password-protected pages including Strategy, Strategy Teams (team-level drill-down with per-topic feedback), various Surveys, Dashboard, and Shift Analysis.
 
 ### Backend
 

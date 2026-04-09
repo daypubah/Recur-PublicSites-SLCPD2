@@ -883,6 +883,12 @@ function StrategyContent() {
               </button>
             ))}
           </div>
+          <div className="mt-4 pt-4 border-t border-slate-200">
+            <a href="/strategy-teams" className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slc-blue hover:bg-blue-50 transition-colors font-medium" data-testid="link-strategy-teams">
+              <Layers className="w-4 h-4" />
+              View Strategy by Team — drill into focus areas by team/unit →
+            </a>
+          </div>
         </nav>
 
         <article className="prose-layout space-y-16">
