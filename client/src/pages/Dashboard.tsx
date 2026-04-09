@@ -1237,7 +1237,7 @@ function DashboardPasswordGate({ onUnlock }: { onUnlock: () => void }) {
 }
 
 export default function Dashboard() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem("slcpd_access") === "granted");
   const [preset, setPreset] = useState<DatePreset>("90d");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
@@ -1377,7 +1377,7 @@ export default function Dashboard() {
   };
 
   if (!isAuthenticated) {
-    return <DashboardPasswordGate onUnlock={() => setIsAuthenticated(true)} />;
+    return <DashboardPasswordGate onUnlock={() => { sessionStorage.setItem("slcpd_access", "granted"); setIsAuthenticated(true); }} />;
   }
 
   return (

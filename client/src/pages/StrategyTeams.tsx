@@ -711,10 +711,10 @@ function StrategyTeamsContent() {
 }
 
 export default function StrategyTeams() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem("slcpd_access") === "granted");
 
   if (!isAuthenticated) {
-    return <PasswordGate onUnlock={() => setIsAuthenticated(true)} />;
+    return <PasswordGate onUnlock={() => { sessionStorage.setItem("slcpd_access", "granted"); setIsAuthenticated(true); }} />;
   }
 
   return <StrategyTeamsContent />;

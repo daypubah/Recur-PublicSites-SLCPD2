@@ -980,11 +980,11 @@ function SurveyForm() {
 }
 
 function BizSurveyPage() {
-  const [unlocked, setUnlocked] = useState(false);
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem("slcpd_access") === "granted");
   const [lang, setLang] = useState<'en' | 'es'>('en');
 
   if (!unlocked) {
-    return <PasswordGate onUnlock={() => setUnlocked(true)} lang={lang} setLang={setLang} />;
+    return <PasswordGate onUnlock={() => { sessionStorage.setItem("slcpd_access", "granted"); setUnlocked(true); }} lang={lang} setLang={setLang} />;
   }
 
   return <SurveyForm />;
