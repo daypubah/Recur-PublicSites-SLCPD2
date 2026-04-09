@@ -124,6 +124,8 @@ function AppContent() {
   const normalizedLocation = location.toLowerCase().replace(/\/+$/, "") || "/";
   const isPublicRoute = PUBLIC_ROUTES.some(r => r.toLowerCase() === normalizedLocation);
 
+  const isSessionUnlocked = unlocked || sessionStorage.getItem("slcpd_access") === "granted";
+
   if (isPublicRoute) {
     return (
       <Switch>
@@ -139,7 +141,7 @@ function AppContent() {
     );
   }
 
-  if (!unlocked) {
+  if (!isSessionUnlocked) {
     return <SitePasswordGate onUnlock={() => setUnlocked(true)} />;
   }
 
