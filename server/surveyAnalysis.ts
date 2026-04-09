@@ -104,7 +104,24 @@ export interface SurveyResultsSummary {
   excluded: string[];
 }
 
+export interface CommentGroup {
+  question: string;
+  shortLabel: string;
+  source: "internal" | "external";
+  respondentType?: string;
+  responses: string[];
+}
+
+export interface ThemeSummary {
+  question: string;
+  shortLabel: string;
+  source: "internal" | "external";
+  themes: { theme: string; count: number; examples: string[] }[];
+  totalResponses: number;
+}
+
 let cachedSummary: SurveyResultsSummary | null = null;
+let cachedComments: CommentGroup[] | null = null;
 
 function countMultiSelect(data: any[], field: string, total: number): MultiSelectTally[] {
   const counts: Record<string, number> = {};
@@ -302,4 +319,85 @@ export function loadSurveyData(): SurveyResultsSummary {
 
   cachedSummary = { internal, external, included, excluded };
   return cachedSummary;
+}
+
+const INTERNAL_OPEN_LABELS: Record<string, string> = {
+  "How has your decision-making changed over the last five years? Are there decisions you feel more confident about, and are there areas where you feel more hesitation?": "Decision-Making Changes",
+  "What would make you want to stay with SLCPD longer?": "What Would Make You Stay",
+  "Is there anything else about morale or culture you'd like to share? ": "Morale & Culture",
+  "If you'd like to elaborate on your ratings above, use the text box below:": "Rating Elaboration",
+  "If you could fix one operational challenge that the department currently works around, what would it be and why?": "Top Operational Challenge",
+  "If you could rewrite one department policy or procedure, which would it be and why?": "Policy to Rewrite",
+  "What is the one thing you'd most like to see improved in the department?": "Top Improvement",
+  "Any other thoughts on operations, policies, or tools?": "Operations & Tools Feedback",
+  "How can the department better manage personnel allocations?": "Personnel Allocation Ideas",
+  "Outside of your current unit, what additional resources or functions would help you do your job better?": "Additional Resources Needed",
+  "Are there tasks currently being performed that could be handled by different personnel (sworn or professional staff)? If so, what are they?": "Task Reallocation Ideas",
+  "Any other thoughts on staffing or resources?": "Staffing & Resources Feedback",
+  "What solutions or innovations have you seen — inside or outside policing — that could help SLCPD address the challenges it faces today or in the next five years?": "Innovation & Solutions",
+  "What capabilities does this department need more of in five years than it does today? What capabilities matter less?": "Future Capabilities",
+  "If resources stayed flat, where should the department reallocate time, attention, or effort to have the biggest impact?": "Resource Reallocation",
+  "What expectations placed on officers today are no longer realistic for the future of policing?": "Unrealistic Expectations",
+  "What are we doing that looks productive but doesn't meaningfully improve outcomes?": "Unproductive Activities",
+  "What uncomfortable conversations does this department need to have if it wants to move us closer to our mission?": "Uncomfortable Conversations",
+  "Anything else you'd like leadership to hear?": "Message to Leadership",
+};
+
+const EXTERNAL_OPEN_FIELDS: { field: string; label: string; type?: string }[] = [
+  { field: "What public safety challenges do you think will be most important for SLCPD to address in the coming years?", label: "Future Public Safety Challenges", type: "Community" },
+  { field: "Any additional feedback for the department?", label: "Additional Feedback for Department", type: "Community" },
+  { field: "How has crime impacted your business operations in the past year?", label: "Crime Impact on Business", type: "Business" },
+  { field: "What specific safety resources or services would most benefit your business?", label: "Safety Resources for Business", type: "Business" },
+  { field: "Any additional feedback for SLCPD about serving the business community?", label: "Business Community Feedback", type: "Business" },
+  { field: "What operational areas need the most improvement?", label: "Operational Areas to Improve", type: "Criminal Justice" },
+  { field: "What emerging trends should SLCPD prioritize over the next 3–5 years?", label: "Emerging Trends (3-5 Years)", type: "Criminal Justice" },
+  { field: "What joint training opportunities would benefit both agencies?", label: "Joint Training Opportunities", type: "Criminal Justice" },
+  { field: "What single change by SLCPD would have the greatest positive impact on the justice system?", label: "Single Change for Justice System", type: "Criminal Justice" },
+  { field: "Any additional feedback?", label: "Additional Feedback (CJ Partners)" },
+  { field: "What single change by SLCPD would most improve government collaboration?", label: "Single Change for Government Collaboration", type: "Government" },
+  { field: "Any additional feedback?_1", label: "Additional Feedback (Government)", type: "Government" },
+  { field: "What single change by SLCPD would most benefit the clients you help?", label: "Single Change for Nonprofit Clients", type: "Nonprofit" },
+  { field: "What change(s) would most help you achieve your agency's goals? ", label: "Changes to Achieve Agency Goals", type: "Nonprofit" },
+];
+
+export function loadSurveyComments(): CommentGroup[] {
+  if (cachedComments) return cachedComments;
+
+  const internalPath = path.join(process.cwd(), "attached_assets", "Internal_2026-04-01_1775579044875.xlsx");
+  const externalPath = path.join(process.cwd(), "attached_assets", "External_2026-04-01_1775579044876.xlsx");
+
+  const internalWb = XLSX.readFile(internalPath);
+  const internalData = XLSX.utils.sheet_to_json(internalWb.Sheets[internalWb.SheetNames[0]]);
+  const externalWb = XLSX.readFile(externalPath);
+  const externalData = XLSX.utils.sheet_to_json(externalWb.Sheets[externalWb.SheetNames[0]]);
+
+  const groups: CommentGroup[] = [];
+
+  for (const [question, shortLabel] of Object.entries(INTERNAL_OPEN_LABELS)) {
+    const responses = internalData
+      .map((r: any) => r[question])
+      .filter((v: any) => v && typeof v === "string" && v.trim().length > 5)
+      .map((v: any) => String(v).trim());
+    if (responses.length > 0) {
+      groups.push({ question, shortLabel, source: "internal", responses });
+    }
+  }
+
+  const roleField = "Select the role that best describes you so we can ask the most relevant questions.";
+  for (const ef of EXTERNAL_OPEN_FIELDS) {
+    let subset = externalData;
+    if (ef.type) {
+      subset = externalData.filter((r: any) => (r[roleField] || "").includes(ef.type!));
+    }
+    const responses = subset
+      .map((r: any) => r[ef.field])
+      .filter((v: any) => v && typeof v === "string" && v.trim().length > 5)
+      .map((v: any) => String(v).trim());
+    if (responses.length > 0) {
+      groups.push({ question: ef.field, shortLabel: ef.label, source: "external", respondentType: ef.type, responses });
+    }
+  }
+
+  cachedComments = groups;
+  return groups;
 }

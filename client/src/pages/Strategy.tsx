@@ -265,6 +265,236 @@ function CategoricalBreakdown({ data, label }: { data: Record<string, number>; l
   );
 }
 
+interface CommentGroupData {
+  question: string;
+  shortLabel: string;
+  source: "internal" | "external";
+  respondentType?: string;
+  responses: string[];
+}
+
+interface ThemeData {
+  theme: string;
+  count: number;
+  examples: string[];
+}
+
+interface ThemeSummaryData {
+  shortLabel: string;
+  themes: ThemeData[];
+  totalResponses: number;
+}
+
+function SurveyCommentsSection() {
+  const { data: comments, isLoading } = useQuery<CommentGroupData[]>({
+    queryKey: ["/api/survey-results/comments"],
+  });
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [themeData, setThemeData] = useState<Record<number, ThemeSummaryData>>({});
+  const [loadingThemes, setLoadingThemes] = useState<Record<number, boolean>>({});
+  const [filterSource, setFilterSource] = useState<"all" | "internal" | "external">("all");
+  const [searchText, setSearchText] = useState("");
+
+  const generateThemes = async (index: number) => {
+    setLoadingThemes((prev) => ({ ...prev, [index]: true }));
+    try {
+      const res = await fetch("/api/survey-results/themes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ questionIndex: index }),
+      });
+      const data = await res.json();
+      setThemeData((prev) => ({ ...prev, [index]: data }));
+    } catch (err) {
+      console.error("Failed to generate themes:", err);
+    }
+    setLoadingThemes((prev) => ({ ...prev, [index]: false }));
+  };
+
+  if (isLoading || !comments) {
+    return (
+      <section id="survey-comments" className="scroll-mt-24">
+        <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
+          <div className="animate-pulse text-slate-400">Loading survey comments...</div>
+        </div>
+      </section>
+    );
+  }
+
+  const filteredComments = comments.filter((c) => {
+    if (filterSource !== "all" && c.source !== filterSource) return false;
+    return true;
+  });
+
+  const selectedGroup = selectedIndex !== null ? comments[selectedIndex] : null;
+  const selectedThemes = selectedIndex !== null ? themeData[selectedIndex] : null;
+
+  const filteredResponses = selectedGroup
+    ? searchText.trim()
+      ? selectedGroup.responses.filter((r) => r.toLowerCase().includes(searchText.toLowerCase()))
+      : selectedGroup.responses
+    : [];
+
+  return (
+    <section id="survey-comments" className="scroll-mt-24">
+      <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue">
+        18. Survey Comments & Themes
+      </h2>
+      <p className="text-slate-600 text-[16px] leading-[1.8] mb-6">
+        Open-ended survey responses from {comments.reduce((sum, c) => sum + c.responses.length, 0)} individual comments across {comments.length} questions. Use the AI theme analysis to surface patterns, or browse individual responses anonymously.
+      </p>
+
+      {selectedGroup && selectedIndex !== null ? (
+        <div>
+          <button
+            onClick={() => { setSelectedIndex(null); setSearchText(""); }}
+            className="flex items-center gap-2 text-sm text-slc-blue hover:text-slc-navy font-medium mb-6 transition-colors"
+            data-testid="button-back-to-questions"
+          >
+            <ChevronDown className="w-4 h-4 rotate-90" /> Back to all questions
+          </button>
+
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div className="p-6 border-b border-slate-100">
+              <div className="flex items-center gap-2 mb-2">
+                <Badge className={selectedGroup.source === "internal" ? "bg-blue-100 text-blue-800 border-0" : "bg-emerald-100 text-emerald-800 border-0"}>
+                  {selectedGroup.source === "internal" ? "Internal" : "External"}
+                </Badge>
+                {selectedGroup.respondentType && (
+                  <Badge className="bg-slate-100 text-slate-700 border-0">{selectedGroup.respondentType}</Badge>
+                )}
+                <span className="text-sm text-slate-400 ml-auto">{selectedGroup.responses.length} responses</span>
+              </div>
+              <h3 className="text-lg font-serif font-bold text-slc-navy" data-testid="text-selected-question">{selectedGroup.shortLabel}</h3>
+              <p className="text-sm text-slate-500 mt-1 italic">{selectedGroup.question}</p>
+            </div>
+
+            <div className="p-6 border-b border-slate-100 bg-slate-50">
+              <div className="flex items-center justify-between mb-4">
+                <h4 className="text-sm font-bold uppercase tracking-widest text-slate-400">AI Theme Analysis</h4>
+                <Button
+                  size="sm"
+                  onClick={() => generateThemes(selectedIndex)}
+                  disabled={loadingThemes[selectedIndex]}
+                  className="bg-slc-blue hover:bg-slc-blue/90 text-white"
+                  data-testid="button-generate-themes"
+                >
+                  {loadingThemes[selectedIndex] ? (
+                    <span className="flex items-center gap-2"><Layers className="w-4 h-4 animate-spin" /> Analyzing...</span>
+                  ) : selectedThemes ? (
+                    <span className="flex items-center gap-2"><Layers className="w-4 h-4" /> Regenerate Themes</span>
+                  ) : (
+                    <span className="flex items-center gap-2"><Layers className="w-4 h-4" /> Generate Theme Analysis</span>
+                  )}
+                </Button>
+              </div>
+
+              {selectedThemes ? (
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {selectedThemes.themes.map((t, i) => (
+                    <div key={i} className="bg-white rounded-lg border border-slate-200 p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <h5 className="font-semibold text-slate-800 text-sm" data-testid={`text-theme-${i}`}>{t.theme}</h5>
+                        <span className="text-xs bg-slc-blue/10 text-slc-blue font-bold px-2 py-0.5 rounded-full">~{t.count} responses</span>
+                      </div>
+                      <div className="space-y-1.5">
+                        {t.examples.map((ex, j) => (
+                          <p key={j} className="text-xs text-slate-500 italic leading-relaxed">&ldquo;{ex}&rdquo;</p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : !loadingThemes[selectedIndex] ? (
+                <p className="text-sm text-slate-400 text-center py-4">Click "Generate Theme Analysis" to identify recurring themes using AI.</p>
+              ) : (
+                <div className="text-center py-6">
+                  <div className="animate-pulse text-slate-400 text-sm">Analyzing {selectedGroup.responses.length} responses for patterns...</div>
+                </div>
+              )}
+            </div>
+
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h4 className="text-sm font-bold uppercase tracking-widest text-slate-400">Individual Responses</h4>
+                <div className="relative">
+                  <Input
+                    placeholder="Search responses..."
+                    value={searchText}
+                    onChange={(e) => setSearchText(e.target.value)}
+                    className="h-8 text-xs w-56 pl-8"
+                    data-testid="input-search-comments"
+                  />
+                  <MessageSquare className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+              <div className="space-y-2 max-h-[500px] overflow-y-auto pr-2">
+                {filteredResponses.length === 0 ? (
+                  <p className="text-sm text-slate-400 text-center py-4">No responses match your search.</p>
+                ) : (
+                  filteredResponses.map((response, i) => (
+                    <div key={i} className="bg-slate-50 rounded-lg p-3 border border-slate-100 text-sm text-slate-700 leading-relaxed" data-testid={`text-response-${i}`}>
+                      {response}
+                    </div>
+                  ))
+                )}
+              </div>
+              {searchText && (
+                <p className="text-xs text-slate-400 mt-3 text-center">
+                  Showing {filteredResponses.length} of {selectedGroup.responses.length} responses
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div className="flex flex-wrap gap-2 mb-4">
+            <span className="text-xs text-slate-400 font-medium self-center mr-1">Source:</span>
+            {(["all", "internal", "external"] as const).map((s) => (
+              <button
+                key={s}
+                onClick={() => setFilterSource(s)}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  filterSource === s ? "bg-slc-navy text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                }`}
+                data-testid={`button-filter-source-${s}`}
+              >
+                {s === "all" ? "All Questions" : s === "internal" ? "Internal (Employee)" : "External (Community)"}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            {filteredComments.map((group, i) => {
+              const actualIndex = comments.indexOf(group);
+              return (
+                <button
+                  key={actualIndex}
+                  onClick={() => { setSelectedIndex(actualIndex); setSearchText(""); }}
+                  className="bg-white border border-slate-200 rounded-xl p-4 text-left hover:border-slc-blue hover:shadow-md transition-all group"
+                  data-testid={`button-question-${actualIndex}`}
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <Badge className={group.source === "internal" ? "bg-blue-100 text-blue-800 border-0 text-[10px]" : "bg-emerald-100 text-emerald-800 border-0 text-[10px]"}>
+                      {group.source === "internal" ? "Internal" : "External"}
+                    </Badge>
+                    {group.respondentType && (
+                      <Badge className="bg-slate-100 text-slate-600 border-0 text-[10px]">{group.respondentType}</Badge>
+                    )}
+                    <span className="text-xs text-slate-400 ml-auto font-medium">{group.responses.length}</span>
+                  </div>
+                  <h4 className="font-semibold text-slate-800 text-sm group-hover:text-slc-navy transition-colors">{group.shortLabel}</h4>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function SurveyResultsSection() {
   const { data: survey, isLoading, isError } = useQuery<SurveyData>({
     queryKey: ["/api/survey-results/summary"],
@@ -591,6 +821,7 @@ function StrategyContent() {
     { id: "staffing-ecosystem", label: "Workforce Staffing Ecosystem" },
     { id: "city-plan", label: "City Public Safety Plan Alignment" },
     { id: "survey-results", label: "Survey Results & Analysis" },
+    { id: "survey-comments", label: "Survey Comments & Themes" },
   ];
 
   const scrollTo = (id: string) => {
@@ -1772,6 +2003,8 @@ function StrategyContent() {
           </section>
 
           <SurveyResultsSection />
+
+          <SurveyCommentsSection />
 
           <section className="scroll-mt-24 mt-12">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-8">
