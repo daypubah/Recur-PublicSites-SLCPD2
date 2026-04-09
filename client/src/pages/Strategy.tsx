@@ -286,7 +286,7 @@ interface ThemeSummaryData {
 }
 
 function SurveyCommentsSection() {
-  const { data: comments, isLoading } = useQuery<CommentGroupData[]>({
+  const { data: comments, isLoading, isError } = useQuery<CommentGroupData[]>({
     queryKey: ["/api/survey-results/comments"],
   });
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -303,19 +303,35 @@ function SurveyCommentsSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ questionIndex: index }),
       });
+      if (!res.ok) throw new Error("Theme generation failed");
       const data = await res.json();
-      setThemeData((prev) => ({ ...prev, [index]: data }));
+      if (data.themes && Array.isArray(data.themes)) {
+        setThemeData((prev) => ({ ...prev, [index]: data }));
+      } else {
+        console.error("Invalid theme data:", data);
+      }
     } catch (err) {
       console.error("Failed to generate themes:", err);
     }
     setLoadingThemes((prev) => ({ ...prev, [index]: false }));
   };
 
-  if (isLoading || !comments) {
+  if (isLoading) {
     return (
       <section id="survey-comments" className="scroll-mt-24">
         <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
           <div className="animate-pulse text-slate-400">Loading survey comments...</div>
+        </div>
+      </section>
+    );
+  }
+
+  if (isError || !comments) {
+    return (
+      <section id="survey-comments" className="scroll-mt-24">
+        <div className="bg-red-50 border border-red-200 rounded-xl p-8 text-center">
+          <p className="text-red-600 font-medium">Failed to load survey comments.</p>
+          <p className="text-sm text-red-400 mt-1">Survey data files may be missing or corrupted.</p>
         </div>
       </section>
     );
@@ -532,7 +548,7 @@ function SurveyResultsSection() {
           <BarChart3 className="w-5 h-5 text-slc-navy" />
         </div>
         <div>
-          <h2 className="text-2xl font-serif font-bold text-slc-navy" data-testid="text-survey-results-title">Survey Results & Analysis</h2>
+          <h2 className="text-2xl font-serif font-bold text-slc-navy mb-6 pb-3 border-b-2 border-slc-blue" data-testid="text-survey-results-title">17. Survey Results & Analysis</h2>
           <p className="text-sm text-slate-500">{internal.totalResponses} internal + {external.totalResponses} external responses (April 2026)</p>
         </div>
       </div>
